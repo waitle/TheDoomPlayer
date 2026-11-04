@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- 소라고둥 -->
+    <path android:fillColor="#F2C14E"
+        android:pathData="M30,62 C30,40 48,28 66,32 C80,35 86,48 82,60 C78,72 64,78 52,74 C44,71 40,64 44,58 C48,52 58,52 60,58 C61,62 57,64 55,62 C54,61 56,60 55,58 C53,55 49,58 50,62 C51,68 58,70 64,67 C72,63 74,53 68,47 C60,40 46,44 42,54 C39,62 43,72 50,78 C40,80 30,72 30,62 Z"/>
+    <path android:fillColor="#E87D3E"
+        android:pathData="M30,62 C30,72 40,80 50,78 C44,72 40,66 42,58 C36,58 31,60 30,62 Z"/>
+</vector>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rn_pressure_big">%1$.1f гПа</string>
+    <string name="rn_altitude">Висота %1$.0f м</string>
+    <string name="rn_title">Прогноз дощу</string>
+    <string name="rn_collecting">Збираємо історію тиску — для першої оцінки потрібна 1 година (поки %1$d хв). Тримайте телефон на одній висоті.</string>
+    <string name="rn_window_first">Протягом %1$d год</string>
+    <string name="rn_window">Через %1$d–%2$d год</string>
+    <string name="rn_row_usual">зазвичай %1$d%%</string>
+    <string name="rn_level_low">Дощ поки малоймовірний</string>
+    <string name="rn_level_possible">Можливий дощ</string>
+    <string name="rn_level_likely">Дощ імовірний</string>
+    <string name="rn_basis_p">На основі зміни тиску за %1$d год</string>
+    <string name="rn_basis_ph">На основі зміни тиску за %1$d год + температура й вологість</string>
+    <string name="rn_weak">Сам тиск — слабкий сигнал, лише трохи кращий за сезонне середнє. Додайте температуру й вологість для значно точнішої оцінки.</string>
+    <string name="rn_more_hist">Оцінка стане точнішою, коли накопичиться 6 годин історії.</string>
+    <string name="rn_moved">Виявлено зміну висоти; її вилучено з історії тиску. Оцінка точніша, якщо залишатися на одній висоті.</string>
+    <string name="rn_disclaimer">Статистична оцінка, підібрана за сезонами на корейських метеоданих. Це не офіційний прогноз, вона може помилятися.</string>
+    <string name="rn_ambient_title">Температура й вологість</string>
+    <string name="rn_ambient_sensor">Датчик: %1$.1f °C · %2$.0f%%</string>
+    <string name="rn_temp">Темп. (°C)</string>
+    <string name="rn_hum">Вологість (%)</string>
+    <string name="rn_apply">Застосувати</string>
+    <string name="rn_ambient_used">Використовується: %1$.1f °C · %2$.0f%% (%3$d хв тому)</string>
+    <string name="rn_ambient_expired">Показники застаріли. Використовується лише тиск.</string>
+    <string name="rn_share_title">Автоматично надсилати друзям</string>
+    <string name="rn_share_none">Ще немає спарених друзів. Спершу додайте їх у месенджері.</string>
+    <string name="rn_share_now">Надіслати зараз</string>
+    <string name="rn_share_sent">Надіслано в чати: %1$d</string>
+    <string name="rn_share_head">🌧 Прогноз дощу (%1$s)</string>
+    <string name="rn_notif_running">Прогнозуємо дощ</string>
+    <string name="rn_ambient_auto">Заповнювати з датчика пристрою</string>
+    <string name="rn_ask_title">Оновіть температуру й вологість</string>
+    <string name="rn_ask_text">З поточними показниками прогноз дощу точніший. Натисніть, щоб ввести показання термометра.</string>
+    <string name="alt_sec_rain">Дощ і погода</string>
+    <string name="alt_sec_altitude">Висота</string>
+    <string name="alt_graph_span">Показання за останні %1$.1f год · останнє %2$d хв тому</string>
+</resources>

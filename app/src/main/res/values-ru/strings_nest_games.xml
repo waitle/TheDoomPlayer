@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ng_ttt">Крестики-нолики</string>
+    <string name="ng_ttt_sub">Три в ряд</string>
+    <string name="ng_drop4">Четыре в ряд</string>
+    <string name="ng_drop4_sub">Бросайте фишки, стройте четыре в ряд</string>
+    <string name="ng_flip">Реверси</string>
+    <string name="ng_flip_sub">Зажмите и переверните фишки соперника</string>
+    <string name="ng_checkers">Шашки</string>
+    <string name="ng_checkers_sub">Обязательное взятие, проведите шашки в дамки</string>
+    <string name="ng_go9">Го 9×9</string>
+    <string name="ng_go9_sub">Окружайте территорию на малой доске</string>
+    <string name="ng_xiangqi">Китайские шахматы</string>
+    <string name="ng_xiangqi_sub">Сянци: генералы, пушки и колесницы</string>
+    <string name="ng_five">Пять в ряд · Дуэль</string>
+    <string name="ng_five_sub">Стройте пять в ряд с другом</string>
+    <string name="ng_chess">Шахматы · Дуэль</string>
+    <string name="ng_chess_sub">Полные правила, с другом</string>
+    <string name="ng_battleship">Морской бой</string>
+    <string name="ng_battleship_sub">Спрячьте свой флот, потопите чужой</string>
+    <string name="ng_numberbomb">Число-бомба</string>
+    <string name="ng_numberbomb_sub">Обойдите скрытое число, останьтесь последним</string>
+    <string name="ng_twentyfour">Получи 24</string>
+    <string name="ng_twentyfour_sub">Кто быстрее составит 24 из четырёх чисел</string>
+    <string name="ng_tilesheep">Сбор плиток</string>
+    <string name="ng_tilesheep_sub">Убирайте тройки, пока лоток не заполнился</string>
+    <string name="ng_minerace">Гонка сапёров</string>
+    <string name="ng_minerace_sub">Одно поле, побеждает первый, кто его очистит</string>
+    <string name="ng_sudokurace">Гонка судоку</string>
+    <string name="ng_sudokurace_sub">Одна головоломка, побеждает первый, кто заполнит</string>
+    <string name="ng_race2048">Гонка 2048</string>
+    <string name="ng_race2048_sub">Одинаковые плитки, кто первым получит 512</string>
+    <string name="ng_oldmaid">Дурак</string>
+    <string name="ng_oldmaid_sub">Собирайте пары, не оставайтесь с джокером</string>
+    <string name="ng_colorcards">Цветные карты</string>
+    <string name="ng_colorcards_sub">Совпадение по цвету или символу, избавьтесь от карт</string>
+    <string name="ng_bombcards">Карты-бомбы</string>
+    <string name="ng_bombcards_sub">Берите осторожно, обезвреживайте или выбывайте</string>
+    <string name="ng_liardeck">Колода лжеца</string>
+    <string name="ng_liardeck_sub">Блефуйте картой, называйте ложь</string>
+    <string name="ng_numbertiles">Числовые плитки</string>
+    <string name="ng_numbertiles_sub">Угадывайте скрытые числа соперников</string>
+    <string name="ng_hearts">Червы</string>
+    <string name="ng_hearts_sub">Избегайте червей и чёрной дамы</string>
+    <string name="ng_bigtwo">Большая двойка</string>
+    <string name="ng_bigtwo_sub">Бейте стол, избавьтесь от карт</string>
+    <string name="ng_landlord">Помещик</string>
+    <string name="ng_landlord_sub">Трое игроков, ставки и сброс карт</string>
+    <string name="ng_holdem">Холдем-покер</string>
+    <string name="ng_holdem_sub">Техасские правила, побочные банки, до 8 раздач</string>
+    <string name="ng_snakebattle">Дуэль змей</string>
+    <string name="ng_snakebattle_sub">Пошаговые змейки, выживает последний</string>
+    <string name="ng_fruitmerge">Слияние фруктов</string>
+    <string name="ng_fruitmerge_sub">Бросайте и сливайте фрукты, кто первым получит большой</string>
+    <string name="ng_drawguess">Рисуй и угадывай</string>
+    <string name="ng_drawguess_sub">Нарисуйте эмодзи пикселями, остальные угадывают</string>
+    <string name="ng_truthdare">Правда или действие</string>
+    <string name="ng_truthdare_sub">Вопросы и задания для компании, по очереди</string>
+    <string name="ng_flightchess">Гонка по кубикам</string>
+    <string name="ng_flightchess_sub">Вылет с шестёркой, отправьте соперников домой</string>
+    <string name="ng_werewolf">Оборотни</string>
+    <string name="ng_werewolf_sub">Деревня против волков, ночь и день</string>
+    <string name="ng_mahjong">Маджонг</string>
+    <string name="ng_mahjong_sub">4 игрока, правила выбираются внутри</string>
+    <string name="ng_rule_guang">Гуандун</string>
+    <string name="ng_rule_guang_sub">4 игрока, чи, пон, кан. Первая победа завершает игру; закрытого кана нет</string>
+    <string name="ng_rule_si">Сычуань</string>
+    <string name="ng_rule_si_sub"></string>
+    <string name="ng_mahjongguang">Игра в плитки (Гуандун)</string>
+    <string name="ng_mahjongguang_sub">4 игрока, чи, пон, кан</string>
+    <string name="ng_mahjongsi">Игра в плитки (Сычуань)</string>
+    <string name="ng_mahjongsi_sub">4 игрока, откажитесь от одной масти</string>
+    <string name="ng_tilerows">Ряды из плиток</string>
+    <string name="ng_tilerows_sub">Составляйте ряды и группы, освободите стойку</string>
+    <string name="ng_propertyrace">Гонка за недвижимостью</string>
+    <string name="ng_propertyrace_sub">Бросайте, покупайте участки, собирайте аренду</string>
+    <string name="ng_heroduel">Дуэль героев</string>
+    <string name="ng_heroduel_sub">Карты удара, уклонения и лечения</string>
+    <string name="nm_enemy">Воды врага</string>
+    <string name="nm_fleet">Ваш флот</string>
+    <string-array name="nm_truths">
+        <item>Что самое неловкое вы сделали в этом году?</item>
+        <item>Кому из этой компании вы доверили бы секрет?</item>
+        <item>Какая ваша привычка вас немного смущает?</item>
+        <item>Чего вы больше всего боялись в детстве?</item>
+        <item>Какая самая удачная ложь была у вас в жизни?</item>
+        <item>Каким приложением вы пользуетесь слишком много?</item>
+        <item>Какой талант у вас есть, о котором здесь никто не знает?</item>
+        <item>Чего самого глупого вы боитесь?</item>
+        <item>Когда вы в последний раз плакали и почему?</item>
+        <item>Какой у вас самый бесполезный навык?</item>
+        <item>Если бы вы могли на день поменяться жизнью с кем-то здесь, то с кем и почему?</item>
+        <item>Какое правило вы втайне любите нарушать?</item>
+    </string-array>
+    <string-array name="nm_dares">
+        <item>Изобразите кого-нибудь из компании как можно лучше.</item>
+        <item>Спойте вслух припев любой песни.</item>
+        <item>Говорите только вопросами до своего следующего хода.</item>
+        <item>Сделайте десять прыжков с разведением рук и ног.</item>
+        <item>Назовите алфавит задом наперёд как можно быстрее.</item>
+        <item>Расскажите шутку, не меняя серьёзного выражения лица.</item>
+        <item>Пройдитесь как пингвин до другого конца комнаты и обратно.</item>
+        <item>Пусть компания выберет смешную позу, и удерживайте её десять секунд.</item>
+        <item>Говорите шёпотом до своего следующего хода.</item>
+        <item>Назовите пять предметов в комнате за пять секунд.</item>
+        <item>Сделайте каждому здесь комплимент в одном предложении.</item>
+        <item>Нарисуйте портрет кого-нибудь из компании с закрытыми глазами.</item>
+    </string-array>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ud_title">Carpeta de mis documentos</string>
+    <string name="ud_desc">Elige una carpeta con tus propios documentos: manuales de equipos, tu casa y alrededores, notas médicas o personales. La app los indexa en el teléfono y la IA los usa como fuentes al responder. Los archivos nunca salen del teléfono.</string>
+    <string name="ud_formats">Lee archivos de texto: .md .txt .csv .json .html. Convierte antes los PDF o Word a texto.</string>
+    <string name="ud_pick">Elegir carpeta</string>
+    <string name="ud_change">Cambiar carpeta</string>
+    <string name="ud_rebuild">Volver a leer</string>
+    <string name="ud_clear">Desconectar</string>
+    <string name="ud_clear_text">Deja de usar esta carpeta y borra su índice. Los archivos de la carpeta no se tocan.</string>
+    <string name="ud_scanning">Buscando archivos…</string>
+    <string name="ud_reading">Leyendo archivos %1$d / %2$d</string>
+    <string name="ud_stats">%1$d documentos · %2$d archivos omitidos</string>
+    <string name="ud_empty">No hay documentos legibles en esta carpeta.</string>
+    <string name="ud_read_failed">No se pudo leer la carpeta. Vuelve a elegirla.</string>
+    <string name="ud_pack_title">Mis documentos · %1$s</string>
+    <string name="ud_pack_desc">Documentos de la carpeta elegida en este teléfono</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sp_read">🔊 Leer en voz alta</string>
+    <string name="sp_stop">■ Dejar de leer</string>
+    <string name="sp_no_voice">Este teléfono no tiene voz para este idioma. Instala los datos de voz en los ajustes de texto a voz del teléfono mientras tengas conexión.</string>
+    <string name="sp_cpr_voice">Indicaciones de voz (30 hechas, cambiar)</string>
+</resources>

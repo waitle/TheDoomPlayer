@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fgv_dl_title">Rehber fotoğraf arama modeli</string>
+    <string name="fgv_done">Fotoğraf arama modeli indirildi</string>
+    <string name="fgv_title">Fotoğraf arama modeli</string>
+    <string name="fgv_desc">Bir fotoğraftan rehberdeki benzer türleri bulan model (BioCLIP 2, yaklaşık 300 MB). Rehber paketinden ayrı indirilir. Yalnızca bu cihazda çalışır; fotoğraflar hiçbir yere gönderilmez.</string>
+    <string name="fgv_installed">Sürüm %1$s · %2$s</string>
+    <string name="fgv_download">Modeli indir</string>
+    <string name="fgv_update">Modeli güncelle</string>
+    <string name="fgv_delete">Modeli sil</string>
+    <string name="fgp_camera">Fotoğraf çek</string>
+    <string name="fgp_gallery">Fotoğraf seç</string>
+    <string name="fgp_title">Fotoğrafla ara</string>
+    <string name="fgp_need_model">Fotoğrafla aramak için fotoğraf arama modeli gerekir.</string>
+    <string name="fgp_need_vectors">Yüklü rehber paketinde fotoğraf arama verisi yok. Rehber paketini güncelleyin.</string>
+    <string name="fgp_model_mismatch">Rehber paketi ile fotoğraf arama modelinin sürümleri uyuşmuyor. İkisini de güncelleyin.</string>
+    <string name="fgp_working">Fotoğraf karşılaştırılıyor…</string>
+    <string name="fgp_failed">Fotoğraf okunamadı.</string>
+    <string name="fgp_results">Benzer adaylar (en benzeri önce)</string>
+    <string name="fgp_danger_banner">Adaylardan bazıları ölümcül veya zehirli. Dokunmayın, yemeyin ve uzak durun.</string>
+    <string name="fgp_query_desc">Aranan fotoğraf</string>
+</resources>

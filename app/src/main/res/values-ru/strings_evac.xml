@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lg_evac">Пункт эвакуации</string>
+    <string name="sh_displaced">Пункт для пострадавших</string>
+    <string name="sh_quake">Укрытие при землетрясении</string>
+    <string name="sh_tsunami">Укрытие от цунами</string>
+</resources>

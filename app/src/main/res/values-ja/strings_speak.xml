@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sp_read">🔊 読み上げ</string>
+    <string name="sp_stop">■ 読み上げを停止</string>
+    <string name="sp_no_voice">この端末にはこの言語の音声がありません。通信できるうちに、端末の音声読み上げ設定で音声データをインストールしてください。</string>
+    <string name="sp_cpr_voice">音声ガイド(30回で切り替え)</string>
+</resources>

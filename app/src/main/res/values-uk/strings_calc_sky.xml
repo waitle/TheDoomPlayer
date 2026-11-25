@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 생존 계산기 -->
+    <string name="calc_tab_water">Вода</string>
+    <string name="calc_tab_stock">Запаси</string>
+    <string name="calc_tab_fallout">Опади</string>
+    <string name="calc_tab_feel">Відчувається</string>
+    <string name="calc_invalid">Перевірте числа.</string>
+    <string name="calc_water_bleach">Знезараження відбілювачем</string>
+    <string name="calc_water_liters">Вода (л)</string>
+    <string name="calc_water_percent" formatted="false">Концентрація відбілювача (% гіпохлориту натрію, вказана на етикетці)</string>
+    <string name="calc_water_cloudy">Каламутна або дуже холодна вода</string>
+    <string name="calc_water_drops">крапель: %d</string>
+    <string name="calc_water_ml">Приблизно %s мл (1 крапля ≈ 0,05 мл)</string>
+    <string name="calc_water_wait">Перемішайте й зачекайте 30 хвилин. Вода має злегка пахнути хлором; якщо ні, додайте таку саму кількість і зачекайте ще 15 хвилин.</string>
+    <string name="calc_water_wait_cloudy">Спершу дайте воді відстоятися й процідіть її через тканину, потім перемішайте й зачекайте 30 хвилин. Якщо запаху хлору немає, повторіть один раз.</string>
+    <string name="calc_water_boil">Кип\'ятіння</string>
+    <string name="calc_water_boil_min">Кип\'ятіть на сильному вогні %d хв</string>
+    <string name="calc_water_boil_alt">Висота за GPS: близько %d м. Вище 2000 м кип\'ятіть 3 хвилини.</string>
+    <string name="calc_water_boil_noalt">Висоти поки немає. Вище 2000 м кип\'ятіть 3 хвилини.</string>
+    <string name="calc_stock_people">Людей</string>
+    <string name="calc_stock_days">Днів</string>
+    <string name="calc_stock_hot">Спека або важка праця (додаткова вода)</string>
+    <string name="calc_stock_water">Питна вода</string>
+    <string name="calc_stock_water_v">%1$s л (%2$d пляшок по 2 л)</string>
+    <string name="calc_stock_food">Енергія їжі</string>
+    <string name="calc_stock_food_v">%1$,d ккал (≈ %2$d енергетичних батончиків по 250 ккал)</string>
+    <string name="calc_fallout_rate">Потужність дози зараз (будь-які одиниці, напр. мЗв/год)</string>
+    <string name="calc_fallout_hours">Годин після вибуху</string>
+    <string name="calc_fallout_need">Введіть потужність дози та кількість годин після вибуху.</string>
+    <string name="calc_fallout_at">Потужність через %s</string>
+    <string name="calc_fallout_dose24">Доза, якщо залишитесь тут наступні 24 год (одиниця потужності × год)</string>
+    <string name="calc_fallout_target">Достатньо безпечна потужність, на яку чекати (в тих самих одиницях)</string>
+    <string name="calc_fallout_until">Нижче неї через %s після вибуху</string>
+    <string name="calc_fallout_until_wait">Це через %s від зараз. Залишайтеся глибоко всередині будівлі або під землею до того часу, якщо не буде інших вказівок.</string>
+    <string name="calc_hours_fmt">%s год</string>
+    <string name="calc_days_fmt">%s дн.</string>
+    <string name="calc_feel_temp">Температура повітря (°C)</string>
+    <string name="calc_feel_wind">Вітер (км/год)</string>
+    <string name="calc_feel_rh">Вологість (0–100)</string>
+    <string name="calc_feel_need">Введіть температуру повітря.</string>
+    <string name="calc_feel_need_wind">При 10 °C або нижче введіть швидкість вітру для індексу вітрового холоду.</string>
+    <string name="calc_feel_need_rh">При 20 °C або вище введіть вологість для індексу спеки.</string>
+    <string name="calc_feel_mild">Між 10 і 20 °C не застосовується ні вітровий холод, ні індекс спеки.</string>
+    <string name="calc_feel_chill">Вітровий холод</string>
+    <string name="calc_feel_heat">Індекс спеки</string>
+    <string name="calc_cold_low">Низький ризик обмороження. Мокрий одяг усе одно спричиняє переохолодження.</string>
+    <string name="calc_cold_30">Відкрита шкіра може замерзнути за 10–30 хвилин. Закрийте обличчя й руки.</string>
+    <string name="calc_cold_10">Відкрита шкіра може замерзнути за 5–10 хвилин.</string>
+    <string name="calc_cold_5">Відкрита шкіра може замерзнути за 2–5 хвилин. Залишайтеся в укритті.</string>
+    <string name="calc_cold_2">Відкрита шкіра замерзає менш ніж за 2 хвилини. Не виходьте надвір.</string>
+    <string name="calc_heat_low">Рівня попередження про спеку немає.</string>
+    <string name="calc_heat_caution">Обережно: можлива втома при тривалому перебуванні або роботі.</string>
+    <string name="calc_heat_xcaution">Підвищена обережність: можливі судоми й виснаження від спеки. Відпочивайте в тіні й пийте частіше.</string>
+    <string name="calc_heat_danger">Небезпека: імовірне теплове виснаження, можливий тепловий удар. Уникайте роботи на сонці.</string>
+    <string name="calc_heat_xdanger">Велика небезпека: тепловий удар імовірний. Перейдіть у прохолодне місце.</string>
+
+    <!-- 하늘 -->
+    <string name="sky_need_location">Для часу сходу й заходу потрібне місцеположення. Фаза Місяця працює без нього.</string>
+    <string name="sky_allow_location">Дозволити місцеположення</string>
+    <string name="sky_today">Сьогодні</string>
+    <string name="sky_sun">Сонце й сутінки</string>
+    <string name="sky_astro_dawn">Астрономічний світанок</string>
+    <string name="sky_nautical_dawn">Навігаційний світанок</string>
+    <string name="sky_civil_dawn">Цивільний світанок (достатньо світла, щоб іти)</string>
+    <string name="sky_sunrise">Схід Сонця</string>
+    <string name="sky_sunset">Захід Сонця</string>
+    <string name="sky_civil_dusk">Цивільні сутінки (світло закінчується)</string>
+    <string name="sky_nautical_dusk">Навігаційні сутінки</string>
+    <string name="sky_astro_dusk">Астрономічні сутінки</string>
+    <string name="sky_moon">Місяць</string>
+    <string name="sky_moonrise">Схід Місяця</string>
+    <string name="sky_moonset">Захід Місяця</string>
+    <string name="sky_moon_now">Місяць зараз</string>
+    <string name="sky_sun_now">Сонце зараз</string>
+    <string name="sky_pos_fmt">%1$s %2$d°, %3$d° над горизонтом</string>
+    <string name="sky_below">Під горизонтом</string>
+    <string name="sky_always_up">Над горизонтом увесь день</string>
+    <string name="sky_always_down">Сьогодні не сходить</string>
+    <string name="sky_none_today">Сьогодні немає</string>
+    <string name="sky_moon_illum">освітлено %1$d%% · вік %2$s дн.</string>
+    <string name="sky_moon_next">Повня через %1$d д · новий місяць через %2$d д</string>
+    <string name="sky_night_bright">Яскравий Місяць: поки він над горизонтом, уночі можна бачити землю, але й вас видно краще.</string>
+    <string name="sky_night_some">Часткове місячне світло, поки Місяць над горизонтом.</string>
+    <string name="sky_night_dark">Темні ночі: мало місячного світла. Добре видно сигнальні вогні, але важко рухатися.</string>
+    <string name="sky_direction">Як знайти північ без компаса</string>
+    <string name="sky_shadow_rule">Поставте палицю вертикально. Її тінь вказує від Сонця. Справжня північ розташована під кутом %d° за годинниковою стрілкою від тіні (червона лінія).</string>
+    <string name="sky_polaris">Сонце зайшло. На північному небі знайдіть Великий Віз; продовжте лінію через дві зірки на краю «черпака» приблизно в 5 разів до Полярної зорі. Полярна зоря розташована приблизно на %d° над горизонтом і вказує справжню північ.</string>
+    <string name="sky_southern_cross">Сонце зайшло. Продовжте довгу вісь Південного Хреста приблизно в 4,5 раза; точка під нею на горизонті близька до справжнього півдня. Південний полюс світу розташований приблизно на %d° над горизонтом.</string>
+    <string name="sky_open_guide">Відкрити посібник з орієнтування</string>
+    <string name="sky_location_used">Позиція: %s</string>
+    <string-array name="sky_dirs">
+        <item>Пн</item><item>Пн-Сх</item><item>Сх</item><item>Пд-Сх</item><item>Пд</item><item>Пд-Зх</item><item>Зх</item><item>Пн-Зх</item>
+    </string-array>
+    <string-array name="sky_phases">
+        <item>Новий місяць</item><item>Молодий місяць</item><item>Перша чверть</item><item>Прибуваючий місяць</item>
+        <item>Повня</item><item>Спадаючий місяць</item><item>Остання чверть</item><item>Старий місяць</item>
+    </string-array>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_places">避難所 · AED · 水</string>
+    <string name="tool_places_sub">取り込んだ位置パックから最寄りの場所を表示</string>
+    <string name="pl_import_body">このツールは、ネットワークなしで最寄りの避難所、AED、緊急給水所、病院を表示します。公開データからPCで作成し、スマホにコピーした位置パック(.placepack)が必要です。</string>
+    <string name="pl_import_how">アプリには位置データが付属していません。座標つきCSVからパックを作成する方法は、docs/PACKAGING.md(packtool places-build)を参照してください。</string>
+    <string name="pl_import">位置パックを取り込む</string>
+    <string name="pl_replace">位置パックを置き換える</string>
+    <string name="pl_import_failed">このファイルを位置パックとして読み込めませんでした。</string>
+    <string name="pl_kind_all">すべて %1$d</string>
+    <string name="pl_kind_shelter">避難所</string>
+    <string name="pl_kind_aed">AED</string>
+    <string name="pl_kind_water">緊急給水所</string>
+    <string name="pl_kind_hospital">病院 · 救急</string>
+    <string name="pl_kind_other">その他</string>
+    <string name="pl_data_basis">データ時点 %1$s · 出典: %2$s</string>
+    <string name="pl_warning">場所は閉鎖、移転、施錠されている可能性があります。距離は直線距離で、徒歩ルートではありません。人が倒れている場合は、まず助けを呼んでCPRを始め、別の人にAEDを取りに行かせてください。</string>
+    <string name="pl_need_location">最寄りの場所を探すには位置情報の権限が必要です。</string>
+    <string name="pl_allow_location">位置情報を許可</string>
+    <string name="pl_waiting_fix">GPSの測位を待っています… 屋外か窓の近くに移動してください。</string>
+    <string name="pl_none">パック内の300 km圏内に、この種類の場所はありません。</string>
+    <string name="pl_distance">%1$s · %2$s</string>
+    <string name="pl_save_waypoint">ウェイポイントとして保存して地図を開く</string>
+    <string name="pl_copy">コピー</string>
+    <string name="pl_saved">ウェイポイントとして保存しました</string>
+    <string name="pl_copied">コピーしました</string>
+    <string name="pl_data_title">避難所 · AED の位置</string>
+    <string name="pl_installed">%2$d か所 · %1$s 時点</string>
+    <string name="pl_download">位置データをダウンロード</string>
+    <string name="pl_update">位置データを更新</string>
+    <string name="pl_delete">位置データを削除</string>
+    <string name="pl_dl_title">避難所・AED の位置データ</string>
+    <string name="pl_latest">位置データはすでに最新です。</string>
+    <string name="pl_offline">位置データのサーバーに接続できません。接続を確認してください。</string>
+    <string name="pl_failed">位置データをダウンロードできませんでした。</string>
+    <string name="pl_done">位置データをインストールしました。</string>
+    <string name="pl_bad">ダウンロードした位置データのファイルが正しくないため、インストールしませんでした。</string>
+    <string name="pl_spot_count">この場所に %d 台</string>
+</resources>

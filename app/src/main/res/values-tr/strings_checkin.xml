@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_checkin">Dönüş bildirimi</string>
+    <string name="tool_checkin_sub">Yanıt vermezseniz SOS işareti</string>
+    <string name="ci_no_call">Hiç kimseyi aramaz veya mesaj atmaz. Rotanızı ve dönüş saatinizi mutlaka bir kişiye de söyleyin.</string>
+    <string name="ci_back_in">Şu kadar sonra döneceğim</string>
+    <string name="ci_hours">%1$d sa</string>
+    <string name="ci_minutes">%1$d dk</string>
+    <string name="ci_custom_minutes">Veya dakika girin</string>
+    <string name="ci_due_preview">Alarm saati: %1$s</string>
+    <string name="ci_impact">Sert darbe sonrası hareketsizliği de izle</string>
+    <string name="ci_bt_off">Bluetooth kapalı. Açana kadar SOS işareti gönderilemez.</string>
+    <string name="ci_start">İzlemeyi başlat</string>
+    <string name="ci_start_failed">Başlatılamadı. Bluetooth ve bildirim izinlerini kontrol edin.</string>
+    <string name="ci_armed_title">İzleniyor · dönüş saati %1$s</string>
+    <string name="ci_armed_text">Süre dolunca alarm 5 dakika çalar. Yanıt verilmezse SOS işareti açılır.</string>
+    <string name="ci_armed_text_impact">Süre dolunca veya sert bir darbeden sonra hareket olmazsa alarm çalar. Yanıt verilmezse SOS işareti açılır.</string>
+    <string name="ci_im_safe">Güvendeyim</string>
+    <string name="ci_im_safe_end">Güvenle döndüm (izlemeyi durdur)</string>
+    <string name="ci_im_safe_stop_sos">Güvendeyim (SOS\'u kapat)</string>
+    <string name="ci_extend">+%1$d dk</string>
+    <string name="ci_alert_text">Geri sayım bitmeden yanıt vermezseniz SOS işareti açılır.</string>
+    <string name="ci_escalated_text">Yanıt gelmediği için bu telefon son konumunuzla SOS işareti gönderiyor. Güvendeyseniz kapatın.</string>
+    <string name="ci_open_beacon">İşaret ekranını aç</string>
+    <string name="ci_channel_watch">Dönüş bildirimi</string>
+    <string name="ci_channel_alert">Dönüş bildirimi alarmı</string>
+    <string name="ci_notif_armed">İzleniyor · dönüş saati %1$s</string>
+    <string name="ci_notif_armed_text">Alarmdan sonra yanıt verilmezse SOS işareti açılır</string>
+    <string name="ci_notif_alert_due">Dönüş saati geçti. Güvende misiniz?</string>
+    <string name="ci_notif_alert_impact">Sert darbe algılandı. Güvende misiniz?</string>
+    <string name="ci_notif_alert_text">Yanıt vermezseniz SOS işareti %1$s saatinde açılır</string>
+    <string name="ci_notif_escalated">Yanıt yok. SOS işareti açık</string>
+    <string name="ci_notif_escalated_text">Güvendeyseniz kapatmak için \"Güvendeyim\"e dokunun</string>
+    <string name="ci_start_point">Başlangıç noktası: %1$s</string>
+    <string name="ci_now_point">Dönüş saatinden sonraki konum: %1$s</string>
+    <string name="ci_point_locating">konum aranıyor…</string>
+    <string name="ci_point_stale">Yeni konum alınamadı; bu bilinen son konum.</string>
+    <string name="ci_distance_from_start">Başlangıç noktasından %1$s</string>
+    <string name="ci_notif_position">%1$s · başlangıçtan %2$s</string>
+</resources>

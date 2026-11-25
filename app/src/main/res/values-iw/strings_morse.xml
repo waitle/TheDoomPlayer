@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_morse">מקלט מורס</string>
+    <string name="tool_morse_sub">קריאת אורות מהבהבים</string>
+    <string name="mr_permission">נדרשת מצלמה כדי לקרוא אורות מהבהבים. הווידאו מנותח רק בטלפון הזה ואינו נשמר או נשלח.</string>
+    <string name="mr_permission_btn">אישור מצלמה</string>
+    <string name="mr_lens_ultra">רחבה במיוחד %1$s</string>
+    <string name="mr_lens_main">ראשית %1$s</string>
+    <string name="mr_lens_tele">טלה %1$s</string>
+    <string name="mr_zoom">זום %1$s</string>
+    <string name="mr_received">טקסט שהתקבל</string>
+    <string name="mr_received_empty">עדיין לא התקבל דבר</string>
+    <string name="mr_clear">ניקוי</string>
+    <string name="mr_copy">העתקה</string>
+    <string name="mr_live">קורא · כ-%1$d מילים לדקה</string>
+    <string name="mr_error">לא ניתן לפתוח את המצלמה. בדקו שאפליקציה אחרת לא משתמשת בה.</string>
+    <string name="mr_retry">ניסיון חוזר</string>
+    <string name="mr_lens_failed">לא ניתן לפתוח עדשה זו, חוזרים לעדשה הראשית.</string>
+    <string name="mr_no_camera">אין במכשיר הזה מצלמה אחורית זמינה.</string>
+    <string name="mr_send_speed">מהירות מורס %1$d מילים לדקה (נקודה %2$d אלפיות שנייה)</string>
+    <string name="camera_permission_denied">צילום תמונות דורש הרשאת מצלמה.</string>
+    <string name="mr_open_settings">פתיחת ההגדרות</string>
+    <string name="mr_start">התחלת קליטה</string>
+    <string name="mr_stop">עצירה</string>
+    <string name="mr_paused">מושהה. כוונו אל האור והקישו על „התחלת קליטה”.</string>
+    <string name="mr_calibrating">מכוונן חשיפה…</string>
+    <string name="mr_moving">הטלפון זז. הקריאה תימשך כשהוא יתייצב.</string>
+    <string name="mr_banner_moving">אל תזיזו את הטלפון!</string>
+    <string name="mr_banner_shaky">רעידות: החזיקו חזק יותר</string>
+    <string name="mr_aim">מחפש אור מהבהב בריבוע</string>
+    <string name="mr_light_found">נמצא אור, קורא…</string>
+    <string name="mr_recalibrate">כוונון חשיפה מחדש</string>
+    <string name="mr_expected_speed">מהירות צפויה %1$d מילים לדקה (נקודה %2$d אלפיות שנייה)</string>
+    <string name="mr_credit">שיטת הקליטה מבוססת על MorseLightCrypt (© 2026 javimentallab, רישיון MIT). הקישו כדי להציג את הרישיון.</string>
+    <string name="mr_speed_short">מהירות %1$d WPM</string>
+    <string name="mr_mirror">מצב ממסר</string>
+</resources>

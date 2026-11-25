@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="md_title">地图显示</string>
+    <string name="md_rot">地图旋转</string>
+    <string name="md_rot_north">始终北向上</string>
+    <string name="md_rot_free">双指旋转</string>
+    <string name="md_rot_heading">我面朝的方向为上</string>
+    <string name="md_compass">地图旋转方式</string>
+    <string name="md_dark">深色地图</string>
+    <string name="md_soft">柔和地图配色</string>
+    <string name="md_hills">地形阴影</string>
+    <string name="md_hills_status">%1$d 个高程图块 · %2$s</string>
+    <string name="md_hills_clear">删除所有高程数据</string>
+    <string name="md_hills_extracting">地形阴影：正在解压…</string>
+    <string name="md_hills_applying">地形阴影：正在应用数据… %1$d%%</string>
+    <string name="md_buildings_3d">3D 建筑</string>
+</resources>

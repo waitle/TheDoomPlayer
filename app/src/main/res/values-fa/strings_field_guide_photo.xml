@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fgv_dl_title">مدل جست‌وجوی تصویری راهنما</string>
+    <string name="fgv_done">مدل جست‌وجوی تصویری دریافت شد</string>
+    <string name="fgv_title">مدل جست‌وجوی تصویری</string>
+    <string name="fgv_desc">از روی عکس گونه‌های مشابه را در راهنما پیدا می‌کند (BioCLIP 2، حدود ۳۰۰ مگابایت). جدا از بستهٔ راهنما دریافت می‌شود. فقط روی همین دستگاه اجرا می‌شود و عکس‌ها جایی فرستاده نمی‌شوند.</string>
+    <string name="fgv_installed">نسخهٔ %1$s · %2$s</string>
+    <string name="fgv_download">دریافت مدل</string>
+    <string name="fgv_update">به‌روزرسانی مدل</string>
+    <string name="fgv_delete">حذف مدل</string>
+    <string name="fgp_camera">عکس گرفتن</string>
+    <string name="fgp_gallery">انتخاب عکس</string>
+    <string name="fgp_title">جست‌وجو با عکس</string>
+    <string name="fgp_need_model">برای جست‌وجو با عکس، مدل جست‌وجوی تصویری لازم است.</string>
+    <string name="fgp_need_vectors">بستهٔ راهنمای نصب‌شده دادهٔ جست‌وجوی تصویری ندارد. بستهٔ راهنما را به‌روز کنید.</string>
+    <string name="fgp_model_mismatch">نسخهٔ بستهٔ راهنما و مدل جست‌وجوی تصویری با هم جور نیستند. هر دو را به‌روز کنید.</string>
+    <string name="fgp_working">در حال مقایسهٔ عکس…</string>
+    <string name="fgp_failed">عکس خوانده نشد.</string>
+    <string name="fgp_results">نامزدهای مشابه (شبیه‌ترین اول)</string>
+    <string name="fgp_danger_banner">برخی نامزدها کشنده یا سمی‌اند. به آن دست نزنید، نخورید و فاصله بگیرید.</string>
+    <string name="fgp_query_desc">عکس مورد جست‌وجو</string>
+</resources>

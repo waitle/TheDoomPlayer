@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ud_title">Belgelerim klasörü</string>
+    <string name="ud_desc">Kendi belgelerinizin bulunduğu bir klasör seçin: ekipman kılavuzları, eviniz ve çevresi, sağlık veya kişisel notlar. Uygulama bunları telefonda dizinler ve yapay zekâ yanıt verirken kaynak olarak kullanır. Dosyalar telefondan çıkmaz.</string>
+    <string name="ud_formats">Metin dosyalarını okur: .md .txt .csv .json .html. PDF veya Word dosyalarını önce metne dönüştürün.</string>
+    <string name="ud_pick">Klasör seç</string>
+    <string name="ud_change">Klasörü değiştir</string>
+    <string name="ud_rebuild">Klasörü yeniden oku</string>
+    <string name="ud_clear">Bağlantıyı kes</string>
+    <string name="ud_clear_text">Bu klasör artık kullanılmaz ve dizini silinir. Klasördeki dosyalarınıza dokunulmaz.</string>
+    <string name="ud_scanning">Dosyalar aranıyor…</string>
+    <string name="ud_reading">Dosyalar okunuyor %1$d / %2$d</string>
+    <string name="ud_stats">%1$d belge · %2$d dosya atlandı</string>
+    <string name="ud_empty">Bu klasörde okunabilir belge yok.</string>
+    <string name="ud_read_failed">Klasör okunamadı. Lütfen yeniden seçin.</string>
+    <string name="ud_pack_title">Belgelerim · %1$s</string>
+    <string name="ud_pack_desc">Bu telefonda seçilen klasördeki belgeler</string>
+</resources>

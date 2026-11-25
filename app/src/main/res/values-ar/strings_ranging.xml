@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_radar">رادار المجموعة</string>
+    <string name="tool_radar_sub">اعثر على الأصدقاء الذين يقبلون</string>
+    <string name="rg_find_btn">البحث عن هذا الجهاز</string>
+    <string name="rg_find_title">البحث عن الجهاز</string>
+    <string name="rg_bad_target">تعذرت قراءة هذا الجهاز.</string>
+    <string name="rg_not_seen">لا توجد إشارة من هذا الجهاز بعد.</string>
+    <string name="rg_mode_uwb">قياس UWB</string>
+    <string name="rg_mode_signal">قوة إشارة البلوتوث</string>
+    <string name="rg_mode_gps">حسب مواقع GPS</string>
+    <string name="rg_mode_none">في انتظار الإشارة</string>
+    <string name="rg_uwb_connecting">جارٍ محاولة الاتصال عبر UWB…</string>
+    <string name="rg_uwb_no_direction">لا يستطيع هذا الهاتف قياس الاتجاه. تحرك نحو الجهة التي تقل فيها المسافة.</string>
+    <string name="rg_gps_error">خطأ GPS نحو ±%1$s</string>
+    <string name="rg_gps_bearing">الاتجاه: %1$s</string>
+    <string name="rg_gps_inside">أنت ضمن هامش خطأ GPS. عند التقاط الإشارة سيكون التوجيه حسب قوتها.</string>
+    <string name="rg_level_very_near">قوي جدًا</string>
+    <string name="rg_level_near">قوي</string>
+    <string name="rg_level_medium">متوسط</string>
+    <string name="rg_level_far">ضعيف</string>
+    <string name="rg_trend_closer">تقترب</string>
+    <string name="rg_trend_farther">تبتعد</string>
+    <string name="rg_trend_steady">لا تغيير</string>
+    <string name="rg_trend_unknown">تحرك للمقارنة</string>
+    <string name="rg_cue_vibrate">اهتزاز عند الاقتراب</string>
+    <string name="rg_cue_sound">صوت عند الاقتراب</string>
+    <string name="rg_radar_title">رادار المجموعة</string>
+    <string name="rg_mesh_off">شغّل المراسلة لإرسال طلب.</string>
+    <string name="rg_open_mesh">فتح المراسلة</string>
+    <string name="rg_no_friends">لا يوجد أصدقاء بعد. أضف صديقًا في المراسلة أولًا.</string>
+    <string name="rg_pick_friends">من تبحث عنه</string>
+    <string name="rg_start_btn">إرسال الطلب</string>
+    <string name="rg_stop_btn">إنهاء الرادار</string>
+    <string name="rg_perm_needed">يلزم إذن البلوتوث.</string>
+    <string name="rg_status_invited">في انتظار القبول</string>
+    <string name="rg_status_ended">أنهى الطرف الآخر</string>
+    <string name="rg_channel_invite">طلبات رادار المجموعة</string>
+    <string name="rg_channel_active">رادار المجموعة يعمل</string>
+    <string name="rg_invite_title">يريد %1$s العثور عليك عبر رادار المجموعة</string>
+    <string name="rg_invite_note">إذا قبلت، ستتشاركان الموقع لمدة تصل إلى 30 دقيقة.</string>
+    <string name="rg_accept">قبول</string>
+    <string name="rg_decline">رفض</string>
+    <string name="rg_active_title">رادار المجموعة قيد التشغيل</string>
+    <string name="rg_active_note">تتم مشاركة موقعك مع مجموعتك. اضغط للإنهاء.</string>
+    <plurals name="rg_time_left">
+        <item quantity="zero">ينتهي تلقائيًا بعد %1$d دقيقة</item>
+        <item quantity="one">ينتهي تلقائيًا بعد دقيقة واحدة (%1$d)</item>
+        <item quantity="two">ينتهي تلقائيًا بعد دقيقتين (%1$d)</item>
+        <item quantity="few">ينتهي تلقائيًا بعد %1$d دقائق</item>
+        <item quantity="many">ينتهي تلقائيًا بعد %1$d دقيقة</item>
+        <item quantity="other">ينتهي تلقائيًا بعد %1$d دقيقة</item>
+    </plurals>
+    <string name="rg_relayed_warning">التُقطت الإشارة عبر الجهاز المساعد لهذا الشخص لا من جهازه الشخصي. قوة الإشارة تشير إلى الجهاز المساعد، فاتبع الإحداثيات.</string>
+</resources>

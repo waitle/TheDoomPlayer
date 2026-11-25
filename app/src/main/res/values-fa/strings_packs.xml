@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pk_title">بسته‌های دانش</string>
+    <string name="pk_import">وارد کردن فایل</string>
+    <string name="pk_download">دانلود از نشانی</string>
+    <string name="pk_url_hint">نشانی فایل .kbpack یا مانیفست .json</string>
+    <string name="pk_tasks">در حال انجام</string>
+    <string name="pk_installed">بسته‌های نصب‌شده</string>
+    <string name="pk_none">بسته‌ای نصب نشده است. فایل .kbpack ساخته‌شده با packtool را وارد کنید.</string>
+    <string name="pk_downloading">دانلود %1$s · %2$s / %3$s</string>
+    <string name="pk_importing">وارد کردن %1$s · %2$s / %3$s</string>
+    <string name="pk_failed">ناموفق: %1$s</string>
+    <string name="pk_invalid">فایل بسته دانش نیست یا قالب پشتیبانی نمی‌شود</string>
+    <string name="pk_no_space">فضای ذخیره‌سازی کافی نیست</string>
+    <string name="pk_manifest_failed">مانیفست خوانده نشد</string>
+    <string name="pk_stats">%1$d سند · %2$d قطعه · %3$s</string>
+    <string name="pk_shards">%1$d فایل</string>
+    <string name="pk_delete_title">حذف بسته دانش</string>
+    <string name="pk_delete_text">%1$s (%2$s) حذف می‌شود. برای استفاده دوباره باید آن را دوباره وارد کنید.</string>
+    <plurals name="pk_count">
+        <item quantity="one">%1$d بسته · %2$s</item>
+        <item quantity="other">%1$d بسته · %2$s</item>
+    </plurals>
+</resources>

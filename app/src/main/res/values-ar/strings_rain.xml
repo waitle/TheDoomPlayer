@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rn_pressure_big">%1$.1f hPa</string>
+    <string name="rn_altitude">الارتفاع %1$.0f م</string>
+    <string name="rn_title">توقع المطر</string>
+    <string name="rn_collecting">جارٍ جمع سجل الضغط — يحتاج أول تقدير إلى ساعة واحدة (%1$d دقيقة حتى الآن). أبقِ الهاتف على الارتفاع نفسه.</string>
+    <string name="rn_window_first">خلال %1$d س</string>
+    <string name="rn_window">بعد %1$d–%2$d س</string>
+    <string name="rn_row_usual">المعتاد %1$d%%</string>
+    <string name="rn_level_low">المطر غير مرجّح حاليًا</string>
+    <string name="rn_level_possible">المطر محتمل</string>
+    <string name="rn_level_likely">المطر مرجّح</string>
+    <string name="rn_basis_p">استنادًا إلى تغيّر الضغط خلال %1$d س</string>
+    <string name="rn_basis_ph">استنادًا إلى تغيّر الضغط خلال %1$d س + الحرارة والرطوبة</string>
+    <string name="rn_weak">الضغط وحده إشارة ضعيفة، أفضل قليلًا فقط من المتوسط الموسمي. أضف الحرارة والرطوبة لتقدير أفضل بكثير.</string>
+    <string name="rn_more_hist">يتحسن التقدير بعد جمع 6 ساعات من السجل.</string>
+    <string name="rn_moved">تم اكتشاف تغيّر في الارتفاع وإزالته من سجل الضغط. التقدير أدق عند البقاء على الارتفاع نفسه.</string>
+    <string name="rn_disclaimer">تقدير إحصائي مضبوط موسميًا على سجلات الطقس الكورية. ليس توقعًا رسميًا وقد يخطئ.</string>
+    <string name="rn_ambient_title">الحرارة والرطوبة</string>
+    <string name="rn_ambient_sensor">المستشعر: %1$.1f °C · %2$.0f%%</string>
+    <string name="rn_temp">الحرارة (°C)</string>
+    <string name="rn_hum">الرطوبة (%)</string>
+    <string name="rn_apply">تطبيق</string>
+    <string name="rn_ambient_used">قيد الاستخدام: %1$.1f °C · %2$.0f%% (قبل %3$d دقيقة)</string>
+    <string name="rn_ambient_expired">انتهت صلاحية القراءة. يُستخدم الضغط فقط.</string>
+    <string name="rn_share_title">إرسال تلقائي إلى الأصدقاء</string>
+    <string name="rn_share_none">لا يوجد أصدقاء مقترنون بعد. أضفهم أولًا من المراسلة.</string>
+    <string name="rn_share_now">إرسال الآن</string>
+    <string name="rn_share_sent">أُرسل إلى %1$d محادثة</string>
+    <string name="rn_share_head">🌧 توقع المطر (%1$s)</string>
+    <string name="rn_notif_running">جارٍ توقع المطر</string>
+    <string name="rn_ambient_auto">التعبئة من مستشعر الجهاز</string>
+    <string name="rn_ask_title">حدّث الحرارة والرطوبة</string>
+    <string name="rn_ask_text">تكون توقعات المطر أدق مع قراءة حالية. اضغط لإدخال ما يعرضه مقياس الحرارة.</string>
+    <string name="alt_sec_rain">المطر والطقس</string>
+    <string name="alt_sec_altitude">الارتفاع</string>
+    <string name="alt_graph_span">قراءات آخر %1$.1f ساعة · آخرها قبل %2$d دقيقة</string>
+</resources>

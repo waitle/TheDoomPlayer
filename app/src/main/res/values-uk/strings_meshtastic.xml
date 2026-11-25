@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mt_title">Meshtastic (LoRa)</string>
+    <string name="mt_beta">БЕТА</string>
+    <string name="mt_intro">Підключіть вузол Meshtastic LoRa через Bluetooth, щоб зв\'язуватися з людьми за кілька кілометрів. Це працює разом із месенджером Bluetooth між телефонами, а не замість нього: LoRa передає лише короткі тексти, місцеположення й SOS. У цій бета-версії можна знайти, з\'єднати й перевірити вузол; надсилання повідомлень через LoRa поки недоступне.</string>
+    <string name="mt_enable">Використовувати Meshtastic</string>
+    <string name="mt_sec_node">Вузол</string>
+    <string name="mt_pair_hint">Спершу увімкніть вузол і від\'єднайте його від офіційного застосунку Meshtastic. Вузол приймає лише одне Bluetooth-з\'єднання одночасно.</string>
+    <string name="mt_scan">Знайти вузли</string>
+    <string name="mt_scanning">Пошук…</string>
+    <string name="mt_scan_empty">Вузлів поки немає. Перевірте, що вузол увімкнений і поруч.</string>
+    <string name="mt_rssi">%1$d дБм</string>
+    <string name="mt_pair">З\'єднати</string>
+    <string name="mt_bonded">З\'єднано</string>
+    <string name="mt_bonding">З\'єднання…</string>
+    <string name="mt_not_bonded">Не з\'єднано</string>
+    <string name="mt_bond_hint">Bluetooth-з\'єднання не завершено. Торкніться «Перевірити з\'єднання» або «Змінити вузол», щоб спробувати ще раз, і введіть PIN-код, показаний на вузлі (часто 123456 на вузлах без екрана).</string>
+    <string name="mt_check">Перевірити з\'єднання</string>
+    <string name="mt_checking">Підключення до вузла…</string>
+    <string name="mt_check_ok">Підключено. Службу Meshtastic знайдено (MTU %1$d).</string>
+    <string name="mt_change">Змінити вузол</string>
+    <string name="mt_forget">Забути цей вузол</string>
+    <string name="mt_sec_node_setup">Налаштуйте це на вузлі</string>
+    <string name="mt_guide_region">Регіон: KR (920–923 МГц) у Кореї. В інших місцях використовуйте регіон своєї країни.</string>
+    <string name="mt_guide_channel">Усі вузли у вашій групі мають мати однакові назву каналу, ключ і режим модему (за замовчуванням LongFast).</string>
+    <string name="mt_guide_single">Змініть це в офіційному застосунку Meshtastic, потім від\'єднайте його, щоб цей застосунок міг підключитися.</string>
+    <string name="mt_guide_pin">Зберігайте Bluetooth PIN-код вузла в безпечному місці; він потрібен для з\'єднання нового телефона.</string>
+    <string name="mt_sec_app">У цьому застосунку</string>
+    <string name="mt_channel">Канал вузла для використання</string>
+    <string name="mt_send_kinds">Також надсилати через LoRa</string>
+    <string name="mt_kind_dm">Особисті чати</string>
+    <string name="mt_kind_group">Групи</string>
+    <string name="mt_kind_public">Публічний канал</string>
+    <string name="mt_kind_public_hint">Типово вимкнено для економії ефіру</string>
+    <string name="mt_kind_sos">SOS</string>
+    <string name="mt_pending_note">Ці налаштування зберігаються зараз і почнуть діяти, коли обмін повідомленнями через LoRa з\'явиться в одному з наступних оновлень.</string>
+    <string name="mt_err_no_bt">У цьому телефоні немає Bluetooth.</string>
+    <string name="mt_err_bt_off">Спершу увімкніть Bluetooth.</string>
+    <string name="mt_err_permission">Для пошуку вузлів потрібен дозвіл Bluetooth.</string>
+    <string name="mt_err_scan_busy">Bluetooth зайнятий. Спробуйте ще раз за кілька секунд.</string>
+    <string name="mt_err_timeout">Вузол не відповів. Перевірте, що він увімкнений, поруч і не підключений до іншого застосунку.</string>
+    <string name="mt_err_connect">Не вдалося підключитися. Можливо, вузол підключений до іншого телефона чи застосунку.</string>
+    <string name="mt_err_not_node">Підключено, але на цьому пристрої не знайдено службу Meshtastic.</string>
+</resources>

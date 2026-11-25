@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_morse">Receptor Morse</string>
+    <string name="tool_morse_sub">Leer luces intermitentes</string>
+    <string name="mr_permission">Se necesita la cámara para leer luces intermitentes. El video solo se analiza en este teléfono; no se guarda ni se envía.</string>
+    <string name="mr_permission_btn">Permitir cámara</string>
+    <string name="mr_lens_ultra">Gran angular %1$s</string>
+    <string name="mr_lens_main">Principal %1$s</string>
+    <string name="mr_lens_tele">Teleobjetivo %1$s</string>
+    <string name="mr_zoom">Zoom %1$s</string>
+    <string name="mr_received">Texto recibido</string>
+    <string name="mr_received_empty">Aún no se ha recibido nada</string>
+    <string name="mr_clear">Borrar</string>
+    <string name="mr_copy">Copiar</string>
+    <string name="mr_live">Leyendo · unas %1$d PPM</string>
+    <string name="mr_error">No se puede abrir la cámara. Comprueba que otra app no la esté usando.</string>
+    <string name="mr_retry">Reintentar</string>
+    <string name="mr_lens_failed">No se puede abrir este lente; se vuelve al principal.</string>
+    <string name="mr_no_camera">Este dispositivo no tiene una cámara trasera disponible.</string>
+    <string name="mr_send_speed">Velocidad Morse %1$d PPM (punto %2$d ms)</string>
+    <string name="camera_permission_denied">Para hacer fotos se necesita permiso de cámara.</string>
+    <string name="mr_open_settings">Abrir ajustes</string>
+    <string name="mr_start">Empezar a recibir</string>
+    <string name="mr_stop">Detener</string>
+    <string name="mr_paused">En pausa. Apunta a la luz y pulsa Empezar a recibir.</string>
+    <string name="mr_calibrating">Ajustando la exposición…</string>
+    <string name="mr_moving">El teléfono se mueve. La lectura sigue cuando esté quieto.</string>
+    <string name="mr_banner_moving">¡No muevas el teléfono!</string>
+    <string name="mr_banner_shaky">Tiembla: sujétalo con más firmeza</string>
+    <string name="mr_aim">Buscando una luz que parpadee en el cuadro</string>
+    <string name="mr_light_found">Luz encontrada, leyendo…</string>
+    <string name="mr_recalibrate">Reajustar exposición</string>
+    <string name="mr_expected_speed">Velocidad esperada %1$d PPM (punto %2$d ms)</string>
+    <string name="mr_credit">Método de recepción adaptado de MorseLightCrypt (© 2026 javimentallab, licencia MIT). Toca para ver la licencia.</string>
+    <string name="mr_speed_short">Velocidad %1$d WPM</string>
+    <string name="mr_mirror">Modo repetidor</string>
+</resources>

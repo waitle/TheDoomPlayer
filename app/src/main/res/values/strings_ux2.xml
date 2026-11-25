@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tl_sup_people_basis">People (for days left)</string>
+    <string name="tl_sup_people_n">%1$d</string>
+    <string name="tl_sup_people_less">Fewer people</string>
+    <string name="tl_sup_people_more">More people</string>
+    <string name="cmp_coord_target">Coordinate target</string>
+    <string name="cmp_clear_target">Clear target</string>
+    <string name="cmp_paste_coord">Paste coordinates</string>
+    <string name="cmp_pick_map">Pick on map</string>
+    <string name="cmp_keep_on">Keep screen on</string>
+    <string name="cmp_coord_label">Coordinates</string>
+    <string name="cmp_coord_hint">e.g. 37.5665, 126.9780 or 37°33\'59\"N 126°58\'40\"E</string>
+    <string name="cmp_coord_invalid">Can\'t read these coordinates</string>
+    <string name="cmp_paste">Paste</string>
+    <string name="cmp_coord_name">Name (optional)</string>
+    <string name="cmp_set_target">Set as target</string>
+    <string name="cmp_pick_banner">Long-press the map, then tap “Compass target”</string>
+    <string name="cmp_aim_here">Compass target</string>
+    <string name="ux_set_dark_detail">Dark details</string>
+    <string name="ux_set_dark_green">Max efficiency</string>
+    <string name="ux_set_dark_red">Darkroom</string>
+    <string name="wk_private_phrase_body">Anyone who enters the same password joins the same room. Short words are fine, but uncommon ones are safer.</string>
+    <string name="wk_private_phrase_label">Room password</string>
+    <string name="wk_private_phrase_hint">Any word to share with your group</string>
+    <string name="wk_private_phrase_short">Enter at least 2 characters</string>
+    <string name="wk_private_phrase_code">Room code %1$s</string>
+    <string name="wk_private_share_phrase">Walkie-talkie private room password: %1$s</string>
+    <string name="set_tool_group_up">Move %1$s up</string>
+    <string name="set_tool_group_down">Move %1$s down</string>
+</resources>

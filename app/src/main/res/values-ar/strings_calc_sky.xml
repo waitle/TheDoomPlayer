@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 생존 계산기 -->
+    <string name="calc_tab_water">الماء</string>
+    <string name="calc_tab_stock">المؤن</string>
+    <string name="calc_tab_fallout">التساقط الإشعاعي</string>
+    <string name="calc_tab_feel">الإحساس الحراري</string>
+    <string name="calc_invalid">تحقق من الأرقام.</string>
+    <string name="calc_water_bleach">التعقيم بالمبيّض</string>
+    <string name="calc_water_liters">الماء (لتر)</string>
+    <string name="calc_water_percent" formatted="false">تركيز المبيّض (% هيبوكلوريت الصوديوم، مكتوب على الملصق)</string>
+    <string name="calc_water_cloudy">ماء عكر أو شديد البرودة</string>
+    <string name="calc_water_drops">%d قطرة</string>
+    <string name="calc_water_ml">نحو %s مل (القطرة ≈ 0.05 مل)</string>
+    <string name="calc_water_wait">حرّك وانتظر 30 دقيقة. يجب أن تظهر رائحة كلور خفيفة؛ وإلا أضف المقدار نفسه مجددًا وانتظر 15 دقيقة أخرى.</string>
+    <string name="calc_water_wait_cloudy">اترك الماء يرتاح وصفِّه بقطعة قماش أولًا، ثم حرّك وانتظر 30 دقيقة. إن لم تظهر رائحة كلور، كرر مرة واحدة.</string>
+    <string name="calc_water_boil">الغلي</string>
+    <string name="calc_water_boil_min">أبقِه على غليان قوي لمدة %d دقيقة</string>
+    <string name="calc_water_boil_alt">الارتفاع حسب GPS: نحو %d م. فوق 2,000 م اغلِه 3 دقائق.</string>
+    <string name="calc_water_boil_noalt">لا يتوفر الارتفاع بعد. فوق 2,000 م اغلِه 3 دقائق.</string>
+    <string name="calc_stock_people">عدد الأشخاص</string>
+    <string name="calc_stock_days">عدد الأيام</string>
+    <string name="calc_stock_hot">طقس حار أو جهد شاق (ماء إضافي)</string>
+    <string name="calc_stock_water">ماء الشرب</string>
+    <string name="calc_stock_water_v">%1$s لتر (%2$d × زجاجات 2 لتر)</string>
+    <string name="calc_stock_food">الطاقة الغذائية</string>
+    <string name="calc_stock_food_v">%1$,d سعرة (≈ %2$d ألواح طاقة، 250 سعرة لكل لوح)</string>
+    <string name="calc_fallout_rate">معدل الجرعة الآن (أي وحدة، مثل mSv/h)</string>
+    <string name="calc_fallout_hours">الساعات منذ الانفجار</string>
+    <string name="calc_fallout_need">أدخل معدل الجرعة والساعات منذ الانفجار.</string>
+    <string name="calc_fallout_at">المعدل عند %s</string>
+    <string name="calc_fallout_dose24">الجرعة إذا بقيت هنا خلال الـ 24 ساعة القادمة (وحدة المعدل × ساعة)</string>
+    <string name="calc_fallout_target">معدل آمن بما يكفي للانتظار حتى بلوغه (الوحدة نفسها)</string>
+    <string name="calc_fallout_until">أقل منه عند %s بعد الانفجار</string>
+    <string name="calc_fallout_until_wait">أي بعد %s من الآن. ابقَ في عمق مبنى أو تحت الأرض حتى ذلك الحين، ما لم يُطلب منك غير ذلك.</string>
+    <string name="calc_hours_fmt">%s ساعة</string>
+    <string name="calc_days_fmt">%s يومًا</string>
+    <string name="calc_feel_temp">درجة حرارة الهواء (°م)</string>
+    <string name="calc_feel_wind">الرياح (كم/س)</string>
+    <string name="calc_feel_rh">الرطوبة (0–100)</string>
+    <string name="calc_feel_need">أدخل درجة حرارة الهواء.</string>
+    <string name="calc_feel_need_wind">عند 10 °م أو أقل، أدخل سرعة الرياح لحساب برودة الرياح.</string>
+    <string name="calc_feel_need_rh">عند 20 °م أو أكثر، أدخل الرطوبة لحساب مؤشر الحرارة.</string>
+    <string name="calc_feel_mild">بين 10 و20 °م لا تنطبق برودة الرياح ولا مؤشر الحرارة.</string>
+    <string name="calc_feel_chill">برودة الرياح</string>
+    <string name="calc_feel_heat">مؤشر الحرارة</string>
+    <string name="calc_cold_low">خطر قضمة الصقيع منخفض. الملابس المبللة تسبب انخفاض حرارة الجسم رغم ذلك.</string>
+    <string name="calc_cold_30">قد يتجمد الجلد المكشوف خلال 10–30 دقيقة. غطِّ الوجه واليدين.</string>
+    <string name="calc_cold_10">قد يتجمد الجلد المكشوف خلال 5–10 دقائق.</string>
+    <string name="calc_cold_5">قد يتجمد الجلد المكشوف خلال 2–5 دقائق. ابقَ في مأوى.</string>
+    <string name="calc_cold_2">يتجمد الجلد المكشوف في أقل من دقيقتين. لا تخرج.</string>
+    <string name="calc_heat_low">لا يوجد مستوى تحذير من الحر.</string>
+    <string name="calc_heat_caution">احتراس: قد يحدث إرهاق مع التعرض أو العمل لفترة طويلة.</string>
+    <string name="calc_heat_xcaution">احتراس شديد: قد تحدث تشنجات حرارية وإجهاد حراري. استرح في الظل واشرب باستمرار.</string>
+    <string name="calc_heat_danger">خطر: الإجهاد الحراري محتمل جدًا وضربة الشمس ممكنة. تجنب العمل تحت الشمس.</string>
+    <string name="calc_heat_xdanger">خطر شديد: ضربة الشمس محتملة جدًا. انتقل إلى مكان بارد.</string>
+
+    <!-- 하늘 -->
+    <string name="sky_need_location">الموقع مطلوب لمعرفة أوقات الشروق والغروب. أما طور القمر فيعمل بدونه.</string>
+    <string name="sky_allow_location">السماح بالموقع</string>
+    <string name="sky_today">اليوم</string>
+    <string name="sky_sun">الشمس والشفق</string>
+    <string name="sky_astro_dawn">الفجر الفلكي</string>
+    <string name="sky_nautical_dawn">الفجر البحري</string>
+    <string name="sky_civil_dawn">الفجر المدني (ضوء كافٍ للمشي)</string>
+    <string name="sky_sunrise">الشروق</string>
+    <string name="sky_sunset">الغروب</string>
+    <string name="sky_civil_dusk">الغسق المدني (ينتهي الضوء)</string>
+    <string name="sky_nautical_dusk">الغسق البحري</string>
+    <string name="sky_astro_dusk">الغسق الفلكي</string>
+    <string name="sky_moon">القمر</string>
+    <string name="sky_moonrise">طلوع القمر</string>
+    <string name="sky_moonset">غروب القمر</string>
+    <string name="sky_moon_now">القمر الآن</string>
+    <string name="sky_sun_now">الشمس الآن</string>
+    <string name="sky_pos_fmt">%1$s %2$d°، %3$d° فوق الأفق</string>
+    <string name="sky_below">تحت الأفق</string>
+    <string name="sky_always_up">فوق الأفق طوال اليوم</string>
+    <string name="sky_always_down">لا يظهر اليوم</string>
+    <string name="sky_none_today">لا شيء اليوم</string>
+    <string name="sky_moon_illum">%1$d%% مضاء · عمره %2$s يوم</string>
+    <string name="sky_moon_next">بدر بعد %1$d يوم · محاق بعد %2$d يوم</string>
+    <string name="sky_night_bright">قمر ساطع: قد ترى الأرض ليلًا ما دام القمر في السماء، وسيسهل رؤيتك أيضًا.</string>
+    <string name="sky_night_some">ضوء قمر جزئي ما دام القمر في السماء.</string>
+    <string name="sky_night_dark">ليالٍ مظلمة: ضوء القمر ضعيف. مناسب لرؤية أضواء الإشارة، وصعب للتنقل.</string>
+    <string name="sky_direction">اعرف الشمال دون بوصلة</string>
+    <string name="sky_shadow_rule">أمسك عودًا بشكل عمودي. يشير ظله بعيدًا عن الشمس. الشمال الحقيقي يبعد %d° باتجاه عقارب الساعة عن الظل (الخط الأحمر).</string>
+    <string name="sky_polaris">غابت الشمس. في السماء الشمالية ابحث عن الدب الأكبر (المغرفة الكبيرة)؛ مدّ الخط بين النجمين في طرف الوعاء نحو 5 أضعاف طوله لتصل إلى النجم القطبي. يقع النجم القطبي على ارتفاع نحو %d° فوق الأفق ويحدد الشمال الحقيقي.</string>
+    <string name="sky_southern_cross">غابت الشمس. مدّ المحور الطويل للصليب الجنوبي نحو 4.5 أضعاف طوله؛ النقطة التي تحته على الأفق قريبة من الجنوب الحقيقي. القطب السماوي الجنوبي على ارتفاع نحو %d°.</string>
+    <string name="sky_open_guide">افتح دليل تحديد الاتجاهات</string>
+    <string name="sky_location_used">الموقع: %s</string>
+    <string-array name="sky_dirs">
+        <item>ش</item><item>ش‌ق</item><item>ق</item><item>ج‌ق</item><item>ج</item><item>ج‌غ</item><item>غ</item><item>ش‌غ</item>
+    </string-array>
+    <string-array name="sky_phases">
+        <item>محاق</item><item>هلال متزايد</item><item>التربيع الأول</item><item>أحدب متزايد</item>
+        <item>بدر</item><item>أحدب متناقص</item><item>التربيع الأخير</item><item>هلال متناقص</item>
+    </string-array>
+</resources>

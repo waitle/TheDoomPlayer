@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_medical">Fiche médicale</string>
+    <string name="tool_medical_sub">Groupe sanguin, allergies, médicaments, contacts</string>
+    <string name="md_fill">Remplir la fiche</string>
+    <string name="md_for_rescuer">POUR LES SECOURISTES ET LE PERSONNEL MÉDICAL</string>
+    <string name="md_name">Nom</string>
+    <string name="md_birth">Date de naissance</string>
+    <string name="md_blood">Groupe sanguin</string>
+    <string name="md_allergies">Allergies (médicaments, aliments, insectes)</string>
+    <string name="md_conditions">Problèmes de santé</string>
+    <string name="md_meds">Médicaments que je prends</string>
+    <string name="md_notes">Autres remarques (implants, grossesse, assurance, langue)</string>
+    <string name="md_contacts">Contacts d\'urgence</string>
+    <string name="md_open_dialer">Ouvrir le clavier téléphonique</string>
+    <string name="md_edit">Modifier</string>
+    <string name="md_share">Partager sous forme de texte</string>
+    <string name="md_edit_title">Modifier la fiche médicale</string>
+    <string name="md_med_hint">Nom et dose du médicament</string>
+    <string name="md_add">Ajouter</string>
+    <string name="md_from_drugs">Enregistrer et choisir dans l\'identificateur de comprimés</string>
+    <string name="md_c_name">Nom du contact</string>
+    <string name="md_c_phone">Téléphone</string>
+    <string name="md_c_relation">Lien</string>
+    <string name="md_c_add">Ajouter un contact</string>
+    <string name="md_save">Enregistrer</string>
+    <string name="md_add_my_med">Ajouter à mes médicaments</string>
+    <string name="md_med_added">Ajouté à la fiche médicale</string>
+    <string name="md_med_exists">Déjà dans la fiche médicale</string>
+</resources>

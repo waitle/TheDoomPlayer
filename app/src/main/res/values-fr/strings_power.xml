@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_sec_saver">Économie d\'énergie</string>
+    <string name="set_saver_auto_now">L\'économie d\'énergie est active car la batterie est faible.</string>
+    <string name="set_black_theme">Écran noir pur</string>
+    <string name="saver_warn_title">Économie d\'énergie activée</string>
+    <string name="saver_warn_body">Pour économiser la batterie, les signaux Bluetooth autres que SOS (balise de sécurité, messagerie, talkie-walkie) sont désormais émis à puissance moyenne : les autres téléphones ne pourront vous détecter qu\'à plus courte distance. Les signaux SOS restent émis à pleine puissance. Les appareils proches sont aussi reçus par lots, les nouveaux peuvent donc apparaître jusqu\'à 15 secondes plus tard.</string>
+    <string name="saver_warn_short">Tant qu\'il est actif, la portée Bluetooth est réduite (sauf SOS).</string>
+</resources>

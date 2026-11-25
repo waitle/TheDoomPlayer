@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hm_gps_on">In use</string>
+    <string name="lg_aed">AED</string>
+    <string name="dm_pick_title">What kind of disaster is it?</string>
+    <string name="dm_pick_body">Pick one so the answers fit your situation. Power saving is now on.</string>
+    <string name="dm_pick_other">Other / not sure</string>
+    <string name="dm_pick_later">Later</string>
+    <string name="dm_current">Disaster: %1$s</string>
+    <string name="tl_alt_mon_title">Monitor in the background</string>
+    <string name="tl_alt_mon_channel">Pressure monitoring</string>
+    <string name="tl_alt_mon_notif_title">Recording air pressure</string>
+    <string name="tl_alt_mon_notif_text">Keeps the barometer running while the screen is off</string>
+    <string name="tl_alt_mon_notif_stop">Stop</string>
+    <string name="tl_alt_weather_channel">Weather warning</string>
+    <string name="tl_alt_weather_title">Air pressure is dropping fast</string>
+    <string name="wk_beacon_med_title">Send my medical card with SOS</string>
+    <string name="wk_beacon_med_note">Blood type, allergies, conditions and contacts are sent in small pieces for nearby rescuers. Anyone nearby with this app can read it.</string>
+    <string name="wk_beacon_med_empty">Your medical card is empty, so nothing will be sent. Fill it in under Medical info.</string>
+    <string name="wk_beacon_med_received">Medical card received</string>
+</resources>

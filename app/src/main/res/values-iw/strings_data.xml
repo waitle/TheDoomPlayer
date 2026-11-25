@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xd_title">נתונים חיצוניים</string>
+    <string name="xd_ai_title">הגדרות בינה מלאכותית</string>
+    <string name="xd_grp_kb">מקורות לתשובות</string>
+    <string name="xd_grp_guide">מדריך שדה</string>
+    <string name="xd_grp_map">מפות</string>
+    <string name="xd_chat_model">מודל שיחה</string>
+    <string name="xd_get">הורדה</string>
+    <string name="xd_update">עדכון</string>
+    <string name="xd_go">להורדה בנתונים חיצוניים</string>
+    <string name="xd_drugs_desc">תמונות כדורים ועלונים רשמיים שחיפוש התרופות משתמש בהם.</string>
+    <string name="xd_no_folder">לא נבחרה תיקייה</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fgv_dl_title">Модель поиска по фото для справочника</string>
+    <string name="fgv_done">Модель поиска по фото загружена</string>
+    <string name="fgv_title">Модель поиска по фото</string>
+    <string name="fgv_desc">Находит в справочнике похожие виды по фотографии (BioCLIP 2, около 300 МБ). Загружается отдельно от пакета справочника. Работает только на этом устройстве; фото никуда не отправляются.</string>
+    <string name="fgv_installed">Версия %1$s · %2$s</string>
+    <string name="fgv_download">Загрузить модель</string>
+    <string name="fgv_update">Обновить модель</string>
+    <string name="fgv_delete">Удалить модель</string>
+    <string name="fgp_camera">Снять фото</string>
+    <string name="fgp_gallery">Выбрать фото</string>
+    <string name="fgp_title">Поиск по фото</string>
+    <string name="fgp_need_model">Для поиска по фото нужна модель поиска по фото.</string>
+    <string name="fgp_need_vectors">В установленном пакете справочника нет данных для поиска по фото. Обновите пакет справочника.</string>
+    <string name="fgp_model_mismatch">Пакет справочника и модель поиска по фото не совпадают по версии. Обновите оба.</string>
+    <string name="fgp_working">Сравниваю фото…</string>
+    <string name="fgp_failed">Не удалось прочитать фото.</string>
+    <string name="fgp_results">Похожие кандидаты (сначала самые похожие)</string>
+    <string name="fgp_danger_banner">Среди кандидатов есть смертельно опасные или ядовитые виды. Не трогайте, не ешьте и держитесь на расстоянии.</string>
+    <string name="fgp_query_desc">Искомое фото</string>
+</resources>

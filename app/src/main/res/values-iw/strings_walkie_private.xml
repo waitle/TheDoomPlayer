@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wk_private_title">חדר פרטי</string>
+    <string name="wk_private_channel">פרטי %1$s</string>
+    <string name="wk_private_code_label">קוד חדר בן 10 תווים</string>
+    <string name="wk_private_join">הצטרפות</string>
+    <string name="wk_private_invalid">יש להזין את הקוד בן 10 התווים</string>
+    <string name="wk_private_create">יצירת חדר פרטי</string>
+    <string name="wk_private_add">הוספה לערוצים שלי</string>
+    <string name="wk_private_copy">העתקה</string>
+    <string name="wk_private_copied">הקוד הועתק</string>
+    <string name="wk_private_share">שיתוף</string>
+    <string name="wk_private_share_text">קוד חדר פרטי במכשיר הקשר: %1$s</string>
+    <string name="wk_room_close">סגירת מכשיר הקשר</string>
+    <string name="wk_room_full">פתיחת מסך מכשיר הקשר</string>
+    <string name="wk_room_other">אתם בערוץ אחר (%1$s).</string>
+    <string name="wk_room_switch">מעבר לחדר הזה</string>
+    <string name="wk_room_mesh_paused">כל עוד מכשיר הקשר פתוח, הודעות הצ׳אט וההתראות עליהן לא נשלחות ולא מתקבלות. הן יחזרו כשתסגרו אותו.</string>
+    <string name="wk_room_limit">עד %1$d אנשים</string>
+    <string name="wk_err_room_full">מכשיר הקשר מלא (עד %1$d אנשים). ננסה שוב בעוד רגע.</string>
+</resources>

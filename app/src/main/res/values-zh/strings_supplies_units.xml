@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tl_sup_pack_label">每瓶/每袋容量</string>
+    <string name="tl_sup_pack_none">无</string>
+    <string name="tl_sup_pack_custom">其他容量</string>
+    <string name="tl_sup_pack_count">瓶/袋数（每个 %1$s）</string>
+    <string name="tl_sup_pack_total">共 %1$s</string>
+    <string name="tl_sup_to_measure">按容量计（每个 %1$s）</string>
+    <string name="tl_sup_restock_n">需补充 %1$d 项</string>
+    <string name="tl_sup_pack_vol">%1$s 瓶</string>
+    <string name="tl_sup_pack_mass">%1$s 袋</string>
+</resources>

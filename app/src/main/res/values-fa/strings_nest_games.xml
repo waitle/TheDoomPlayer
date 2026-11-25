@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ng_ttt">دوز</string>
+    <string name="ng_ttt_sub">سه تا در یک ردیف</string>
+    <string name="ng_drop4">چهار در ردیف</string>
+    <string name="ng_drop4_sub">مهره بیندازید، چهار تا ردیف کنید</string>
+    <string name="ng_flip">برگردان مهره</string>
+    <string name="ng_flip_sub">حریف را بگیرید و برگردانید</string>
+    <string name="ng_checkers">داما</string>
+    <string name="ng_checkers_sub">گرفتن اجباری، مهره‌هایتان را شاه کنید</string>
+    <string name="ng_go9">گو 9×9</string>
+    <string name="ng_go9_sub">در صفحه کوچک قلمرو را محاصره کنید</string>
+    <string name="ng_xiangqi">شطرنج چینی</string>
+    <string name="ng_xiangqi_sub">شیانگچی: ژنرال‌ها، توپ‌ها و ارابه‌ها</string>
+    <string name="ng_five">پنج در ردیف · دو نفره</string>
+    <string name="ng_five_sub">با دوستتان پنج تا ردیف کنید</string>
+    <string name="ng_chess">شطرنج · دو نفره</string>
+    <string name="ng_chess_sub">قوانین کامل، با دوستتان</string>
+    <string name="ng_battleship">نبرد دریایی</string>
+    <string name="ng_battleship_sub">ناوگانتان را پنهان کنید و ناوگان حریف را غرق کنید</string>
+    <string name="ng_numberbomb">بمب عددی</string>
+    <string name="ng_numberbomb_sub">از عدد پنهان دوری کنید، آخرین نفر بمانید</string>
+    <string name="ng_twentyfour">ساخت 24</string>
+    <string name="ng_twentyfour_sub">مسابقه ساختن 24 از چهار عدد</string>
+    <string name="ng_tilesheep">جور کردن کاشی</string>
+    <string name="ng_tilesheep_sub">پیش از پر شدن سینی، سه‌تایی‌های یکسان را پاک کنید</string>
+    <string name="ng_minerace">مسابقه مین</string>
+    <string name="ng_minerace_sub">میدان مین یکسان، اولین پاک‌کننده برنده است</string>
+    <string name="ng_sudokurace">مسابقه سودوکو</string>
+    <string name="ng_sudokurace_sub">پازل یکسان، اولین تکمیل‌کننده برنده است</string>
+    <string name="ng_race2048">مسابقه 2048</string>
+    <string name="ng_race2048_sub">کاشی‌های یکسان، اولین رسیده به 512</string>
+    <string name="ng_oldmaid">پیردختر</string>
+    <string name="ng_oldmaid_sub">جفت کنید، با جوکر نمانید</string>
+    <string name="ng_colorcards">کارت‌های رنگی</string>
+    <string name="ng_colorcards_sub">رنگ یا نماد را جور کنید، دستتان را خالی کنید</string>
+    <string name="ng_bombcards">کارت‌های بمب</string>
+    <string name="ng_bombcards_sub">با احتیاط بکشید، خنثی کنید وگرنه حذف می‌شوید</string>
+    <string name="ng_liardeck">دسته دروغگو</string>
+    <string name="ng_liardeck_sub">کارت را بلوف بزنید، دروغ را رو کنید</string>
+    <string name="ng_numbertiles">کاشی‌های عددی</string>
+    <string name="ng_numbertiles_sub">اعداد پنهان حریفان را حدس بزنید</string>
+    <string name="ng_hearts">هارتز</string>
+    <string name="ng_hearts_sub">از دل‌ها و بی‌بی پیک دوری کنید</string>
+    <string name="ng_bigtwo">بیگ تو</string>
+    <string name="ng_bigtwo_sub">میز را بزنید، دستتان را خالی کنید</string>
+    <string name="ng_landlord">ارباب</string>
+    <string name="ng_landlord_sub">سه بازیکن، پیشنهاد بدهید و کارت‌هایتان را تمام کنید</string>
+    <string name="ng_holdem">پوکر هولدم</string>
+    <string name="ng_holdem_sub">قوانین تگزاس، پات فرعی، تا 8 دست</string>
+    <string name="ng_snakebattle">دوئل مار</string>
+    <string name="ng_snakebattle_sub">مارهای نوبتی، آخرین زنده برنده است</string>
+    <string name="ng_fruitmerge">ادغام میوه</string>
+    <string name="ng_fruitmerge_sub">میوه بیندازید و ادغام کنید، اول به میوه بزرگ برسید</string>
+    <string name="ng_drawguess">نقاشی و حدس</string>
+    <string name="ng_drawguess_sub">یک ایموجی را پیکسلی بکشید، بقیه آن را انتخاب می‌کنند</string>
+    <string name="ng_truthdare">حقیقت یا جرئت</string>
+    <string name="ng_truthdare_sub">سؤال‌های دورهمی، نوبتی</string>
+    <string name="ng_flightchess">مسابقه تاس</string>
+    <string name="ng_flightchess_sub">با شش خارج شوید، رقیبان را به خانه بفرستید</string>
+    <string name="ng_werewolf">گرگینه</string>
+    <string name="ng_werewolf_sub">روستا در برابر گرگ‌ها، شب و روز</string>
+    <string name="ng_mahjong">ماجونگ</string>
+    <string name="ng_mahjong_sub">4 بازیکن، قوانین را داخل بازی انتخاب کنید</string>
+    <string name="ng_rule_guang">گوانگدونگ</string>
+    <string name="ng_rule_guang_sub">4 بازیکن، چی، پانگ، کونگ. اولین برد بازی را تمام می‌کند؛ بدون کونگ پنهان</string>
+    <string name="ng_rule_si">سیچوان</string>
+    <string name="ng_rule_si_sub"></string>
+    <string name="ng_mahjongguang">بازی کاشی (گوانگ)</string>
+    <string name="ng_mahjongguang_sub">4 بازیکن، چی، پانگ، کونگ</string>
+    <string name="ng_mahjongsi">بازی کاشی (سیچوان)</string>
+    <string name="ng_mahjongsi_sub">4 بازیکن، یک خال را کنار بگذارید</string>
+    <string name="ng_tilerows">ردیف کاشی</string>
+    <string name="ng_tilerows_sub">ردیف و گروه بسازید، جایگاهتان را خالی کنید</string>
+    <string name="ng_propertyrace">مسابقه املاک</string>
+    <string name="ng_propertyrace_sub">تاس بیندازید، زمین بخرید، اجاره بگیرید</string>
+    <string name="ng_heroduel">دوئل قهرمان</string>
+    <string name="ng_heroduel_sub">کارت‌های ضربه، جاخالی و درمان</string>
+    <string name="nm_enemy">آب‌های حریف</string>
+    <string name="nm_fleet">ناوگان شما</string>
+    <string-array name="nm_truths">
+        <item>شرم‌آورترین کاری که امسال کرده‌اید چیست؟</item>
+        <item>در این جمع به چه کسی راز می‌سپارید؟</item>
+        <item>کدام عادت شماست که کمی از آن خجالت می‌کشید؟</item>
+        <item>بزرگ‌ترین ترس دوران کودکی‌تان چه بود؟</item>
+        <item>بهترین دروغی که تا حالا گفته‌اید چیست؟</item>
+        <item>کدام برنامه را بیش از حد استفاده می‌کنید؟</item>
+        <item>چه استعدادی دارید که هیچ‌کس اینجا خبر ندارد؟</item>
+        <item>احمقانه‌ترین چیزی که از آن می‌ترسید چیست؟</item>
+        <item>آخرین بار کی گریه کردید و چرا؟</item>
+        <item>بی‌مصرف‌ترین مهارتتان چیست؟</item>
+        <item>اگر می‌توانستید یک روز جای کسی اینجا زندگی کنید، چه کسی و چرا؟</item>
+        <item>کدام قانون را پنهانی دوست دارید بشکنید؟</item>
+    </string-array>
+    <string-array name="nm_dares">
+        <item>بهترین تقلیدتان از یکی از افراد گروه را اجرا کنید.</item>
+        <item>بلند آهنگ هر ترانه‌ای را بخوانید.</item>
+        <item>تا نوبت بعدی فقط با سؤال حرف بزنید.</item>
+        <item>ده بار شنای سوئدی جهشی (جامپینگ جک) بزنید.</item>
+        <item>الفبا را با سرعت از آخر به اول بگویید.</item>
+        <item>جوکی بگویید و جدی بمانید.</item>
+        <item>مثل پنگوئن تا آن سوی اتاق بروید و برگردید.</item>
+        <item>بگذارید گروه یک ژست خنده‌دار انتخاب کند و ده ثانیه نگهش دارید.</item>
+        <item>تا نوبت بعدی نجواکنان حرف بزنید.</item>
+        <item>در پنج ثانیه نام پنج چیز اتاق را بگویید.</item>
+        <item>از هر کس اینجا در یک جمله تعریف کنید.</item>
+        <item>با چشم‌های بسته پرتره یکی از افراد گروه را بکشید.</item>
+    </string-array>
+</resources>

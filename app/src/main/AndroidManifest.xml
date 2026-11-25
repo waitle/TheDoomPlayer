@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- 구조 신호(손전등·사이렌)를 화면이 꺼진 뒤에도 이어 보내기 위한 포그라운드 서비스 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- 타이머가 제시간에 울리게 한다. Android 13 이상에서는 사용자가 설정에서 허용해야 하고, 없으면 조금 늦을 수 있는 알람으로 대신한다. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- 재부팅 뒤에도 생존 물품 유통기한 알림이 이어지게 점검 알람을 다시 건다. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- 무전기: Nearby Connections + 마이크 -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <!-- 기기 간 전송의 Wi-Fi Direct 에도 쓴다. neverForLocation 이 없으면 Android 13+ 에서 위치 권한까지 요구한다. -->
+    <uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" android:usesPermissionFlags="neverForLocation" tools:targetApi="33" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+
+    <!-- 블루투스: 메시 메신저와 무전기가 함께 쓴다. 메시 세션 소유이므로 중복 선언하지 말 것.
+         neverForLocation 이 없으면 Android 12+ 메시 스캔에 위치 권한과 위치 서비스가 필요해진다. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" tools:targetApi="31" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
+
+    <!-- 정밀 찾기·일행 레이더. 없는 기기는 GPS와 블루투스 신호 세기로 안내한다. -->
+    <uses-permission android:name="android.permission.UWB_RANGING" />
+    <uses-feature android:name="android.hardware.uwb" android:required="false" />
+
+    <!-- 모스 수신기. 이 권한을 선언하면 기본 카메라 앱 호출(TakePicture)도 권한이 있어야 하므로 ui/Common.kt 의 rememberCameraGate 를 거친다. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.flash" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.compass" android:required="false" />
+
+    <queries>
+        <!-- 응급 카드 읽어 주기: 기기의 음성 합성 엔진을 찾는다 -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <!-- AI 대화 음성 입력: 기기의 음성 인식 서비스를 찾는다(Android 11+ 패키지 가시성) -->
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SEND" />
+            <data android:mimeType="application/gpx+xml" />
+        </intent>
+        <!-- 라디오 도구가 여는 제조사 FM 앱. tools/Radio.kt 의 FmApps 와 같은 목록 -->
+        <package android:name="com.sec.android.app.fm" />
+        <package android:name="com.lge.fmradio" />
+        <package android:name="com.android.fmradio" />
+        <package android:name="com.caf.fmradio" />
+        <package android:name="com.motorola.fmplayer" />
+        <package android:name="com.sonyericsson.fmradio" />
+    </queries>
+
+    <application
+        android:name=".SurvivalApp"
+        android:allowBackup="false"
+        android:hasFragileUserData="true"
+        android:usesCleartextTraffic="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:largeHeap="true"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MagicConch">
+
+        <!-- LiteRT-LM GPU 백엔드가 요구하는 시스템 라이브러리 -->
+        <uses-native-library android:name="libvndksupport.so" android:required="false" />
+        <uses-native-library android:name="libOpenCL.so" android:required="false" />
+        <!-- llama.cpp 의 Hexagon NPU 백엔드가 DSP 와 통신할 때 쓰는 시스템 라이브러리 -->
+        <uses-native-library android:name="libcdsprpc.so" android:required="false" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+            android:windowSoftInputMode="adjustResize">
+            <!-- 채팅으로 받은 대전 초대 주소 -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="conchgame" android:host="join" />
+            </intent-filter>
+            <!-- Quick Share 등으로 받은 GPX(지도 데이터) 가져오기 -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/gpx+xml" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" android:mimeType="application/gpx+xml" />
+                <data android:scheme="file" android:mimeType="application/gpx+xml" />
+            </intent-filter>
+        </activity>
+
+        <!-- 런처 아이콘은 별도 작업의 보이지 않는 진입점만 연다. 아이콘을 꺼도 MainActivity 작업은 남는다.
+             activity-alias 로 두면 Play 가 실행 화면을 찾지 못해 앱 이름·아이콘을 읽지 못한다. -->
+        <activity
+            android:name=".NormalLauncher"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.NoDisplay"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity>
+
+        <activity
+            android:name=".DisasterLauncher"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.NoDisplay"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_disaster"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity>
+
+        <!-- 구조 신호: 손전등 점멸과 사이렌을 화면이 꺼진 뒤에도 이어 간다 -->
+        <service
+            android:name=".tools.SosService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Emergency distress signal: keeps the flashlight SOS pattern and siren running while the screen is off" />
+        </service>
+
+        <!-- 빠른 설정 창의 구조 신호 타일. 시스템만 묶을 수 있다. -->
+        <service
+            android:name=".tools.SosTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_widget_sos"
+            android:label="@string/ux_sos_tile"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- 재난문자 감지. 일반 앱은 셀 방송을 직접 받을 수 없어, 사용자가 알림 접근을 허용하면 기기 재난문자 앱의 알림을 본다. -->
+        <service
+            android:name=".appearance.AlertListener"
+            android:exported="true"
+            android:label="@string/dm_alert_listener"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- 재난 모드 묻는 알림의 켜기·무시 버튼. 앱이 만든 PendingIntent 로만 온다. -->
+        <receiver
+            android:name=".appearance.AlertActionReceiver"
+            android:exported="false" />
+
+        <!-- 타이머 종료 알람. 앱이 건 알람만 받는다. -->
+        <receiver
+            android:name=".tools.TimerAlarmReceiver"
+            android:exported="false" />
+
+        <!-- 생존 물품의 유통기한 임박·부족을 하루 한 번 점검한다. 재부팅과 앱 업데이트는 걸어 둔 알람을 지우고,
+             시간대·시각이 바뀌면 오전 9시가 달라지므로 그때 다시 건다. -->
+        <receiver
+            android:name=".tools.SupplyAlertReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 고도계 모니터링: 사용자가 켜면 화면이 꺼져도 기압 기록을 모은다 -->
+        <service
+            android:name=".tools.AltimeterService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Barometer logging: keeps recording air pressure while the screen is off so a falling-pressure storm warning and a rain outlook can be shown" />
+        </service>
+
+        <!-- 기압 모니터링 중 10분마다 기기를 깨워 센서가 모아 둔 값을 받는다. 앱이 건 알람만 받는다. -->
+        <receiver
+            android:name=".tools.BaroTickReceiver"
+            android:exported="false" />
+
+        <service
+            android:name=".location.TrackService"
+            android:exported="false"
+            android:foregroundServiceType="location" />
+
+        <service
+            android:name=".mesh.MeshService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice|location" />
+
+        <!-- 귀환 예정·무응답 감지. 응답이 없으면 SOS 비콘(BLE)만 켠다 -->
+        <service
+            android:name=".safety.SafetyService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice|location" />
+
+        <service
+            android:name=".beacon.BeaconService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice|location" />
+
+        <service
+            android:name=".walkie.WalkieService"
+            android:exported="false"
+            android:foregroundServiceType="microphone|connectedDevice" />
+
+        <service
+            android:name=".transfer.TransferService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+
+        <service
+            android:name=".tools.RadioService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <!-- 홈 화면 빠른 도구 위젯. 위젯 갱신 방송은 시스템이 보내므로 내보내지 않는다. -->
+        <receiver
+            android:name=".widget.QuickToolsWidget"
+            android:exported="false"
+            android:label="@string/widget_quick_tools_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_quick_tools_info" />
+        </receiver>
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

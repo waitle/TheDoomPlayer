@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_radar">同伴雷达</string>
+    <string name="tool_radar_sub">在附近寻找已接受的好友</string>
+    <string name="rg_find_btn">寻找此设备</string>
+    <string name="rg_find_title">寻找设备</string>
+    <string name="rg_bad_target">无法读取此设备的信息。</string>
+    <string name="rg_not_seen">尚未收到此设备的信号。</string>
+    <string name="rg_mode_uwb">UWB 测量</string>
+    <string name="rg_mode_signal">蓝牙信号强度</string>
+    <string name="rg_mode_gps">基于 GPS 位置</string>
+    <string name="rg_mode_none">正在等待信号</string>
+    <string name="rg_uwb_connecting">正在尝试通过 UWB 连接…</string>
+    <string name="rg_uwb_no_direction">此手机无法测量方向。请朝距离缩短的方向移动。</string>
+    <string name="rg_gps_error">GPS 误差约 ±%1$s</string>
+    <string name="rg_gps_bearing">方向：%1$s</string>
+    <string name="rg_gps_inside">已在 GPS 误差范围内。收到信号后将按信号强度引导。</string>
+    <string name="rg_level_very_near">很强</string>
+    <string name="rg_level_near">较强</string>
+    <string name="rg_level_medium">中等</string>
+    <string name="rg_level_far">微弱</string>
+    <string name="rg_trend_closer">正在靠近</string>
+    <string name="rg_trend_farther">正在远离</string>
+    <string name="rg_trend_steady">没有变化</string>
+    <string name="rg_trend_unknown">请边走边比较</string>
+    <string name="rg_cue_vibrate">靠近时振动</string>
+    <string name="rg_cue_sound">靠近时发声</string>
+    <string name="rg_radar_title">同伴雷达</string>
+    <string name="rg_mesh_off">请打开信使后再发送请求。</string>
+    <string name="rg_open_mesh">打开信使</string>
+    <string name="rg_no_friends">还没有好友。请先在信使中添加。</string>
+    <string name="rg_pick_friends">要寻找的人</string>
+    <string name="rg_start_btn">发送请求</string>
+    <string name="rg_stop_btn">结束雷达</string>
+    <string name="rg_perm_needed">需要蓝牙权限。</string>
+    <string name="rg_status_invited">正在等待对方接受</string>
+    <string name="rg_status_ended">对方已结束</string>
+    <string name="rg_channel_invite">同伴雷达请求</string>
+    <string name="rg_channel_active">同伴雷达运行中</string>
+    <string name="rg_invite_title">%1$s 请求使用同伴雷达</string>
+    <string name="rg_invite_note">接受后，你们将互相共享位置，最长 30 分钟。</string>
+    <string name="rg_accept">接受</string>
+    <string name="rg_decline">拒绝</string>
+    <string name="rg_active_title">同伴雷达已开启</string>
+    <string name="rg_active_note">正在与同伴共享位置。点按即可结束。</string>
+    <plurals name="rg_time_left">
+        <item quantity="other">%1$d 分钟后自动结束</item>
+    </plurals>
+    <string name="rg_relayed_warning">这是通过此人的辅助设备收到的信号，而非其本人设备。信号强度指向辅助设备，请按坐标前往。</string>
+</resources>

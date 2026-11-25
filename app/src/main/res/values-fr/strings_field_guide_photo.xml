@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fgv_dl_title">Modèle de recherche par photo du guide</string>
+    <string name="fgv_done">Modèle de recherche par photo téléchargé</string>
+    <string name="fgv_title">Modèle de recherche par photo</string>
+    <string name="fgv_desc">Trouve dans le guide les espèces ressemblantes à partir d\'une photo (BioCLIP 2, environ 300 Mo). Téléchargé séparément du pack du guide. Fonctionne uniquement sur cet appareil ; les photos ne sont jamais envoyées.</string>
+    <string name="fgv_installed">Version %1$s · %2$s</string>
+    <string name="fgv_download">Télécharger le modèle</string>
+    <string name="fgv_update">Mettre à jour le modèle</string>
+    <string name="fgv_delete">Supprimer le modèle</string>
+    <string name="fgp_camera">Prendre une photo</string>
+    <string name="fgp_gallery">Choisir une photo</string>
+    <string name="fgp_title">Rechercher par photo</string>
+    <string name="fgp_need_model">La recherche par photo nécessite le modèle de recherche par photo.</string>
+    <string name="fgp_need_vectors">Le pack du guide installé ne contient pas de données de recherche par photo. Mettez à jour le pack du guide.</string>
+    <string name="fgp_model_mismatch">Le pack du guide et le modèle de recherche par photo ne correspondent pas. Mettez les deux à jour.</string>
+    <string name="fgp_working">Comparaison de la photo…</string>
+    <string name="fgp_failed">Impossible de lire la photo.</string>
+    <string name="fgp_results">Candidats ressemblants (du plus ressemblant)</string>
+    <string name="fgp_danger_banner">Certains candidats sont mortels ou toxiques. Ne le touchez pas, ne le mangez pas et gardez vos distances.</string>
+    <string name="fgp_query_desc">Photo recherchée</string>
+</resources>

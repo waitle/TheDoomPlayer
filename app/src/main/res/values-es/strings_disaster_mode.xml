@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dm_title">Modo desastre</string>
+    <string name="dm_failed">No se pudo cambiar el icono de la app. Inténtalo de nuevo.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lg_evac">避難所</string>
+    <string name="sh_displaced">被災者避難所</string>
+    <string name="sh_quake">地震避難場所</string>
+    <string name="sh_tsunami">津波避難場所</string>
+</resources>

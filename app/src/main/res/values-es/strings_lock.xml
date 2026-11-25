@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_title">Aplicación bloqueada</string>
+    <string name="lock_enter">Introduce tu código</string>
+    <string name="lock_wrong">Código incorrecto</string>
+    <string name="lock_wait">Demasiados intentos. Inténtalo de nuevo en %1$d s</string>
+    <string name="lock_emergency">Usar sin desbloquear</string>
+    <string name="lock_group">Seguridad</string>
+    <string name="lock_setting">Bloqueo de la aplicación</string>
+    <string name="lock_change">Cambiar código</string>
+    <string name="lock_set_title">Establecer un código</string>
+    <string name="lock_off_title">Desactivar el bloqueo</string>
+    <string name="lock_current">Código actual</string>
+    <string name="lock_new">Código nuevo (4–8 dígitos)</string>
+    <string name="lock_again">Repítelo</string>
+    <string name="lock_mismatch">Los códigos no coinciden</string>
+    <string name="lock_too_short">Usa al menos 4 dígitos</string>
+    <string name="lock_satellite_required">Obligatorio mientras este teléfono sea un dispositivo auxiliar</string>
+    <string name="lock_satellite_note">Dispositivo auxiliar de %1$s</string>
+</resources>

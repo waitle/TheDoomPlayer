@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mp_pending_title">نقطهٔ انتخاب‌شده</string>
+    <string name="mp_drawing_title">✏️ نقاشی</string>
+    <string name="mp_drawing_meta">طول حدود %1$s · %2$s</string>
+    <string name="mp_del_drawing_title">حذف نقاشی</string>
+    <string name="mp_del_drawing_confirm">این نقاشی حذف می‌شود.</string>
+    <string name="mp_route_visible">مسیر روی نقشه</string>
+    <string name="mp_fit">نمایش همه</string>
+</resources>

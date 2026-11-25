@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_title">App locked</string>
+    <string name="lock_enter">Enter your passcode</string>
+    <string name="lock_wrong">Wrong passcode</string>
+    <string name="lock_wait">Too many attempts. Try again in %1$d s</string>
+    <string name="lock_emergency">Use without unlocking</string>
+    <string name="lock_group">Security</string>
+    <string name="lock_setting">App lock</string>
+    <string name="lock_change">Change passcode</string>
+    <string name="lock_set_title">Set a passcode</string>
+    <string name="lock_off_title">Turn off app lock</string>
+    <string name="lock_current">Current passcode</string>
+    <string name="lock_new">New passcode (4–8 digits)</string>
+    <string name="lock_again">Enter it again</string>
+    <string name="lock_mismatch">The passcodes do not match</string>
+    <string name="lock_too_short">Use at least 4 digits</string>
+    <string name="lock_satellite_required">Required while this phone is a helper device</string>
+    <string name="lock_satellite_note">Helper device of %1$s</string>
+</resources>

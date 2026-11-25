@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_satellite">辅助设备</string>
+    <string name="tool_satellite_sub">把闲置手机变成中继和哨点</string>
+
+    <string name="sat_tab_owner">我的辅助设备</string>
+    <string name="sat_tab_self">将此手机用作辅助设备</string>
+    <string name="sat_owner_intro">把闲置手机留在附近作为辅助设备。它们可以中继消息、转播你的信标、监听其他信标、互相协助捕捉微弱信号，还能充当哨点。点按“登记设备”，用 PIN 或二维码连接闲置手机。辅助设备与好友列表分开管理。</string>
+    <string name="sat_add">登记设备</string>
+    <string name="sat_pair_first">配对手机</string>
+    <string name="sat_close">关闭</string>
+
+    <string name="sat_edge_title">边缘广播（合并接收）</string>
+    <string name="sat_edge_off">已关闭。当有辅助设备担任边缘广播角色时会自动开启。</string>
+    <string name="sat_edge_on">已开启。消息还会以编码广播分片的形式发出，你的辅助设备听到的分片会合并起来，以恢复微弱的消息。</string>
+    <string name="sat_edge_rx_only">此手机无法发送编码扩展广播，因此只进行监听和合并。</string>
+    <string name="sat_edge_stats">已恢复 %1$d · 分片 %2$d · 进行中 %3$d · 排队 %4$d</string>
+
+    <string name="sat_status_unknown">暂无状态。辅助设备进入范围后会收到。</string>
+    <string name="sat_status_line">电量 %1$s（%2$s）· 链路 %3$d · 中继 %4$d · 已恢复 %5$d · %6$s</string>
+    <string name="sat_charging">充电中</string>
+    <string name="sat_on_battery">使用电池</string>
+    <string name="sat_some_paused">部分角色已暂停（仅电池供电，或辅助设备屏幕已关闭）。</string>
+    <string name="sat_backup_held">保存着加密备份：%1$d KB（%2$s）</string>
+    <string name="sat_fold">收起</string>
+    <string name="sat_unfold">显示</string>
+    <string name="sat_roles">角色</string>
+    <string name="sat_roles_hint">使用电池时，只有中继、信标、监听、锚点和备份会继续运行。充电时全部运行。摄像头、声音和摩尔斯监听需要辅助设备屏幕保持开启。</string>
+    <string name="sat_actions">操作</string>
+    <string name="sat_cmd_ping">刷新状态</string>
+    <string name="sat_cmd_snapshot">拍照</string>
+    <string name="sat_cmd_torch">手电筒 SOS</string>
+    <string name="sat_cmd_screen">屏幕 SOS</string>
+    <string name="sat_cmd_stop">停止信号</string>
+    <string name="sat_cmd_ring">响铃</string>
+    <string name="sat_cmd_anchor">放在此处</string>
+    <string name="sat_cmd_backup">备份到它</string>
+    <string name="sat_cmd_restore">从它恢复</string>
+    <string name="sat_no_fix">尚未定位。</string>
+    <string name="sat_remove">删除</string>
+    <string name="sat_remove_confirm">要将 %1$s 从辅助设备中删除吗？如需再次使用，请重新连接。</string>
+
+    <string name="sat_role_relay">中继</string>
+    <string name="sat_role_beacon_proxy">代发我的信标</string>
+    <string name="sat_role_beacon_watch">监听信标</string>
+    <string name="sat_role_edge">边缘广播</string>
+    <string name="sat_role_anchor">位置锚点</string>
+    <string name="sat_role_storm">风暴预警</string>
+    <string name="sat_role_vibration">振动</string>
+    <string name="sat_role_sound">声音</string>
+    <string name="sat_role_camera">摄像头动作</string>
+    <string name="sat_role_morse">摩尔斯监听</string>
+    <string name="sat_role_ai">AI 回答</string>
+    <string name="sat_role_backup">备份存储</string>
+
+    <string name="sat_ai_title">询问辅助设备的 AI</string>
+    <string name="sat_ai_hint">问题</string>
+    <string name="sat_ai_ask">提问</string>
+    <string name="sat_ai_waiting">正在等待回答…</string>
+
+    <string name="sat_located_title">信标位置（估算）</string>
+    <string name="sat_located_hint">根据你和你的辅助设备听到的信号强度估算。精度仅为几十米。</string>
+    <string name="sat_located_row">%1$s：%2$s（±%3$d m，%4$d 个点）</string>
+    <string name="sat_log_title">辅助设备报告</string>
+
+    <string name="sat_backup_sending">正在发送备份 %1$d/%2$d</string>
+    <string name="sat_backup_receiving">正在接收备份 %1$d/%2$d</string>
+    <string name="sat_backup_sent">备份已发送。辅助设备存储完成后会报告。</string>
+    <string name="sat_backup_failed">无法创建备份。</string>
+    <string name="sat_backup_too_big">备份太大，无法通过网状网络发送（最大 512 KB）。请使用设置中的文件备份。</string>
+    <string name="sat_backup_no_key">通讯功能尚未就绪。</string>
+    <string name="sat_backup_bad">无法打开备份。它可能属于另一部手机，或已损坏。</string>
+    <string name="sat_restore">恢复记录</string>
+    <string name="sat_restore_confirm">用来自 %1$s 的备份替换此手机上的记录？应用将重新启动。</string>
+    <string name="sat_restore_go">恢复</string>
+    <string name="sat_backup_scope">备份由此手机的通讯密钥加密，因此辅助设备无法读取。它只能在此手机上恢复（用于回退记录）；重置后或换新手机时，请使用设置中的文件备份。</string>
+
+    <string name="sat_self_intro">把此手机变成另一部手机（所有者）的辅助设备。它不持有所有者的任何密钥，只接受已连接的所有者的指令。</string>
+    <string name="sat_self_owner">%1$s 的辅助设备</string>
+    <string name="sat_self_power">电量 %1$s（%2$s）</string>
+    <string name="sat_policy_charging">充电中：所有角色运行，中继全功率工作。</string>
+    <string name="sat_policy_battery">使用电池：只运行中继、信标代发、信标监听、锚点和备份。接上电源可运行全部角色。</string>
+    <string name="sat_mirroring">正在转播所有者的信标</string>
+    <string name="sat_mirroring_sos">正在转播所有者的 SOS 信标</string>
+    <string name="sat_anchor_set">放置在 %1$s</string>
+    <string name="sat_self_counts">报告 %1$d · 回答 %2$d · 已恢复 %3$d</string>
+    <string name="sat_waiting_config">正在等待所有者选择角色。</string>
+    <string name="sat_roles_owner_sets">所有者会在其手机上选择角色。</string>
+    <string name="sat_grant_sensors">允许使用摄像头和麦克风</string>
+    <string name="sat_keep_open">请保持此屏幕开启，以运行摄像头、声音和摩尔斯监听。其他角色会在后台继续运行。</string>
+    <string name="sat_leave">不再作为辅助设备</string>
+    <string name="sat_leave_confirm">不再作为辅助设备并断开与所有者的连接？已存储的备份会保留，直到你删除此应用。</string>
+    <string name="sat_morse_waiting">正在监听光信号…</string>
+
+    <string name="sat_channel">辅助设备报告</string>
+    <string name="sat_channel_urgent">辅助设备警报</string>
+    <string name="sat_notify_title">%1$s：%2$s</string>
+    <string name="sat_snapshot_caption">辅助设备照片</string>
+    <string name="sat_err_snapshot_screen">拍照需要辅助设备屏幕保持开启（且摩尔斯监听已关闭）。</string>
+    <string name="sat_err_snapshot">无法拍照。</string>
+    <string name="sat_err_snapshot_link">照片已拍摄，但没有可发送的高速链路。</string>
+    <string name="sat_err_ai_off">此辅助设备上的 AI 回答已关闭（或未在充电）。</string>
+    <string name="sat_err_ai_model">此辅助设备上没有可用的 AI 模型。</string>
+    <string name="sat_err_no_backup">没有已存储的备份。</string>
+
+    <string name="sat_ev_vibration">振动</string>
+    <string name="sat_ev_sound">巨大声响</string>
+    <string name="sat_ev_camera">发现移动</string>
+    <string name="sat_ev_storm">气压快速下降</string>
+    <string name="sat_ev_morse">收到摩尔斯信号</string>
+    <string name="sat_ev_beacon_sos">听到 SOS 信标</string>
+    <string name="sat_ev_beacon_new">听到信标</string>
+    <string name="sat_ev_low_battery">电量低</string>
+    <string name="sat_ev_backup">备份已存储</string>
+    <string name="sat_ev_info">通知</string>
+    <string name="sat_clock_ahead">辅助设备的时钟比此手机快约 %1$d 分钟；时间已校正。</string>
+    <string name="sat_clock_behind">辅助设备的时钟比此手机慢约 %1$d 分钟；时间已校正。</string>
+    <string name="sat_only_one_owner">此手机是辅助设备，不能再拥有辅助设备。请先退出辅助设备模式。</string>
+    <string name="sat_only_one_self">此手机有 %1$d 台辅助设备，不能成为辅助设备。请先全部移除。</string>
+    <string name="sat_lock_required">辅助设备会保存所有者的备份并听从所有者的指令，因此必须开启应用锁。请在连接前设置密码。</string>
+    <string name="sat_lock_missing">应用锁已关闭，所有辅助设备功能已暂停。设置密码后恢复。</string>
+    <!-- 보조 디바이스 전용 연결 -->
+    <string name="sat_none">还没有辅助设备。点按“登记设备”连接一部闲置手机。</string>
+    <string name="sat_list_title">已连接的设备（%1$d）</string>
+    <string name="sat_delegate">要交给它的功能</string>
+    <string name="sat_delegate_hint">此设备只执行你开启的功能。</string>
+    <string name="sat_lock_title">必须开启应用锁</string>
+    <string name="sat_lock_on">应用锁已开启</string>
+    <string name="sat_connect">连接</string>
+    <string name="sat_linked_owner">%1$s 现在是你的辅助设备。</string>
+    <string name="sat_linked_self">此手机现在是 %1$s 的辅助设备。</string>
+    <string name="sat_link_failed">已连接，但无法登记为辅助设备。一部手机不能同时作为所有者和辅助设备，且辅助设备必须开启应用锁。</string>
+    <string name="sat_pair_mine">我的代码</string>
+    <string name="sat_pair_theirs">输入对方的代码</string>
+    <string name="sat_pair_hint_owner">在要作为辅助设备的手机上，打开“%1$s”标签并点按“%2$s”。然后把一部手机的代码输入到另一部。不会加入你的好友列表。</string>
+    <string name="sat_pair_hint_self">在主手机上，打开“%1$s”标签并点按“%2$s”。然后把一部手机的代码输入到另一部。不会加入你的好友列表。</string>
+    <string name="sat_link_waiting">正在等待另一部手机确认…</string>
+    <string name="sat_conflict_owners">两部手机都选择了注册设备，都想成为主手机。已取消与 %1$s 的连接。请在要作为辅助设备的手机上打开“%2$s”标签，点按“%3$s”，然后重新配对。</string>
+    <string name="sat_conflict_helpers">两部手机都选择了成为辅助设备。已取消与 %1$s 的连接。请在主手机上打开“%2$s”标签，点按“%3$s”，然后重新配对。</string>
+    <string name="sat_photos">收到的照片</string>
+    <string name="sat_motion_caption">移动检测照片</string>
+    <string name="sat_live">实时查看</string>
+    <string name="sat_live_close">关闭</string>
+    <string name="sat_live_connecting">正在连接摄像头…</string>
+    <string name="sat_live_stats">每秒 %1$.1f 张 · %2$d KB/s</string>
+    <string name="sat_live_fail_screen">请先打开辅助设备界面。界面未打开时，Android 会阻止使用摄像头。</string>
+    <string name="sat_live_fail_camera">辅助设备的摄像头不可用（没有权限，或摩尔斯监视正在使用）。</string>
+    <string name="sat_live_fail_bt">辅助设备无法打开蓝牙视频通道。</string>
+    <string name="sat_live_fail_connect">无法连接。只有两台设备直接相连（不经过其他手机）时才能实时查看。</string>
+    <string name="sat_live_timeout">辅助设备没有响应。请确认其消息功能已开启，且辅助设备界面已打开。</string>
+    <string name="sat_live_ended">实时查看已结束。</string>
+    <string name="sat_live_on_helper">%1$s 正在实时查看此摄像头。</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="md_title">Вид карты</string>
+    <string name="md_rot">Поворот карты</string>
+    <string name="md_rot_north">Север всегда вверху</string>
+    <string name="md_rot_free">Поворот двумя пальцами</string>
+    <string name="md_rot_heading">Вверху — куда я смотрю</string>
+    <string name="md_compass">Режим поворота карты</string>
+    <string name="md_dark">Тёмная карта</string>
+    <string name="md_soft">Мягкие цвета карты</string>
+    <string name="md_hills">Рельеф с тенями</string>
+    <string name="md_hills_status">Плиток высот: %1$d · %2$s</string>
+    <string name="md_hills_clear">Удалить все данные высот</string>
+    <string name="md_hills_extracting">Отмывка рельефа: распаковка…</string>
+    <string name="md_hills_applying">Отмывка рельефа: применение данных… %1$d%%</string>
+    <string name="md_buildings_3d">3D-здания</string>
+</resources>

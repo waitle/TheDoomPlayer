@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hm_gps_on">Activado</string>
+    <string name="lg_aed">DEA</string>
+    <string name="dm_pick_title">¿Qué tipo de desastre es?</string>
+    <string name="dm_pick_body">Elige uno para que las respuestas se ajusten a tu situación. El ahorro de energía está activado.</string>
+    <string name="dm_pick_other">Otro / no sé</string>
+    <string name="dm_pick_later">Más tarde</string>
+    <string name="dm_current">Desastre: %1$s</string>
+    <string name="tl_alt_mon_title">Vigilar en segundo plano</string>
+    <string name="tl_alt_mon_channel">Vigilancia de presión</string>
+    <string name="tl_alt_mon_notif_title">Registrando la presión</string>
+    <string name="tl_alt_mon_notif_text">Mantiene el barómetro activo con la pantalla apagada</string>
+    <string name="tl_alt_mon_notif_stop">Detener</string>
+    <string name="tl_alt_weather_channel">Aviso meteorológico</string>
+    <string name="tl_alt_weather_title">La presión está bajando rápido</string>
+    <string name="wk_beacon_med_title">Enviar mi ficha médica con el SOS</string>
+    <string name="wk_beacon_med_note">Grupo sanguíneo, alergias, enfermedades y contactos se envían en trozos pequeños a los rescatistas cercanos. Cualquiera cerca con esta app puede leerlos.</string>
+    <string name="wk_beacon_med_empty">Tu ficha médica está vacía, no se enviará nada. Rellénala en Información médica.</string>
+    <string name="wk_beacon_med_received">Ficha médica recibida</string>
+</resources>

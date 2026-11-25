@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_radar">Group radar</string>
+    <string name="tool_radar_sub">Find friends who accept nearby</string>
+    <string name="rg_find_btn">Find this device</string>
+    <string name="rg_find_title">Find device</string>
+    <string name="rg_bad_target">Could not read this device.</string>
+    <string name="rg_not_seen">No signal from this device yet.</string>
+    <string name="rg_mode_uwb">UWB measurement</string>
+    <string name="rg_mode_signal">Bluetooth signal strength</string>
+    <string name="rg_mode_gps">Based on GPS positions</string>
+    <string name="rg_mode_none">Waiting for a signal</string>
+    <string name="rg_uwb_connecting">Trying to connect over UWB…</string>
+    <string name="rg_uwb_no_direction">This phone cannot measure direction. Move the way the distance shrinks.</string>
+    <string name="rg_gps_error">GPS error about ±%1$s</string>
+    <string name="rg_gps_bearing">Direction: %1$s</string>
+    <string name="rg_gps_inside">You are within GPS error. Signal strength takes over once the signal is received.</string>
+    <string name="rg_level_very_near">Very strong</string>
+    <string name="rg_level_near">Strong</string>
+    <string name="rg_level_medium">Medium</string>
+    <string name="rg_level_far">Weak</string>
+    <string name="rg_trend_closer">Getting closer</string>
+    <string name="rg_trend_farther">Getting farther</string>
+    <string name="rg_trend_steady">No change</string>
+    <string name="rg_trend_unknown">Keep moving to compare</string>
+    <string name="rg_cue_vibrate">Vibrate as you get closer</string>
+    <string name="rg_cue_sound">Beep as you get closer</string>
+    <string name="rg_radar_title">Group radar</string>
+    <string name="rg_mesh_off">Turn on the messenger to send a request.</string>
+    <string name="rg_open_mesh">Open messenger</string>
+    <string name="rg_no_friends">No friends yet. Add one in the messenger first.</string>
+    <string name="rg_pick_friends">Who to find</string>
+    <string name="rg_start_btn">Send request</string>
+    <string name="rg_stop_btn">End radar</string>
+    <string name="rg_perm_needed">Bluetooth permission is required.</string>
+    <string name="rg_status_invited">Waiting for them to accept</string>
+    <string name="rg_status_ended">They ended it</string>
+    <string name="rg_channel_invite">Group radar requests</string>
+    <string name="rg_channel_active">Group radar running</string>
+    <string name="rg_invite_title">%1$s wants to find you with group radar</string>
+    <string name="rg_invite_note">If you accept, you share your position with each other for up to 30 minutes.</string>
+    <string name="rg_accept">Accept</string>
+    <string name="rg_decline">Decline</string>
+    <string name="rg_active_title">Group radar is on</string>
+    <string name="rg_active_note">Sharing your position with your group. Tap to end.</string>
+    <plurals name="rg_time_left">
+        <item quantity="one">%1$d minute until it ends automatically</item>
+        <item quantity="other">%1$d minutes until it ends automatically</item>
+    </plurals>
+    <string name="rg_relayed_warning">Heard through this person\'s helper device, not their own. Signal strength points at the helper device, so follow the coordinates.</string>
+</resources>

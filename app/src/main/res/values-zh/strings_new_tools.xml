@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_sky">天空</string>
+    <string name="tool_sky_sub">太阳、月亮、晨昏蒙影、北方</string>
+    <string name="tool_calc">计算器</string>
+    <string name="tool_calc_sub">饮水、物资、放射性沉降、体感温度</string>
+    <string name="tool_phrases">短语卡片</string>
+    <string name="tool_phrases_sub">用 15 种语言展示和朗读</string>
+    <string name="tool_training">训练测验</string>
+    <string name="tool_training_sub">练习该怎么做</string>
+    <string name="tool_shareapp">分享此应用</string>
+    <string name="tool_shareapp_sub">无需联网，安装到附近的手机</string>
+
+    <string name="train_missing">无法加载内容。</string>
+    <string name="train_all">所有主题（混合）</string>
+    <string name="train_count">%1$d 道题</string>
+    <string name="train_best">最佳 %1$d%%</string>
+    <string name="train_progress">第 %1$d / %2$d 题</string>
+    <string name="train_quit">退出</string>
+    <string name="train_right">正确</string>
+    <string name="train_wrong">不太对</string>
+    <string name="train_open_guide">打开指南</string>
+    <string name="train_next">下一题</string>
+    <string name="train_see_result">查看结果</string>
+    <string name="train_score">%1$d / %2$d</string>
+    <string name="train_new_best">新的最佳成绩！</string>
+    <string name="train_prev_best">之前最佳：%1$d%%</string>
+    <string name="train_review">复习答错的题</string>
+    <string name="train_retry">再试一次</string>
+    <string name="train_menu">选择其他主题</string>
+
+    <string name="phr_target">对方的语言</string>
+    <string name="phr_cat_urgent">紧急</string>
+    <string name="phr_cat_medical">医疗</string>
+    <string name="phr_cat_needs">需求与方向</string>
+    <string name="phr_cat_talk">交流</string>
+    <string name="phr_speak">朗读</string>
+    <string name="phr_flip">翻转</string>
+    <string name="phr_close">关闭</string>
+
+    <string name="vm_panel">语音</string>
+    <string name="vm_title">语音留言</string>
+    <string name="vm_help">最长 %1$d 秒。发送方式与照片相同，因此需要附近有手机且连接速度较快。</string>
+    <string name="vm_need_mic">录音需要麦克风权限。</string>
+    <string name="vm_allow_mic">允许使用麦克风</string>
+    <string name="vm_record">● 录音</string>
+    <string name="vm_rerecord">● 重新录音</string>
+    <string name="vm_stop">■ 停止</string>
+    <string name="vm_send">发送</string>
+    <string name="vm_failed">无法录音。</string>
+    <string name="vm_send_failed">未发送。与照片一样，语音留言需要附近有手机且连接速度较快。</string>
+    <string name="vm_play_failed">无法播放。</string>
+    <string name="vm_unreadable">无法读取此语音留言。</string>
+    <string name="vm_preview">🎙 语音留言 %1$s</string>
+    <string name="vm_notify">🎙 语音留言 %1$s</string>
+
+    <string name="vi_start">语音输入</string>
+    <string name="vi_stop">停止聆听</string>
+    <string name="vi_unavailable">语音识别不可用。若要在没有网络时使用，请在手机的语音输入设置中下载所用语言的离线语音包。</string>
+    <string name="vi_nothing">没听清。</string>
+
+    <string name="sa_split_warning">此副本是以拆分安装包的形式安装的（例如来自应用商店），因此这里分享的单个文件可能无法安装。如果失败，对方需要从原始来源获取应用。</string>
+    <string name="sa_apps_button">通过 Quick Share 或蓝牙发送</string>
+    <string name="sa_preparing">正在准备…</string>
+    <string name="sa_chooser">发送应用的方式</string>
+    <string name="sa_copy_failed">无法准备安装包。</string>
+    <string name="sa_wifi_title">通过 Wi-Fi 在浏览器中下载</string>
+    <string name="sa_wifi_start">开始分享</string>
+    <string name="sa_step1">1. 在对方手机上扫描此码，加入本机的 Wi-Fi</string>
+    <string name="sa_step2">2. 然后扫描此码，打开下载页面</string>
+    <string name="sa_same_wifi">同一 Wi-Fi 下的手机扫描此码即可打开下载页面</string>
+    <string name="sa_wifi_creds">Wi-Fi：%1$s\n密码：%2$s</string>
+    <string name="sa_no_address">还没有 Wi-Fi 地址。请连接 Wi-Fi，或使用下方的热点。</string>
+    <string name="sa_downloads">已下载次数：%1$d</string>
+    <string name="sa_hotspot_start">创建热点</string>
+    <string name="sa_hotspot_failed">无法启动热点。请关闭普通热点，打开 Wi-Fi 和定位后重试。</string>
+    <string name="sa_server_failed">无法开始分享。</string>
+    <string name="sa_stop">停止分享</string>
+    <string name="sa_keep_open">别人下载期间，请保持此屏幕开启。</string>
+    <string name="sa_page_title">离线生存应用</string>
+    <string name="sa_page_body">点按按钮下载，然后打开文件进行安装。\n如果 Android 拦截，请为此浏览器允许“安装未知应用”。</string>
+    <string name="sa_page_button">下载应用</string>
+</resources>

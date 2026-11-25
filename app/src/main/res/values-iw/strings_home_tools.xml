@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hm_slot_pick_title">בחרו כלי לתא הזה</string>
+    <string name="hm_slot_reset">ברירת מחדל</string>
+    <string name="tg_signal">אותות והצלה</string>
+    <string name="tg_comms">תקשורת</string>
+    <string name="tg_nav">ניווט</string>
+    <string name="tg_aid">עזרה ראשונה</string>
+    <string name="tg_prep">היערכות</string>
+    <string name="tg_more">עוד</string>
+    <string name="ch_load">טעינת מודל בינה מלאכותית</string>
+    <string name="lg_none_all">לא נמצא דבר בכל המפה. נסו מילה או מקרא אחרים.</string>
+</resources>

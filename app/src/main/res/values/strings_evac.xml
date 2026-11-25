@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lg_evac">Evacuation shelter</string>
+    <string name="sh_displaced">Displaced-persons shelter</string>
+    <string name="sh_quake">Earthquake shelter</string>
+    <string name="sh_tsunami">Tsunami shelter</string>
+</resources>

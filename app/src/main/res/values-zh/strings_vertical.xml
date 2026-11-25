@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vt_title">相对地面高度</string>
+    <string name="vt_above">地上约 %1$d m</string>
+    <string name="vt_below">地下约 %1$d m</string>
+    <string name="vt_ground">与地面齐平</string>
+    <string name="vt_start_up">比起点高 %1$d m</string>
+    <string name="vt_start_down">比起点低 %1$d m</string>
+    <string name="vt_start_same">与起点同高</string>
+    <string name="vt_move_up">正在上升(%1$.1f m/s)</string>
+    <string name="vt_move_down">正在下降(%1$.1f m/s)</string>
+    <string name="vt_move_level">高度保持不变</string>
+    <string name="vt_set_ground">将此处设为地面</string>
+    <string name="vt_ground_set">已将当前高度设为地面(0 m)</string>
+    <string name="vt_start">开始记录路线</string>
+    <string name="vt_hint">记录路线期间,每次 GPS 更新时同时测量气压来估算。在室外行走时会重新校准到地面。天气、通风和开关门可能造成几米误差。</string>
+    <string name="vt_off_hint">开始记录路线后,可估算你在上升还是下降,以及位于地上或地下多少米。</string>
+    <string name="vt_route_updown">上升 %1$d m · 下降 %2$d m</string>
+    <string name="vt_route_range">最低处:%1$s · 最高处:%2$s</string>
+    <string name="vt_rescue">估计高度:%1$s。</string>
+</resources>

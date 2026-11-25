@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_quick_tools_name">כלים מהירים</string>
+    <string name="widget_quick_tools_desc">פתיחת אות SOS, המיקום שלך, מצפן והחייאה בנגיעה אחת</string>
+</resources>

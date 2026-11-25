@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 멀티 대기방: 초대 창과 공개 방 -->
+    <string name="nest_public_rooms">Public rooms nearby</string>
+    <string name="nest_public_none">No public rooms nearby yet.</string>
+    <string name="nest_friend_rooms">Rooms opened by friends</string>
+    <string name="nest_invite">Invite</string>
+    <string name="nest_invite_title">Invite friends</string>
+    <string name="nest_invite_again">Send again</string>
+    <string name="nest_invited">Invited: %1$s</string>
+    <string name="nest_public">Public</string>
+    <string name="nest_public_on">Anyone nearby can see this room and join.</string>
+    <string name="nest_public_off">Only people you invite can join.</string>
+    <string name="nest_public_channel">Public room</string>
+    <string name="nest_close">Close</string>
+</resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pk_title">حزم المعرفة</string>
+    <string name="pk_import">استيراد ملف</string>
+    <string name="pk_download">تنزيل من رابط</string>
+    <string name="pk_url_hint">عنوان ملف .kbpack أو بيان .json</string>
+    <string name="pk_tasks">قيد التنفيذ</string>
+    <string name="pk_installed">الحزم المثبّتة</string>
+    <string name="pk_none">لا توجد حزم معرفة مثبّتة. استورد ملف .kbpack منشأ بأداة packtool.</string>
+    <string name="pk_downloading">جارٍ تنزيل %1$s · %2$s / %3$s</string>
+    <string name="pk_importing">جارٍ استيراد %1$s · %2$s / %3$s</string>
+    <string name="pk_failed">فشل: %1$s</string>
+    <string name="pk_invalid">ليس حزمة معرفة أو التنسيق غير مدعوم</string>
+    <string name="pk_no_space">مساحة التخزين غير كافية</string>
+    <string name="pk_manifest_failed">تعذّر قراءة البيان</string>
+    <string name="pk_stats">%1$d مستند · %2$d مقطع · %3$s</string>
+    <string name="pk_shards">%1$d ملفات</string>
+    <string name="pk_delete_title">حذف حزمة المعرفة</string>
+    <string name="pk_delete_text">سيتم حذف %1$s (%2$s). لاستخدامها مجددًا يجب استيرادها من جديد.</string>
+    <plurals name="pk_count">
+        <item quantity="zero">%1$d حزم · %2$s</item>
+        <item quantity="one">%1$d حزمة · %2$s</item>
+        <item quantity="two">%1$d حزمتان · %2$s</item>
+        <item quantity="few">%1$d حزم · %2$s</item>
+        <item quantity="many">%1$d حزمة · %2$s</item>
+        <item quantity="other">%1$d حزمة · %2$s</item>
+    </plurals>
+</resources>

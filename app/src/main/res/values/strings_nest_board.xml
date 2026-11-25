@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ngx_board_desc">%1$s %2$d, %3$s %4$d. %5$d moves available.</string>
+    <string name="ngx_board_flip_opp_passed">Opponent has no move. Your turn again</string>
+    <string name="ngx_board_flip_you_passed">You have no move. Opponent plays again</string>
+    <string name="ngx_board_flip_black">● Black %1$d</string>
+    <string name="ngx_board_flip_white">○ White %1$d</string>
+    <string name="ngx_board_ck_continue">Your turn: keep jumping with the same piece</string>
+    <string name="ngx_board_ck_must_jump">Your turn: you must capture</string>
+    <string name="ngx_board_go_illegal">Cannot play there (ko or suicide)</string>
+    <string name="ngx_board_go_limit">%1$s · Move limit reached</string>
+    <string name="ngx_board_go_opp_passed">%1$s · Opponent passed</string>
+    <string name="ngx_board_go_you_passed">%1$s · You passed</string>
+    <string name="ngx_board_go_pass_end">Pass (end game)</string>
+    <string name="ngx_board_go_end_title">End the game?</string>
+    <string name="ngx_board_go_end_body">A second pass ends play and starts scoring. Mark dead groups, then both players confirm.</string>
+    <string name="ngx_board_five_tap_preview">Tap a point to preview your stone</string>
+    <string name="ngx_board_five_tap_confirm">Tap the same point again to place it</string>
+    <string name="ngx_board_bs_tap_confirm">Tap the same cell again to confirm</string>
+    <string name="ngx_board_bs_misfit">The ship does not fit there</string>
+    <string name="ngx_board_bs_radar_desc">Enemy sea. %1$d of %2$d hits. %3$d cells left to fire at.</string>
+    <string name="ngx_board_chess_your_white">Your move (White)</string>
+    <string name="ngx_board_chess_your_black">Your move (Black)</string>
+    <string name="ngx_board_chess_move_white">White to move</string>
+    <string name="ngx_board_chess_move_black">Black to move</string>
+    <string name="ngx_board_chess_check_white">Check! White to move</string>
+    <string name="ngx_board_chess_check_black">Check! Black to move</string>
+    <string name="ngx_board_chess_promote">Promote to</string>
+    <string name="ngx_board_go_white_komi">White · Komi %1$.1f</string>
+    <string name="ngx_board_go_score_mark">Scoring: tap dead groups, then confirm</string>
+    <string name="ngx_board_go_score_opp_ok">Opponent confirmed. Confirm, or tap to change</string>
+    <string name="ngx_board_go_score_wait">Waiting for the opponent to confirm</string>
+    <string name="ngx_board_go_score_confirm">Confirm</string>
+    <string name="ngx_board_go_score_limit">%1$s · Too many changes, all stones counted</string>
+    <string name="ngx_board_ck_draw_rule">Draw after %2$d king moves in a row with no capture (%1$d)</string>
+    <string name="ngx_board_five_free_rule">Free rule: five or more in a row wins</string>
+</resources>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_radar">רדאר קבוצה</string>
+    <string name="tool_radar_sub">מציאת חברים שמאשרים</string>
+    <string name="rg_find_btn">מציאת המכשיר הזה</string>
+    <string name="rg_find_title">מציאת מכשיר</string>
+    <string name="rg_bad_target">לא ניתן לקרוא את המכשיר הזה.</string>
+    <string name="rg_not_seen">עדיין אין אות מהמכשיר הזה.</string>
+    <string name="rg_mode_uwb">מדידת UWB</string>
+    <string name="rg_mode_signal">עוצמת אות Bluetooth</string>
+    <string name="rg_mode_gps">לפי מיקומי GPS</string>
+    <string name="rg_mode_none">ממתין לאות</string>
+    <string name="rg_uwb_connecting">מנסה להתחבר דרך UWB…</string>
+    <string name="rg_uwb_no_direction">הטלפון הזה לא מודד כיוון. התקדמו לכיוון שבו המרחק קטן.</string>
+    <string name="rg_gps_error">שגיאת GPS של כ-±%1$s</string>
+    <string name="rg_gps_bearing">כיוון: %1$s</string>
+    <string name="rg_gps_inside">אתם בתוך טווח השגיאה של ה-GPS. כשיתקבל אות, ההכוונה תהיה לפי עוצמתו.</string>
+    <string name="rg_level_very_near">חזק מאוד</string>
+    <string name="rg_level_near">חזק</string>
+    <string name="rg_level_medium">בינוני</string>
+    <string name="rg_level_far">חלש</string>
+    <string name="rg_trend_closer">מתקרבים</string>
+    <string name="rg_trend_farther">מתרחקים</string>
+    <string name="rg_trend_steady">ללא שינוי</string>
+    <string name="rg_trend_unknown">זוזו כדי להשוות</string>
+    <string name="rg_cue_vibrate">רטט בהתקרבות</string>
+    <string name="rg_cue_sound">צפצוף בהתקרבות</string>
+    <string name="rg_radar_title">רדאר קבוצה</string>
+    <string name="rg_mesh_off">הפעילו את המסנג\'ר כדי לשלוח בקשה.</string>
+    <string name="rg_open_mesh">פתיחת המסנג\'ר</string>
+    <string name="rg_no_friends">אין עדיין חברים. הוסיפו קודם במסנג\'ר.</string>
+    <string name="rg_pick_friends">את מי למצוא</string>
+    <string name="rg_start_btn">שליחת בקשה</string>
+    <string name="rg_stop_btn">סיום הרדאר</string>
+    <string name="rg_perm_needed">נדרשת הרשאת Bluetooth.</string>
+    <string name="rg_status_invited">ממתין לאישור</string>
+    <string name="rg_status_ended">הצד השני סיים</string>
+    <string name="rg_channel_invite">בקשות רדאר קבוצה</string>
+    <string name="rg_channel_active">רדאר קבוצה פועל</string>
+    <string name="rg_invite_title">%1$s רוצה למצוא אתכם ברדאר קבוצה</string>
+    <string name="rg_invite_note">אם תאשרו, תשתפו מיקום זה עם זה עד 30 דקות.</string>
+    <string name="rg_accept">אישור</string>
+    <string name="rg_decline">דחייה</string>
+    <string name="rg_active_title">רדאר הקבוצה פועל</string>
+    <string name="rg_active_note">המיקום שלכם משותף עם הקבוצה. הקישו לסיום.</string>
+    <plurals name="rg_time_left">
+        <item quantity="one">סיום אוטומטי בעוד דקה (%1$d)</item>
+        <item quantity="two">סיום אוטומטי בעוד %1$d דקות</item>
+        <item quantity="other">סיום אוטומטי בעוד %1$d דקות</item>
+    </plurals>
+    <string name="rg_relayed_warning">נקלט דרך מכשיר העזר של האדם הזה, ולא מהטלפון שלו עצמו. עוצמת האות מצביעה על מכשיר העזר, לכן עקבו אחרי הקואורדינטות.</string>
+</resources>

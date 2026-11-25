@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tl_sup_people_basis">عدد الأشخاص (لحساب الأيام المتبقية)</string>
+    <string name="tl_sup_people_n">%1$d</string>
+    <string name="tl_sup_people_less">تقليل الأشخاص</string>
+    <string name="tl_sup_people_more">زيادة الأشخاص</string>
+    <string name="cmp_coord_target">هدف بالإحداثيات</string>
+    <string name="cmp_clear_target">مسح الهدف</string>
+    <string name="cmp_paste_coord">لصق الإحداثيات</string>
+    <string name="cmp_pick_map">الاختيار من الخريطة</string>
+    <string name="cmp_keep_on">إبقاء الشاشة مضاءة</string>
+    <string name="cmp_coord_label">الإحداثيات</string>
+    <string name="cmp_coord_hint">مثال: 37.5665, 126.9780 أو 37°33\'59\"N 126°58\'40\"E</string>
+    <string name="cmp_coord_invalid">تعذّرت قراءة الإحداثيات</string>
+    <string name="cmp_paste">لصق</string>
+    <string name="cmp_coord_name">الاسم (اختياري)</string>
+    <string name="cmp_set_target">تعيين كهدف</string>
+    <string name="cmp_pick_banner">اضغط مطولًا على الخريطة ثم اختر «هدف البوصلة»</string>
+    <string name="cmp_aim_here">هدف البوصلة</string>
+    <string name="ux_set_dark_detail">تفاصيل الوضع الداكن</string>
+    <string name="ux_set_dark_green">أقصى كفاءة</string>
+    <string name="ux_set_dark_red">الغرفة المظلمة</string>
+    <string name="wk_private_phrase_body">كل من يُدخل كلمة المرور نفسها يدخل الغرفة نفسها. تكفي كلمة قصيرة، لكن الكلمات غير الشائعة أكثر أمانًا.</string>
+    <string name="wk_private_phrase_label">كلمة مرور الغرفة</string>
+    <string name="wk_private_phrase_hint">أي كلمة تتفقون عليها</string>
+    <string name="wk_private_phrase_short">أدخل حرفين على الأقل</string>
+    <string name="wk_private_phrase_code">رمز الغرفة %1$s</string>
+    <string name="wk_private_share_phrase">كلمة مرور غرفة اللاسلكي الخاصة: %1$s</string>
+    <string name="set_tool_group_up">نقل %1$s لأعلى</string>
+    <string name="set_tool_group_down">نقل %1$s لأسفل</string>
+</resources>

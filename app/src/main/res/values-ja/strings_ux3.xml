@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux3_my_places">マイプレイス</string>
+    <string name="ux3_drawings">描画</string>
+    <string name="ux3_no_drawings">描画はまだありません。</string>
+    <string name="ux3_drawing_untitled">名前のない描画</string>
+    <string name="ux3_pen">ペン</string>
+    <string name="ux3_route">ルート</string>
+    <string name="ux3_save_current">現在地を保存</string>
+    <string name="ux3_count_places">%1$d か所</string>
+    <string name="ux3_not_installed">未ダウンロード</string>
+    <string name="ux3_places_hint">避難所・AEDの公共データ(韓国)です。韓国の地図をダウンロードするときにも一緒に取得します。取得すると、地図を拡大すると近くの避難所が、さらに拡大するとAEDが表示されます。</string>
+    <string name="ux3_hills_data">地形陰影データ</string>
+    <string name="ux3_hills_hint">地形に陰影を付ける標高データです。地図の地域と一緒にダウンロードされ、ここで地域ごとに取得・削除できます。</string>
+    <string name="ux3_hills_regions">地域別</string>
+    <string name="ux3_hills_no_maps">先にオフライン地図をダウンロードしてください。</string>
+    <string name="ux3_hills_of">%1$s の陰影データ</string>
+</resources>

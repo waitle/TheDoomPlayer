@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ngx_board_desc">%1$s %2$d, %3$s %4$d. %5$d מהלכים אפשריים.</string>
+    <string name="ngx_board_flip_opp_passed">ליריב אין מהלך. שוב התור שלכם</string>
+    <string name="ngx_board_flip_you_passed">לכם אין מהלך. היריב משחק שוב</string>
+    <string name="ngx_board_flip_black">● שחור %1$d</string>
+    <string name="ngx_board_flip_white">○ לבן %1$d</string>
+    <string name="ngx_board_ck_continue">התור שלכם: המשיכו לקפוץ עם אותו כלי</string>
+    <string name="ngx_board_ck_must_jump">התור שלכם: חובה לתפוס</string>
+    <string name="ngx_board_go_illegal">אי אפשר לשחק שם (קו או התאבדות)</string>
+    <string name="ngx_board_go_limit">%1$s · הגעתם למגבלת המהלכים</string>
+    <string name="ngx_board_go_opp_passed">%1$s · היריב עבר</string>
+    <string name="ngx_board_go_you_passed">%1$s · עברתם</string>
+    <string name="ngx_board_go_pass_end">פאס (סיום המשחק)</string>
+    <string name="ngx_board_go_end_title">לסיים את המשחק?</string>
+    <string name="ngx_board_go_end_body">פאס שני מסיים את המשחק ומתחיל את החישוב. סמנו קבוצות מתות, ואז שני השחקנים מאשרים.</string>
+    <string name="ngx_board_five_tap_preview">הקישו על נקודה כדי לראות תצוגה מקדימה של האבן</string>
+    <string name="ngx_board_five_tap_confirm">הקישו שוב על אותה נקודה כדי להניח</string>
+    <string name="ngx_board_bs_tap_confirm">הקישו שוב על אותו תא כדי לאשר</string>
+    <string name="ngx_board_bs_misfit">הספינה לא נכנסת שם</string>
+    <string name="ngx_board_bs_radar_desc">מימי היריב. %1$d פגיעות מתוך %2$d. נותרו %3$d תאים לירי.</string>
+    <string name="ngx_board_chess_your_white">המהלך שלכם (לבן)</string>
+    <string name="ngx_board_chess_your_black">המהלך שלכם (שחור)</string>
+    <string name="ngx_board_chess_move_white">מהלך הלבן</string>
+    <string name="ngx_board_chess_move_black">מהלך השחור</string>
+    <string name="ngx_board_chess_check_white">שח! מהלך הלבן</string>
+    <string name="ngx_board_chess_check_black">שח! מהלך השחור</string>
+    <string name="ngx_board_chess_promote">הכתרה ל</string>
+    <string name="ngx_board_go_white_komi">לבן · קומי %1$.1f</string>
+    <string name="ngx_board_go_score_mark">ספירה: הקישו על קבוצות מתות, ואז אשרו</string>
+    <string name="ngx_board_go_score_opp_ok">היריב אישר. אשרו, או הקישו כדי לשנות</string>
+    <string name="ngx_board_go_score_wait">ממתינים לאישור היריב</string>
+    <string name="ngx_board_go_score_confirm">אישור</string>
+    <string name="ngx_board_go_score_limit">%1$s · יותר מדי שינויים, כל האבנים נספרו</string>
+    <string name="ngx_board_ck_draw_rule">תיקו אחרי %2$d מהלכי מלך ברציפות בלי תפיסה (%1$d)</string>
+    <string name="ngx_board_five_free_rule">כלל חופשי: חמש או יותר ברצף מנצחות</string>
+</resources>

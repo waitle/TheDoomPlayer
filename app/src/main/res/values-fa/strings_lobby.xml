@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nest_public_rooms">اتاق‌های عمومی نزدیک</string>
+    <string name="nest_public_none">هنوز اتاق عمومی‌ای در نزدیکی نیست.</string>
+    <string name="nest_friend_rooms">اتاق‌هایی که دوستان باز کرده‌اند</string>
+    <string name="nest_invite">دعوت</string>
+    <string name="nest_invite_title">دعوت از دوستان</string>
+    <string name="nest_invite_again">ارسال دوباره</string>
+    <string name="nest_invited">دعوت‌شده: %1$s</string>
+    <string name="nest_public">عمومی</string>
+    <string name="nest_public_on">هر کسی در نزدیکی می‌تواند این اتاق را ببیند و وارد شود.</string>
+    <string name="nest_public_off">فقط کسانی که دعوت کنید می‌توانند وارد شوند.</string>
+    <string name="nest_public_channel">اتاق عمومی</string>
+    <string name="nest_close">بستن</string>
+</resources>

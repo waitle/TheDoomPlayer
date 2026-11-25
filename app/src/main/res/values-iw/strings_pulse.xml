@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_pulse">מדידת דופק</string>
+    <string name="tool_pulse_sub">במצלמה ובפלאש</string>
+    <string name="hr_permission">מדידת דופק דורשת את המצלמה. התמונות משמשות רק למדידת בהירות בטלפון הזה, ואינן נשמרות או נשלחות.</string>
+    <string name="hr_no_flash">במכשיר הזה אין מצלמה אחורית עם פלאש.</string>
+    <string name="hr_start">התחלת מדידה</string>
+    <string name="hr_again">מדידה חוזרת</string>
+    <string name="hr_no_finger">כסו את העדשה ואת הפלאש בקצה האצבע</string>
+    <string name="hr_settling">האצבע זוהתה. לא לזוז…</string>
+    <string name="hr_measuring">מודד — לא לזוז</string>
+    <string name="hr_weak">האות חלש. שנו מעט את הלחץ והישארו ללא תזוזה.</string>
+    <string name="hr_done">הסתיים · %1$d פעימות בדקה</string>
+    <string name="hr_timeout">המדידה נכשלה. אם הידיים קרות, חממו אותן ונסו שוב.</string>
+    <string name="hr_sos_busy">פנס ה-SOS דולק. כבו אותו כדי למדוד.</string>
+    <string name="hr_disclaimer">זה אינו מכשיר רפואי והערך עלול להיות שגוי. המדידה גרועה כשהדופק חלש או לא סדיר (ידיים קרות, הלם, הפרעת קצב). אם אדם אינו מגיב ואינו נושם כרגיל, אל תמדדו — הזעיקו עזרה והתחילו בעיסויי חזה.</string>
+</resources>

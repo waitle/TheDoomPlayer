@@ -1,0 +1,446 @@
+{
+ "snake/elaphe-schrenckii": [
+  41132039
+ ],
+ "snake/orientocoluber-spinalis": [
+  4237624
+ ],
+ "snake/elaphe-dione": [
+  2443948
+ ],
+ "plant_toxic/phytolacca-americana": [
+  5267746
+ ],
+ "plant_toxic/picrasma-quassioides": [
+  241695538
+ ],
+ "plant_toxic/rumex-acetosella": [
+  34884795
+ ],
+ "plant_toxic/toxicodendron-sylvestre": [
+  629945372,
+  629945392
+ ],
+ "plant_toxic/cycas-revoluta": [
+  201505747,
+  431290741,
+  431290821
+ ],
+ "plant_toxic/toxicodendron-orientale": [
+  421510069
+ ],
+ "plant_toxic/aconitum-jaluense": [
+  "commons-114522231",
+  "commons-114522242"
+ ],
+ "plant_edible/quercus-variabilis": [
+  4321161,
+  456999720,
+  456999735
+ ],
+ "plant_edible/viscum-coloratum": [
+  492489961
+ ],
+ "plant_edible/capsella-bursa-pastoris": [
+  359414254
+ ],
+ "plant_edible/cornus-officinalis": [
+  564476682
+ ],
+ "plant_edible/aralia-elata": [
+  4615988,
+  7025584
+ ],
+ "plant_edible/peucedanum-japonicum": [
+  46057135,
+  101841682,
+  101841685,
+  383773902
+ ],
+ "plant_edible/juglans-mandshurica": [
+  687826718
+ ],
+ "plant_edible/pinus-koraiensis": [
+  98389141
+ ],
+ "plant_edible/typha-orientalis": [
+  271945722
+ ],
+ "plant_edible/vitis-amurensis": [
+  700645791
+ ],
+ "plant_edible/trapa-japonica": [
+  2853565
+ ],
+ "plant_edible/anthriscus-sylvestris": [
+  132459421
+ ],
+ "plant_edible/ligularia-fischeri": [
+  315689517
+ ],
+ "plant_edible/artemisia-umbrosa": [
+  321448098,
+  321448109,
+  301112750
+ ],
+ "plant_edible/pyrus-pyrifolia": [
+  457029577,
+  457029591
+ ],
+ "plant_edible/stellaria-alsine": [
+  668887148
+ ],
+ "plant_edible/allium-monanthum": [
+  274778814
+ ],
+ "plant_edible/cirsium-setidens": [
+  "commons-64992363",
+  "commons-53829078",
+  "commons-54739463"
+ ],
+ "plant_edible/spuriopimpinella-brachycarpa": [
+  "commons-54343636",
+  "commons-54343770",
+  "commons-54343946",
+  "commons-65078486"
+ ],
+ "plant_edible/suaeda-japonica": [
+  "commons-51692775",
+  "commons-173965786",
+  "commons-173967515",
+  "commons-173964997",
+  "commons-173965059"
+ ],
+ "mushroom/amanita-sphaerobulbosa": [
+  720379815,
+  584777068,
+  720379822,
+  584777067,
+  584777066,
+  420953335
+ ],
+ "mushroom/amanita-subjunquillea": [
+  561815536,
+  561815535
+ ],
+ "mushroom/hypholoma-fasciculare": [
+  109907882,
+  226164232
+ ],
+ "mushroom/russula-senecis": [
+  750197297,
+  750197285
+ ],
+ "mushroom/omphalotus-japonicus": [
+  561813584
+ ],
+ "mushroom/inocybe-geophylla": [
+  163587118
+ ],
+ "mushroom/inocybe-umbratica": [
+  311693808
+ ],
+ "mushroom/pulveroboletus-ravenelii": [
+  537028173,
+  537028168
+ ],
+ "mushroom/amanita-pseudoporphyria": [
+  207388927,
+  179810853,
+  207388953,
+  584776661
+ ],
+ "mushroom/auricularia-cornea": [
+  312721227,
+  312721279,
+  312721322,
+  312721447
+ ],
+ "mushroom/agrocybe-pediades": [
+  598914809,
+  12259082,
+  12259088,
+  598914822
+ ],
+ "mushroom/lactarius-hatsudake": [
+  329933984,
+  451557043,
+  329933982
+ ],
+ "mushroom/russula-brevipes": [
+  232274434,
+  232274431,
+  232274442
+ ],
+ "mushroom/cordyceps-militaris": [
+  105217331,
+  105217348
+ ],
+ "mushroom/grifola-frondosa": [
+  51841183
+ ],
+ "mushroom/ophiocordyceps-nutans": [
+  296161635,
+  302233285,
+  296161651,
+  302233258,
+  376594337,
+  415652533
+ ],
+ "mushroom/sebacina-incrustans": [
+  55247400
+ ],
+ "mushroom/amanita-castanopsidis": [
+  237726363,
+  540169424,
+  237726378,
+  540169422,
+  237726390,
+  407365749,
+  237726352,
+  407365752
+ ],
+ "mushroom/panellus-stipticus": [
+  178409667,
+  5742698,
+  5742699
+ ],
+ "mushroom/trichaleurina-tenuispora": [
+  360396866,
+  441063486,
+  360396865,
+  441063483,
+  360396872,
+  585634181
+ ],
+ "mushroom/terana-coerulea": [
+  237896428,
+  237896460,
+  234686141,
+  234686175
+ ],
+ "mushroom/phaeolus-schweinitzii": [
+  582137519
+ ],
+ "mushroom/amanita-pallidorosea": [
+  702122088,
+  438574111,
+  702122095,
+  438574110,
+  702122082,
+  446018879,
+  446018881
+ ],
+ "mushroom/boletus-fraternus": [
+  25515731
+ ],
+ "mushroom/aspergillus-flavus": [
+  263459436
+ ],
+ "mushroom/psathyrella-bipellis": [
+  658405977
+ ],
+ "mushroom/rhizochaete-filamentosa": [
+  701272632,
+  422819005,
+  701272716,
+  422819061,
+  422819129
+ ],
+ "mushroom/amanita-esculenta": [
+  383949656
+ ],
+ "mushroom/golovinomyces-bolayi": [
+  323061577
+ ],
+ "mushroom/ganoderma-neojaponicum": [
+  241419560,
+  241419572
+ ],
+ "mushroom/leucocoprinus-atrodiscus": [
+  5671992
+ ],
+ "mushroom/calvatia-rugosa": [
+  110378500,
+  332860744
+ ],
+ "mushroom/diplocarpon-mespili": [
+  338103438
+ ],
+ "mushroom/russula-earlei": [
+  539919662
+ ],
+ "mushroom/amanita-kotohiraensis": [
+  237726700
+ ],
+ "mushroom/yuchengia-narymica": [
+  153083389
+ ],
+ "mushroom/zythia-resinae": [
+  163075861,
+  262261685
+ ],
+ "mushroom/collybiopsis-luxurians": [
+  1341002
+ ],
+ "mushroom/collybiopsis-biformis": [
+  220248811
+ ],
+ "mushroom/amanita-oberwinkleriana": [
+  742725727,
+  742725720,
+  742725725
+ ],
+ "mushroom/amanita-pseudogemmata": [
+  322120575
+ ],
+ "mushroom/amanita-kitamagotake": [
+  406935246,
+  406935237,
+  406935243
+ ],
+ "mushroom/paralepistopsis-acromelalga": [
+  "commons-86350125"
+ ],
+ "mushroom/amanita-fritillaria": [
+  "commons-92994262"
+ ],
+ "mushroom/inocybe-calospora": [
+  "commons-135857202",
+  "commons-135857206",
+  "commons-135857210",
+  "commons-135857221"
+ ],
+ "mushroom/tylopilus-neofelleus": [
+  "commons-98706782",
+  "commons-98706787"
+ ],
+ "hazard/apis-mellifera": [
+  3777375
+ ],
+ "hazard/lymantria-dispar": [
+  108482599,
+  113351704,
+  104080336
+ ],
+ "hazard/monema-flavescens": [
+  627845283,
+  550756252
+ ],
+ "hazard/vespa-mandarinia": [
+  162037012
+ ],
+ "hazard/vespa-crabro": [
+  321125531,
+  708097431
+ ],
+ "hazard/lymantria-mathura": [
+  404163237
+ ],
+ "hazard/lymantria-monacha": [
+  4502304
+ ],
+ "hazard/sphrageidus-similis": [
+  531534410
+ ],
+ "hazard/oreumenes-decoratus": [
+  90233436,
+  90233433,
+  90233444
+ ],
+ "hazard/vespa-simillima": [
+  558408237
+ ],
+ "hazard/polistes-rothneyi": [
+  63371229
+ ],
+ "hazard/polistes-chinensis": [
+  117068618
+ ],
+ "hazard/sus-scrofa": [
+  6836459,
+  632916383,
+  6836460,
+  632916420,
+  6836461,
+  632920023
+ ],
+ "hazard/takifugu-alboplumbeus": [
+  538402687
+ ],
+ "hazard/meloe-proscarabaeus": [
+  371222200
+ ],
+ "hazard/vespula-shidai": [
+  423181478
+ ],
+ "hazard/aurelia-coerulea": [
+  661368310,
+  58849361,
+  16315003
+ ],
+ "hazard/plotosus-japonicus": [
+  460269474
+ ],
+ "hazard/spirocodon-saltatrix": [
+  16314989,
+  630404944,
+  16314997
+ ],
+ "hazard/dolichovespula-saxonica": [
+  61002808,
+  313959015
+ ],
+ "hazard/metridium-senile": [
+  32798595,
+  89827791
+ ],
+ "hazard/craspedacusta-sowerbii": [
+  14140039
+ ],
+ "hazard/zoanthus-kuroshio": [
+  461512832,
+  461512851,
+  461512862
+ ],
+ "hazard/paracondylactis-sinensis": [
+  247305213
+ ],
+ "hazard/calliteara-axutha": [
+  184638225
+ ],
+ "hazard/inimicus-japonicus": [
+  "commons-21635708",
+  "commons-43404681"
+ ],
+ "hazard/carybdea-brevipedalia": [
+  "commons-199353135",
+  "commons-36742554",
+  "commons-56242407"
+ ],
+ "hazard/takifugu-xanthopterus": [
+  "commons-41718136",
+  "commons-42533368",
+  "commons-41730030"
+ ],
+ "hazard/allodynerus-mandschuricus": [
+  "commons-94233387"
+ ],
+ "hazard/takifugu-vermicularis": [
+  "commons-41718133",
+  "commons-43296303"
+ ],
+ "hazard/takifugu-rubripes": [
+  "commons-55905631"
+ ],
+ "mushroom/amanita-orientifulva": [
+  "commons-110558324"
+ ],
+ "mushroom/amanita-sepiacea": [
+  "commons-94291750"
+ ],
+ "hazard/otostigmus-politus": [
+  45607151,
+  45607149
+ ]
+}

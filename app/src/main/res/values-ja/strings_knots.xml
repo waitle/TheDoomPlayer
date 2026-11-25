@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="knot_how">結び方</string>
+    <string name="knot_all">全体</string>
+    <string name="knot_picture">%1$s の図</string>
+
+    <string name="knot_overhand_name">オーバーハンドノット（一重結び）</string>
+    <string name="knot_overhand_use">ロープの端のほつれや抜けを防ぐ。多くの結びの基本</string>
+    <string-array name="knot_overhand_steps">
+        <item>端を元の綱の上に交差させて輪を作る。</item>
+        <item>端を輪の後ろ側から通す。</item>
+        <item>両端を引いて締める。</item>
+    </string-array>
+
+    <string name="knot_figure_eight_name">フィギュアエイトノット（8の字結び）</string>
+    <string name="knot_figure_eight_use">ロープ端のストッパー結び</string>
+    <string-array name="knot_figure_eight_steps">
+        <item>端の近くに輪を作る。</item>
+        <item>端を元の綱の後ろに回す。</item>
+        <item>端を手前から輪に通して下へ出す。</item>
+        <item>強く締める。8の字の形になるはず。</item>
+    </string-array>
+
+    <string name="knot_figure_eight_loop_name">エイトノット（8の字結びの輪）</string>
+    <string name="knot_figure_eight_loop_use">支柱やハーネスに固定する丈夫な輪。クライミング用</string>
+    <string-array name="knot_figure_eight_loop_steps">
+        <item>端から腕の長さほど離れた所で、8の字結びをゆるく作る。</item>
+        <item>端を支柱に回すか、ハーネスに通す。</item>
+        <item>最初の結びをたどって、すべての綱に沿わせて戻す。</item>
+        <item>すべての綱が二重になっているか確認し、端を10cm以上残して締める。</item>
+    </string-array>
+
+    <string name="knot_bowline_name">ボーライン（もやい結び）</string>
+    <string name="knot_bowline_use">荷重がかかっても締まらない固定の輪。救助用ロープ</string>
+    <string-array name="knot_bowline_steps">
+        <item>端側が上になるように小さな輪を作る。</item>
+        <item>端を輪の後ろから上へ通す。</item>
+        <item>元の綱の後ろに回す。</item>
+        <item>再び小さな輪に下へ通す。</item>
+        <item>端と大きな輪を一緒に持ち、元の綱を引いて締める。</item>
+    </string-array>
+
+    <string name="knot_alpine_butterfly_name">アルパインバタフライ（蝶結び）</string>
+    <string name="knot_alpine_butterfly_use">ロープの途中に作る輪。どの方向の力にも耐える</string>
+    <string-array name="knot_alpine_butterfly_steps">
+        <item>ロープの中ほどを2回ひねって輪を2つ作る。</item>
+        <item>上の輪を手前に折り下げる。</item>
+        <item>下の輪に後ろから押し通す。</item>
+        <item>輪を持ち、両端を引いて締める。</item>
+    </string-array>
+
+    <string name="knot_reef_name">リーフノット（本結び）</string>
+    <string name="knot_reef_use">包帯や三角巾を結ぶ。荷重のかかるロープの接続には使わない</string>
+    <string-array name="knot_reef_steps">
+        <item>右端を左端の上に掛け、下へくぐらせる。</item>
+        <item>左端を右端の上に掛け、下へくぐらせる。</item>
+        <item>強く締める。各ロープの2本が同じ側に出る。</item>
+    </string-array>
+
+    <string name="knot_sheet_bend_name">シートベンド（一重つなぎ）</string>
+    <string name="knot_sheet_bend_use">太さの違う2本のロープをつなぐ</string>
+    <string-array name="knot_sheet_bend_steps">
+        <item>太いロープを折り返して輪（バイト）を作る。</item>
+        <item>細いロープを輪の後ろから通す。</item>
+        <item>輪の2本の綱の後ろに回す。</item>
+        <item>輪ではなく、自分自身の下にくぐらせる。</item>
+        <item>4つの端をすべて引いて締める。</item>
+    </string-array>
+
+    <string name="knot_double_fisherman_name">ダブルフィッシャーマンズノット（二重テグス結び）</string>
+    <string name="knot_double_fisherman_use">2本のロープを強くつなぐ。ほどきにくい</string>
+    <string-array name="knot_double_fisherman_steps">
+        <item>2本の端を逆向きに並べて置く。</item>
+        <item>片方の端で両方のロープに2回巻き、自分の元の綱の方へ戻す。</item>
+        <item>端を巻きの内側に通して締める。</item>
+        <item>もう片方の端も同じようにし、元の綱を引いて2つの結びを寄せ合わせる。</item>
+    </string-array>
+
+    <string name="knot_clove_hitch_name">クローブヒッチ（巻き結び）</string>
+    <string name="knot_clove_hitch_use">棒に素早く掛ける。ラッシングの始めと終わり</string>
+    <string-array name="knot_clove_hitch_steps">
+        <item>端を棒の上から回して一周させる。</item>
+        <item>元の綱の上を交差して、もう一周させる。</item>
+        <item>端を最後の交差の下にくぐらせる。</item>
+        <item>両端を引いて締める。</item>
+    </string-array>
+
+    <string name="knot_two_half_hitches_name">ツーハーフヒッチ（ふた回り二つ止め）</string>
+    <string name="knot_two_half_hitches_use">木や杭にロープをしっかり固定する</string>
+    <string-array name="knot_two_half_hitches_steps">
+        <item>ロープを杭に2回巻く。</item>
+        <item>端を元の綱に回し、できた輪に通す（1つ目のハーフヒッチ）。</item>
+        <item>同じ向きにもう一度行う（2つ目のハーフヒッチ）。</item>
+        <item>結びを杭の方へ寄せて締める。</item>
+    </string-array>
+
+    <string name="knot_taut_line_name">トートラインヒッチ（自在結び）</string>
+    <string name="knot_taut_line_use">長さを調節できるテントやタープの張り綱</string>
+    <string-array name="knot_taut_line_steps">
+        <item>端をペグに回す。</item>
+        <item>輪の内側で、ペグ側に向かって元の綱に2回巻く。</item>
+        <item>輪の外側（ペグと反対側）にもう1回巻く。</item>
+        <item>端をその最後の巻きの下にくぐらせて締める。</item>
+        <item>結びをずらして張りを調節する。</item>
+    </string-array>
+
+    <string name="knot_truckers_hitch_name">トラッカーズヒッチ</string>
+    <string name="knot_truckers_hitch_use">ロープを強く張って荷物やタープを固定する</string>
+    <string-array name="knot_truckers_hitch_steps">
+        <item>元の綱に固定の輪を作る（アルパインバタフライが使える）。</item>
+        <item>端を下の支点に回す。</item>
+        <item>端を上に戻して輪に通す。</item>
+        <item>端を下へ引いて締める（力が約2倍になる）。</item>
+        <item>押さえたまま、輪の下でハーフヒッチを2回して仕上げる。</item>
+    </string-array>
+
+    <string name="knot_timber_hitch_name">ティンバーヒッチ（材木結び）</string>
+    <string name="knot_timber_hitch_use">丸太の吊り上げや引きずり</string>
+    <string-array name="knot_timber_hitch_steps">
+        <item>端を丸太に回す。</item>
+        <item>元の綱に回す。</item>
+        <item>端を自分自身の綱に3回ねじり巻く。</item>
+        <item>強く締める。引きずるときは、丸太の先の方にハーフヒッチを1つ加える。</item>
+    </string-array>
+
+    <string name="knot_prusik_name">プルージック</string>
+    <string name="knot_prusik_use">ロープに食いつく。登攀や安全ブレーキに使う</string>
+    <string-array name="knot_prusik_steps">
+        <item>メインロープの約半分の太さのコードで輪を作る。</item>
+        <item>メインロープに3回巻き、そのたびに自分の輪の中へ通す。</item>
+        <item>巻きを重ならないよう整えて並べ、輪を下に引く。</item>
+        <item>ゆるいと滑り、荷重がかかると食いつく。信用する前に必ず試す。</item>
+    </string-array>
+
+    <string name="knot_square_lashing_name">スクエアラッシング（角縛り）</string>
+    <string name="knot_square_lashing_use">2本の棒を直角に縛る</string>
+    <string-array name="knot_square_lashing_steps">
+        <item>縦棒の横棒のすぐ下にクローブヒッチを結ぶ。</item>
+        <item>横棒の手前と縦棒の後ろを通して3〜4周巻く。</item>
+        <item>巻きは重ねずに並べ、1周ずつ強く引く。</item>
+        <item>2本の棒の間に2〜3回フラッピングを巻いて巻きを締める。</item>
+        <item>横棒にクローブヒッチをして仕上げる。</item>
+    </string-array>
+
+    <string name="knot_tripod_lashing_name">トライポッドラッシング（三脚縛り）</string>
+    <string name="knot_tripod_lashing_use">鍋置きやシェルター用の三脚を作る</string>
+    <string-array name="knot_tripod_lashing_steps">
+        <item>3本の棒を並べて置き、外側の棒にクローブヒッチを結ぶ。</item>
+        <item>棒の上下を交互に、8の字を描くようにゆるく5〜6回編む。</item>
+        <item>棒の間にフラッピングを巻く。</item>
+        <item>反対側の外側の棒にクローブヒッチをして仕上げる。</item>
+        <item>外側の脚を交差させ、棒を広げて三脚を立てる。</item>
+    </string-array>
+</resources>

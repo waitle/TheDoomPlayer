@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fgv_dl_title">图鉴照片搜索模型</string>
+    <string name="fgv_done">照片搜索模型已下载</string>
+    <string name="fgv_title">照片搜索模型</string>
+    <string name="fgv_desc">根据照片在图鉴中查找相似物种的模型(BioCLIP 2,约 300MB)。与图鉴数据包分开下载。只在本机运行,不会发送照片。</string>
+    <string name="fgv_installed">%1$s 版 · %2$s</string>
+    <string name="fgv_download">下载模型</string>
+    <string name="fgv_update">更新模型</string>
+    <string name="fgv_delete">删除模型</string>
+    <string name="fgp_camera">拍照查找</string>
+    <string name="fgp_gallery">选择照片查找</string>
+    <string name="fgp_title">按照片查找</string>
+    <string name="fgp_need_model">按照片查找需要照片搜索模型。</string>
+    <string name="fgp_need_vectors">已安装的图鉴数据包没有照片搜索数据。请更新图鉴数据包。</string>
+    <string name="fgp_model_mismatch">图鉴数据包与照片搜索模型版本不匹配。请两者都更新。</string>
+    <string name="fgp_working">正在比对照片…</string>
+    <string name="fgp_failed">无法读取照片。</string>
+    <string name="fgp_results">相似候选(按相似程度)</string>
+    <string name="fgp_danger_banner">候选中有致命或有毒的物种。不要触碰或食用,并保持距离。</string>
+    <string name="fgp_query_desc">要查找的照片</string>
+</resources>

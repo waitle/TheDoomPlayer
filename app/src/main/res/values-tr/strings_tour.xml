@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tour_welcome_title">Hoş geldiniz</string>
+    <string name="tour_welcome_body">İnternet olmadan da çalışan bir hayatta kalma yardımcısı. Başlıca özellikleri kısaca tanıtalım.</string>
+    <string name="tour_status_title">Durum satırı</string>
+    <string name="tour_status_body">Pil, GPS, yakın bağlantı ve gün batımına kalan süre tek bakışta. Güç tasarrufunu, GPS’i veya bağlantıyı açıp kapatmak için bir kutuya dokunun. İlgili ekranı açmak için basılı tutun.</string>
+    <string name="tour_quick_title">Hızlı araçlar</string>
+    <string name="tour_quick_body">En çok kullandığınız araçları tek dokunuşla açın. Bir kutuya basılı tutarak oraya hangi aracın geleceğini seçebilirsiniz.</string>
+    <string name="tour_beacon_body">İnternet olmadan, Bluetooth ile bu uygulamayı kullanan yakındaki telefonlara konumunuzu, SOS’u veya güvende olduğunuzu sürekli bildirir. Buradan seçin; “%1$s” anahtarını açarsanız başkalarının işaretlerini alırsınız.</string>
+    <string name="tour_sos_body">Fener, yanıp sönen ekran ve sirenle sinyal veren ekranı açar. Aceleniz varsa hepsini birden açmak için basılı tutun.</string>
+    <string name="tour_ai_body">Cihazda çalışan yapay zekâya ilk yardım ve hayatta kalma hakkında soru sorun. İnternetiniz varken %1$s → %2$s bölümünden bir yapay zekâ modeli indirin. Model olmadan da rehberde arama yapabilirsiniz.</string>
+    <string name="tour_guide_body">İlk yardım, su, ateş, barınak ve afet rehberlerini çevrimdışı okuyun ve arayın.</string>
+    <string name="tour_map_body">Çevrimdışı haritada konumunuzu görün, yerleri ve rotaları kaydedin. İnternetiniz varken %1$s → %2$s bölümünden bölgenizin haritasını indirin.</string>
+    <string name="tour_tools_body">%1$s, %2$s, %3$s, %4$s ve diğer tüm araçlar burada.</string>
+    <string name="tour_replay_hint">Bu tanıtımı %1$s bölümünden yeniden görebilirsiniz.</string>
+    <string name="tour_replay">Tanıtımı yeniden göster</string>
+    <string name="tour_next">İleri</string>
+    <string name="tour_skip">Atla</string>
+    <string name="tour_done">Başla</string>
+</resources>

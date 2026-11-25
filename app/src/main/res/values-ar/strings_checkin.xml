@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_checkin">تسجيل العودة</string>
+    <string name="tool_checkin_sub">إشارة SOS إذا لم تردّ</string>
+    <string name="ci_no_call">لا يتصل بأحد ولا يرسل رسائل نصية أبدًا. أخبر شخصًا دائمًا بمسارك ووقت عودتك أيضًا.</string>
+    <string name="ci_back_in">سأعود خلال</string>
+    <string name="ci_hours">%1$d س</string>
+    <string name="ci_minutes">%1$d د</string>
+    <string name="ci_custom_minutes">أو أدخل الدقائق</string>
+    <string name="ci_due_preview">التنبيه عند %1$s</string>
+    <string name="ci_impact">راقب أيضًا أي اصطدام قوي يعقبه انعدام الحركة</string>
+    <string name="ci_bt_off">البلوتوث متوقف. لا يمكن إرسال إشارة SOS حتى تشغّله.</string>
+    <string name="ci_start">بدء المراقبة</string>
+    <string name="ci_start_failed">تعذّر البدء. تحقق من أذونات البلوتوث والإشعارات.</string>
+    <string name="ci_armed_title">قيد المراقبة · العودة قبل %1$s</string>
+    <string name="ci_armed_text">عند انقضاء الوقت يرن إنذار لمدة 5 دقائق. إذا لم تردّ، تعمل إشارة SOS.</string>
+    <string name="ci_armed_text_impact">عند انقضاء الوقت، أو بعد اصطدام قوي بلا حركة، يرن إنذار. إذا لم تردّ، تعمل إشارة SOS.</string>
+    <string name="ci_im_safe">أنا بخير</string>
+    <string name="ci_im_safe_end">عدت سالمًا (إيقاف المراقبة)</string>
+    <string name="ci_im_safe_stop_sos">أنا بخير (إيقاف SOS)</string>
+    <string name="ci_extend">+%1$d د</string>
+    <string name="ci_alert_text">إذا لم تردّ قبل انتهاء العدّ التنازلي، تعمل إشارة SOS.</string>
+    <string name="ci_escalated_text">لم يكن هناك رد، لذلك يرسل هذا الهاتف إشارة SOS مع آخر موقع لك. إذا كنت بخير، فأوقفها.</string>
+    <string name="ci_open_beacon">فتح شاشة الإشارة</string>
+    <string name="ci_channel_watch">تسجيل العودة</string>
+    <string name="ci_channel_alert">إنذار تسجيل العودة</string>
+    <string name="ci_notif_armed">قيد المراقبة · العودة قبل %1$s</string>
+    <string name="ci_notif_armed_text">إذا لم تردّ بعد الإنذار تعمل إشارة SOS</string>
+    <string name="ci_notif_alert_due">انقضى وقت العودة. هل أنت بخير؟</string>
+    <string name="ci_notif_alert_impact">رُصد اصطدام قوي. هل أنت بخير؟</string>
+    <string name="ci_notif_alert_text">تعمل إشارة SOS عند %1$s إذا لم تردّ</string>
+    <string name="ci_notif_escalated">لا رد. إشارة SOS تعمل</string>
+    <string name="ci_notif_escalated_text">إذا كنت بخير، اضغط \"أنا بخير\" لإيقافها</string>
+    <string name="ci_start_point">نقطة الانطلاق: %1$s</string>
+    <string name="ci_now_point">الموقع بعد موعد العودة: %1$s</string>
+    <string name="ci_point_locating">جارٍ تحديد الموقع…</string>
+    <string name="ci_point_stale">تعذّر الحصول على موقع جديد، وهذا آخر موقع معروف.</string>
+    <string name="ci_distance_from_start">على بُعد %1$s من نقطة الانطلاق</string>
+    <string name="ci_notif_position">%1$s · على بُعد %2$s من الانطلاق</string>
+</resources>

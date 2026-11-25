@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mp_pending_title">選択した場所</string>
+    <string name="mp_drawing_title">✏️ 描画</string>
+    <string name="mp_drawing_meta">長さ 約%1$s · %2$s</string>
+    <string name="mp_del_drawing_title">描画を削除</string>
+    <string name="mp_del_drawing_confirm">この描画を削除します。</string>
+    <string name="mp_route_visible">地図上の経路</string>
+    <string name="mp_fit">全体を表示</string>
+</resources>

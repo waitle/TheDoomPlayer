@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_morse">摩尔斯接收器</string>
+    <string name="tool_morse_sub">读取闪烁的灯光</string>
+    <string name="mr_permission">读取闪烁的灯光需要使用相机。视频仅在本机分析，不会保存或发送。</string>
+    <string name="mr_permission_btn">允许使用相机</string>
+    <string name="mr_lens_ultra">超广角 %1$s</string>
+    <string name="mr_lens_main">主摄 %1$s</string>
+    <string name="mr_lens_tele">长焦 %1$s</string>
+    <string name="mr_zoom">变焦 %1$s</string>
+    <string name="mr_received">收到的文字</string>
+    <string name="mr_received_empty">尚未收到内容</string>
+    <string name="mr_clear">清除</string>
+    <string name="mr_copy">复制</string>
+    <string name="mr_live">正在读取 · 约 %1$d WPM</string>
+    <string name="mr_error">无法打开相机。请确认没有其他应用正在使用。</string>
+    <string name="mr_retry">重试</string>
+    <string name="mr_lens_failed">无法打开此镜头，已切回主摄。</string>
+    <string name="mr_no_camera">此设备没有可用的后置相机。</string>
+    <string name="mr_send_speed">摩尔斯速度 %1$d WPM（点 %2$d 毫秒）</string>
+    <string name="camera_permission_denied">拍照需要相机权限。</string>
+    <string name="mr_open_settings">打开设置</string>
+    <string name="mr_start">开始接收</string>
+    <string name="mr_stop">停止</string>
+    <string name="mr_paused">已暂停。对准灯光后点按“开始接收”。</string>
+    <string name="mr_calibrating">正在调整曝光…</string>
+    <string name="mr_moving">手机正在移动，静止后继续读取。</string>
+    <string name="mr_banner_moving">请保持手机不动！</string>
+    <string name="mr_banner_shaky">抖动：请拿稳一些</string>
+    <string name="mr_aim">正在方框内寻找闪烁的灯光</string>
+    <string name="mr_light_found">已找到灯光，正在读取…</string>
+    <string name="mr_recalibrate">重新调整曝光</string>
+    <string name="mr_expected_speed">预计速度 %1$d WPM（点 %2$d 毫秒）</string>
+    <string name="mr_credit">接收方法改编自 MorseLightCrypt(© 2026 javimentallab,MIT 许可证)。点按可查看许可证。</string>
+    <string name="mr_speed_short">速度 %1$d WPM</string>
+    <string name="mr_mirror">中继模式</string>
+</resources>

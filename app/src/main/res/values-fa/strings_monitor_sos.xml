@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hm_gps_on">روشن</string>
+    <string name="lg_aed">AED</string>
+    <string name="dm_pick_title">چه نوع بلایایی است؟</string>
+    <string name="dm_pick_body">یکی را انتخاب کنید تا پاسخ‌ها با وضعیت شما بخواند. حالت صرفه‌جویی انرژی روشن شد.</string>
+    <string name="dm_pick_other">دیگر / نمی‌دانم</string>
+    <string name="dm_pick_later">بعداً</string>
+    <string name="dm_current">بلا: %1$s</string>
+    <string name="tl_alt_mon_title">پایش در پس‌زمینه</string>
+    <string name="tl_alt_mon_channel">پایش فشار هوا</string>
+    <string name="tl_alt_mon_notif_title">در حال ثبت فشار هوا</string>
+    <string name="tl_alt_mon_notif_text">بارومتر را با صفحهٔ خاموش روشن نگه می‌دارد</string>
+    <string name="tl_alt_mon_notif_stop">توقف</string>
+    <string name="tl_alt_weather_channel">هشدار هوا</string>
+    <string name="tl_alt_weather_title">فشار هوا به‌سرعت در حال افت است</string>
+    <string name="wk_beacon_med_title">ارسال کارت پزشکی من همراه SOS</string>
+    <string name="wk_beacon_med_note">گروه خونی، آلرژی، بیماری‌ها و مخاطبان در تکه‌های کوچک برای امدادگران نزدیک فرستاده می‌شود. هر کسی نزدیک که این برنامه را دارد می‌تواند بخواند.</string>
+    <string name="wk_beacon_med_empty">کارت پزشکی شما خالی است و چیزی فرستاده نمی‌شود. ابتدا آن را در اطلاعات پزشکی پر کنید.</string>
+    <string name="wk_beacon_med_received">کارت پزشکی دریافت شد</string>
+</resources>

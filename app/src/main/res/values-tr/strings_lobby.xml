@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nest_public_rooms">Yakındaki açık odalar</string>
+    <string name="nest_public_none">Yakında henüz açık oda yok.</string>
+    <string name="nest_friend_rooms">Arkadaşların açtığı odalar</string>
+    <string name="nest_invite">Davet et</string>
+    <string name="nest_invite_title">Arkadaş davet et</string>
+    <string name="nest_invite_again">Yeniden gönder</string>
+    <string name="nest_invited">Davet edilenler: %1$s</string>
+    <string name="nest_public">Açık</string>
+    <string name="nest_public_on">Yakındaki herkes bu odayı görüp katılabilir.</string>
+    <string name="nest_public_off">Yalnızca davet ettiğiniz kişiler katılabilir.</string>
+    <string name="nest_public_channel">Açık oda</string>
+    <string name="nest_close">Kapat</string>
+</resources>

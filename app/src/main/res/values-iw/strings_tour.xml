@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tour_welcome_title">ברוכים הבאים</string>
+    <string name="tour_welcome_body">עוזר הישרדות שפועל גם בלי אינטרנט. הנה סיור קצר בתכונות העיקריות.</string>
+    <string name="tour_status_title">שורת מצב</string>
+    <string name="tour_status_body">סוללה, GPS, קישוריות קרובה והזמן עד השקיעה במבט אחד. הקישו על תא כדי להפעיל או לכבות חיסכון בחשמל, GPS או קישוריות. לחיצה ארוכה פותחת את המסך המתאים.</string>
+    <string name="tour_quick_title">כלים מהירים</string>
+    <string name="tour_quick_body">פתחו בהקשה אחת את הכלים שבשימוש תדיר. לחיצה ארוכה על תא מאפשרת לבחור איזה כלי יופיע בו.</string>
+    <string name="tour_beacon_body">בלי אינטרנט, דרך Bluetooth, מודיע ברציפות לטלפונים קרובים שמשתמשים באפליקציה על המיקום שלכם, על SOS או שאתם בסדר. בחרו כאן, והפעילו את המתג «%1$s» כדי לקלוט משואות של אחרים.</string>
+    <string name="tour_sos_body">פותח את מסך האיתות: פנס, הבהוב מסך וסירנה. כשממהרים, לחיצה ארוכה מדליקה הכול בבת אחת.</string>
+    <string name="tour_ai_body">שאלו את הבינה המלאכותית שפועלת במכשיר על עזרה ראשונה והישרדות. הורידו מודל בינה מלאכותית דרך %1$s ← %2$s כל עוד יש אינטרנט. גם בלי מודל אפשר לחפש במדריכים.</string>
+    <string name="tour_guide_body">קראו וחפשו בלי אינטרנט מדריכים לעזרה ראשונה, מים, אש, מחסה ואסונות.</string>
+    <string name="tour_map_body">ראו היכן אתם על מפה לא מקוונת ושמרו מקומות ומסלולים. הורידו את מפת האזור שלכם דרך %1$s ← %2$s כל עוד יש אינטרנט.</string>
+    <string name="tour_tools_body">%1$s, %2$s, %3$s, %4$s וכל שאר הכלים נמצאים כאן.</string>
+    <string name="tour_replay_hint">אפשר לצפות שוב בסיור הזה דרך %1$s.</string>
+    <string name="tour_replay">הצגת הסיור מחדש</string>
+    <string name="tour_next">הבא</string>
+    <string name="tour_skip">דילוג</string>
+    <string name="tour_done">התחלה</string>
+</resources>

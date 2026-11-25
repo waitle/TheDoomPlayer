@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_radar">رادار گروه</string>
+    <string name="tool_radar_sub">یافتن دوستانی که می‌پذیرند</string>
+    <string name="rg_find_btn">یافتن این دستگاه</string>
+    <string name="rg_find_title">یافتن دستگاه</string>
+    <string name="rg_bad_target">خواندن این دستگاه ممکن نشد.</string>
+    <string name="rg_not_seen">هنوز سیگنالی از این دستگاه نرسیده است.</string>
+    <string name="rg_mode_uwb">اندازه‌گیری UWB</string>
+    <string name="rg_mode_signal">قدرت سیگنال بلوتوث</string>
+    <string name="rg_mode_gps">بر اساس موقعیت GPS</string>
+    <string name="rg_mode_none">در انتظار سیگنال</string>
+    <string name="rg_uwb_connecting">در حال تلاش برای اتصال UWB…</string>
+    <string name="rg_uwb_no_direction">این گوشی نمی‌تواند جهت را اندازه بگیرد. به سمتی بروید که فاصله کم می‌شود.</string>
+    <string name="rg_gps_error">خطای GPS حدود ±%1$s</string>
+    <string name="rg_gps_bearing">جهت: %1$s</string>
+    <string name="rg_gps_inside">در محدوده خطای GPS هستید. با دریافت سیگنال، راهنمایی بر اساس قدرت آن انجام می‌شود.</string>
+    <string name="rg_level_very_near">خیلی قوی</string>
+    <string name="rg_level_near">قوی</string>
+    <string name="rg_level_medium">متوسط</string>
+    <string name="rg_level_far">ضعیف</string>
+    <string name="rg_trend_closer">نزدیک می‌شوید</string>
+    <string name="rg_trend_farther">دور می‌شوید</string>
+    <string name="rg_trend_steady">بدون تغییر</string>
+    <string name="rg_trend_unknown">برای مقایسه حرکت کنید</string>
+    <string name="rg_cue_vibrate">لرزش هنگام نزدیک شدن</string>
+    <string name="rg_cue_sound">بوق هنگام نزدیک شدن</string>
+    <string name="rg_radar_title">رادار گروه</string>
+    <string name="rg_mesh_off">برای ارسال درخواست، پیام‌رسان را روشن کنید.</string>
+    <string name="rg_open_mesh">باز کردن پیام‌رسان</string>
+    <string name="rg_no_friends">هنوز دوستی ندارید. ابتدا در پیام‌رسان اضافه کنید.</string>
+    <string name="rg_pick_friends">چه کسی را پیدا کنید</string>
+    <string name="rg_start_btn">ارسال درخواست</string>
+    <string name="rg_stop_btn">پایان رادار</string>
+    <string name="rg_perm_needed">مجوز بلوتوث لازم است.</string>
+    <string name="rg_status_invited">در انتظار پذیرش</string>
+    <string name="rg_status_ended">طرف مقابل پایان داد</string>
+    <string name="rg_channel_invite">درخواست‌های رادار گروه</string>
+    <string name="rg_channel_active">رادار گروه در حال اجرا</string>
+    <string name="rg_invite_title">%1$s می‌خواهد با رادار گروه شما را پیدا کند</string>
+    <string name="rg_invite_note">اگر بپذیرید، تا ۳۰ دقیقه موقعیت خود را با هم به اشتراک می‌گذارید.</string>
+    <string name="rg_accept">پذیرش</string>
+    <string name="rg_decline">رد کردن</string>
+    <string name="rg_active_title">رادار گروه روشن است</string>
+    <string name="rg_active_note">موقعیت شما با گروه به اشتراک گذاشته می‌شود. برای پایان ضربه بزنید.</string>
+    <plurals name="rg_time_left">
+        <item quantity="one">%1$d دقیقه تا پایان خودکار</item>
+        <item quantity="other">%1$d دقیقه تا پایان خودکار</item>
+    </plurals>
+    <string name="rg_relayed_warning">این سیگنال از دستگاه کمکی این شخص شنیده شده، نه از دستگاه خودش. قدرت سیگنال به سمت دستگاه کمکی است؛ مختصات را دنبال کنید.</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fgv_dl_title">Модель пошуку за фото для довідника</string>
+    <string name="fgv_done">Модель пошуку за фото завантажено</string>
+    <string name="fgv_title">Модель пошуку за фото</string>
+    <string name="fgv_desc">Знаходить у довіднику схожі види за фотографією (BioCLIP 2, близько 300 МБ). Завантажується окремо від пакета довідника. Працює лише на цьому пристрої; фото нікуди не надсилаються.</string>
+    <string name="fgv_installed">Версія %1$s · %2$s</string>
+    <string name="fgv_download">Завантажити модель</string>
+    <string name="fgv_update">Оновити модель</string>
+    <string name="fgv_delete">Видалити модель</string>
+    <string name="fgp_camera">Зробити фото</string>
+    <string name="fgp_gallery">Вибрати фото</string>
+    <string name="fgp_title">Пошук за фото</string>
+    <string name="fgp_need_model">Для пошуку за фото потрібна модель пошуку за фото.</string>
+    <string name="fgp_need_vectors">У встановленому пакеті довідника немає даних для пошуку за фото. Оновіть пакет довідника.</string>
+    <string name="fgp_model_mismatch">Пакет довідника і модель пошуку за фото не збігаються за версією. Оновіть обидва.</string>
+    <string name="fgp_working">Порівнюю фото…</string>
+    <string name="fgp_failed">Не вдалося прочитати фото.</string>
+    <string name="fgp_results">Схожі кандидати (спочатку найсхожіші)</string>
+    <string name="fgp_danger_banner">Серед кандидатів є смертельно небезпечні або отруйні види. Не торкайтеся, не їжте й тримайтеся на відстані.</string>
+    <string name="fgp_query_desc">Шукане фото</string>
+</resources>

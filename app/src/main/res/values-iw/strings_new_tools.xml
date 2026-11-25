@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_sky">שמיים</string>
+    <string name="tool_sky_sub">שמש, ירח, דמדומים, צפון</string>
+    <string name="tool_calc">מחשבונים</string>
+    <string name="tool_calc_sub">מים, אספקה, נשורת, מרגיש כמו</string>
+    <string name="tool_phrases">כרטיסי ביטויים</string>
+    <string name="tool_phrases_sub">הצגה והשמעה ב-15 שפות</string>
+    <string name="tool_training">חידון אימון</string>
+    <string name="tool_training_sub">תרגלו מה לעשות</string>
+    <string name="tool_shareapp">שיתוף האפליקציה</string>
+    <string name="tool_shareapp_sub">התקנה בטלפונים קרובים, ללא אינטרנט</string>
+
+    <string name="train_missing">לא ניתן לטעון את התוכן.</string>
+    <string name="train_all">כל הנושאים (מעורב)</string>
+    <string name="train_count">%1$d שאלות</string>
+    <string name="train_best">הטוב ביותר %1$d%%</string>
+    <string name="train_progress">שאלה %1$d / %2$d</string>
+    <string name="train_quit">יציאה</string>
+    <string name="train_right">נכון</string>
+    <string name="train_wrong">לא בדיוק</string>
+    <string name="train_open_guide">פתחו את המדריך</string>
+    <string name="train_next">הבא</string>
+    <string name="train_see_result">הצגת התוצאה</string>
+    <string name="train_score">%1$d / %2$d</string>
+    <string name="train_new_best">שיא חדש!</string>
+    <string name="train_prev_best">השיא הקודם: %1$d%%</string>
+    <string name="train_review">סקירת השאלות שטעיתם בהן</string>
+    <string name="train_retry">נסו שוב</string>
+    <string name="train_menu">בחירת נושא אחר</string>
+
+    <string name="phr_target">השפה שלהם</string>
+    <string name="phr_cat_urgent">דחוף</string>
+    <string name="phr_cat_medical">רפואי</string>
+    <string name="phr_cat_needs">צרכים וכיוונים</string>
+    <string name="phr_cat_talk">שיחה</string>
+    <string name="phr_speak">השמעה</string>
+    <string name="phr_flip">הפיכה</string>
+    <string name="phr_close">סגירה</string>
+
+    <string name="vm_panel">קול</string>
+    <string name="vm_title">הודעה קולית</string>
+    <string name="vm_help">עד %1$d שניות. היא נשלחת כמו תמונה, ולכן נדרש טלפון קרוב בחיבור מהיר.</string>
+    <string name="vm_need_mic">נדרשת הרשאת מיקרופון כדי להקליט.</string>
+    <string name="vm_allow_mic">אפשר מיקרופון</string>
+    <string name="vm_record">● הקלטה</string>
+    <string name="vm_rerecord">● הקלטה מחדש</string>
+    <string name="vm_stop">■ עצירה</string>
+    <string name="vm_send">שליחה</string>
+    <string name="vm_failed">ההקלטה נכשלה.</string>
+    <string name="vm_send_failed">לא נשלח. כמו תמונות, הודעות קוליות דורשות טלפון קרוב בחיבור מהיר.</string>
+    <string name="vm_play_failed">ההשמעה נכשלה.</string>
+    <string name="vm_unreadable">לא ניתן לקרוא את ההודעה הקולית הזו.</string>
+    <string name="vm_preview">🎙 הודעה קולית %1$s</string>
+    <string name="vm_notify">🎙 הודעה קולית %1$s</string>
+
+    <string name="vi_start">קלט קולי</string>
+    <string name="vi_stop">הפסקת האזנה</string>
+    <string name="vi_unavailable">זיהוי דיבור אינו זמין. כדי להשתמש בו ללא אינטרנט, הורידו את חבילת הדיבור לא מקוונת של השפה שלכם בהגדרות הקלט הקולי של הטלפון.</string>
+    <string name="vi_nothing">לא שמעתי.</string>
+
+    <string name="sa_split_warning">העותק הזה הותקן כחבילות מפוצלות (למשל מחנות), ולכן הקובץ היחיד שמשותף כאן עשוי שלא להיות ניתן להתקנה. אם זה נכשל, האדם השני צריך להשיג את האפליקציה מהמקור.</string>
+    <string name="sa_apps_button">שליחה ב-Quick Share או בבלוטות\'</string>
+    <string name="sa_preparing">מכין…</string>
+    <string name="sa_chooser">שליחת האפליקציה באמצעות</string>
+    <string name="sa_copy_failed">לא ניתן להכין את קובץ ההתקנה.</string>
+    <string name="sa_wifi_title">הורדה בדפדפן דרך Wi-Fi</string>
+    <string name="sa_wifi_start">התחלת שיתוף</string>
+    <string name="sa_step1">1. בטלפון השני, סרקו את הקוד כדי להתחבר ל-Wi-Fi של הטלפון הזה</string>
+    <string name="sa_step2">2. אחר כך סרקו את הקוד הזה כדי לפתוח את דף ההורדה</string>
+    <string name="sa_same_wifi">בטלפון שנמצא באותה רשת Wi-Fi, סרקו את הקוד כדי לפתוח את דף ההורדה</string>
+    <string name="sa_wifi_creds">Wi-Fi: %1$s\nסיסמה: %2$s</string>
+    <string name="sa_no_address">עדיין אין כתובת Wi-Fi. התחברו ל-Wi-Fi או צרו נקודה חמה למטה.</string>
+    <string name="sa_downloads">הורדות עד כה: %1$d</string>
+    <string name="sa_hotspot_start">יצירת נקודה חמה</string>
+    <string name="sa_hotspot_failed">לא ניתן להפעיל את הנקודה החמה. כבו את הנקודה החמה הרגילה, הפעילו Wi-Fi ומיקום ונסו שוב.</string>
+    <string name="sa_server_failed">לא ניתן להתחיל את השיתוף.</string>
+    <string name="sa_stop">הפסקת שיתוף</string>
+    <string name="sa_keep_open">השאירו את המסך הזה פתוח בזמן שאחרים מורידים.</string>
+    <string name="sa_page_title">אפליקציית הישרדות לא מקוונת</string>
+    <string name="sa_page_body">הקישו על הכפתור כדי להוריד, ואז פתחו את הקובץ כדי להתקין.\nאם אנדרואיד חוסמת, אפשרו ״התקנת אפליקציות לא מוכרות״ לדפדפן הזה.</string>
+    <string name="sa_page_button">הורדת האפליקציה</string>
+</resources>

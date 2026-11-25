@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux_sos_channel">Rescue signal</string>
+    <string name="ux_sos_notif_title">Sending rescue signal</string>
+    <string name="ux_sos_notif_text">The flashlight and siren keep going with the screen off</string>
+    <string name="ux_sos_notif_stop">Stop all</string>
+    <string name="ux_sos_all_on">Start all\nFlashlight · Screen · Siren</string>
+    <string name="ux_sos_all_off">■ Stop all</string>
+    <string name="ux_sos_sending">Sending signal</string>
+    <string name="ux_sos_tap_stop">Tap the screen to stop flashing</string>
+    <string name="ux_sos_tile">Rescue signal</string>
+
+    <string name="ux_timer_channel">Timers</string>
+    <string name="ux_timer_notif_title">Timer finished</string>
+    <string name="ux_timer_exact_hint">Exact alarms are not allowed, so a timer may ring a few minutes late while the phone is idle.</string>
+    <string name="ux_timer_exact_allow">Allow exact alarms</string>
+
+    <string name="ux_tools_recent">Recent</string>
+    <string name="ux_tools_all">All</string>
+    <string name="ux_sit_urgent">If it is urgent</string>
+    <string name="ux_home_sos_active">Rescue signal is on</string>
+
+    <string name="ux_set_display">Display</string>
+    <string name="ux_set_theme">Screen mode</string>
+    <string name="ux_set_theme_dark">Dark</string>
+    <string name="ux_set_theme_light">Light</string>
+    <string name="ux_set_theme_red">Red night</string>
+    <string name="ux_set_text_size">Text size</string>
+    <string name="ux_set_text_normal">Normal</string>
+    <string name="ux_set_text_large">Large</string>
+    <string name="ux_set_text_xlarge">Largest</string>
+</resources>

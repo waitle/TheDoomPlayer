@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux3_my_places">Mes lieux</string>
+    <string name="ux3_drawings">Dessins</string>
+    <string name="ux3_no_drawings">Aucun dessin pour l’instant.</string>
+    <string name="ux3_drawing_untitled">Dessin sans nom</string>
+    <string name="ux3_pen">Stylo</string>
+    <string name="ux3_route">Itinéraire</string>
+    <string name="ux3_save_current">Enregistrer la position actuelle</string>
+    <string name="ux3_count_places">%1$d lieux</string>
+    <string name="ux3_not_installed">Non téléchargé</string>
+    <string name="ux3_places_hint">Données publiques des abris et DAE (Corée). Elles sont aussi téléchargées avec la carte de Corée. Une fois installées, les abris proches apparaissent en zoomant, et les DAE en zoomant davantage.</string>
+    <string name="ux3_hills_data">Données d’ombrage du relief</string>
+    <string name="ux3_hills_hint">Données d’altitude pour ombrer le relief. Elles sont téléchargées avec chaque région de carte ; ici, vous pouvez les télécharger ou les supprimer par région.</string>
+    <string name="ux3_hills_regions">Par région</string>
+    <string name="ux3_hills_no_maps">Téléchargez d’abord une carte hors ligne.</string>
+    <string name="ux3_hills_of">Ombrage de %1$s</string>
+</resources>

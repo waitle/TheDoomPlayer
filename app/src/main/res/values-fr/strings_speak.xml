@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sp_read">🔊 Lire à voix haute</string>
+    <string name="sp_stop">■ Arrêter la lecture</string>
+    <string name="sp_no_voice">Aucune voix pour cette langue sur ce téléphone. Installez les données vocales dans les réglages de synthèse vocale du téléphone tant que vous avez une connexion.</string>
+    <string name="sp_cpr_voice">Instructions vocales (30 faites, changer)</string>
+</resources>

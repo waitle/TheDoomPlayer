@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_pulse">Nabız ölçer</string>
+    <string name="tool_pulse_sub">Kamera ve flaşla</string>
+    <string name="hr_permission">Nabız ölçmek için kamera gerekir. Görüntüler yalnızca bu telefonda parlaklık ölçmek için kullanılır; kaydedilmez ve gönderilmez.</string>
+    <string name="hr_no_flash">Bu cihazda flaşlı arka kamera yok.</string>
+    <string name="hr_start">Ölçümü başlat</string>
+    <string name="hr_again">Yeniden ölç</string>
+    <string name="hr_no_finger">Parmak ucunuzla merceği ve flaşı kapatın</string>
+    <string name="hr_settling">Parmak algılandı. Kıpırdamayın…</string>
+    <string name="hr_measuring">Ölçülüyor — kıpırdamayın</string>
+    <string name="hr_weak">Sinyal zayıf. Baskıyı biraz değiştirin ve kıpırdamayın.</string>
+    <string name="hr_done">Tamam · dakikada %1$d atım</string>
+    <string name="hr_timeout">Ölçülemedi. Elleriniz soğuksa ısıtıp yeniden deneyin.</string>
+    <string name="hr_sos_busy">SOS feneri açık. Ölçmek için kapatın.</string>
+    <string name="hr_disclaimer">Bu bir tıbbi cihaz değildir ve değer yanlış olabilir. Nabız zayıf veya düzensizken (soğuk eller, şok, aritmi) iyi ölçemez. Biri tepki vermiyor ve normal nefes almıyorsa ölçmeyin; yardım çağırın ve göğüs basısına başlayın.</string>
+</resources>

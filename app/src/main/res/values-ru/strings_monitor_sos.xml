@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hm_gps_on">Включено</string>
+    <string name="lg_aed">АВД</string>
+    <string name="dm_pick_title">Какая это катастрофа?</string>
+    <string name="dm_pick_body">Выберите один вариант, чтобы ответы подходили к ситуации. Режим энергосбережения включён.</string>
+    <string name="dm_pick_other">Другое / не знаю</string>
+    <string name="dm_pick_later">Позже</string>
+    <string name="dm_current">Катастрофа: %1$s</string>
+    <string name="tl_alt_mon_title">Наблюдение в фоне</string>
+    <string name="tl_alt_mon_channel">Наблюдение за давлением</string>
+    <string name="tl_alt_mon_notif_title">Запись давления</string>
+    <string name="tl_alt_mon_notif_text">Барометр работает при выключенном экране</string>
+    <string name="tl_alt_mon_notif_stop">Остановить</string>
+    <string name="tl_alt_weather_channel">Предупреждение о погоде</string>
+    <string name="tl_alt_weather_title">Давление быстро падает</string>
+    <string name="wk_beacon_med_title">Отправлять мою медкарту вместе с SOS</string>
+    <string name="wk_beacon_med_note">Группа крови, аллергии, болезни и контакты отправляются мелкими частями ближайшим спасателям. Любой рядом с этим приложением может их прочитать.</string>
+    <string name="wk_beacon_med_empty">Ваша медкарта пуста, отправлять нечего. Заполните её в разделе «Медданные».</string>
+    <string name="wk_beacon_med_received">Получена медкарта</string>
+</resources>

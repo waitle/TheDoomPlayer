@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_medical">Medical card</string>
+    <string name="tool_medical_sub">Blood type, allergies, medicines, contacts</string>
+    <string name="md_fill">Fill in the card</string>
+    <string name="md_for_rescuer">FOR RESCUERS AND MEDICAL STAFF</string>
+    <string name="md_name">Name</string>
+    <string name="md_birth">Date of birth</string>
+    <string name="md_blood">Blood type</string>
+    <string name="md_allergies">Allergies (medicines, food, insects)</string>
+    <string name="md_conditions">Medical conditions</string>
+    <string name="md_meds">Medicines I take</string>
+    <string name="md_notes">Other notes (implants, pregnancy, insurance, language)</string>
+    <string name="md_contacts">Emergency contacts</string>
+    <string name="md_open_dialer">Open dialer</string>
+    <string name="md_edit">Edit</string>
+    <string name="md_share">Share as text</string>
+    <string name="md_edit_title">Edit medical card</string>
+    <string name="md_med_hint">Medicine name and dose</string>
+    <string name="md_add">Add</string>
+    <string name="md_from_drugs">Save and pick from the pill finder</string>
+    <string name="md_c_name">Contact name</string>
+    <string name="md_c_phone">Phone</string>
+    <string name="md_c_relation">Relation</string>
+    <string name="md_c_add">Add contact</string>
+    <string name="md_save">Save</string>
+    <string name="md_add_my_med">Add to my medicines</string>
+    <string name="md_med_added">Added to the medical card</string>
+    <string name="md_med_exists">Already on the medical card</string>
+</resources>

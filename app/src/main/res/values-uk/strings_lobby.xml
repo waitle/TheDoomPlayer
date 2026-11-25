@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nest_public_rooms">Відкриті кімнати поруч</string>
+    <string name="nest_public_none">Поруч поки немає відкритих кімнат.</string>
+    <string name="nest_friend_rooms">Кімнати друзів</string>
+    <string name="nest_invite">Запросити</string>
+    <string name="nest_invite_title">Запросити друзів</string>
+    <string name="nest_invite_again">Надіслати знову</string>
+    <string name="nest_invited">Запрошено: %1$s</string>
+    <string name="nest_public">Відкрита</string>
+    <string name="nest_public_on">Будь-хто поруч може побачити цю кімнату й увійти.</string>
+    <string name="nest_public_off">Увійти можуть лише запрошені.</string>
+    <string name="nest_public_channel">Відкрита кімната</string>
+    <string name="nest_close">Закрити</string>
+</resources>

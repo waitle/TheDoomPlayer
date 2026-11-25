@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lg_evac">پناهگاه تخلیه</string>
+    <string name="sh_displaced">اسکان آسیب‌دیدگان</string>
+    <string name="sh_quake">پناهگاه زلزله</string>
+    <string name="sh_tsunami">پناهگاه سونامی</string>
+</resources>

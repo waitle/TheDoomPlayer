@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tour_welcome_title">خوش آمدید</string>
+    <string name="tour_welcome_body">دستیار بقا که بدون اینترنت هم کار می‌کند. مروری کوتاه بر مهم‌ترین قابلیت‌ها.</string>
+    <string name="tour_status_title">نوار وضعیت</string>
+    <string name="tour_status_body">باتری، GPS، ارتباط نزدیک و زمان مانده تا غروب در یک نگاه. برای روشن یا خاموش کردن صرفه‌جویی انرژی، GPS یا ارتباط روی هر خانه بزنید و برای باز کردن صفحهٔ مربوط، آن را نگه دارید.</string>
+    <string name="tour_quick_title">ابزارهای سریع</string>
+    <string name="tour_quick_body">ابزارهای پرکاربرد را با یک لمس باز کنید. برای انتخاب ابزاری که در هر خانه قرار می‌گیرد، آن خانه را نگه دارید.</string>
+    <string name="tour_beacon_body">بدون اینترنت و از راه بلوتوث، موقعیت شما، پیام SOS یا سالم بودنتان را پیوسته به گوشی‌های نزدیکی که این برنامه را دارند اعلام می‌کند. از همین‌جا انتخاب کنید و با روشن کردن کلید «%1$s» بیکن دیگران را دریافت کنید.</string>
+    <string name="tour_sos_body">صفحهٔ علامت‌دهی را باز می‌کند: چراغ‌قوه، چشمک‌زدن صفحه و آژیر. در مواقع فوری نگه دارید تا همه با هم روشن شوند.</string>
+    <string name="tour_ai_body">دربارهٔ کمک‌های اولیه و بقا از هوش مصنوعیِ درون دستگاه بپرسید. تا اینترنت دارید، مدل هوش مصنوعی را از %1$s ← %2$s دانلود کنید. بدون مدل هم می‌توانید در راهنماها جست‌وجو کنید.</string>
+    <string name="tour_guide_body">راهنماهای کمک‌های اولیه، آب، آتش، سرپناه و بلایا را بدون اینترنت بخوانید و جست‌وجو کنید.</string>
+    <string name="tour_map_body">جای خود را روی نقشهٔ آفلاین ببینید و مکان‌ها و مسیرها را ذخیره کنید. تا اینترنت دارید، نقشهٔ منطقه‌تان را از %1$s ← %2$s دانلود کنید.</string>
+    <string name="tour_tools_body">%1$s، %2$s، %3$s، %4$s و همهٔ ابزارهای دیگر اینجا هستند.</string>
+    <string name="tour_replay_hint">این راهنما را می‌توانید دوباره از %1$s ببینید.</string>
+    <string name="tour_replay">نمایش دوبارهٔ راهنمای شروع</string>
+    <string name="tour_next">بعدی</string>
+    <string name="tour_skip">رد کردن</string>
+    <string name="tour_done">شروع</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pk_title">Bilgi paketleri</string>
+    <string name="pk_import">Dosyadan içe aktar</string>
+    <string name="pk_download">URL\'den indir</string>
+    <string name="pk_url_hint">.kbpack dosyası veya .json bildirimi adresi</string>
+    <string name="pk_tasks">Devam eden</string>
+    <string name="pk_installed">Yüklü paketler</string>
+    <string name="pk_none">Yüklü bilgi paketi yok. packtool ile oluşturulan bir .kbpack dosyasını içe aktarın.</string>
+    <string name="pk_downloading">%1$s indiriliyor · %2$s / %3$s</string>
+    <string name="pk_importing">%1$s içe aktarılıyor · %2$s / %3$s</string>
+    <string name="pk_failed">Başarısız: %1$s</string>
+    <string name="pk_invalid">Bilgi paketi değil veya desteklenmeyen biçim</string>
+    <string name="pk_no_space">Depolama alanı yetersiz</string>
+    <string name="pk_manifest_failed">Bildirim dosyası okunamadı</string>
+    <string name="pk_stats">%1$d belge · %2$d parça · %3$s</string>
+    <string name="pk_shards">%1$d dosya</string>
+    <string name="pk_delete_title">Bilgi paketini sil</string>
+    <string name="pk_delete_text">%1$s (%2$s) silinecek. Yeniden kullanmak için tekrar içe aktarmanız gerekir.</string>
+    <plurals name="pk_count">
+        <item quantity="one">%1$d paket · %2$s</item>
+        <item quantity="other">%1$d paket · %2$s</item>
+    </plurals>
+</resources>

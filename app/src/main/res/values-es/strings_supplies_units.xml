@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tl_sup_pack_label">Tamaño de una botella o bolsa</string>
+    <string name="tl_sup_pack_none">Ninguno</string>
+    <string name="tl_sup_pack_custom">Otro tamaño</string>
+    <string name="tl_sup_pack_count">Botellas o bolsas (%1$s cada una)</string>
+    <string name="tl_sup_pack_total">Total %1$s</string>
+    <string name="tl_sup_to_measure">Contar por cantidad (%1$s cada una)</string>
+    <string name="tl_sup_restock_n">%1$d por reponer</string>
+    <string name="tl_sup_pack_vol">botella de %1$s</string>
+    <string name="tl_sup_pack_mass">bolsa de %1$s</string>
+</resources>

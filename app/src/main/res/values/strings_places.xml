@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_places">Shelters · AED · water</string>
+    <string name="tool_places_sub">Nearest places from an imported location pack</string>
+    <string name="pl_import_body">This tool shows the nearest shelter, AED, emergency water point or hospital without a network. It needs a location pack (.placepack) that you build on a PC from public data and copy to the phone.</string>
+    <string name="pl_import_how">The app ships with no location data. See docs/PACKAGING.md (packtool places-build) for how to build a pack from a CSV with coordinates.</string>
+    <string name="pl_import">Import location pack</string>
+    <string name="pl_replace">Replace location pack</string>
+    <string name="pl_import_failed">Could not read that file as a location pack.</string>
+    <string name="pl_kind_all">All %1$d</string>
+    <string name="pl_kind_shelter">Shelter</string>
+    <string name="pl_kind_aed">AED</string>
+    <string name="pl_kind_water">Emergency water</string>
+    <string name="pl_kind_hospital">Hospital · ER</string>
+    <string name="pl_kind_other">Other</string>
+    <string name="pl_data_basis">Data as of %1$s · source: %2$s</string>
+    <string name="pl_warning">Places may have closed, moved or be locked. Distance is a straight line, not the walking route. If someone has collapsed, call for help and start CPR first; send another person for the AED.</string>
+    <string name="pl_need_location">Location permission is needed to find the nearest places.</string>
+    <string name="pl_allow_location">Allow location</string>
+    <string name="pl_waiting_fix">Waiting for a GPS position… Go outdoors or near a window.</string>
+    <string name="pl_none">Nothing of this kind within 300 km in the pack.</string>
+    <string name="pl_distance">%1$s · %2$s</string>
+    <string name="pl_save_waypoint">Save as waypoint and open map</string>
+    <string name="pl_copy">Copy</string>
+    <string name="pl_saved">Saved as a waypoint</string>
+    <string name="pl_copied">Copied</string>
+    <string name="pl_data_title">Shelters · AED locations</string>
+    <string name="pl_installed">%2$d places · data as of %1$s</string>
+    <string name="pl_download">Download locations</string>
+    <string name="pl_update">Update locations</string>
+    <string name="pl_delete">Delete locations</string>
+    <string name="pl_dl_title">Shelter and AED locations</string>
+    <string name="pl_latest">Locations are already up to date.</string>
+    <string name="pl_offline">Cannot reach the location data server. Check your connection.</string>
+    <string name="pl_failed">Locations could not be downloaded.</string>
+    <string name="pl_done">Locations installed.</string>
+    <string name="pl_bad">The downloaded location file was invalid and was not installed.</string>
+    <string name="pl_spot_count">%d units at this spot</string>
+</resources>

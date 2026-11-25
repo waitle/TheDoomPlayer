@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fg_group_title">Données à télécharger</string>
+    <string name="fg_data_title">Guide de terrain (photos)</string>
+    <string name="fg_desc">Champignons vénéneux, plantes comestibles et toxiques, serpents, animaux dangereux et nœuds, avec photos. Environ 185 Mo ; Wi-Fi conseillé.</string>
+    <string name="fg_installed">%2$d fiches · %3$s · données au %1$s</string>
+    <string name="fg_download">Télécharger le guide</string>
+    <string name="fg_update">Mettre à jour le guide</string>
+    <string name="fg_delete">Supprimer le guide</string>
+    <string name="fg_dl_title">Pack du guide de terrain</string>
+    <string name="fg_latest">Le guide est déjà à jour.</string>
+    <string name="fg_offline">Impossible de joindre le serveur du guide. Vérifiez la connexion.</string>
+    <string name="fg_failed">Le guide n’a pas pu être téléchargé.</string>
+    <string name="fg_done">Guide installé.</string>
+    <string name="fg_bad">Le fichier du guide téléchargé était invalide et n’a pas été installé.</string>
+    <string name="fg_delete_confirm">Supprimer %1$s (%2$s) ? Vous pourrez le retélécharger.</string>
+    <string name="fg_places_desc">Utilisé par la recherche d’abris, de DAE et d’eau sur la carte. Également téléchargé avec la carte hors ligne de la Corée.</string>
+    <string name="tool_fieldguide">Guide de terrain</string>
+    <string name="tool_fieldguide_sub">Champignons · plantes · serpents · nœuds</string>
+    <string name="fgs_data">Données du guide</string>
+    <string name="fgs_search_hint">Chercher par nom ou nom scientifique</string>
+    <string name="fgs_cat_mushroom">Champignons</string>
+    <string name="fgs_cat_plant_toxic">Plantes toxiques</string>
+    <string name="fgs_cat_plant_edible">Plantes comestibles</string>
+    <string name="fgs_cat_snake">Serpents</string>
+    <string name="fgs_cat_hazard">Animaux dangereux</string>
+    <string name="fgs_cat_knot">Nœuds</string>
+    <string name="fgs_danger_deadly">Mortel</string>
+    <string name="fgs_danger_toxic">Toxique</string>
+    <string name="fgs_danger_psychoactive">Hallucinogène</string>
+    <string name="fgs_danger_caution">Prudence</string>
+    <string name="fgs_danger_review">Peut être dangereux</string>
+    <string name="fgs_danger_edible">Comestible</string>
+    <string name="fgs_danger_harmless">Inoffensif</string>
+    <string name="fgs_danger_unknown">Pas de données</string>
+    <string name="fgs_danger_only">Dangereux seulement</string>
+    <string name="fgs_none">Aucun résultat.</string>
+    <string name="fgs_photo_desc">Photo de %s</string>
+    <string name="fgs_credits">Crédits photo</string>
+    <string name="fgs_credit">Photo %1$d : %2$s (%3$s)</string>
+    <string name="fgs_toxin">Toxine</string>
+    <string name="fgs_symptoms">Symptômes</string>
+    <string name="fgs_first_aid">Que faire</string>
+    <string name="about_guide_photos">Photos du guide de terrain : auteurs et licences (CC BY, CC BY-SA, CC0, domaine public)</string>
+</resources>

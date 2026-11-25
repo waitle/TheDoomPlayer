@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_checkin">Vérification de retour</string>
+    <string name="tool_checkin_sub">Balise SOS si vous ne répondez pas</string>
+    <string name="ci_no_call">Il n\'appelle ni n\'envoie de SMS à personne. Indiquez toujours votre itinéraire et votre heure de retour à une personne.</string>
+    <string name="ci_back_in">Je serai de retour dans</string>
+    <string name="ci_hours">%1$d h</string>
+    <string name="ci_minutes">%1$d min</string>
+    <string name="ci_custom_minutes">Ou saisissez des minutes</string>
+    <string name="ci_due_preview">Alarme à %1$s</string>
+    <string name="ci_impact">Surveiller aussi un choc violent suivi d\'une absence de mouvement</string>
+    <string name="ci_bt_off">Le Bluetooth est désactivé. La balise SOS ne peut pas être envoyée tant que vous ne l\'activez pas.</string>
+    <string name="ci_start">Démarrer la surveillance</string>
+    <string name="ci_start_failed">Démarrage impossible. Vérifiez les autorisations Bluetooth et notifications.</string>
+    <string name="ci_armed_title">Surveillance · retour avant %1$s</string>
+    <string name="ci_armed_text">Une fois l\'heure dépassée, une alarme sonne pendant 5 minutes. Sans réponse, la balise SOS s\'active.</string>
+    <string name="ci_armed_text_impact">Une fois l\'heure dépassée, ou après un choc violent sans mouvement, une alarme sonne. Sans réponse, la balise SOS s\'active.</string>
+    <string name="ci_im_safe">Je suis en sécurité</string>
+    <string name="ci_im_safe_end">Je suis rentré sain et sauf (arrêter la surveillance)</string>
+    <string name="ci_im_safe_stop_sos">Je suis en sécurité (désactiver le SOS)</string>
+    <string name="ci_extend">+%1$d min</string>
+    <string name="ci_alert_text">Si vous ne répondez pas avant la fin du compte à rebours, la balise SOS s\'active.</string>
+    <string name="ci_escalated_text">Sans réponse, ce téléphone émet la balise SOS avec votre dernière position. Si vous êtes en sécurité, désactivez-la.</string>
+    <string name="ci_open_beacon">Ouvrir l\'écran de la balise</string>
+    <string name="ci_channel_watch">Vérification de retour</string>
+    <string name="ci_channel_alert">Alarme de vérification de retour</string>
+    <string name="ci_notif_armed">Surveillance · retour avant %1$s</string>
+    <string name="ci_notif_armed_text">Sans réponse après l\'alarme, la balise SOS s\'active</string>
+    <string name="ci_notif_alert_due">Heure de retour dépassée. Êtes-vous en sécurité ?</string>
+    <string name="ci_notif_alert_impact">Choc violent détecté. Êtes-vous en sécurité ?</string>
+    <string name="ci_notif_alert_text">La balise SOS s\'active à %1$s si vous ne répondez pas</string>
+    <string name="ci_notif_escalated">Pas de réponse. La balise SOS est active</string>
+    <string name="ci_notif_escalated_text">Si vous êtes en sécurité, touchez \"Je suis en sécurité\" pour la désactiver</string>
+    <string name="ci_start_point">Point de départ : %1$s</string>
+    <string name="ci_now_point">Position après l\'heure de retour : %1$s</string>
+    <string name="ci_point_locating">recherche de la position…</string>
+    <string name="ci_point_stale">Aucune nouvelle position obtenue : c\'est la dernière position connue.</string>
+    <string name="ci_distance_from_start">À %1$s du point de départ</string>
+    <string name="ci_notif_position">%1$s · à %2$s du départ</string>
+</resources>

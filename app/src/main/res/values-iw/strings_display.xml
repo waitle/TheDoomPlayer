@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="md_title">תצוגת מפה</string>
+    <string name="md_rot">סיבוב המפה</string>
+    <string name="md_rot_north">צפון תמיד למעלה</string>
+    <string name="md_rot_free">סיבוב בשתי אצבעות</string>
+    <string name="md_rot_heading">הכיוון שאני פונה אליו הוא למעלה</string>
+    <string name="md_compass">מצב סיבוב המפה</string>
+    <string name="md_dark">מפה כהה</string>
+    <string name="md_soft">צבעי מפה רכים</string>
+    <string name="md_hills">הצללת שטח</string>
+    <string name="md_hills_status">%1$d אריחי גובה · %2$s</string>
+    <string name="md_hills_clear">מחיקת כל נתוני הגובה</string>
+    <string name="md_hills_extracting">הצללת תבליט: מחלץ קבצים…</string>
+    <string name="md_hills_applying">הצללת תבליט: מחיל נתונים… %1$d%%</string>
+    <string name="md_buildings_3d">מבנים בתלת־ממד</string>
+</resources>

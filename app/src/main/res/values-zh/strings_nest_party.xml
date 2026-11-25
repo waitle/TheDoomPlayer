@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ngx_party_blocked">被挡住了。等待其他人</string>
+    <string name="ngx_party_out_wait">你已出局。等待其他人</string>
+    <string name="ngx_party_round_of">第 %1$d / %2$d 轮</string>
+    <string name="ngx_party_bomb_hint">第 %1$d 轮。报出范围内的一个数字。碰到炸弹就出局</string>
+    <string name="ngx_party_bomb_boom">💥 %1$s 碰到了炸弹：%2$d</string>
+    <string name="ngx_party_24_hint">选两个数字并组合。用上全部四个数字得到 24</string>
+    <string name="ngx_party_24_ab">a = %1$s   b = %2$s</string>
+    <string name="ngx_party_mine_board">已打开 %1$d/%2$d 个安全格，剩余 %3$d 颗地雷</string>
+    <string name="ngx_party_sudoku_wrong">数字错误。请等待 2 秒</string>
+    <string name="ngx_party_sudoku_cell">第 %1$d 行第 %2$d 列，数值 %3$d</string>
+    <string name="ngx_party_sudoku_board">数独棋盘，已填百分之 %1$d</string>
+    <string name="ngx_party_2048_max">最大 %1$d</string>
+    <string name="ngx_party_2048_board">2048 棋盘，最大方块 %1$d</string>
+    <string name="ngx_party_dir_left">向左移动</string>
+    <string name="ngx_party_dir_right">向右移动</string>
+    <string name="ngx_party_dir_up">向上移动</string>
+    <string name="ngx_party_dir_down">向下移动</string>
+    <string name="ngx_party_snake_board">贪吃蛇棋盘，你的长度 %1$d</string>
+    <string name="ngx_party_fruit_rule">两个或更多相接的相同水果会合成下一级水果</string>
+    <string name="ngx_party_fruit_board">水果棋盘，下一个水果 %1$s</string>
+    <string name="ngx_party_dg_last_right">答案是 %1$s。%2$s 猜对了</string>
+    <string name="ngx_party_dg_last_none">答案是 %1$s。没有人猜中</string>
+    <string name="ngx_party_dg_guessing">其他人正在猜…</string>
+    <string name="ngx_party_dg_cells">格子 %1$d/%2$d</string>
+    <string name="ngx_party_dg_board">作画中，已点亮 %1$d 格</string>
+    <string name="ngx_party_flight_board">飞行棋盘，骰子点数 %1$d</string>
+    <string name="ngx_party_ww_out">你已出局。旁观中</string>
+    <string name="ngx_party_ww_quiet">夜晚很平静。无人死亡</string>
+    <string name="ngx_party_ww_wolf_lead">夜晚由编号最小的狼人选择</string>
+    <string name="ngx_party_ww_dead">出局</string>
+    <string name="ngx_party_ww_alive">存活</string>
+    <string name="ngx_party_hd_dodged">%1$s 闪避了！</string>
+    <string name="ngx_party_hd_hit">%1$s 受到了一击！</string>
+    <string name="ngx_party_hd_pick_target">点按一名对手进行攻击</string>
+    <string name="ngx_party_hd_panel">%1$s，生命 %2$d，%3$d 张牌</string>
+    <string name="ngx_party_tf_solution">一种解法：%1$s</string>
+    <string name="ngx_party_tf_undo">撤销</string>
+    <string name="ngx_party_sudoku_mode_cell">输入方式：先选格子</string>
+    <string name="ngx_party_sudoku_mode_digit">输入方式：先选数字</string>
+    <string name="ngx_party_td_skip">跳过（一次）</string>
+    <string name="ngx_party_flight_stuck">没有可移动的飞机。点按“停一手”</string>
+    <string name="ngx_party_flight_stuck_again">没有可移动的飞机。点按“停一手”再掷一次</string>
+    <string name="ngx_party_flight_third">连续第三次掷出 6 会结束回合</string>
+    <string name="ngx_party_hd_fatigue_hit">疲劳！所有人损失 1 点生命</string>
+    <string name="ngx_party_hd_fatigue_from">从第 %1$d 轮起，所有人每轮损失 1 点生命</string>
+    <string name="ngx_party_ww_rules_title">狼人杀规则</string>
+    <string name="ngx_party_ww_rules_body">夜晚：编号最小的存活狼人选择目标，预言家查验一名玩家，医生（6 人及以上）保护一名玩家。\n\n白天：所有人投票或弃权。得票最多的玩家被放逐。平票则无人被放逐。\n\n所有狼人出局时村民获胜。狼人数量等于或多于其他人时狼人获胜。12 天后仍未分胜负则为平局。</string>
+</resources>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_checkin">ثبت بازگشت</string>
+    <string name="tool_checkin_sub">در صورت پاسخ ندادن، چراغ SOS فعال می‌شود</string>
+    <string name="ci_no_call">این قابلیت با هیچ‌کس تماس نمی‌گیرد و پیامک نمی‌فرستد. حتماً مسیر و زمان بازگشتتان را به یک نفر هم بگویید.</string>
+    <string name="ci_back_in">تا این مدت برمی‌گردم:</string>
+    <string name="ci_hours">%1$d ساعت</string>
+    <string name="ci_minutes">%1$d دقیقه</string>
+    <string name="ci_custom_minutes">یا تعداد دقیقه را وارد کنید</string>
+    <string name="ci_due_preview">هشدار در %1$s</string>
+    <string name="ci_impact">ضربه شدید و بی‌حرکتی پس از آن را هم زیر نظر بگیر</string>
+    <string name="ci_bt_off">بلوتوث خاموش است. تا آن را روشن نکنید، چراغ SOS ارسال نمی‌شود.</string>
+    <string name="ci_start">شروع نظارت</string>
+    <string name="ci_start_failed">شروع نشد. مجوزهای بلوتوث و اعلان را بررسی کنید.</string>
+    <string name="ci_armed_title">در حال نظارت · بازگشت تا %1$s</string>
+    <string name="ci_armed_text">پس از گذشتن زمان، ۵ دقیقه هشدار به صدا درمی‌آید. اگر پاسخی ندهید، چراغ SOS روشن می‌شود.</string>
+    <string name="ci_armed_text_impact">پس از گذشتن زمان یا بعد از ضربه شدید بدون حرکت، هشدار به صدا درمی‌آید. اگر پاسخی ندهید، چراغ SOS روشن می‌شود.</string>
+    <string name="ci_im_safe">سالم هستم</string>
+    <string name="ci_im_safe_end">سالم برگشتم (توقف نظارت)</string>
+    <string name="ci_im_safe_stop_sos">سالم هستم (خاموش کردن SOS)</string>
+    <string name="ci_extend">+%1$d دقیقه</string>
+    <string name="ci_alert_text">اگر پیش از پایان شمارش معکوس پاسخ ندهید، چراغ SOS روشن می‌شود.</string>
+    <string name="ci_escalated_text">پاسخی داده نشد، بنابراین این گوشی چراغ SOS را با آخرین موقعیت شما ارسال می‌کند. اگر سالم هستید، آن را خاموش کنید.</string>
+    <string name="ci_open_beacon">باز کردن صفحه چراغ</string>
+    <string name="ci_channel_watch">ثبت بازگشت</string>
+    <string name="ci_channel_alert">هشدار ثبت بازگشت</string>
+    <string name="ci_notif_armed">در حال نظارت · بازگشت تا %1$s</string>
+    <string name="ci_notif_armed_text">اگر پس از هشدار پاسخی ندهید، چراغ SOS روشن می‌شود</string>
+    <string name="ci_notif_alert_due">زمان بازگشت گذشت. سالم هستید؟</string>
+    <string name="ci_notif_alert_impact">ضربه شدید شناسایی شد. سالم هستید؟</string>
+    <string name="ci_notif_alert_text">اگر پاسخ ندهید، چراغ SOS در %1$s روشن می‌شود</string>
+    <string name="ci_notif_escalated">پاسخی داده نشد. چراغ SOS روشن است</string>
+    <string name="ci_notif_escalated_text">اگر سالم هستید، برای خاموش کردن روی «سالم هستم» بزنید</string>
+    <string name="ci_start_point">نقطهٔ شروع: %1$s</string>
+    <string name="ci_now_point">موقعیت پس از زمان بازگشت: %1$s</string>
+    <string name="ci_point_locating">در حال یافتن موقعیت…</string>
+    <string name="ci_point_stale">موقعیت تازه‌ای پیدا نشد؛ این آخرین موقعیت شناخته‌شده است.</string>
+    <string name="ci_distance_from_start">%1$s از نقطهٔ شروع</string>
+    <string name="ci_notif_position">%1$s · %2$s از شروع</string>
+</resources>

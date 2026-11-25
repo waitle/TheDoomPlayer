@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hm_gps_on">オン</string>
+    <string name="lg_aed">AED</string>
+    <string name="dm_pick_title">どの災害ですか？</string>
+    <string name="dm_pick_body">状況に合った回答のために1つ選んでください。省電力モードをオンにしました。</string>
+    <string name="dm_pick_other">その他／わからない</string>
+    <string name="dm_pick_later">あとで</string>
+    <string name="dm_current">災害：%1$s</string>
+    <string name="tl_alt_mon_title">バックグラウンドで監視</string>
+    <string name="tl_alt_mon_channel">気圧の監視</string>
+    <string name="tl_alt_mon_notif_title">気圧を記録中</string>
+    <string name="tl_alt_mon_notif_text">画面が消えても気圧計を動かし続けます</string>
+    <string name="tl_alt_mon_notif_stop">停止</string>
+    <string name="tl_alt_weather_channel">天気の警告</string>
+    <string name="tl_alt_weather_title">気圧が急に下がっています</string>
+    <string name="wk_beacon_med_title">SOSと一緒に医療情報カードを送る</string>
+    <string name="wk_beacon_med_note">血液型・アレルギー・持病・連絡先を小さく分けて近くの救助者に送ります。このアプリを持つ近くの人は誰でも読めます。</string>
+    <string name="wk_beacon_med_empty">医療情報カードが空なので送る内容がありません。先に医療情報を入力してください。</string>
+    <string name="wk_beacon_med_received">医療情報カードを受信</string>
+</resources>

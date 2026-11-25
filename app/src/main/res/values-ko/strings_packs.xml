@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pk_title">자료 팩</string>
+    <string name="pk_import">파일에서 가져오기</string>
+    <string name="pk_download">URL로 내려받기</string>
+    <string name="pk_url_hint">.kbpack 파일 또는 .json 매니페스트 주소</string>
+    <string name="pk_tasks">진행 중</string>
+    <string name="pk_installed">설치된 팩</string>
+    <string name="pk_none">설치된 자료 팩이 없습니다. packtool로 만든 .kbpack 파일을 가져오세요.</string>
+    <string name="pk_downloading">%1$s 내려받는 중 · %2$s / %3$s</string>
+    <string name="pk_importing">%1$s 가져오는 중 · %2$s / %3$s</string>
+    <string name="pk_failed">실패: %1$s</string>
+    <string name="pk_invalid">자료 팩 파일이 아니거나 지원하지 않는 형식입니다</string>
+    <string name="pk_no_space">저장 공간이 부족합니다</string>
+    <string name="pk_manifest_failed">매니페스트를 읽을 수 없습니다</string>
+    <string name="pk_stats">문서 %1$d · 조각 %2$d · %3$s</string>
+    <string name="pk_shards">파일 %1$d개</string>
+    <string name="pk_delete_title">자료 팩 삭제</string>
+    <string name="pk_delete_text">%1$s(%2$s)을 삭제합니다. 다시 쓰려면 다시 가져와야 합니다.</string>
+    <plurals name="pk_count">
+        <item quantity="other">팩 %1$d개 · %2$s</item>
+    </plurals>
+</resources>

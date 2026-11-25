@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vt_title">الارتفاع عن سطح الأرض</string>
+    <string name="vt_above">نحو %1$d م فوق سطح الأرض</string>
+    <string name="vt_below">نحو %1$d م تحت سطح الأرض</string>
+    <string name="vt_ground">عند مستوى الأرض</string>
+    <string name="vt_start_up">أعلى من نقطة البداية بـ %1$d م</string>
+    <string name="vt_start_down">أدنى من نقطة البداية بـ %1$d م</string>
+    <string name="vt_start_same">بنفس ارتفاع نقطة البداية</string>
+    <string name="vt_move_up">صعود (%1$.1f م/ث)</string>
+    <string name="vt_move_down">نزول (%1$.1f م/ث)</string>
+    <string name="vt_move_level">الارتفاع ثابت</string>
+    <string name="vt_set_ground">هنا مستوى الأرض</string>
+    <string name="vt_ground_set">تم ضبط الارتفاع الحالي كمستوى الأرض (0 م)</string>
+    <string name="vt_start">بدء تسجيل المسار</string>
+    <string name="vt_hint">تقدير من ضغط الهواء الذي يُقاس مع كل تحديث لـ GPS أثناء تسجيل المسار. المشي في الخارج يعيد ضبطه إلى مستوى الأرض. قد يزيحه الطقس والتهوية وفتح الأبواب بضعة أمتار.</string>
+    <string name="vt_off_hint">سجّل مسارًا لمعرفة هل تصعد أم تنزل وكم مترًا أنت فوق سطح الأرض أو تحته.</string>
+    <string name="vt_route_updown">صعود %1$d م · نزول %2$d م</string>
+    <string name="vt_route_range">أدنى نقطة: %1$s · أعلى نقطة: %2$s</string>
+    <string name="vt_rescue">الارتفاع التقديري: %1$s.</string>
+</resources>

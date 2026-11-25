@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_places">Abris · DAE · eau</string>
+    <string name="tool_places_sub">Lieux les plus proches d\'un pack de lieux importé</string>
+    <string name="pl_import_body">Cet outil affiche l\'abri, le DAE, le point d\'eau d\'urgence ou l\'hôpital le plus proche sans réseau. Il faut un pack de lieux (.placepack) que vous créez sur un PC à partir de données publiques et copiez sur le téléphone.</string>
+    <string name="pl_import_how">L\'application est livrée sans données de lieux. Voir docs/PACKAGING.md (packtool places-build) pour créer un pack à partir d\'un CSV avec coordonnées.</string>
+    <string name="pl_import">Importer un pack de lieux</string>
+    <string name="pl_replace">Remplacer le pack de lieux</string>
+    <string name="pl_import_failed">Impossible de lire ce fichier comme un pack de lieux.</string>
+    <string name="pl_kind_all">Tous (%1$d)</string>
+    <string name="pl_kind_shelter">Abri</string>
+    <string name="pl_kind_aed">DAE</string>
+    <string name="pl_kind_water">Eau d\'urgence</string>
+    <string name="pl_kind_hospital">Hôpital · Urgences</string>
+    <string name="pl_kind_other">Autre</string>
+    <string name="pl_data_basis">Données au %1$s · source : %2$s</string>
+    <string name="pl_warning">Des lieux ont pu fermer, déménager ou être verrouillés. La distance est à vol d\'oiseau, pas l\'itinéraire à pied. Si quelqu\'un s\'est effondré, appelez à l\'aide et commencez la RCP d\'abord ; envoyez une autre personne chercher le DAE.</string>
+    <string name="pl_need_location">L\'autorisation de localisation est nécessaire pour trouver les lieux les plus proches.</string>
+    <string name="pl_allow_location">Autoriser la localisation</string>
+    <string name="pl_waiting_fix">En attente d\'une position GPS… Sortez ou approchez-vous d\'une fenêtre.</string>
+    <string name="pl_none">Rien de ce type dans un rayon de 300 km dans le pack.</string>
+    <string name="pl_distance">%1$s · %2$s</string>
+    <string name="pl_save_waypoint">Enregistrer comme point de passage et ouvrir la carte</string>
+    <string name="pl_copy">Copier</string>
+    <string name="pl_saved">Enregistré comme point de passage</string>
+    <string name="pl_copied">Copié</string>
+    <string name="pl_data_title">Abris · emplacements des DAE</string>
+    <string name="pl_installed">%2$d lieux · données du %1$s</string>
+    <string name="pl_download">Télécharger les emplacements</string>
+    <string name="pl_update">Mettre à jour les emplacements</string>
+    <string name="pl_delete">Supprimer les emplacements</string>
+    <string name="pl_dl_title">Emplacements des abris et DAE</string>
+    <string name="pl_latest">Les emplacements sont déjà à jour.</string>
+    <string name="pl_offline">Impossible de joindre le serveur des emplacements. Vérifiez la connexion.</string>
+    <string name="pl_failed">Impossible de télécharger les emplacements.</string>
+    <string name="pl_done">Emplacements installés.</string>
+    <string name="pl_bad">Le fichier d\'emplacements téléchargé n\'était pas valide et n\'a pas été installé.</string>
+    <string name="pl_spot_count">%d appareils à cet endroit</string>
+</resources>

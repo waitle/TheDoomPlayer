@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tl_sup_people_basis">人数（计算剩余天数）</string>
+    <string name="tl_sup_people_n">%1$d人</string>
+    <string name="tl_sup_people_less">减少人数</string>
+    <string name="tl_sup_people_more">增加人数</string>
+    <string name="cmp_coord_target">坐标目标</string>
+    <string name="cmp_clear_target">清除目标</string>
+    <string name="cmp_paste_coord">粘贴坐标</string>
+    <string name="cmp_pick_map">在地图上选择</string>
+    <string name="cmp_keep_on">保持屏幕常亮</string>
+    <string name="cmp_coord_label">坐标</string>
+    <string name="cmp_coord_hint">例如 37.5665, 126.9780 或 37°33\'59\"N 126°58\'40\"E</string>
+    <string name="cmp_coord_invalid">无法识别该坐标</string>
+    <string name="cmp_paste">粘贴</string>
+    <string name="cmp_coord_name">名称（可选）</string>
+    <string name="cmp_set_target">设为目标</string>
+    <string name="cmp_pick_banner">长按地图，然后点击“指南针目标”</string>
+    <string name="cmp_aim_here">指南针目标</string>
+    <string name="ux_set_dark_detail">深色画面细节</string>
+    <string name="ux_set_dark_green">极限节能</string>
+    <string name="ux_set_dark_red">暗房模式</string>
+    <string name="wk_private_phrase_body">输入相同口令的人会进入同一个房间。短词也可以，但越少见越安全。</string>
+    <string name="wk_private_phrase_label">房间口令</string>
+    <string name="wk_private_phrase_hint">与同伴约定的任意词</string>
+    <string name="wk_private_phrase_short">请至少输入 2 个字符</string>
+    <string name="wk_private_phrase_code">房间代码 %1$s</string>
+    <string name="wk_private_share_phrase">对讲机私密房间口令：%1$s</string>
+    <string name="set_tool_group_up">上移%1$s</string>
+    <string name="set_tool_group_down">下移%1$s</string>
+</resources>

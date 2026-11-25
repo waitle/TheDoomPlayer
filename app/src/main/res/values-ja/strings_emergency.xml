@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="em_medical">救急車</string>
+    <string name="em_fire">消防</string>
+    <string name="em_police">警察</string>
+    <string name="em_coast">沿岸警備隊</string>
+    <string name="em_country_title">緊急通報番号</string>
+    <string name="em_country_auto">自動: %1$s(%2$s)</string>
+    <string name="em_unknown_country">リストにない国</string>
+    <string name="em_unknown_note">この国はアプリのリストにないため、一般的なGSM番号の112を表示しています。すべての地域で使えるとは限りません。現地の番号を確認してください。</string>
+</resources>

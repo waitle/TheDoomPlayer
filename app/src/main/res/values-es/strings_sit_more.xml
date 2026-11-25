@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sx_places">Refugio · DEA · punto de agua más cercano</string>
+    <string name="sx_medical">Ficha médica para mostrar a un socorrista</string>
+    <string name="sx_sec_long">Si dura días</string>
+    <string name="sx_outage">Sin luz ni agua: aseos, higiene, comida</string>
+    <string name="sx_vulnerable">Bebés, mayores, enfermos, embarazo, discapacidad, mascotas</string>
+    <string name="sx_psych">Pánico, shock, cómo calmarte y calmar a otros</string>
+    <string name="sx_sec_where">¿Dónde estás atrapado?</string>
+    <string name="sx_car_winter">En un coche con nieve o frío</string>
+    <string name="sx_sea">En el mar o en la costa (marea, corriente de resaca, a la deriva)</string>
+    <string name="sx_avalanche">En una montaña nevada</string>
+</resources>

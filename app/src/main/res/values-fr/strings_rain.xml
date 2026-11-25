@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rn_pressure_big">%1$.1f hPa</string>
+    <string name="rn_altitude">Altitude %1$.0f m</string>
+    <string name="rn_title">Prévision de pluie</string>
+    <string name="rn_collecting">Collecte de l\'historique de pression : la première estimation demande 1 heure (%1$d min pour l\'instant). Gardez le téléphone à la même hauteur.</string>
+    <string name="rn_window_first">D\'ici %1$d h</string>
+    <string name="rn_window">Dans %1$d–%2$d h</string>
+    <string name="rn_row_usual">habituel %1$d%%</string>
+    <string name="rn_level_low">Pluie peu probable pour l\'instant</string>
+    <string name="rn_level_possible">Pluie possible</string>
+    <string name="rn_level_likely">Pluie probable</string>
+    <string name="rn_basis_p">D\'après %1$d h de variation de pression</string>
+    <string name="rn_basis_ph">D\'après %1$d h de variation de pression + température et humidité</string>
+    <string name="rn_weak">La pression seule est un signal faible, à peine meilleur que la moyenne saisonnière. Ajoutez température et humidité pour une bien meilleure estimation.</string>
+    <string name="rn_more_hist">L\'estimation s\'améliore après 6 heures d\'historique.</string>
+    <string name="rn_moved">Changement d\'altitude détecté et retiré de l\'historique de pression. L\'estimation est meilleure si vous restez à la même hauteur.</string>
+    <string name="rn_disclaimer">Estimation statistique ajustée par saison sur des relevés météo coréens. Ce n\'est pas une prévision officielle et elle peut se tromper.</string>
+    <string name="rn_ambient_title">Température et humidité</string>
+    <string name="rn_ambient_sensor">Capteur : %1$.1f °C · %2$.0f%%</string>
+    <string name="rn_temp">Temp. (°C)</string>
+    <string name="rn_hum">Humidité (%)</string>
+    <string name="rn_apply">Appliquer</string>
+    <string name="rn_ambient_used">Utilisé : %1$.1f °C · %2$.0f%% (il y a %3$d min)</string>
+    <string name="rn_ambient_expired">La mesure a expiré. Pression seule utilisée.</string>
+    <string name="rn_share_title">Envoyer aux amis automatiquement</string>
+    <string name="rn_share_none">Aucun ami appairé pour l\'instant. Ajoutez-en d\'abord dans la messagerie.</string>
+    <string name="rn_share_now">Envoyer maintenant</string>
+    <string name="rn_share_sent">Envoyé à %1$d discussion(s)</string>
+    <string name="rn_share_head">🌧 Prévision de pluie (%1$s)</string>
+    <string name="rn_notif_running">Prévision de pluie en cours</string>
+    <string name="rn_ambient_auto">Remplir avec le capteur de l’appareil</string>
+    <string name="rn_ask_title">Mettez à jour température et humidité</string>
+    <string name="rn_ask_text">La prévision de pluie est plus précise avec une mesure récente. Touchez pour saisir ce qu’indique votre thermomètre.</string>
+    <string name="alt_sec_rain">Pluie et météo</string>
+    <string name="alt_sec_altitude">Altitude</string>
+    <string name="alt_graph_span">Mesures des %1$.1f dernières h · la plus récente il y a %2$d min</string>
+</resources>

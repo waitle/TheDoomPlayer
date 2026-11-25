@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bk_backup">备份我的记录</string>
+    <string name="bk_backup_sub">日记、路点、轨迹、物资、医疗卡</string>
+    <string name="bk_restore">恢复记录</string>
+    <string name="bk_done">已保存 %1$d 个记录文件。该文件未加密，包含你的医疗卡和日记。</string>
+    <string name="bk_failed">无法写入备份。</string>
+    <string name="bk_restore_confirm">备份中的记录将替换本手机上的记录（日记、路点、轨迹、地图笔记、物资、医疗卡、清单、收藏）。此操作无法撤销。地图、AI 模型、资源包和 Mesh 好友不包含在备份中。恢复后应用将重新启动。</string>
+    <string name="bk_restore_go">恢复</string>
+    <string name="bk_cancel">取消</string>
+    <string name="bk_restore_failed">该文件不是本应用的备份，或已损坏。未做任何更改。</string>
+    <string name="bk_busy_checkin">平安报到正在进行。请先结束它再恢复，因为应用会重新启动。</string>
+</resources>

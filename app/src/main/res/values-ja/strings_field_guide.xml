@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fg_group_title">ダウンロードするデータ</string>
+    <string name="fg_data_title">図鑑(写真)</string>
+    <string name="fg_desc">毒キノコ・食べられる植物・毒草・ヘビ・危険な動物・結び方を写真付きで収録。約185MBなのでWi-Fiでの取得をおすすめします。</string>
+    <string name="fg_installed">%2$d項目 · %3$s · データ時点 %1$s</string>
+    <string name="fg_download">図鑑を取得</string>
+    <string name="fg_update">図鑑を更新</string>
+    <string name="fg_delete">図鑑を削除</string>
+    <string name="fg_dl_title">図鑑データパック</string>
+    <string name="fg_latest">図鑑はすでに最新です。</string>
+    <string name="fg_offline">図鑑サーバーに接続できません。接続を確認してください。</string>
+    <string name="fg_failed">図鑑を取得できませんでした。</string>
+    <string name="fg_done">図鑑をインストールしました。</string>
+    <string name="fg_bad">取得した図鑑ファイルが正しくないため、インストールしませんでした。</string>
+    <string name="fg_delete_confirm">%1$s(%2$s)を削除しますか?後で再取得できます。</string>
+    <string name="fg_places_desc">地図の避難所・AED・給水検索で使います。韓国のオフライン地図を取得するときにも一緒に取得します。</string>
+    <string name="tool_fieldguide">図鑑</string>
+    <string name="tool_fieldguide_sub">キノコ・植物・ヘビ・結び方</string>
+    <string name="fgs_data">図鑑データ</string>
+    <string name="fgs_search_hint">名前・学名で検索</string>
+    <string name="fgs_cat_mushroom">キノコ</string>
+    <string name="fgs_cat_plant_toxic">毒草</string>
+    <string name="fgs_cat_plant_edible">食べられる植物</string>
+    <string name="fgs_cat_snake">ヘビ</string>
+    <string name="fgs_cat_hazard">危険な動物</string>
+    <string name="fgs_cat_knot">結び方</string>
+    <string name="fgs_danger_deadly">致命的</string>
+    <string name="fgs_danger_toxic">有毒</string>
+    <string name="fgs_danger_psychoactive">幻覚性</string>
+    <string name="fgs_danger_caution">注意</string>
+    <string name="fgs_danger_review">危険なおそれ</string>
+    <string name="fgs_danger_edible">食用</string>
+    <string name="fgs_danger_harmless">無害</string>
+    <string name="fgs_danger_unknown">情報なし</string>
+    <string name="fgs_danger_only">危険なものだけ</string>
+    <string name="fgs_none">該当する項目がありません。</string>
+    <string name="fgs_photo_desc">%sの写真</string>
+    <string name="fgs_credits">写真の出典</string>
+    <string name="fgs_credit">写真 %1$d: %2$s (%3$s)</string>
+    <string name="fgs_toxin">毒</string>
+    <string name="fgs_symptoms">症状</string>
+    <string name="fgs_first_aid">対処</string>
+    <string name="about_guide_photos">図鑑の写真: 作者・ライセンス(CC BY、CC BY-SA、CC0、パブリックドメイン)</string>
+</resources>

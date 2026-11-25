@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux3_my_places">我的地点</string>
+    <string name="ux3_drawings">绘图</string>
+    <string name="ux3_no_drawings">还没有绘图。</string>
+    <string name="ux3_drawing_untitled">未命名绘图</string>
+    <string name="ux3_pen">画笔</string>
+    <string name="ux3_route">路线</string>
+    <string name="ux3_save_current">保存当前位置</string>
+    <string name="ux3_count_places">%1$d 处</string>
+    <string name="ux3_not_installed">未下载</string>
+    <string name="ux3_places_hint">避难所和 AED 的公共数据（韩国）。下载韩国地图时也会一并下载。安装后，放大地图会显示附近的避难所，继续放大会显示 AED。</string>
+    <string name="ux3_hills_data">地形阴影数据</string>
+    <string name="ux3_hills_hint">用于为地形添加阴影的高程数据。随各地区地图一起下载，可在此按地区单独下载或删除。</string>
+    <string name="ux3_hills_regions">按地区</string>
+    <string name="ux3_hills_no_maps">请先下载离线地图。</string>
+    <string name="ux3_hills_of">%1$s 的阴影数据</string>
+</resources>

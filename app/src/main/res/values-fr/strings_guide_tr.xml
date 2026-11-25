@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gt_translated">Traduction anglaise de l\'original coréen, réalisée par IA et non relue par un professionnel de santé. Les numéros de téléphone du texte sont coréens ; utilisez le numéro affiché en haut.</string>
+    <string name="gt_untranslated">Ce guide n\'est disponible qu\'en coréen.</string>
+</resources>

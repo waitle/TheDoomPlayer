@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tr_title">Hayatta kalma veri paketleri</string>
+    <string name="tr_level">Düzey %1$d</string>
+    <string name="tr_desc">Depolama alanınıza uyan düzeyi seçerek o düzeydeki tüm paketleri tek seferde indirin. Her düzey, daha küçük düzeylerdeki her şeyi içerir.</string>
+    <string name="tr_stats">%1$d paket · %2$s</string>
+    <string name="tr_soon">Yakında</string>
+    <string name="tr_installed">Yüklü</string>
+    <string name="tr_get">İndir</string>
+    <string name="tr_confirm">%1$d paket (%2$s) indirilsin mi? Boş alan: %3$s.</string>
+</resources>

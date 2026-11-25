@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hm_slot_pick_title">Виберіть інструмент для цієї комірки</string>
+    <string name="hm_slot_reset">За замовчуванням</string>
+    <string name="tg_signal">Сигнали та порятунок</string>
+    <string name="tg_comms">Зв’язок</string>
+    <string name="tg_nav">Навігація</string>
+    <string name="tg_aid">Перша допомога</string>
+    <string name="tg_prep">Підготовка</string>
+    <string name="tg_more">Інше</string>
+    <string name="ch_load">Завантажити модель ШІ</string>
+    <string name="lg_none_all">На всій карті нічого не знайдено. Спробуйте інше слово чи позначку.</string>
+</resources>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fg_group_title">Datos descargables</string>
+    <string name="fg_data_title">Guía de campo (fotos)</string>
+    <string name="fg_desc">Setas venenosas, plantas comestibles y tóxicas, serpientes, animales peligrosos y nudos, con fotos. Unos 185 MB; se recomienda Wi-Fi.</string>
+    <string name="fg_installed">%2$d entradas · %3$s · datos al %1$s</string>
+    <string name="fg_download">Descargar guía</string>
+    <string name="fg_update">Actualizar guía</string>
+    <string name="fg_delete">Eliminar guía</string>
+    <string name="fg_dl_title">Paquete de guía de campo</string>
+    <string name="fg_latest">La guía ya está actualizada.</string>
+    <string name="fg_offline">No se puede conectar con el servidor de la guía. Revisa la conexión.</string>
+    <string name="fg_failed">No se pudo descargar la guía.</string>
+    <string name="fg_done">Guía instalada.</string>
+    <string name="fg_bad">El archivo de la guía descargado no era válido y no se instaló.</string>
+    <string name="fg_delete_confirm">¿Eliminar %1$s (%2$s)? Podrás descargarlo de nuevo.</string>
+    <string name="fg_places_desc">Lo usa la búsqueda de refugios, DEA y agua en el mapa. También se descarga con el mapa sin conexión de Corea.</string>
+    <string name="tool_fieldguide">Guía de campo</string>
+    <string name="tool_fieldguide_sub">Setas · plantas · serpientes · nudos</string>
+    <string name="fgs_data">Datos de la guía</string>
+    <string name="fgs_search_hint">Buscar por nombre o nombre científico</string>
+    <string name="fgs_cat_mushroom">Setas</string>
+    <string name="fgs_cat_plant_toxic">Plantas tóxicas</string>
+    <string name="fgs_cat_plant_edible">Plantas comestibles</string>
+    <string name="fgs_cat_snake">Serpientes</string>
+    <string name="fgs_cat_hazard">Animales peligrosos</string>
+    <string name="fgs_cat_knot">Nudos</string>
+    <string name="fgs_danger_deadly">Mortal</string>
+    <string name="fgs_danger_toxic">Tóxico</string>
+    <string name="fgs_danger_psychoactive">Alucinógeno</string>
+    <string name="fgs_danger_caution">Precaución</string>
+    <string name="fgs_danger_review">Puede ser peligroso</string>
+    <string name="fgs_danger_edible">Comestible</string>
+    <string name="fgs_danger_harmless">Inofensivo</string>
+    <string name="fgs_danger_unknown">Sin datos</string>
+    <string name="fgs_danger_only">Solo peligrosos</string>
+    <string name="fgs_none">No hay coincidencias.</string>
+    <string name="fgs_photo_desc">Foto de %s</string>
+    <string name="fgs_credits">Créditos de las fotos</string>
+    <string name="fgs_credit">Foto %1$d: %2$s (%3$s)</string>
+    <string name="fgs_toxin">Toxina</string>
+    <string name="fgs_symptoms">Síntomas</string>
+    <string name="fgs_first_aid">Qué hacer</string>
+    <string name="about_guide_photos">Fotos de la guía de campo: autores y licencias (CC BY, CC BY-SA, CC0, dominio público)</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hm_slot_pick_title">Choisir un outil pour cet emplacement</string>
+    <string name="hm_slot_reset">Par défaut</string>
+    <string name="tg_signal">Signaux et secours</string>
+    <string name="tg_comms">Communication</string>
+    <string name="tg_nav">Navigation</string>
+    <string name="tg_aid">Premiers secours</string>
+    <string name="tg_prep">Préparation</string>
+    <string name="tg_more">Plus</string>
+    <string name="ch_load">Charger le modèle d’IA</string>
+    <string name="lg_none_all">Rien trouvé sur toute la carte. Essayez un autre mot ou une autre légende.</string>
+</resources>

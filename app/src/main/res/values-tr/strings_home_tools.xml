@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hm_slot_pick_title">Bu yuva için bir araç seçin</string>
+    <string name="hm_slot_reset">Varsayılan</string>
+    <string name="tg_signal">Sinyal ve kurtarma</string>
+    <string name="tg_comms">İletişim</string>
+    <string name="tg_nav">Yön bulma</string>
+    <string name="tg_aid">İlk yardım</string>
+    <string name="tg_prep">Hazırlık</string>
+    <string name="tg_more">Diğer</string>
+    <string name="ch_load">Yapay zekâ modelini yükle</string>
+    <string name="lg_none_all">Haritanın tamamında bulunamadı. Başka bir sözcük veya simge deneyin.</string>
+</resources>

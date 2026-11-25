@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lg_evac">Tahliye sığınağı</string>
+    <string name="sh_displaced">Afetzede barınağı</string>
+    <string name="sh_quake">Deprem toplanma alanı</string>
+    <string name="sh_tsunami">Tsunami sığınağı</string>
+</resources>

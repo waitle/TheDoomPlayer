@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tour_welcome_title">Welcome</string>
+    <string name="tour_welcome_body">A survival helper that keeps working without the internet. Here is a short tour of the main features.</string>
+    <string name="tour_status_title">Status row</string>
+    <string name="tour_status_body">Battery, GPS, nearby connection and time to sunset at a glance. Tap a cell to switch power saving, GPS or the connection on and off. Press and hold to open its screen.</string>
+    <string name="tour_quick_title">Quick tools</string>
+    <string name="tour_quick_body">Open the tools you use most in one tap. Press and hold a tile to choose which tool sits there.</string>
+    <string name="tour_beacon_body">Keeps telling nearby phones that use this app your location, an SOS or that you are safe, over Bluetooth with no internet. Pick one here, and turn on “%1$s” to pick up other people’s beacons.</string>
+    <string name="tour_sos_body">Opens the signal screen: flashlight, flashing screen and siren. In a hurry, press and hold to switch them all on at once.</string>
+    <string name="tour_ai_body">Ask the on-device AI about first aid and survival. Download an AI model in %1$s → %2$s while you still have internet. Without a model you can still search the guides.</string>
+    <string name="tour_guide_body">Read and search first aid, water, fire, shelter and disaster guides offline.</string>
+    <string name="tour_map_body">See where you are on an offline map and save places and routes. Download your region in %1$s → %2$s while you still have internet.</string>
+    <string name="tour_tools_body">%1$s, %2$s, %3$s, %4$s and every other tool are here.</string>
+    <string name="tour_replay_hint">You can see this tour again in %1$s.</string>
+    <string name="tour_replay">Show the tour again</string>
+    <string name="tour_next">Next</string>
+    <string name="tour_skip">Skip</string>
+    <string name="tour_done">Get started</string>
+    <string name="tour_progress" translatable="false">%1$d / %2$d</string>
+</resources>

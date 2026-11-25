@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tl_sup_people_basis">Personas (para días restantes)</string>
+    <string name="tl_sup_people_n">%1$d</string>
+    <string name="tl_sup_people_less">Menos personas</string>
+    <string name="tl_sup_people_more">Más personas</string>
+    <string name="cmp_coord_target">Destino por coordenadas</string>
+    <string name="cmp_clear_target">Quitar destino</string>
+    <string name="cmp_paste_coord">Pegar coordenadas</string>
+    <string name="cmp_pick_map">Elegir en el mapa</string>
+    <string name="cmp_keep_on">Mantener pantalla encendida</string>
+    <string name="cmp_coord_label">Coordenadas</string>
+    <string name="cmp_coord_hint">p. ej. 37.5665, 126.9780 o 37°33\'59\"N 126°58\'40\"E</string>
+    <string name="cmp_coord_invalid">No se pueden leer estas coordenadas</string>
+    <string name="cmp_paste">Pegar</string>
+    <string name="cmp_coord_name">Nombre (opcional)</string>
+    <string name="cmp_set_target">Fijar como destino</string>
+    <string name="cmp_pick_banner">Mantén pulsado el mapa y toca «Destino de brújula»</string>
+    <string name="cmp_aim_here">Destino de brújula</string>
+    <string name="ux_set_dark_detail">Detalles del modo oscuro</string>
+    <string name="ux_set_dark_green">Máxima eficiencia</string>
+    <string name="ux_set_dark_red">Cuarto oscuro</string>
+    <string name="wk_private_phrase_body">Quien escriba la misma contraseña entra en la misma sala. Valen palabras cortas, pero las poco comunes son más seguras.</string>
+    <string name="wk_private_phrase_label">Contraseña de la sala</string>
+    <string name="wk_private_phrase_hint">Cualquier palabra acordada con tu grupo</string>
+    <string name="wk_private_phrase_short">Escribe al menos 2 caracteres</string>
+    <string name="wk_private_phrase_code">Código de sala %1$s</string>
+    <string name="wk_private_share_phrase">Contraseña de sala privada del walkie: %1$s</string>
+    <string name="set_tool_group_up">Subir %1$s</string>
+    <string name="set_tool_group_down">Bajar %1$s</string>
+</resources>

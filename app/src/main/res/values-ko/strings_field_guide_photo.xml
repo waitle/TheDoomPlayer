@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fgv_dl_title">도감 사진 검색 모델</string>
+    <string name="fgv_done">사진 검색 모델을 받았습니다</string>
+    <string name="fgv_title">사진 검색 모델</string>
+    <string name="fgv_desc">사진으로 도감에서 닮은 종을 찾는 모델(BioCLIP 2, 약 300MB). 도감 팩과 따로 받습니다. 이 기기 안에서만 돌고 사진을 어디에도 보내지 않습니다.</string>
+    <string name="fgv_installed">%1$s판 · %2$s</string>
+    <string name="fgv_download">모델 받기</string>
+    <string name="fgv_update">모델 갱신</string>
+    <string name="fgv_delete">모델 지우기</string>
+    <string name="fgp_camera">찍어서 찾기</string>
+    <string name="fgp_gallery">사진 골라 찾기</string>
+    <string name="fgp_title">사진으로 찾기</string>
+    <string name="fgp_need_model">사진으로 찾으려면 사진 검색 모델이 필요합니다.</string>
+    <string name="fgp_need_vectors">설치된 도감 팩에 사진 검색 자료가 없습니다. 도감 팩을 갱신하세요.</string>
+    <string name="fgp_model_mismatch">도감 팩과 사진 검색 모델의 판이 맞지 않습니다. 둘 다 갱신하세요.</string>
+    <string name="fgp_working">사진을 견주는 중…</string>
+    <string name="fgp_failed">사진을 읽지 못했습니다.</string>
+    <string name="fgp_results">닮은 후보 (닮은 순)</string>
+    <string name="fgp_danger_banner">후보 가운데 치명적이거나 독이 있는 종이 있습니다. 만지거나 먹지 말고 거리를 두세요.</string>
+    <string name="fgp_query_desc">찾는 사진</string>
+</resources>

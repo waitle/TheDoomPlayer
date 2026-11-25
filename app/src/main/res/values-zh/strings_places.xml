@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_places">避难所 · AED · 水源</string>
+    <string name="tool_places_sub">从已导入的位置包中查找最近的地点</string>
+    <string name="pl_import_body">此工具可在没有网络时显示最近的避难所、AED、应急取水点或医院。它需要一个位置包（.placepack），需在电脑上用公开数据制作，再复制到手机。</string>
+    <string name="pl_import_how">应用本身不带任何位置数据。如何用带坐标的 CSV 制作位置包，请参阅 docs/PACKAGING.md（packtool places-build）。</string>
+    <string name="pl_import">导入位置包</string>
+    <string name="pl_replace">替换位置包</string>
+    <string name="pl_import_failed">无法将该文件读取为位置包。</string>
+    <string name="pl_kind_all">全部 %1$d</string>
+    <string name="pl_kind_shelter">避难所</string>
+    <string name="pl_kind_aed">AED</string>
+    <string name="pl_kind_water">应急取水点</string>
+    <string name="pl_kind_hospital">医院 · 急诊</string>
+    <string name="pl_kind_other">其他</string>
+    <string name="pl_data_basis">数据截至 %1$s · 来源：%2$s</string>
+    <string name="pl_warning">地点可能已关闭、搬迁或上锁。距离是直线距离，不是步行路线。如果有人倒下，请先呼救并开始心肺复苏；另派一个人去取 AED。</string>
+    <string name="pl_need_location">需要位置权限才能查找最近的地点。</string>
+    <string name="pl_allow_location">允许位置权限</string>
+    <string name="pl_waiting_fix">正在等待 GPS 定位… 请到室外或靠近窗户。</string>
+    <string name="pl_none">位置包中 300 公里内没有此类地点。</string>
+    <string name="pl_distance">%1$s · %2$s</string>
+    <string name="pl_save_waypoint">保存为路点并打开地图</string>
+    <string name="pl_copy">复制</string>
+    <string name="pl_saved">已保存为路点</string>
+    <string name="pl_copied">已复制</string>
+    <string name="pl_data_title">避难所 · AED 位置</string>
+    <string name="pl_installed">%2$d 处 · 数据截至 %1$s</string>
+    <string name="pl_download">下载位置数据</string>
+    <string name="pl_update">更新位置数据</string>
+    <string name="pl_delete">删除位置数据</string>
+    <string name="pl_dl_title">避难所和 AED 位置数据</string>
+    <string name="pl_latest">位置数据已是最新。</string>
+    <string name="pl_offline">无法连接位置数据服务器。请检查网络连接。</string>
+    <string name="pl_failed">无法下载位置数据。</string>
+    <string name="pl_done">位置数据已安装。</string>
+    <string name="pl_bad">下载的位置数据文件无效，未安装。</string>
+    <string name="pl_spot_count">此处有 %d 台</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bk_backup">Back up my records</string>
+    <string name="bk_backup_sub">Diary, waypoints, tracks, supplies, medical card</string>
+    <string name="bk_restore">Restore records</string>
+    <string name="bk_done">Saved %1$d record file(s). The file is not encrypted; it contains your medical card and diary.</string>
+    <string name="bk_failed">Could not write the backup.</string>
+    <string name="bk_restore_confirm">Records in the backup replace the ones on this phone (diary, waypoints, tracks, map notes, supplies, medical card, checklists, favourites). This cannot be undone. Maps, AI models, packs and mesh friends are not part of a backup. The app restarts afterwards.</string>
+    <string name="bk_restore_go">Restore</string>
+    <string name="bk_cancel">Cancel</string>
+    <string name="bk_restore_failed">That file is not a backup from this app, or it is damaged. Nothing was changed.</string>
+    <string name="bk_busy_checkin">A return check is running. Finish it before restoring, because the app restarts.</string>
+</resources>

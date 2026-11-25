@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hm_gps_on">פועל</string>
+    <string name="lg_aed">דפיברילטור</string>
+    <string name="dm_pick_title">איזה סוג אסון זה?</string>
+    <string name="dm_pick_body">בחרו אחד כדי שהתשובות יתאימו למצב. מצב חיסכון באנרגיה הופעל.</string>
+    <string name="dm_pick_other">אחר / לא בטוח</string>
+    <string name="dm_pick_later">אחר כך</string>
+    <string name="dm_current">אסון: %1$s</string>
+    <string name="tl_alt_mon_title">ניטור ברקע</string>
+    <string name="tl_alt_mon_channel">ניטור לחץ אוויר</string>
+    <string name="tl_alt_mon_notif_title">מתעד לחץ אוויר</string>
+    <string name="tl_alt_mon_notif_text">משאיר את הברומטר פעיל כשהמסך כבוי</string>
+    <string name="tl_alt_mon_notif_stop">עצור</string>
+    <string name="tl_alt_weather_channel">אזהרת מזג אוויר</string>
+    <string name="tl_alt_weather_title">לחץ האוויר יורד מהר</string>
+    <string name="wk_beacon_med_title">שלח את כרטיס הרפואי שלי עם SOS</string>
+    <string name="wk_beacon_med_note">סוג דם, אלרגיות, מחלות ואנשי קשר נשלחים בחלקים קטנים למצילים קרובים. כל מי שקרוב ויש לו את האפליקציה יכול לקרוא.</string>
+    <string name="wk_beacon_med_empty">הכרטיס הרפואי ריק ולכן לא יישלח דבר. מלאו אותו קודם במידע רפואי.</string>
+    <string name="wk_beacon_med_received">התקבל כרטיס רפואי</string>
+</resources>

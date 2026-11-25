@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lg_evac">ملجأ إخلاء</string>
+    <string name="sh_displaced">ملجأ النازحين</string>
+    <string name="sh_quake">ملجأ الزلازل</string>
+    <string name="sh_tsunami">ملجأ تسونامي</string>
+</resources>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_morse">Mors alıcı</string>
+    <string name="tool_morse_sub">Yanıp sönen ışığı oku</string>
+    <string name="mr_permission">Yanıp sönen ışığı okumak için kamera gerekir. Görüntü yalnızca bu telefonda incelenir, kaydedilmez ve gönderilmez.</string>
+    <string name="mr_permission_btn">Kameraya izin ver</string>
+    <string name="mr_lens_ultra">Ultra geniş %1$s</string>
+    <string name="mr_lens_main">Ana %1$s</string>
+    <string name="mr_lens_tele">Telefoto %1$s</string>
+    <string name="mr_zoom">Yakınlaştırma %1$s</string>
+    <string name="mr_received">Alınan metin</string>
+    <string name="mr_received_empty">Henüz bir şey alınmadı</string>
+    <string name="mr_clear">Temizle</string>
+    <string name="mr_copy">Kopyala</string>
+    <string name="mr_live">Okunuyor · yaklaşık %1$d WPM</string>
+    <string name="mr_error">Kamera açılamıyor. Başka bir uygulamanın kullanmadığını kontrol edin.</string>
+    <string name="mr_retry">Yeniden dene</string>
+    <string name="mr_lens_failed">Bu lens açılamıyor, ana lense dönülüyor.</string>
+    <string name="mr_no_camera">Bu cihazda kullanılabilir arka kamera yok.</string>
+    <string name="mr_send_speed">Mors hızı %1$d WPM (nokta %2$d ms)</string>
+    <string name="camera_permission_denied">Fotoğraf çekmek için kamera izni gerekir.</string>
+    <string name="mr_open_settings">Ayarları aç</string>
+    <string name="mr_start">Almaya başla</string>
+    <string name="mr_stop">Durdur</string>
+    <string name="mr_paused">Duraklatıldı. Işığa doğrultun ve Almaya başla düğmesine dokunun.</string>
+    <string name="mr_calibrating">Pozlama ayarlanıyor…</string>
+    <string name="mr_moving">Telefon hareket ediyor. Durunca okuma sürer.</string>
+    <string name="mr_banner_moving">Telefonu kıpırdatmayın!</string>
+    <string name="mr_banner_shaky">Titreme: daha sıkı tutun</string>
+    <string name="mr_aim">Karede yanıp sönen ışık aranıyor</string>
+    <string name="mr_light_found">Işık bulundu, okunuyor…</string>
+    <string name="mr_recalibrate">Pozlamayı yeniden ayarla</string>
+    <string name="mr_expected_speed">Beklenen hız %1$d WPM (nokta %2$d ms)</string>
+    <string name="mr_credit">Alma yöntemi MorseLightCrypt\'ten uyarlanmıştır (© 2026 javimentallab, MIT Lisansı). Lisansı görmek için dokunun.</string>
+    <string name="mr_speed_short">Hız %1$d WPM</string>
+    <string name="mr_mirror">Tekrarlayıcı modu</string>
+</resources>

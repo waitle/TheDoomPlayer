@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fgv_dl_title">מודל חיפוש תמונות במדריך</string>
+    <string name="fgv_done">מודל חיפוש התמונות הורד</string>
+    <string name="fgv_title">מודל חיפוש תמונות</string>
+    <string name="fgv_desc">מוצא במדריך מינים דומים לפי תמונה (BioCLIP 2, כ-300MB). מורד בנפרד מחבילת המדריך. פועל רק במכשיר הזה; התמונות אינן נשלחות לשום מקום.</string>
+    <string name="fgv_installed">גרסה %1$s · %2$s</string>
+    <string name="fgv_download">הורדת מודל</string>
+    <string name="fgv_update">עדכון מודל</string>
+    <string name="fgv_delete">מחיקת מודל</string>
+    <string name="fgp_camera">צילום</string>
+    <string name="fgp_gallery">בחירת תמונה</string>
+    <string name="fgp_title">חיפוש לפי תמונה</string>
+    <string name="fgp_need_model">חיפוש לפי תמונה דורש את מודל חיפוש התמונות.</string>
+    <string name="fgp_need_vectors">בחבילת המדריך המותקנת אין נתוני חיפוש תמונות. עדכנו את חבילת המדריך.</string>
+    <string name="fgp_model_mismatch">חבילת המדריך ומודל חיפוש התמונות אינם תואמים. עדכנו את שניהם.</string>
+    <string name="fgp_working">משווה את התמונה…</string>
+    <string name="fgp_failed">לא ניתן לקרוא את התמונה.</string>
+    <string name="fgp_results">מועמדים דומים (הדומה ביותר ראשון)</string>
+    <string name="fgp_danger_banner">חלק מהמועמדים קטלניים או רעילים. אל תגעו, אל תאכלו ושמרו מרחק.</string>
+    <string name="fgp_query_desc">התמונה שמחפשים</string>
+</resources>

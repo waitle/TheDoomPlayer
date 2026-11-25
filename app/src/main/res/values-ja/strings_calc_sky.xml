@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 생존 계산기 -->
+    <string name="calc_tab_water">水</string>
+    <string name="calc_tab_stock">備蓄</string>
+    <string name="calc_tab_fallout">放射性降下物</string>
+    <string name="calc_tab_feel">体感温度</string>
+    <string name="calc_invalid">数値を確認してください。</string>
+    <string name="calc_water_bleach">漂白剤で消毒</string>
+    <string name="calc_water_liters">水の量 (L)</string>
+    <string name="calc_water_percent" formatted="false">漂白剤の濃度 (次亜塩素酸ナトリウム %、ラベルに記載)</string>
+    <string name="calc_water_cloudy">濁った水または非常に冷たい水</string>
+    <string name="calc_water_drops">%d滴</string>
+    <string name="calc_water_ml">約%s mL (1滴 ≈ 0.05 mL)</string>
+    <string name="calc_water_wait">かき混ぜて30分待ちます。かすかに塩素のにおいがするはずです。しない場合は同量をもう一度加え、さらに15分待ちます。</string>
+    <string name="calc_water_wait_cloudy">先に沈殿させて布でろ過し、その後かき混ぜて30分待ちます。塩素のにおいがしない場合は1回繰り返します。</string>
+    <string name="calc_water_boil">煮沸</string>
+    <string name="calc_water_boil_min">沸騰した状態を%d分間保つ</string>
+    <string name="calc_water_boil_alt">GPS標高: 約%d m。標高2,000 m以上では3分間煮沸してください。</string>
+    <string name="calc_water_boil_noalt">標高はまだ不明です。標高2,000 m以上では3分間煮沸してください。</string>
+    <string name="calc_stock_people">人数</string>
+    <string name="calc_stock_days">日数</string>
+    <string name="calc_stock_hot">暑い天候または重労働 (水を追加)</string>
+    <string name="calc_stock_water">飲料水</string>
+    <string name="calc_stock_water_v">%1$s L (2 Lボトル%2$d本)</string>
+    <string name="calc_stock_food">食料エネルギー</string>
+    <string name="calc_stock_food_v">%1$,d kcal (250 kcalのエネルギーバー約%2$d本分)</string>
+    <string name="calc_fallout_rate">現在の線量率 (単位は何でも可、例: mSv/h)</string>
+    <string name="calc_fallout_hours">爆発からの経過時間 (時間)</string>
+    <string name="calc_fallout_need">線量率と爆発からの経過時間を入力してください。</string>
+    <string name="calc_fallout_at">%s時点の線量率</string>
+    <string name="calc_fallout_dose24">ここに今後24時間とどまった場合の線量 (線量率の単位 × 時間)</string>
+    <string name="calc_fallout_target">待つ目安となる十分安全な線量率 (同じ単位)</string>
+    <string name="calc_fallout_until">爆発から%s後にそれを下回ります</string>
+    <string name="calc_fallout_until_wait">今から%sです。指示がない限り、それまで建物の奥深くか地下にとどまってください。</string>
+    <string name="calc_hours_fmt">%s時間</string>
+    <string name="calc_days_fmt">%s日</string>
+    <string name="calc_feel_temp">気温 (°C)</string>
+    <string name="calc_feel_wind">風速 (km/h)</string>
+    <string name="calc_feel_rh">湿度 (0–100)</string>
+    <string name="calc_feel_need">気温を入力してください。</string>
+    <string name="calc_feel_need_wind">10 °C以下では、風冷えの計算のため風速を入力してください。</string>
+    <string name="calc_feel_need_rh">20 °C以上では、暑さ指数の計算のため湿度を入力してください。</string>
+    <string name="calc_feel_mild">10〜20 °Cでは、風冷えも暑さ指数も当てはまりません。</string>
+    <string name="calc_feel_chill">風による体感温度</string>
+    <string name="calc_feel_heat">暑さの体感温度</string>
+    <string name="calc_cold_low">凍傷の危険は低いです。ただし濡れた衣類は低体温症の原因になります。</string>
+    <string name="calc_cold_30">露出した皮膚は10〜30分で凍る可能性があります。顔と手を覆ってください。</string>
+    <string name="calc_cold_10">露出した皮膚は5〜10分で凍る可能性があります。</string>
+    <string name="calc_cold_5">露出した皮膚は2〜5分で凍る可能性があります。屋内にとどまってください。</string>
+    <string name="calc_cold_2">露出した皮膚は2分以内に凍ります。外出しないでください。</string>
+    <string name="calc_heat_low">熱に関する警戒レベルはありません。</string>
+    <string name="calc_heat_caution">注意: 長時間の暴露や作業で疲労が生じる可能性があります。</string>
+    <string name="calc_heat_xcaution">厳重注意: 熱けいれんや熱疲労の可能性があります。日陰で休み、こまめに水分をとってください。</string>
+    <string name="calc_heat_danger">危険: 熱疲労の可能性が高く、熱中症も起こり得ます。日なたでの作業は避けてください。</string>
+    <string name="calc_heat_xdanger">極めて危険: 熱中症の可能性が高いです。涼しい場所に移動してください。</string>
+
+    <!-- 하늘 -->
+    <string name="sky_need_location">日の出・日の入り時刻には位置情報が必要です。月の満ち欠けは位置情報なしでも表示されます。</string>
+    <string name="sky_allow_location">位置情報を許可</string>
+    <string name="sky_today">今日</string>
+    <string name="sky_sun">太陽と薄明</string>
+    <string name="sky_astro_dawn">天文薄明の始まり</string>
+    <string name="sky_nautical_dawn">航海薄明の始まり</string>
+    <string name="sky_civil_dawn">市民薄明の始まり (歩けるほどの明るさ)</string>
+    <string name="sky_sunrise">日の出</string>
+    <string name="sky_sunset">日の入り</string>
+    <string name="sky_civil_dusk">市民薄明の終わり (光が尽きる)</string>
+    <string name="sky_nautical_dusk">航海薄明の終わり</string>
+    <string name="sky_astro_dusk">天文薄明の終わり</string>
+    <string name="sky_moon">月</string>
+    <string name="sky_moonrise">月の出</string>
+    <string name="sky_moonset">月の入り</string>
+    <string name="sky_moon_now">現在の月</string>
+    <string name="sky_sun_now">現在の太陽</string>
+    <string name="sky_pos_fmt">%1$s %2$d°、高度%3$d°</string>
+    <string name="sky_below">地平線の下</string>
+    <string name="sky_always_up">一日中出ている</string>
+    <string name="sky_always_down">今日は出ない</string>
+    <string name="sky_none_today">今日はなし</string>
+    <string name="sky_moon_illum">照らされている割合%1$d%% · 月齢%2$s日</string>
+    <string name="sky_moon_next">満月まで%1$d日 · 新月まで%2$d日</string>
+    <string name="sky_night_bright">明るい月: 月が出ている間は夜でも地面が見えるかもしれませんが、こちらも見つかりやすくなります。</string>
+    <string name="sky_night_some">月が出ている間は、ある程度の月明かりがあります。</string>
+    <string name="sky_night_dark">暗い夜: 月明かりはほとんどありません。信号の光を見つけるには好都合ですが、移動は困難です。</string>
+    <string name="sky_direction">コンパスなしで北を探す</string>
+    <string name="sky_shadow_rule">棒をまっすぐ立てます。その影は太陽と反対側を指します。真北は影から時計回りに%d°の方向です (赤い線)。</string>
+    <string name="sky_polaris">太陽は沈んでいます。北の空で北斗七星を探し、ひしゃくの先端にある2つの星の間隔を約5倍に延ばした先が北極星です。北極星は地平線から約%d°の高さにあり、真北を示します。</string>
+    <string name="sky_southern_cross">太陽は沈んでいます。南十字星の長軸を長さの約4.5倍に延ばし、その真下の地平線上の点がほぼ真南です。天の南極は約%d°の高さにあります。</string>
+    <string name="sky_open_guide">方角の見つけ方ガイドを開く</string>
+    <string name="sky_location_used">位置: %s</string>
+    <string-array name="sky_dirs">
+        <item>北</item><item>北東</item><item>東</item><item>南東</item><item>南</item><item>南西</item><item>西</item><item>北西</item>
+    </string-array>
+    <string-array name="sky_phases">
+        <item>新月</item><item>三日月</item><item>上弦</item><item>満ちていく凸月</item>
+        <item>満月</item><item>欠けていく凸月</item><item>下弦</item><item>有明月</item>
+    </string-array>
+</resources>

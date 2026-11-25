@@ -1,0 +1,398 @@
+{
+ "mushroom/porpidia-albocaerulescens": {
+  "ko": "",
+  "sci": "Porpidia albocaerulescens",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/myelochroa-aurulenta": {
+  "ko": "분말노란속매화나무지의",
+  "sci": "Myelochroa aurulenta",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/cronartium-orientale": {
+  "ko": "동양줄기녹균",
+  "sci": "Cronartium orientale",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/parmotrema-austrosinense": {
+  "ko": "분말테매화나무지의",
+  "sci": "Parmotrema austrosinense",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/parmotrema-tinctorum": {
+  "ko": "매화나무지의",
+  "sci": "Parmotrema tinctorum",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/lecanora-strobilina": {
+  "ko": "",
+  "sci": "Lecanora strobilina",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/entomophaga-grylli": {
+  "ko": "",
+  "sci": "Entomophaga grylli",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/candelaria-asiatica": {
+  "ko": "",
+  "sci": "Candelaria asiatica",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/flavoparmelia-caperata": {
+  "ko": "노란매화나무지의",
+  "sci": "Flavoparmelia caperata",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/cladonia-pyxidata": {
+  "ko": "후엽깔때기지의",
+  "sci": "Cladonia pyxidata",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/candelaria-concolor": {
+  "ko": "촛농지의",
+  "sci": "Candelaria concolor",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/physcia-caesia": {
+  "ko": "",
+  "sci": "Physcia caesia",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/lecanora-imshaugii": {
+  "ko": "",
+  "sci": "Lecanora imshaugii",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/aspergillus-flavus": {
+  "ko": "노란아스페곰팡이",
+  "sci": "Aspergillus flavus",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/ramularia-rubella": {
+  "ko": "",
+  "sci": "Ramularia rubella",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/gyalolechia-flavovirescens": {
+  "ko": "방울주황단추지의",
+  "sci": "Gyalolechia flavovirescens",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/lepraria-finkii": {
+  "ko": "",
+  "sci": "Lepraria finkii",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/erysiphe-trifoliorum": {
+  "ko": "",
+  "sci": "Erysiphe trifoliorum",
+  "danger": "unknown",
+  "reason": "family Erysiphaceae"
+ },
+ "mushroom/golovinomyces-bolayi": {
+  "ko": "",
+  "sci": "Golovinomyces bolayi",
+  "danger": "unknown",
+  "reason": "family Erysiphaceae"
+ },
+ "mushroom/sawadaea-bifida": {
+  "ko": "",
+  "sci": "Sawadaea bifida",
+  "danger": "unknown",
+  "reason": "family Erysiphaceae"
+ },
+ "mushroom/phaeophyscia-adiastola": {
+  "ko": "",
+  "sci": "Phaeophyscia adiastola",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/cladonia-macilenta": {
+  "ko": "꼬마붉은열매지의",
+  "sci": "Cladonia macilenta",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/graphis-scripta": {
+  "ko": "문자지의",
+  "sci": "Graphis scripta",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/cladonia-rangiferina": {
+  "ko": "사슴지의",
+  "sci": "Cladonia rangiferina",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/amandinea-punctata": {
+  "ko": "",
+  "sci": "Amandinea punctata",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/lecanora-hybocarpa": {
+  "ko": "",
+  "sci": "Lecanora hybocarpa",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/aspicilia-cinerea": {
+  "ko": "",
+  "sci": "Aspicilia cinerea",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/buellia-spuria": {
+  "ko": "",
+  "sci": "Buellia spuria",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/hyperphyscia-adglutinata": {
+  "ko": "",
+  "sci": "Hyperphyscia adglutinata",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/agonimia-tristicula": {
+  "ko": "",
+  "sci": "Agonimia tristicula",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/diploschistes-actinostomus": {
+  "ko": "",
+  "sci": "Diploschistes actinostomus",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/lecidella-elaeochroma": {
+  "ko": "흑갈색혹지의",
+  "sci": "Lecidella elaeochroma",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/pertusaria-plittiana": {
+  "ko": "",
+  "sci": "Pertusaria plittiana",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/pertusaria-subobducens": {
+  "ko": "",
+  "sci": "Pertusaria subobducens",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/physciella-melanchra": {
+  "ko": "로젯트지의",
+  "sci": "Physciella melanchra",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/pyxine-berteriana": {
+  "ko": "",
+  "sci": "Pyxine berteriana",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/pyxine-subcinerea": {
+  "ko": "",
+  "sci": "Pyxine subcinerea",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/verrucaria-nigrescens": {
+  "ko": "",
+  "sci": "Verrucaria nigrescens",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/batrachochytrium-dendrobatidis": {
+  "ko": "양서류항아리곰팡이",
+  "sci": "Batrachochytrium dendrobatidis",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/golovinomyces-sordidus": {
+  "ko": "",
+  "sci": "Golovinomyces sordidus",
+  "danger": "unknown",
+  "reason": "family Erysiphaceae"
+ },
+ "mushroom/trichocoma-paradoxa": {
+  "ko": "",
+  "sci": "Trichocoma paradoxa",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/spinellus-fusiger": {
+  "ko": "",
+  "sci": "Spinellus fusiger",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/hypotrachyna-minarum": {
+  "ko": "",
+  "sci": "Hypotrachyna minarum",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/phragmidium-rosae-multiflorae": {
+  "ko": "",
+  "sci": "Phragmidium rosae-multiflorae",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/squamulea-subsoluta": {
+  "ko": "",
+  "sci": "Squamulea subsoluta",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/puccinia-phragmitis": {
+  "ko": "",
+  "sci": "Puccinia phragmitis",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/gymnosporangium-asiaticum": {
+  "ko": "배나무나포자녹균",
+  "sci": "Gymnosporangium asiaticum",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/leprocaulon-nicholsiae": {
+  "ko": "",
+  "sci": "Leprocaulon nicholsiae",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/erysiphe-euonymicola": {
+  "ko": "사철나무흰가루병균",
+  "sci": "Erysiphe euonymicola",
+  "danger": "unknown",
+  "reason": "family Erysiphaceae"
+ },
+ "mushroom/golovinomyces-sonchicola": {
+  "ko": "",
+  "sci": "Golovinomyces sonchicola",
+  "danger": "unknown",
+  "reason": "family Erysiphaceae"
+ },
+ "mushroom/pertusaria-flavicans": {
+  "ko": "",
+  "sci": "Pertusaria flavicans",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/erysiphe-quercicola": {
+  "ko": "",
+  "sci": "Erysiphe quercicola",
+  "danger": "unknown",
+  "reason": "family Erysiphaceae"
+ },
+ "mushroom/lepraria-cupressicola": {
+  "ko": "",
+  "sci": "Lepraria cupressicola",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/zythia-resinae": {
+  "ko": "수지요강버섯",
+  "sci": "Zythia resinae",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/ramalina-yasudae": {
+  "ko": "바위꽃탱자나무지의",
+  "sci": "Ramalina yasudae",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/synchytrium-minutum": {
+  "ko": "",
+  "sci": "Synchytrium minutum",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/sawadaea-nankinensis": {
+  "ko": "",
+  "sci": "Sawadaea nankinensis",
+  "danger": "unknown",
+  "reason": "family Erysiphaceae"
+ },
+ "mushroom/erysiphe-pileae": {
+  "ko": "",
+  "sci": "Erysiphe pileae",
+  "danger": "unknown",
+  "reason": "family Erysiphaceae"
+ },
+ "mushroom/erysiphe-rumicicola": {
+  "ko": "",
+  "sci": "Erysiphe rumicicola",
+  "danger": "unknown",
+  "reason": "family Erysiphaceae"
+ },
+ "mushroom/aecidium-clematidis": {
+  "ko": "",
+  "sci": "Aecidium clematidis",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/erysiphe-mori": {
+  "ko": "",
+  "sci": "Erysiphe mori",
+  "danger": "unknown",
+  "reason": "family Erysiphaceae"
+ },
+ "mushroom/xanthoparmelia-coreana": {
+  "ko": "",
+  "sci": "Xanthoparmelia coreana",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/golovinomyces-latisporus": {
+  "ko": "",
+  "sci": "Golovinomyces latisporus",
+  "danger": "unknown",
+  "reason": "family Erysiphaceae"
+ },
+ "mushroom/neophysopella-vitis": {
+  "ko": "",
+  "sci": "Neophysopella vitis",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/pucciniostele-mandshurica": {
+  "ko": "",
+  "sci": "Pucciniostele mandshurica",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ },
+ "mushroom/physciella-denigrata": {
+  "ko": "",
+  "sci": "Physciella denigrata",
+  "danger": "unknown",
+  "reason": "not a mushroom-forming class"
+ }
+}

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux_sos_channel">救助信号</string>
+    <string name="ux_sos_notif_title">救助信号を送信中</string>
+    <string name="ux_sos_notif_text">画面を消してもライトとサイレンは動き続けます</string>
+    <string name="ux_sos_notif_stop">すべて停止</string>
+    <string name="ux_sos_all_on">すべて開始\nライト · 画面 · サイレン</string>
+    <string name="ux_sos_all_off">■ すべて停止</string>
+    <string name="ux_sos_sending">信号を送信中</string>
+    <string name="ux_sos_tap_stop">画面をタップして点滅を停止</string>
+    <string name="ux_sos_tile">救助信号</string>
+    <string name="ux_timer_channel">タイマー</string>
+    <string name="ux_timer_notif_title">タイマー終了</string>
+    <string name="ux_timer_exact_hint">正確なアラームが許可されていないため、端末がアイドル中はタイマーが数分遅れて鳴ることがあります。</string>
+    <string name="ux_timer_exact_allow">正確なアラームを許可</string>
+    <string name="ux_tools_recent">最近</string>
+    <string name="ux_tools_all">すべて</string>
+    <string name="ux_sit_urgent">緊急の場合</string>
+    <string name="ux_home_sos_active">救助信号がオンです</string>
+    <string name="ux_set_display">表示</string>
+    <string name="ux_set_theme">画面モード</string>
+    <string name="ux_set_theme_dark">ダーク</string>
+    <string name="ux_set_theme_light">ライト</string>
+    <string name="ux_set_theme_red">レッドナイト</string>
+    <string name="ux_set_text_size">文字サイズ</string>
+    <string name="ux_set_text_normal">標準</string>
+    <string name="ux_set_text_large">大</string>
+    <string name="ux_set_text_xlarge">特大</string>
+</resources>

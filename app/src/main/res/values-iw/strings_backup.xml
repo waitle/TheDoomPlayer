@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bk_backup">גיבוי הרשומות שלי</string>
+    <string name="bk_backup_sub">יומן, נקודות ציון, מסלולים, אספקה, כרטיס רפואי</string>
+    <string name="bk_restore">שחזור רשומות</string>
+    <string name="bk_done">נשמרו %1$d קובצי רשומות. הקובץ אינו מוצפן; הוא מכיל את הכרטיס הרפואי והיומן שלך.</string>
+    <string name="bk_failed">לא ניתן היה לכתוב את הגיבוי.</string>
+    <string name="bk_restore_confirm">הרשומות בגיבוי יחליפו את אלה שבטלפון הזה (יומן, נקודות ציון, מסלולים, הערות מפה, אספקה, כרטיס רפואי, רשימות תיוג, מועדפים). אי אפשר לבטל פעולה זו. מפות, מודלי AI, חבילות וחברי רשת Mesh אינם חלק מהגיבוי. האפליקציה תופעל מחדש לאחר מכן.</string>
+    <string name="bk_restore_go">שחזור</string>
+    <string name="bk_cancel">ביטול</string>
+    <string name="bk_restore_failed">הקובץ אינו גיבוי של האפליקציה הזו, או שהוא פגום. דבר לא שונה.</string>
+    <string name="bk_busy_checkin">בדיקת חזרה פועלת. סיימו אותה לפני השחזור, כי האפליקציה תופעל מחדש.</string>
+</resources>

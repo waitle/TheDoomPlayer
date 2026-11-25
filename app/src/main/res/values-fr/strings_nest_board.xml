@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ngx_board_desc">%1$s %2$d, %3$s %4$d. %5$d coups possibles.</string>
+    <string name="ngx_board_flip_opp_passed">L\'adversaire n\'a aucun coup. C\'est encore à vous</string>
+    <string name="ngx_board_flip_you_passed">Vous n\'avez aucun coup. L\'adversaire rejoue</string>
+    <string name="ngx_board_flip_black">● Noirs %1$d</string>
+    <string name="ngx_board_flip_white">○ Blancs %1$d</string>
+    <string name="ngx_board_ck_continue">À vous : continuez à sauter avec le même pion</string>
+    <string name="ngx_board_ck_must_jump">À vous : vous devez capturer</string>
+    <string name="ngx_board_go_illegal">Impossible de jouer ici (ko ou suicide)</string>
+    <string name="ngx_board_go_limit">%1$s · Limite de coups atteinte</string>
+    <string name="ngx_board_go_opp_passed">%1$s · L\'adversaire a passé</string>
+    <string name="ngx_board_go_you_passed">%1$s · Vous avez passé</string>
+    <string name="ngx_board_go_pass_end">Passer (terminer la partie)</string>
+    <string name="ngx_board_go_end_title">Terminer la partie ?</string>
+    <string name="ngx_board_go_end_body">Une deuxième passe met fin au jeu et lance le décompte. Marquez les groupes morts, puis les deux joueurs confirment.</string>
+    <string name="ngx_board_five_tap_preview">Touchez un point pour prévisualiser votre pierre</string>
+    <string name="ngx_board_five_tap_confirm">Touchez de nouveau le même point pour la placer</string>
+    <string name="ngx_board_bs_tap_confirm">Touchez de nouveau la même case pour confirmer</string>
+    <string name="ngx_board_bs_misfit">Le navire ne tient pas à cet endroit</string>
+    <string name="ngx_board_bs_radar_desc">Mer ennemie. %1$d touches sur %2$d. %3$d cases restant à viser.</string>
+    <string name="ngx_board_chess_your_white">À vous de jouer (Blancs)</string>
+    <string name="ngx_board_chess_your_black">À vous de jouer (Noirs)</string>
+    <string name="ngx_board_chess_move_white">Aux Blancs de jouer</string>
+    <string name="ngx_board_chess_move_black">Aux Noirs de jouer</string>
+    <string name="ngx_board_chess_check_white">Échec ! Aux Blancs de jouer</string>
+    <string name="ngx_board_chess_check_black">Échec ! Aux Noirs de jouer</string>
+    <string name="ngx_board_chess_promote">Promouvoir en</string>
+    <string name="ngx_board_go_white_komi">Blancs · Komi %1$.1f</string>
+    <string name="ngx_board_go_score_mark">Décompte : touchez les groupes morts, puis confirmez</string>
+    <string name="ngx_board_go_score_opp_ok">L\'adversaire a confirmé. Confirmez, ou touchez pour modifier</string>
+    <string name="ngx_board_go_score_wait">En attente de la confirmation de l\'adversaire</string>
+    <string name="ngx_board_go_score_confirm">Confirmer</string>
+    <string name="ngx_board_go_score_limit">%1$s · Trop de modifications, toutes les pierres sont comptées</string>
+    <string name="ngx_board_ck_draw_rule">Match nul après %2$d coups de dame consécutifs sans capture (%1$d)</string>
+    <string name="ngx_board_five_free_rule">Règle libre : cinq pierres alignées ou plus gagnent</string>
+</resources>

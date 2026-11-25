@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="knot_how">איך לקשור</string>
+    <string name="knot_all">הכול</string>
+    <string name="knot_picture">תרשים %1$s</string>
+
+    <string name="knot_overhand_name">קשר פשוט</string>
+    <string name="knot_overhand_use">מונע מקצה החבל להתפרק או להחליק; בסיס לקשרים רבים</string>
+    <string-array name="knot_overhand_steps">
+        <item>צרו לולאה על ידי העברת הקצה מעל החלק הקבוע.</item>
+        <item>העבירו את הקצה דרך הלולאה מאחור.</item>
+        <item>משכו את שני הקצוות כדי להדק.</item>
+    </string-array>
+
+    <string name="knot_figure_eight_name">קשר שמונה</string>
+    <string name="knot_figure_eight_use">קשר עצירה בקצה החבל</string>
+    <string-array name="knot_figure_eight_steps">
+        <item>צרו לולאה ליד הקצה.</item>
+        <item>העבירו את הקצה מאחורי החלק הקבוע.</item>
+        <item>העבירו את הקצה מלמעלה למטה דרך הלולאה מלפנים.</item>
+        <item>הדקו. הקשר צריך להיראות כמו 8.</item>
+    </string-array>
+
+    <string name="knot_figure_eight_loop_name">לולאת שמונה</string>
+    <string name="knot_figure_eight_loop_use">לולאה קבועה וחזקה סביב עמוד או רתמה; טיפוס</string>
+    <string-array name="knot_figure_eight_loop_steps">
+        <item>קשרו שמונה רופף במרחק אורך זרוע מהקצה.</item>
+        <item>העבירו את הקצה סביב העמוד או דרך הרתמה.</item>
+        <item>עקבו אחרי הקשר הראשון בחזרה, והישארו לצד כל גדיל.</item>
+        <item>ודאו שכל גדיל כפול, השאירו זנב של 10 ס\"מ לפחות, והדקו.</item>
+    </string-array>
+
+    <string name="knot_bowline_name">קשר בולין</string>
+    <string name="knot_bowline_use">לולאה קבועה שאינה מתהדקת תחת עומס; חבל חילוץ</string>
+    <string-array name="knot_bowline_steps">
+        <item>צרו לולאה קטנה כשהקצה מלמעלה.</item>
+        <item>העלו את הקצה דרך הלולאה מאחור.</item>
+        <item>העבירו אותו מאחורי החלק הקבוע.</item>
+        <item>החזירו אותו למטה דרך הלולאה הקטנה.</item>
+        <item>החזיקו את הקצה יחד עם הלולאה הגדולה ומשכו את החלק הקבוע כדי להדק.</item>
+    </string-array>
+
+    <string name="knot_alpine_butterfly_name">קשר פרפר אלפיני</string>
+    <string name="knot_alpine_butterfly_use">לולאה באמצע החבל; מחזיק משיכה מכל כיוון</string>
+    <string-array name="knot_alpine_butterfly_steps">
+        <item>סובבו את אמצע החבל פעמיים כדי ליצור שתי לולאות.</item>
+        <item>קפלו את הלולאה העליונה כלפי מטה מלפנים.</item>
+        <item>דחפו אותה למעלה דרך הלולאה התחתונה מאחור.</item>
+        <item>החזיקו את הלולאה ומשכו את שני הקצוות כדי להדק.</item>
+    </string-array>
+
+    <string name="knot_reef_name">קשר רִיף</string>
+    <string name="knot_reef_use">לקשירת תחבושות ומתלים. לא לחיבור חבלים תחת עומס</string>
+    <string-array name="knot_reef_steps">
+        <item>הקצה הימני מעל השמאלי, והחדירו מתחת.</item>
+        <item>הקצה השמאלי מעל הימני, והחדירו מתחת.</item>
+        <item>הדקו. שני חלקי כל חבל יוצאים מאותו צד.</item>
+    </string-array>
+
+    <string name="knot_sheet_bend_name">קשר חיבור (שיט בנד)</string>
+    <string name="knot_sheet_bend_use">מחבר שני חבלים בעובי שונה</string>
+    <string-array name="knot_sheet_bend_steps">
+        <item>קפלו קפל בחבל העבה.</item>
+        <item>העלו את החבל הדק דרך הקפל מאחור.</item>
+        <item>העבירו אותו מאחורי שתי רגלי הקפל.</item>
+        <item>החדירו אותו מתחת לעצמו, לא דרך הקפל.</item>
+        <item>משכו את כל ארבעת הקצוות כדי להדק.</item>
+    </string-array>
+
+    <string name="knot_double_fisherman_name">קשר דייגים כפול</string>
+    <string name="knot_double_fisherman_use">מחבר שני חבלים בחוזק; קשה לפתוח</string>
+    <string-array name="knot_double_fisherman_steps">
+        <item>הניחו את שני הקצוות זה ליד זה, מופנים לכיוונים הפוכים.</item>
+        <item>לפפו קצה אחד פעמיים סביב שני החבלים, בחזרה לעבר החלק הקבוע שלו.</item>
+        <item>העבירו את הקצה בחזרה דרך תוך הלפיפות והדקו.</item>
+        <item>עשו אותו דבר עם הקצה השני, ואז משכו את החלקים הקבועים עד ששני הקשרים נפגשים.</item>
+    </string-array>
+
+    <string name="knot_clove_hitch_name">קשר ציפורן (קלוב היץ\')</string>
+    <string name="knot_clove_hitch_use">קשירה מהירה למוט; פותח ומסיים קשירות</string>
+    <string-array name="knot_clove_hitch_steps">
+        <item>העבירו את הקצה מעל המוט וסביבו.</item>
+        <item>חצו מעל החלק הקבוע והקיפו את המוט שוב.</item>
+        <item>החדירו את הקצה מתחת לחציה האחרונה.</item>
+        <item>משכו את שני הקצוות להדקה.</item>
+    </string-array>
+
+    <string name="knot_two_half_hitches_name">סיבוב מלא ושני חצאי קשר</string>
+    <string name="knot_two_half_hitches_use">קושר חבל בחוזק לעץ או לעמוד</string>
+    <string-array name="knot_two_half_hitches_steps">
+        <item>הקיפו את העמוד בחבל פעמיים.</item>
+        <item>העבירו את הקצה סביב החלק הקבוע ודרך הלולאה של עצמו (חצי קשר ראשון).</item>
+        <item>חזרו על כך באותו כיוון (חצי קשר שני).</item>
+        <item>החליקו את הקשרים עד העמוד והדקו.</item>
+    </string-array>
+
+    <string name="knot_taut_line_name">קשר מתיחה מתכוונן</string>
+    <string name="knot_taut_line_use">לולאה מתכווננת לחבלי אוהל וברזנט</string>
+    <string-array name="knot_taut_line_steps">
+        <item>העבירו את הקצה סביב היתד.</item>
+        <item>לפפו פעמיים סביב החלק הקבוע בתוך הלולאה, לכיוון היתד.</item>
+        <item>עשו סיבוב נוסף אחד מחוץ ללולאה, הרחק מהיתד.</item>
+        <item>החדירו את הקצה מתחת לסיבוב האחרון והדקו.</item>
+        <item>החליקו את הקשר כדי לכוונן את המתיחה.</item>
+    </string-array>
+
+    <string name="knot_truckers_hitch_name">קשר משאיות</string>
+    <string name="knot_truckers_hitch_use">מותח חבל חזק מאוד לקשירת מטען או ברזנט</string>
+    <string-array name="knot_truckers_hitch_steps">
+        <item>צרו לולאה קבועה בחלק הקבוע (קשר פרפר אלפיני מתאים).</item>
+        <item>העבירו את הקצה סביב נקודת העיגון למטה.</item>
+        <item>החזירו את הקצה למעלה דרך הלולאה.</item>
+        <item>משכו את הקצה למטה כדי להדק (בערך כפל הכוח).</item>
+        <item>החזיקו אותו וסיימו בשני חצאי קשר מתחת ללולאה.</item>
+    </string-array>
+
+    <string name="knot_timber_hitch_name">קשר עצים</string>
+    <string name="knot_timber_hitch_use">הרמה או גרירה של בולי עץ</string>
+    <string-array name="knot_timber_hitch_steps">
+        <item>העבירו את הקצה סביב הבול.</item>
+        <item>העבירו אותו סביב החלק הקבוע.</item>
+        <item>לפפו את הקצה סביב החלק של עצמו שלוש פעמים.</item>
+        <item>הדקו. לגרירה, הוסיפו חצי קשר רחוק יותר לאורך הבול.</item>
+    </string-array>
+
+    <string name="knot_prusik_name">קשר פרוסיק</string>
+    <string name="knot_prusik_use">נאחז בחבל לטיפוס או כבלם בטיחות</string>
+    <string-array name="knot_prusik_steps">
+        <item>השתמשו בלולאה מחוט שעוביו כחצי מעובי החבל הראשי.</item>
+        <item>לפפו אותה סביב החבל הראשי שלוש פעמים, והעבירו דרך עצמה בכל פעם.</item>
+        <item>שמרו על הלפיפות מסודרות וצמודות, ואז משכו את הלולאה למטה.</item>
+        <item>הוא מחליק כשהוא רפוי ונאחז תחת עומס. בדקו אותו לפני שסומכים עליו.</item>
+    </string-array>
+
+    <string name="knot_square_lashing_name">קשירה מרובעת</string>
+    <string name="knot_square_lashing_use">קושרת שני מוטות בזווית ישרה</string>
+    <string-array name="knot_square_lashing_steps">
+        <item>קשרו קשר ציפורן על המוט האנכי, ממש מתחת למוט האופקי.</item>
+        <item>לפפו מעל המוט האופקי ומאחורי המוט האנכי, 3–4 סיבובים.</item>
+        <item>שמרו על הסיבובים צמודים, בלי לחצות, והדקו כל אחד.</item>
+        <item>עשו 2–3 סיבובי הידוק בין המוטות כדי לכווץ את הסיבובים.</item>
+        <item>סיימו בקשר ציפורן על המוט האופקי.</item>
+    </string-array>
+
+    <string name="knot_tripod_lashing_name">קשירת חצובה</string>
+    <string name="knot_tripod_lashing_use">יוצרת חצובה לעמדת סיר או למחסה</string>
+    <string-array name="knot_tripod_lashing_steps">
+        <item>הניחו שלושה מוטות זה ליד זה וקשרו קשר ציפורן על מוט חיצוני.</item>
+        <item>שזרו מעל המוטות ומתחתיהם בצורת שמונה רופפת, 5–6 פעמים.</item>
+        <item>עשו סיבובי הידוק בין המוטות.</item>
+        <item>סיימו בקשר ציפורן על המוט החיצוני השני.</item>
+        <item>הצליבו את הרגליים החיצוניות ופשקו את המוטות כדי להעמיד את החצובה.</item>
+    </string-array>
+</resources>

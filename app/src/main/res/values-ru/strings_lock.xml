@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_title">Приложение заблокировано</string>
+    <string name="lock_enter">Введите код</string>
+    <string name="lock_wrong">Неверный код</string>
+    <string name="lock_wait">Слишком много попыток. Повторите через %1$d с</string>
+    <string name="lock_emergency">Использовать без разблокировки</string>
+    <string name="lock_group">Безопасность</string>
+    <string name="lock_setting">Блокировка приложения</string>
+    <string name="lock_change">Изменить код</string>
+    <string name="lock_set_title">Задать код</string>
+    <string name="lock_off_title">Отключить блокировку</string>
+    <string name="lock_current">Текущий код</string>
+    <string name="lock_new">Новый код (4–8 цифр)</string>
+    <string name="lock_again">Повторите ввод</string>
+    <string name="lock_mismatch">Коды не совпадают</string>
+    <string name="lock_too_short">Введите не менее 4 цифр</string>
+    <string name="lock_satellite_required">Обязательно, пока телефон — вспомогательное устройство</string>
+    <string name="lock_satellite_note">Вспомогательное устройство пользователя %1$s</string>
+</resources>

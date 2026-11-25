@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tour_welcome_title">ようこそ</string>
+    <string name="tour_welcome_body">インターネットがなくても使えるサバイバル支援アプリです。主な機能を手短にご案内します。</string>
+    <string name="tour_status_title">ステータス行</string>
+    <string name="tour_status_body">バッテリー、GPS、周辺との通信、日没までの時間をひと目で確認できます。タップすると省電力・GPS・通信をオン/オフし、長押しすると関連画面を開きます。</string>
+    <string name="tour_quick_title">クイックツール</string>
+    <string name="tour_quick_body">よく使うツールをすぐに開けます。マスを長押しすると、そこに置くツールを選べます。</string>
+    <string name="tour_beacon_body">インターネットなしでBluetoothを使い、このアプリを使っている近くのスマートフォンに現在地・SOS・無事を知らせ続けます。ここで選び、「%1$s」をオンにすると他の人のビーコンを受信します。</string>
+    <string name="tour_sos_body">ライト・画面の点滅・サイレンで合図を送る画面を開きます。急ぐときは長押しで全部を一度にオンにできます。</string>
+    <string name="tour_ai_body">端末内で動くAIに応急手当やサバイバルの方法を質問できます。AIモデルはインターネットが使えるうちに「%1$s → %2$s」でダウンロードしておいてください。モデルがなくてもガイド検索は使えます。</string>
+    <string name="tour_guide_body">応急手当、水・火・シェルター、災害対応のガイドをオフラインで読んで検索できます。</string>
+    <string name="tour_map_body">オフライン地図で現在地を確認し、場所やルートを保存できます。地域の地図はインターネットが使えるうちに「%1$s → %2$s」でダウンロードしておいてください。</string>
+    <string name="tour_tools_body">%1$s、%2$s、%3$s、%4$sなど、すべてのツールがここにあります。</string>
+    <string name="tour_replay_hint">この案内は「%1$s」からもう一度見られます。</string>
+    <string name="tour_replay">使い方の案内をもう一度見る</string>
+    <string name="tour_next">次へ</string>
+    <string name="tour_skip">スキップ</string>
+    <string name="tour_done">はじめる</string>
+</resources>

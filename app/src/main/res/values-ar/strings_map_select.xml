@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mp_pending_title">الموقع المحدد</string>
+    <string name="mp_drawing_title">✏️ رسم</string>
+    <string name="mp_drawing_meta">الطول نحو %1$s · %2$s</string>
+    <string name="mp_del_drawing_title">حذف الرسم</string>
+    <string name="mp_del_drawing_confirm">سيُحذف هذا الرسم.</string>
+    <string name="mp_route_visible">المسار على الخريطة</string>
+    <string name="mp_fit">عرض الكل</string>
+</resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rn_pressure_big">%1$.1f hPa</string>
+    <string name="rn_altitude">גובה %1$.0f מ׳</string>
+    <string name="rn_title">תחזית גשם</string>
+    <string name="rn_collecting">אוסף היסטוריית לחץ — ההערכה הראשונה דורשת שעה (%1$d דק׳ עד כה). השאירו את הטלפון באותו גובה.</string>
+    <string name="rn_window_first">בתוך %1$d שע׳</string>
+    <string name="rn_window">בעוד %1$d–%2$d שע׳</string>
+    <string name="rn_row_usual">בדרך כלל %1$d%%</string>
+    <string name="rn_level_low">גשם לא צפוי בינתיים</string>
+    <string name="rn_level_possible">ייתכן גשם</string>
+    <string name="rn_level_likely">גשם צפוי</string>
+    <string name="rn_basis_p">מבוסס על שינוי לחץ של %1$d שע׳</string>
+    <string name="rn_basis_ph">מבוסס על שינוי לחץ של %1$d שע׳ + טמפרטורה ולחות</string>
+    <string name="rn_weak">לחץ לבדו הוא אות חלש, רק מעט טוב יותר מהממוצע העונתי. הוסיפו טמפרטורה ולחות להערכה טובה בהרבה.</string>
+    <string name="rn_more_hist">ההערכה משתפרת אחרי שנאספות 6 שעות של היסטוריה.</string>
+    <string name="rn_moved">זוהה שינוי גובה והוא הוסר מהיסטוריית הלחץ. ההערכה מדויקת יותר כשנשארים באותו גובה.</string>
+    <string name="rn_disclaimer">הערכה סטטיסטית שהותאמה לפי עונה לנתוני מזג אוויר מקוריאה. אינה תחזית רשמית ועלולה לטעות.</string>
+    <string name="rn_ambient_title">טמפרטורה ולחות</string>
+    <string name="rn_ambient_sensor">חיישן: %1$.1f °C · %2$.0f%%</string>
+    <string name="rn_temp">טמפ׳ (°C)</string>
+    <string name="rn_hum">לחות (%)</string>
+    <string name="rn_apply">החל</string>
+    <string name="rn_ambient_used">בשימוש: %1$.1f °C · %2$.0f%% (לפני %3$d דק׳)</string>
+    <string name="rn_ambient_expired">תוקף הקריאה פג. נעשה שימוש בלחץ בלבד.</string>
+    <string name="rn_share_title">שליחה אוטומטית לחברים</string>
+    <string name="rn_share_none">אין עדיין חברים מצומדים. הוסיפו קודם במסנג׳ר.</string>
+    <string name="rn_share_now">שלח עכשיו</string>
+    <string name="rn_share_sent">נשלח ל-%1$d צ׳אטים</string>
+    <string name="rn_share_head">🌧 תחזית גשם (%1$s)</string>
+    <string name="rn_notif_running">חוזה גשם</string>
+    <string name="rn_ambient_auto">מילוי מחיישן המכשיר</string>
+    <string name="rn_ask_title">עדכן טמפרטורה ולחות</string>
+    <string name="rn_ask_text">תחזית הגשם מדויקת יותר עם קריאה עדכנית. הקש כדי להזין את מה שמראה המדחום.</string>
+    <string name="alt_sec_rain">גשם ומזג אוויר</string>
+    <string name="alt_sec_altitude">גובה</string>
+    <string name="alt_graph_span">קריאות של %1$.1f השעות האחרונות · האחרונה לפני %2$d דק׳</string>
+</resources>

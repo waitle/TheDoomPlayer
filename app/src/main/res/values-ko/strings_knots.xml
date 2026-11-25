@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="knot_how">묶는 법</string>
+    <string name="knot_all">전체</string>
+    <string name="knot_picture">%1$s 그림</string>
+
+    <string name="knot_overhand_name">옭매듭</string>
+    <string name="knot_overhand_use">줄 끝 풀림 방지, 모든 매듭의 기본</string>
+    <string-array name="knot_overhand_steps">
+        <item>끝을 주 줄 위로 겹쳐 고리를 만든다.</item>
+        <item>끝을 고리 뒤에서 앞으로 넣는다.</item>
+        <item>양 끝을 당겨 조인다.</item>
+    </string-array>
+
+    <string name="knot_figure_eight_name">8자 매듭</string>
+    <string name="knot_figure_eight_use">줄 끝 멈춤 매듭</string>
+    <string-array name="knot_figure_eight_steps">
+        <item>끝 가까이에 고리를 만든다.</item>
+        <item>끝을 주 줄 뒤로 한 바퀴 돌린다.</item>
+        <item>끝을 고리 앞에서 아래로 넣는다.</item>
+        <item>당겨 조인다. 8자 모양이 되어야 한다.</item>
+    </string-array>
+
+    <string name="knot_figure_eight_loop_name">8자 고리매듭</string>
+    <string name="knot_figure_eight_loop_use">몸이나 고정점에 묶는 튼튼한 고리, 구조용</string>
+    <string-array name="knot_figure_eight_loop_steps">
+        <item>끝에서 팔 길이쯤 떨어진 곳에 8자 매듭을 느슨하게 맨다.</item>
+        <item>끝을 기둥에 돌리거나 하네스에 꿴다.</item>
+        <item>끝으로 처음 매듭을 그대로 따라가며 줄 옆에 나란히 되짚는다.</item>
+        <item>모든 줄이 두 겹인지 보고, 끝을 10cm 이상 남기고 조인다.</item>
+    </string-array>
+
+    <string name="knot_bowline_name">보라인(고정매듭)</string>
+    <string name="knot_bowline_use">당겨도 조여지지 않는 고리. 구조·인양</string>
+    <string-array name="knot_bowline_steps">
+        <item>끝 쪽이 위로 오게 작은 고리를 만든다.</item>
+        <item>끝을 작은 고리 뒤에서 위로 올린다.</item>
+        <item>주 줄 뒤로 돌린다.</item>
+        <item>다시 작은 고리로 내려 넣는다.</item>
+        <item>끝과 큰 고리를 함께 잡고 주 줄을 당겨 조인다.</item>
+    </string-array>
+
+    <string name="knot_alpine_butterfly_name">나비매듭</string>
+    <string name="knot_alpine_butterfly_use">줄 중간에 고리, 여러 사람 연결</string>
+    <string-array name="knot_alpine_butterfly_steps">
+        <item>줄 가운데를 두 번 꼬아 고리 둘을 만든다.</item>
+        <item>위 고리를 앞으로 접어 내린다.</item>
+        <item>아래 고리에 뒤에서 위로 밀어 넣는다.</item>
+        <item>고리를 잡고 양 끝을 당겨 조인다.</item>
+    </string-array>
+
+    <string name="knot_reef_name">맞매듭</string>
+    <string name="knot_reef_use">붕대·삼각건 묶기. 하중용으로 쓰지 말 것</string>
+    <string-array name="knot_reef_steps">
+        <item>오른쪽 끝을 왼쪽 위로 걸어 밑으로 넣는다.</item>
+        <item>왼쪽 끝을 오른쪽 위로 걸어 밑으로 넣는다.</item>
+        <item>당겨 조인다. 줄마다 두 가닥이 같은 쪽으로 나와야 한다.</item>
+    </string-array>
+
+    <string name="knot_sheet_bend_name">한겹 이음매듭</string>
+    <string name="knot_sheet_bend_use">굵기가 다른 두 줄 잇기</string>
+    <string-array name="knot_sheet_bend_steps">
+        <item>굵은 줄을 접어 고리를 만든다.</item>
+        <item>가는 줄을 고리 뒤에서 위로 올린다.</item>
+        <item>고리의 두 가닥 뒤로 돌린다.</item>
+        <item>고리가 아니라 자기 줄 밑으로 끼운다.</item>
+        <item>네 끝을 모두 당겨 조인다.</item>
+    </string-array>
+
+    <string name="knot_double_fisherman_name">이중 피셔맨 매듭</string>
+    <string name="knot_double_fisherman_use">두 줄을 튼튼하게 잇기</string>
+    <string-array name="knot_double_fisherman_steps">
+        <item>두 줄 끝을 서로 반대로 향하게 나란히 놓는다.</item>
+        <item>한 끝으로 두 줄을 함께 두 번 감되, 자기 주 줄 쪽으로 감아 간다.</item>
+        <item>끝을 감은 안쪽으로 되돌려 빼고 조인다.</item>
+        <item>다른 끝도 똑같이 하고, 주 줄을 당겨 두 매듭을 맞붙인다.</item>
+    </string-array>
+
+    <string name="knot_clove_hitch_name">말뚝매듭</string>
+    <string name="knot_clove_hitch_use">기둥에 빠르게 걸기, 래싱 시작</string>
+    <string-array name="knot_clove_hitch_steps">
+        <item>끝을 기둥 위로 넘겨 한 바퀴 감는다.</item>
+        <item>주 줄 위를 비스듬히 지나 한 바퀴 더 감는다.</item>
+        <item>끝을 마지막으로 겹친 곳 밑으로 끼운다.</item>
+        <item>양 끝을 당겨 조인다.</item>
+    </string-array>
+
+    <string name="knot_two_half_hitches_name">두 번 감아 반매듭 두 번</string>
+    <string name="knot_two_half_hitches_use">나무·기둥에 줄 고정</string>
+    <string-array name="knot_two_half_hitches_steps">
+        <item>기둥에 줄을 두 바퀴 감는다.</item>
+        <item>끝을 주 줄에 돌려 생긴 고리로 넣는다(첫 반매듭).</item>
+        <item>같은 방향으로 한 번 더 한다(둘째 반매듭).</item>
+        <item>매듭을 기둥 쪽으로 밀어 붙이고 조인다.</item>
+    </string-array>
+
+    <string name="knot_taut_line_name">텐트줄 매듭</string>
+    <string name="knot_taut_line_use">길이 조절되는 텐트·타프 줄</string>
+    <string-array name="knot_taut_line_steps">
+        <item>끝을 말뚝에 돌린다.</item>
+        <item>고리 안쪽에서 주 줄을 말뚝 쪽으로 두 번 감는다.</item>
+        <item>고리 바깥쪽(말뚝 반대쪽)에 한 번 더 감는다.</item>
+        <item>끝을 그 감은 줄 밑으로 끼워 조인다.</item>
+        <item>매듭을 밀어 줄의 팽팽함을 맞춘다.</item>
+    </string-array>
+
+    <string name="knot_truckers_hitch_name">트러커즈 히치</string>
+    <string name="knot_truckers_hitch_use">줄을 팽팽하게 당겨 고정(타프, 짐)</string>
+    <string-array name="knot_truckers_hitch_steps">
+        <item>주 줄에 고정 고리를 만든다(나비매듭이 좋다).</item>
+        <item>끝을 아래 고정점에 돌린다.</item>
+        <item>끝을 다시 올려 고리에 꿴다.</item>
+        <item>끝을 아래로 당겨 조인다(힘이 두 배쯤 된다).</item>
+        <item>잡은 채로 고리 아래에 반매듭 두 번으로 마무리한다.</item>
+    </string-array>
+
+    <string name="knot_timber_hitch_name">팀버 히치</string>
+    <string name="knot_timber_hitch_use">통나무 끌기</string>
+    <string-array name="knot_timber_hitch_steps">
+        <item>끝을 통나무에 돌린다.</item>
+        <item>주 줄에 한 번 감는다.</item>
+        <item>끝을 자기 줄에 세 번 꼰다.</item>
+        <item>당겨 조인다. 끌 때는 통나무 앞쪽에 반매듭을 하나 더한다.</item>
+    </string-array>
+
+    <string name="knot_prusik_name">프루식 매듭</string>
+    <string name="knot_prusik_use">줄 오르기·미끄럼 방지 고정</string>
+    <string-array name="knot_prusik_steps">
+        <item>주 줄 굵기의 절반쯤 되는 가는 줄로 고리를 만든다.</item>
+        <item>고리를 주 줄에 세 번 감으며 매번 자기 고리 안으로 지나게 한다.</item>
+        <item>감은 줄을 겹치지 않게 가지런히 하고 고리를 아래로 당긴다.</item>
+        <item>느슨하면 미끄러지고 힘을 받으면 잡는다. 믿기 전에 시험한다.</item>
+    </string-array>
+
+    <string name="knot_square_lashing_name">사각 래싱</string>
+    <string name="knot_square_lashing_use">막대 두 개를 직각으로 묶어 쉘터 뼈대</string>
+    <string-array name="knot_square_lashing_steps">
+        <item>세운 막대의 가로대 바로 아래에 말뚝매듭을 맨다.</item>
+        <item>가로대 앞과 세운 막대 뒤로 3~4바퀴 감는다.</item>
+        <item>감은 줄이 겹치지 않게 나란히 놓으며 하나씩 조인다.</item>
+        <item>두 막대 사이를 2~3번 감아 감은 줄을 조인다.</item>
+        <item>가로대에 말뚝매듭으로 마무리한다.</item>
+    </string-array>
+
+    <string name="knot_tripod_lashing_name">삼각대 래싱</string>
+    <string name="knot_tripod_lashing_use">삼각대(조리대, 쉘터)</string>
+    <string-array name="knot_tripod_lashing_steps">
+        <item>막대 셋을 나란히 놓고 바깥 막대에 말뚝매듭을 맨다.</item>
+        <item>막대 위아래로 8자를 그리며 느슨하게 5~6번 엮는다.</item>
+        <item>막대 사이를 감아 엮은 줄을 조인다.</item>
+        <item>반대쪽 바깥 막대에 말뚝매듭으로 마무리한다.</item>
+        <item>바깥 다리를 엇갈려 벌려 세운다.</item>
+    </string-array>
+</resources>

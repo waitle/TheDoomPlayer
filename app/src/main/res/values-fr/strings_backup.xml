@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bk_backup">Sauvegarder mes données</string>
+    <string name="bk_backup_sub">Journal, points de passage, traces, provisions, fiche médicale</string>
+    <string name="bk_restore">Restaurer les données</string>
+    <string name="bk_done">%1$d fichier(s) de données enregistré(s). Le fichier n\'est pas chiffré : il contient votre fiche médicale et votre journal.</string>
+    <string name="bk_failed">Impossible d\'écrire la sauvegarde.</string>
+    <string name="bk_restore_confirm">Les données de la sauvegarde remplacent celles de ce téléphone (journal, points de passage, traces, notes de carte, provisions, fiche médicale, listes de contrôle, favoris). Cette action est irréversible. Les cartes, modèles d\'IA, packs et amis du réseau maillé ne font pas partie d\'une sauvegarde. L\'application redémarre ensuite.</string>
+    <string name="bk_restore_go">Restaurer</string>
+    <string name="bk_cancel">Annuler</string>
+    <string name="bk_restore_failed">Ce fichier n\'est pas une sauvegarde de cette application, ou il est endommagé. Rien n\'a été modifié.</string>
+    <string name="bk_busy_checkin">Une vérification de retour est en cours. Terminez-la avant de restaurer, car l\'application redémarre.</string>
+</resources>

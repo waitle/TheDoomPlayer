@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calc_tab_water">מים</string>
+    <string name="calc_tab_stock">אספקה</string>
+    <string name="calc_tab_fallout">נשורת</string>
+    <string name="calc_tab_feel">מרגיש כמו</string>
+    <string name="calc_invalid">בדקו את המספרים.</string>
+    <string name="calc_water_bleach">חיטוי בנוזל הלבנה</string>
+    <string name="calc_water_liters">מים (ליטר)</string>
+    <string name="calc_water_percent" formatted="false">ריכוז נוזל ההלבנה (% נתרן היפוכלוריט, לפי התווית)</string>
+    <string name="calc_water_cloudy">מים עכורים או קרים מאוד</string>
+    <string name="calc_water_drops">%d טיפות</string>
+    <string name="calc_water_ml">כ-%s מ״ל (טיפה אחת ≈ 0.05 מ״ל)</string>
+    <string name="calc_water_wait">ערבבו והמתינו 30 דקות. אמור להיות ריח קל של כלור; אם אין, הוסיפו את אותה כמות שוב והמתינו עוד 15 דקות.</string>
+    <string name="calc_water_wait_cloudy">תנו לשקוע וסננו דרך בד תחילה, ואז ערבבו והמתינו 30 דקות. אם אין ריח כלור, חזרו על הפעולה פעם אחת.</string>
+    <string name="calc_water_boil">הרתחה</string>
+    <string name="calc_water_boil_min">השאירו ברתיחה עזה למשך %d דקות</string>
+    <string name="calc_water_boil_alt">גובה לפי GPS: כ-%d מ׳. מעל 2,000 מ׳ הרתיחו 3 דקות.</string>
+    <string name="calc_water_boil_noalt">עדיין אין נתון גובה. מעל 2,000 מ׳ הרתיחו 3 דקות.</string>
+    <string name="calc_stock_people">אנשים</string>
+    <string name="calc_stock_days">ימים</string>
+    <string name="calc_stock_hot">מזג אוויר חם או עבודה קשה (מים נוספים)</string>
+    <string name="calc_stock_water">מי שתייה</string>
+    <string name="calc_stock_water_v">%1$s ליטר (%2$d בקבוקים של 2 ליטר)</string>
+    <string name="calc_stock_food">אנרגיית מזון</string>
+    <string name="calc_stock_food_v">%1$,d קק״ל (≈ %2$d חטיפי אנרגיה של 250 קק״ל)</string>
+    <string name="calc_fallout_rate">קצב מנה כעת (כל יחידה, למשל mSv/h)</string>
+    <string name="calc_fallout_hours">שעות מאז הפיצוץ</string>
+    <string name="calc_fallout_need">הזינו את קצב המנה ואת השעות מאז הפיצוץ.</string>
+    <string name="calc_fallout_at">קצב ב-%s</string>
+    <string name="calc_fallout_dose24">מנה אם תישארו כאן ב-24 השעות הבאות (יחידת קצב × שעות)</string>
+    <string name="calc_fallout_target">קצב בטוח מספיק להמתנה (אותה יחידה)</string>
+    <string name="calc_fallout_until">מתחת לערך זה ב-%s לאחר הפיצוץ</string>
+    <string name="calc_fallout_until_wait">זה בעוד %s מעכשיו. הישארו עמוק בתוך מבנה או מתחת לאדמה עד אז, אלא אם הונחיתם אחרת.</string>
+    <string name="calc_hours_fmt">%s שעות</string>
+    <string name="calc_days_fmt">%s ימים</string>
+    <string name="calc_feel_temp">טמפרטורת אוויר (°C)</string>
+    <string name="calc_feel_wind">רוח (קמ״ש)</string>
+    <string name="calc_feel_rh">לחות (0–100)</string>
+    <string name="calc_feel_need">הזינו את טמפרטורת האוויר.</string>
+    <string name="calc_feel_need_wind">ב-10 °C ומטה, הזינו את מהירות הרוח לחישוב קור רוח.</string>
+    <string name="calc_feel_need_rh">ב-20 °C ומעלה, הזינו את הלחות לחישוב מדד החום.</string>
+    <string name="calc_feel_mild">בין 10 ל-20 °C לא חלים לא קור רוח ולא מדד חום.</string>
+    <string name="calc_feel_chill">קור רוח</string>
+    <string name="calc_feel_heat">מדד חום</string>
+    <string name="calc_cold_low">סיכון נמוך לכוויות קור. בגדים רטובים עדיין גורמים להיפותרמיה.</string>
+    <string name="calc_cold_30">עור חשוף עלול לקפוא תוך 10–30 דקות. כסו פנים וידיים.</string>
+    <string name="calc_cold_10">עור חשוף עלול לקפוא תוך 5–10 דקות.</string>
+    <string name="calc_cold_5">עור חשוף עלול לקפוא תוך 2–5 דקות. הישארו במחסה.</string>
+    <string name="calc_cold_2">עור חשוף קופא תוך פחות מ-2 דקות. אל תצאו החוצה.</string>
+    <string name="calc_heat_low">אין רמת אזהרת חום.</string>
+    <string name="calc_heat_caution">זהירות: עייפות אפשרית בחשיפה או בעבודה ממושכות.</string>
+    <string name="calc_heat_xcaution">זהירות רבה: התכווצויות חום והתשה אפשריות. נוחו בצל ושתו לעתים קרובות.</string>
+    <string name="calc_heat_danger">סכנה: התשת חום סבירה ומכת חום אפשרית. הימנעו מעבודה בשמש.</string>
+    <string name="calc_heat_xdanger">סכנה קיצונית: מכת חום סבירה. עברו למקום קריר.</string>
+
+    <string name="sky_need_location">נדרש מיקום לשעות הזריחה והשקיעה. שלב הירח עובד גם בלעדיו.</string>
+    <string name="sky_allow_location">אפשר מיקום</string>
+    <string name="sky_today">היום</string>
+    <string name="sky_sun">שמש ואור דמדומים</string>
+    <string name="sky_astro_dawn">שחר אסטרונומי</string>
+    <string name="sky_nautical_dawn">שחר ימי</string>
+    <string name="sky_civil_dawn">שחר אזרחי (מספיק אור להליכה)</string>
+    <string name="sky_sunrise">זריחה</string>
+    <string name="sky_sunset">שקיעה</string>
+    <string name="sky_civil_dusk">דמדומים אזרחיים (האור נגמר)</string>
+    <string name="sky_nautical_dusk">דמדומים ימיים</string>
+    <string name="sky_astro_dusk">דמדומים אסטרונומיים</string>
+    <string name="sky_moon">ירח</string>
+    <string name="sky_moonrise">זריחת הירח</string>
+    <string name="sky_moonset">שקיעת הירח</string>
+    <string name="sky_moon_now">הירח עכשיו</string>
+    <string name="sky_sun_now">השמש עכשיו</string>
+    <string name="sky_pos_fmt">%1$s %2$d°, %3$d° מעל האופק</string>
+    <string name="sky_below">מתחת לאופק</string>
+    <string name="sky_always_up">מעל האופק כל היום</string>
+    <string name="sky_always_down">לא עולה היום</string>
+    <string name="sky_none_today">אין היום</string>
+    <string name="sky_moon_illum">%1$d%% מואר · בן %2$s ימים</string>
+    <string name="sky_moon_next">מלא בעוד %1$d ימים · חדש בעוד %2$d ימים</string>
+    <string name="sky_night_bright">ירח בהיר: ייתכן שתראו את הקרקע בלילה כשהוא למעלה, וגם יהיה קל יותר לראות אתכם.</string>
+    <string name="sky_night_some">אור ירח חלקי כשהירח למעלה.</string>
+    <string name="sky_night_dark">לילות חשוכים: מעט אור ירח. טוב לראיית אורות איתות, קשה לתנועה.</string>
+    <string name="sky_direction">למצוא צפון בלי מצפן</string>
+    <string name="sky_shadow_rule">החזיקו מקל זקוף. צלו מצביע הרחק מהשמש. הצפון האמיתי נמצא %d° עם כיוון השעון מהצל (הקו האדום).</string>
+    <string name="sky_polaris">השמש שקעה. בשמי הצפון מצאו את הדובה הגדולה; המשיכו את הקו בין שני הכוכבים בקצה הקערה כפי 5 עד כוכב הצפון. כוכב הצפון נמצא כ-%d° מעל האופק ומסמן צפון אמיתי.</string>
+    <string name="sky_southern_cross">השמש שקעה. המשיכו את הציר הארוך של הצלב הדרומי כפי 4.5 מאורכו; הנקודה שמתחתיו על האופק קרובה לדרום האמיתי. הקוטב הדרומי השמימי נמצא כ-%d° מעל האופק.</string>
+    <string name="sky_open_guide">פתחו את מדריך מציאת הכיוון</string>
+    <string name="sky_location_used">מיקום: %s</string>
+    <string-array name="sky_dirs">
+        <item>צפון</item><item>צפון-מזרח</item><item>מזרח</item><item>דרום-מזרח</item><item>דרום</item><item>דרום-מערב</item><item>מערב</item><item>צפון-מערב</item>
+    </string-array>
+    <string-array name="sky_phases">
+        <item>ירח חדש</item><item>סהר גדל</item><item>רבע ראשון</item><item>ירח גיבני גדל</item>
+        <item>ירח מלא</item><item>ירח גיבני קטֵן</item><item>רבע אחרון</item><item>סהר קטֵן</item>
+    </string-array>
+</resources>

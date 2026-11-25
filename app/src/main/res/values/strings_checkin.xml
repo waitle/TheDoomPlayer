@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_checkin">Return check-in</string>
+    <string name="tool_checkin_sub">SOS beacon if you do not respond</string>
+    <string name="ci_no_call">It never calls or texts anyone. Always tell a person your route and return time as well.</string>
+    <string name="ci_back_in">I will be back in</string>
+    <string name="ci_hours">%1$d h</string>
+    <string name="ci_minutes">%1$d min</string>
+    <string name="ci_custom_minutes">Or enter minutes</string>
+    <string name="ci_due_preview">Alarm at %1$s</string>
+    <string name="ci_impact">Also watch for a hard impact followed by no movement</string>
+    <string name="ci_bt_off">Bluetooth is off. The SOS beacon cannot be sent until you turn it on.</string>
+    <string name="ci_start">Start watching</string>
+    <string name="ci_start_failed">Could not start. Check the Bluetooth and notification permissions.</string>
+    <string name="ci_armed_title">Watching · back by %1$s</string>
+    <string name="ci_armed_text">When the time passes an alarm sounds for 5 minutes. With no answer, the SOS beacon turns on.</string>
+    <string name="ci_armed_text_impact">When the time passes, or after a hard impact with no movement, an alarm sounds. With no answer, the SOS beacon turns on.</string>
+    <string name="ci_im_safe">I am safe</string>
+    <string name="ci_im_safe_end">I am back safe (stop watching)</string>
+    <string name="ci_im_safe_stop_sos">I am safe (turn SOS off)</string>
+    <string name="ci_extend">+%1$d min</string>
+    <string name="ci_alert_text">If you do not answer before the countdown ends, the SOS beacon turns on.</string>
+    <string name="ci_escalated_text">There was no answer, so this phone is sending the SOS beacon with your last position. If you are safe, turn it off.</string>
+    <string name="ci_open_beacon">Open the beacon screen</string>
+    <string name="ci_channel_watch">Return check-in</string>
+    <string name="ci_channel_alert">Return check-in alarm</string>
+    <string name="ci_notif_armed">Watching · back by %1$s</string>
+    <string name="ci_notif_armed_text">No answer after the alarm turns on the SOS beacon</string>
+    <string name="ci_notif_alert_due">Return time passed. Are you safe?</string>
+    <string name="ci_notif_alert_impact">Hard impact detected. Are you safe?</string>
+    <string name="ci_notif_alert_text">SOS beacon turns on at %1$s if you do not answer</string>
+    <string name="ci_notif_escalated">No answer. SOS beacon is on</string>
+    <string name="ci_notif_escalated_text">If you are safe, tap \"I am safe\" to turn it off</string>
+    <string name="ci_start_point">Start point: %1$s</string>
+    <string name="ci_now_point">Position after the return time: %1$s</string>
+    <string name="ci_point_locating">finding location…</string>
+    <string name="ci_point_stale">No fresh fix was found, so this is the last known position.</string>
+    <string name="ci_distance_from_start">%1$s from the start point</string>
+    <string name="ci_notif_position">%1$s · %2$s from start</string>
+</resources>

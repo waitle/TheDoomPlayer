@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_satellite">Yardımcı cihazlar</string>
+    <string name="tool_satellite_sub">Yedek telefonları röle ve gözcü yap</string>
+
+    <string name="sat_tab_owner">Yardımcı cihazlarım</string>
+    <string name="sat_tab_self">Bu telefonu yardımcı cihaz yap</string>
+    <string name="sat_owner_intro">Yedek telefonları yardımcı cihaz olarak yakınlarda bırakın. Mesajları aktarır, işaretinizi yeniden yayınlar, diğer işaretleri izler, zayıf sinyalleri yakalamak için birbirlerine yardım eder ve gözcü olarak çalışabilir. Cihaz kaydet düğmesine dokunun ve yedek telefonu PIN veya QR koduyla bağlayın. Yardımcı cihazlar arkadaş listenizden ayrı tutulur.</string>
+    <string name="sat_add">Cihaz kaydet</string>
+    <string name="sat_pair_first">Telefon eşleştir</string>
+    <string name="sat_close">Kapat</string>
+
+    <string name="sat_edge_title">Uç yayın (birleşik alım)</string>
+    <string name="sat_edge_off">Kapalı. Bir yardımcı cihazda uç yayın rolü olunca açılır.</string>
+    <string name="sat_edge_on">Açık. Mesajlar ayrıca kodlu yayın parçaları olarak da gönderilir ve yardımcı cihazlarınızın duyduğu parçalar zayıf mesajları kurtarmak için birleştirilir.</string>
+    <string name="sat_edge_rx_only">Bu telefon kodlu genişletilmiş yayın gönderemez, bu yüzden yalnızca dinler ve birleştirir.</string>
+    <string name="sat_edge_stats">Kurtarılan %1$d · parça %2$d · sürüyor %3$d · kuyrukta %4$d</string>
+
+    <string name="sat_status_unknown">Henüz durum yok. Yardımcı cihaz menzile girince gelir.</string>
+    <string name="sat_status_line">Pil %1$s (%2$s) · bağlantı %3$d · aktarılan %4$d · kurtarılan %5$d · %6$s</string>
+    <string name="sat_charging">şarj oluyor</string>
+    <string name="sat_on_battery">pil ile</string>
+    <string name="sat_some_paused">Bazı roller duraklatıldı (yalnızca pil, veya yardımcı cihazın ekranı kapalı).</string>
+    <string name="sat_backup_held">Şifreli yedek saklanıyor: %1$d KB (%2$s)</string>
+    <string name="sat_fold">Daralt</string>
+    <string name="sat_unfold">Göster</string>
+    <string name="sat_roles">Roller</string>
+    <string name="sat_roles_hint">Pil ile yalnızca röle, işaret, izleme, çıpa ve yedek çalışmaya devam eder. Şarj olurken her şey çalışır. Kamera, ses ve Mors izleme için yardımcı cihazın ekranının açık olması gerekir.</string>
+    <string name="sat_actions">Eylemler</string>
+    <string name="sat_cmd_ping">Durumu yenile</string>
+    <string name="sat_cmd_snapshot">Fotoğraf çek</string>
+    <string name="sat_cmd_torch">El feneri SOS</string>
+    <string name="sat_cmd_screen">Ekran SOS</string>
+    <string name="sat_cmd_stop">Sinyali durdur</string>
+    <string name="sat_cmd_ring">Çaldır</string>
+    <string name="sat_cmd_anchor">Buraya yerleştirildi</string>
+    <string name="sat_cmd_backup">Ona yedekle</string>
+    <string name="sat_cmd_restore">Ondan geri yükle</string>
+    <string name="sat_no_fix">Henüz konum sabitlenmedi.</string>
+    <string name="sat_remove">Sil</string>
+    <string name="sat_remove_confirm">%1$s yardımcı cihazlarınızdan silinsin mi? Yeniden kullanmak için tekrar bağlamanız gerekir.</string>
+
+    <string name="sat_role_relay">Röle</string>
+    <string name="sat_role_beacon_proxy">İşaretimi vekille yayınla</string>
+    <string name="sat_role_beacon_watch">İşaretleri izle</string>
+    <string name="sat_role_edge">Uç yayın</string>
+    <string name="sat_role_anchor">Konum çıpası</string>
+    <string name="sat_role_storm">Fırtına uyarısı</string>
+    <string name="sat_role_vibration">Titreşim</string>
+    <string name="sat_role_sound">Ses</string>
+    <string name="sat_role_camera">Kamera hareketi</string>
+    <string name="sat_role_morse">Mors izleme</string>
+    <string name="sat_role_ai">YZ yanıtları</string>
+    <string name="sat_role_backup">Yedek depolama</string>
+
+    <string name="sat_ai_title">Yardımcı cihazın YZ\'sine sor</string>
+    <string name="sat_ai_hint">Soru</string>
+    <string name="sat_ai_ask">Sor</string>
+    <string name="sat_ai_waiting">Yanıt bekleniyor…</string>
+
+    <string name="sat_located_title">İşaret konumları (tahmini)</string>
+    <string name="sat_located_hint">Sizin ve yardımcı cihazlarınızın duyduğu sinyal gücünden tahmin edilir. Yalnızca on metre mertebesinde doğrudur.</string>
+    <string name="sat_located_row">%1$s: %2$s (±%3$d m, %4$d nokta)</string>
+    <string name="sat_log_title">Yardımcı cihaz raporları</string>
+
+    <string name="sat_backup_sending">Yedek gönderiliyor %1$d/%2$d</string>
+    <string name="sat_backup_receiving">Yedek alınıyor %1$d/%2$d</string>
+    <string name="sat_backup_sent">Yedek gönderildi. Yardımcı cihaz, saklandığında bildirecek.</string>
+    <string name="sat_backup_failed">Yedek oluşturulamadı.</string>
+    <string name="sat_backup_too_big">Yedek ağ üzerinden göndermek için çok büyük (en fazla 512 KB). Ayarlar\'daki dosya yedeğini kullanın.</string>
+    <string name="sat_backup_no_key">Mesajlaşma henüz hazır değil.</string>
+    <string name="sat_backup_bad">Yedek açılamadı. Başka bir telefona ait veya hasarlı olabilir.</string>
+    <string name="sat_restore">Kayıtları geri yükle</string>
+    <string name="sat_restore_confirm">Bu telefondaki kayıtlar %1$s kaynaklı yedekle değiştirilsin mi? Uygulama yeniden başlayacak.</string>
+    <string name="sat_restore_go">Geri yükle</string>
+    <string name="sat_backup_scope">Yedek bu telefonun mesajlaşma anahtarıyla kilitlidir, bu yüzden yardımcı cihaz onu okuyamaz. Yalnızca bu telefonda geri yüklenir (kayıtları geri almak için); sıfırlamadan sonra veya yeni telefonda Ayarlar\'daki dosya yedeğini kullanın.</string>
+
+    <string name="sat_self_intro">Bu telefonu başka bir telefon (sahibi) için yardımcı cihaza dönüştürün. Sahibin hiçbir anahtarını tutmaz ve yalnızca bağlı olduğu sahibin emirlerini alır.</string>
+    <string name="sat_self_owner">%1$s için yardımcı cihaz</string>
+    <string name="sat_self_power">Pil %1$s (%2$s)</string>
+    <string name="sat_policy_charging">Şarj oluyor: tüm roller çalışır, röle tam güçte aktarır.</string>
+    <string name="sat_policy_battery">Pil ile: yalnızca röle, işaret vekili, işaret izleme, çıpa ve yedek çalışır. Her şeyi çalıştırmak için fişe takın.</string>
+    <string name="sat_mirroring">Sahibin işareti yeniden yayınlanıyor</string>
+    <string name="sat_mirroring_sos">Sahibin SOS işareti yeniden yayınlanıyor</string>
+    <string name="sat_anchor_set">%1$s konumuna yerleştirildi</string>
+    <string name="sat_self_counts">Rapor %1$d · yanıt %2$d · kurtarılan %3$d</string>
+    <string name="sat_waiting_config">Sahibin rolleri seçmesi bekleniyor.</string>
+    <string name="sat_roles_owner_sets">Sahibi rolleri kendi telefonundan seçer.</string>
+    <string name="sat_grant_sensors">Kamera ve mikrofona izin ver</string>
+    <string name="sat_keep_open">Kamera, ses ve Mors izlemeyi çalıştırmak için bu ekranı açık tutun. Diğer roller arka planda çalışmaya devam eder.</string>
+    <string name="sat_leave">Yardımcı cihaz olmayı bırak</string>
+    <string name="sat_leave_confirm">Yardımcı cihaz olarak çalışmayı bırakıp sahiple bağlantıyı kesmek istiyor musunuz? Saklanan yedek, uygulamayı silene kadar kalır.</string>
+    <string name="sat_morse_waiting">Işık sinyalleri izleniyor…</string>
+
+    <string name="sat_channel">Yardımcı cihaz raporları</string>
+    <string name="sat_channel_urgent">Yardımcı cihaz uyarıları</string>
+    <string name="sat_notify_title">%1$s: %2$s</string>
+    <string name="sat_snapshot_caption">Yardımcı cihaz fotoğrafı</string>
+    <string name="sat_err_snapshot_screen">Fotoğraf için yardımcı cihazın ekranının açık olması gerekir (ve Mors izleme kapalı).</string>
+    <string name="sat_err_snapshot">Fotoğraf çekilemedi.</string>
+    <string name="sat_err_snapshot_link">Fotoğraf çekildi, ancak göndermek için hızlı bağlantı yok.</string>
+    <string name="sat_err_ai_off">Bu yardımcı cihazda YZ yanıtları kapalı (veya şarj olmuyor).</string>
+    <string name="sat_err_ai_model">Bu yardımcı cihazda hazır YZ modeli yok.</string>
+    <string name="sat_err_no_backup">Saklanan yedek yok.</string>
+
+    <string name="sat_ev_vibration">Titreşim</string>
+    <string name="sat_ev_sound">Yüksek ses</string>
+    <string name="sat_ev_camera">Hareket görüldü</string>
+    <string name="sat_ev_storm">Basınç hızla düşüyor</string>
+    <string name="sat_ev_morse">Mors alındı</string>
+    <string name="sat_ev_beacon_sos">SOS işareti duyuldu</string>
+    <string name="sat_ev_beacon_new">İşaret duyuldu</string>
+    <string name="sat_ev_low_battery">Pil az</string>
+    <string name="sat_ev_backup">Yedek saklandı</string>
+    <string name="sat_ev_info">Bildirim</string>
+    <string name="sat_clock_ahead">Yardımcı cihazın saati bu telefondan yaklaşık %1$d dk ileride; saatler düzeltildi.</string>
+    <string name="sat_clock_behind">Yardımcı cihazın saati bu telefondan yaklaşık %1$d dk geride; saatler düzeltildi.</string>
+    <string name="sat_only_one_owner">Bu telefon bir yardımcı cihaz, bu yüzden kendi yardımcı cihazı olamaz. Önce yardımcı cihaz olmayı bırakın.</string>
+    <string name="sat_only_one_self">Bu telefonun %1$d yardımcı cihazı var, bu yüzden yardımcı cihaz olamaz. Önce hepsini kaldırın.</string>
+    <string name="sat_lock_required">Yardımcı cihaz, sahibin yedeğini sakladığı ve sahibin emirlerine uyduğu için uygulama kilidine sahip olmalıdır. Bağlanmadan önce bir parola belirleyin.</string>
+    <string name="sat_lock_missing">Uygulama kilidi kapalı, tüm yardımcı cihaz görevleri duraklatıldı. Devam etmek için şifre belirleyin.</string>
+    <!-- 보조 디바이스 전용 연결 -->
+    <string name="sat_none">Henüz yardımcı cihaz yok. Yedek bir telefonu bağlamak için Cihaz kaydet düğmesine dokunun.</string>
+    <string name="sat_list_title">Bağlı cihazlar (%1$d)</string>
+    <string name="sat_delegate">Devredilecek işlevler</string>
+    <string name="sat_delegate_hint">Bu cihaz yalnızca açtığınız işlevleri yerine getirir.</string>
+    <string name="sat_lock_title">Uygulama kilidi gerekli</string>
+    <string name="sat_lock_on">Uygulama kilidi açık</string>
+    <string name="sat_connect">Bağlan</string>
+    <string name="sat_linked_owner">%1$s artık yardımcı cihazınız.</string>
+    <string name="sat_linked_self">Bu telefon artık %1$s için yardımcı cihaz.</string>
+    <string name="sat_link_failed">Bağlandı, ancak yardımcı cihaz olarak kaydedilemedi. Bir telefon aynı anda hem sahip hem yardımcı cihaz olamaz ve yardımcı cihazın uygulama kilidi olmalıdır.</string>
+    <string name="sat_pair_mine">Kodum</string>
+    <string name="sat_pair_theirs">Diğer kodu gir</string>
+    <string name="sat_pair_hint_owner">Yardımcı olarak kullanacağınız telefonda “%1$s” sekmesini açıp “%2$s” düğmesine dokunun. Ardından birinin kodunu diğerine girin. Arkadaş listenize eklenmez.</string>
+    <string name="sat_pair_hint_self">Ana telefonda “%1$s” sekmesini açıp “%2$s” düğmesine dokunun. Ardından birinin kodunu diğerine girin. Arkadaş listenize eklenmez.</string>
+    <string name="sat_link_waiting">Diğer telefonun onayı bekleniyor…</string>
+    <string name="sat_conflict_owners">İki telefon da cihaz kaydetmeyi seçti ve ikisi de ana telefon olmaya çalıştı. %1$s ile bağlantı geri alındı. Yardımcı olarak kullanacağınız telefonda “%2$s” sekmesini açıp “%3$s” düğmesine dokunun ve yeniden eşleştirin.</string>
+    <string name="sat_conflict_helpers">İki telefon da yardımcı cihaz olmayı seçti. %1$s ile bağlantı geri alındı. Ana telefonda “%2$s” sekmesini açıp “%3$s” düğmesine dokunun ve yeniden eşleştirin.</string>
+    <string name="sat_photos">Alınan fotoğraflar</string>
+    <string name="sat_motion_caption">Hareket fotoğrafı</string>
+    <string name="sat_live">Canlı izle</string>
+    <string name="sat_live_close">Kapat</string>
+    <string name="sat_live_connecting">Kameraya bağlanılıyor…</string>
+    <string name="sat_live_stats">%1$.1f kare/sn · %2$d KB/sn</string>
+    <string name="sat_live_fail_screen">Önce yardımcı cihaz ekranını açın. Ekran açık değilken Android kamerayı engeller.</string>
+    <string name="sat_live_fail_camera">Yardımcı cihazın kamerası kullanılamıyor (izin yok ya da Mors izleme kullanıyor).</string>
+    <string name="sat_live_fail_bt">Yardımcı cihaz Bluetooth görüntü kanalı açamadı.</string>
+    <string name="sat_live_fail_connect">Bağlanılamadı. Canlı izleme yalnızca iki cihaz başka telefonlar üzerinden değil, doğrudan bağlıyken çalışır.</string>
+    <string name="sat_live_timeout">Yardımcı cihaz yanıt vermiyor. Mesajlaşmanın açık ve yardımcı cihaz ekranının açık olduğunu kontrol edin.</string>
+    <string name="sat_live_ended">Canlı izleme bitti.</string>
+    <string name="sat_live_on_helper">%1$s bu kamerayı canlı izliyor.</string>
+</resources>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ngx_board_desc">%1$s %2$d、%3$s %4$d。打てる手は%5$d通り。</string>
+    <string name="ngx_board_flip_opp_passed">相手は打てる手がありません。もう一度あなたの番です</string>
+    <string name="ngx_board_flip_you_passed">あなたは打てる手がありません。相手がもう一度打ちます</string>
+    <string name="ngx_board_flip_black">● 黒 %1$d</string>
+    <string name="ngx_board_flip_white">○ 白 %1$d</string>
+    <string name="ngx_board_ck_continue">あなたの番：同じコマで連続して飛び越えてください</string>
+    <string name="ngx_board_ck_must_jump">あなたの番：必ず取らなければなりません</string>
+    <string name="ngx_board_go_illegal">そこには打てません(コウまたは自殺手)</string>
+    <string name="ngx_board_go_limit">%1$s · 手数の上限に達しました</string>
+    <string name="ngx_board_go_opp_passed">%1$s · 相手がパスしました</string>
+    <string name="ngx_board_go_you_passed">%1$s · あなたがパスしました</string>
+    <string name="ngx_board_go_pass_end">パス(終局)</string>
+    <string name="ngx_board_go_end_title">対局を終了しますか？</string>
+    <string name="ngx_board_go_end_body">2回目のパスで対局が終わり、計算に入ります。死に石のグループを示し、両者が確認します。</string>
+    <string name="ngx_board_five_tap_preview">交点をタップして石をプレビュー</string>
+    <string name="ngx_board_five_tap_confirm">同じ交点をもう一度タップして置く</string>
+    <string name="ngx_board_bs_tap_confirm">同じマスをもう一度タップして確定</string>
+    <string name="ngx_board_bs_misfit">そこには船を置けません</string>
+    <string name="ngx_board_bs_radar_desc">敵の海域。命中 %1$d/%2$d。攻撃できるマスは残り%3$d。</string>
+    <string name="ngx_board_chess_your_white">あなたの番(白)</string>
+    <string name="ngx_board_chess_your_black">あなたの番(黒)</string>
+    <string name="ngx_board_chess_move_white">白の番</string>
+    <string name="ngx_board_chess_move_black">黒の番</string>
+    <string name="ngx_board_chess_check_white">王手！ 白の番</string>
+    <string name="ngx_board_chess_check_black">王手！ 黒の番</string>
+    <string name="ngx_board_chess_promote">昇格先</string>
+    <string name="ngx_board_go_white_komi">白 · コミ %1$.1f</string>
+    <string name="ngx_board_go_score_mark">計算：死に石のグループをタップして、確認してください</string>
+    <string name="ngx_board_go_score_opp_ok">相手が確認しました。確認するか、タップして変更してください</string>
+    <string name="ngx_board_go_score_wait">相手の確認を待っています</string>
+    <string name="ngx_board_go_score_confirm">確認</string>
+    <string name="ngx_board_go_score_limit">%1$s · 変更が多すぎるため、すべての石を数えました</string>
+    <string name="ngx_board_ck_draw_rule">取る手なしでキングが連続%2$d回動くと引き分け(%1$d)</string>
+    <string name="ngx_board_five_free_rule">フリールール：5つ以上並べれば勝ち</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tl_sup_pack_label">Bir şişe veya paketin miktarı</string>
+    <string name="tl_sup_pack_none">Yok</string>
+    <string name="tl_sup_pack_custom">Başka miktar</string>
+    <string name="tl_sup_pack_count">Şişe veya paket sayısı (her biri %1$s)</string>
+    <string name="tl_sup_pack_total">Toplam %1$s</string>
+    <string name="tl_sup_to_measure">Miktarla say (her biri %1$s)</string>
+    <string name="tl_sup_restock_n">Yenilenecek %1$d</string>
+    <string name="tl_sup_pack_vol">%1$s şişe</string>
+    <string name="tl_sup_pack_mass">%1$s paket</string>
+</resources>

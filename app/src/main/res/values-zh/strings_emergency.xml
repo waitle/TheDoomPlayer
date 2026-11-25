@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="em_medical">急救</string>
+    <string name="em_fire">火警</string>
+    <string name="em_police">报警</string>
+    <string name="em_coast">海上救援</string>
+    <string name="em_country_title">紧急电话</string>
+    <string name="em_country_auto">自动：%1$s（%2$s）</string>
+    <string name="em_unknown_country">国家不在列表中</string>
+    <string name="em_unknown_note">该国家不在应用的列表中，因此显示通用的 GSM 号码 112。它可能并非在所有地方都能使用。请核实当地号码。</string>
+</resources>

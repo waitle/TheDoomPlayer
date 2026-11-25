@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nest_public_rooms">Salles publiques à proximité</string>
+    <string name="nest_public_none">Aucune salle publique à proximité pour l’instant.</string>
+    <string name="nest_friend_rooms">Salles ouvertes par des amis</string>
+    <string name="nest_invite">Inviter</string>
+    <string name="nest_invite_title">Inviter des amis</string>
+    <string name="nest_invite_again">Renvoyer</string>
+    <string name="nest_invited">Invités : %1$s</string>
+    <string name="nest_public">Publique</string>
+    <string name="nest_public_on">Toute personne à proximité peut voir cette salle et la rejoindre.</string>
+    <string name="nest_public_off">Seules les personnes invitées peuvent rejoindre.</string>
+    <string name="nest_public_channel">Salle publique</string>
+    <string name="nest_close">Fermer</string>
+</resources>

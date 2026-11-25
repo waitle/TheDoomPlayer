@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tl_sup_pack_label">سعة الزجاجة أو الكيس الواحد</string>
+    <string name="tl_sup_pack_none">لا شيء</string>
+    <string name="tl_sup_pack_custom">سعة أخرى</string>
+    <string name="tl_sup_pack_count">عدد الزجاجات أو الأكياس (%1$s لكل منها)</string>
+    <string name="tl_sup_pack_total">الإجمالي %1$s</string>
+    <string name="tl_sup_to_measure">العد بالكمية (%1$s لكل منها)</string>
+    <string name="tl_sup_restock_n">%1$d للتعبئة</string>
+    <string name="tl_sup_pack_vol">زجاجة %1$s</string>
+    <string name="tl_sup_pack_mass">كيس %1$s</string>
+</resources>

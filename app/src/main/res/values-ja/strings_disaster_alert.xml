@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dm_alert_listener">緊急速報の検知</string>
+    <string name="dm_alert_channel">緊急速報の通知</string>
+    <string name="dm_alert_title">緊急速報を受信しました。災害モードをオンにしますか?</string>
+    <string name="dm_alert_on">オンにする</string>
+    <string name="dm_alert_on_as">オン: %1$s</string>
+    <string name="dm_alert_pick">状況を選ぶ</string>
+    <string name="dm_alert_ignore">無視</string>
+    <string name="dm_alert_done">災害モードをオンにしました</string>
+    <string name="dm_alert_pick_hint">「状況を選ぶ」をタップして災害の種類を選んでください。</string>
+    <string name="dm_alert_change">状況を変更</string>
+    <string name="dm_alert_set_title">緊急速報で災害モードを確認</string>
+    <string name="dm_alert_set_desc">緊急速報が届いたら、災害モードをオンにするか通知で確認します</string>
+    <string name="dm_alert_set_need_access">緊急速報を読むには通知へのアクセスを許可してください</string>
+    <string name="dm_alert_set_need_notif">確認するには通知の許可が必要です</string>
+    <string name="dm_alert_set_ready">オン · 緊急速報を待機中</string>
+    <string name="dm_alert_set_grant">通知へのアクセスを許可</string>
+    <string name="dm_alert_set_grant_notif">通知を許可</string>
+</resources>

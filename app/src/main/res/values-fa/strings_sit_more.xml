@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sx_places">نزدیک‌ترین پناهگاه · AED · نقطه آب</string>
+    <string name="sx_medical">کارت پزشکی برای نشان دادن به امدادگر</string>
+    <string name="sx_sec_long">اگر روزها طول بکشد</string>
+    <string name="sx_outage">بدون برق یا آب: توالت، بهداشت، غذا</string>
+    <string name="sx_vulnerable">نوزادان، سالمندان، بیماران، بارداری، معلولیت، حیوانات خانگی</string>
+    <string name="sx_psych">وحشت، شوک، آرام کردن خود و دیگران</string>
+    <string name="sx_sec_where">کجا گیر کرده‌اید؟</string>
+    <string name="sx_car_winter">در خودرو در برف یا سرما</string>
+    <string name="sx_sea">در دریا یا ساحل (جزر و مد، جریان برگشتی، سرگردانی)</string>
+    <string name="sx_avalanche">در کوه برفی</string>
+</resources>

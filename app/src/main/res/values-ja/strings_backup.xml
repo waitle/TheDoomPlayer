@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bk_backup">記録をバックアップ</string>
+    <string name="bk_backup_sub">日記、ウェイポイント、軌跡、備蓄、メディカルカード</string>
+    <string name="bk_restore">記録を復元</string>
+    <string name="bk_done">記録ファイルを%1$d件保存しました。このファイルは暗号化されておらず、メディカルカードと日記が含まれます。</string>
+    <string name="bk_failed">バックアップを書き込めませんでした。</string>
+    <string name="bk_restore_confirm">バックアップ内の記録で、この端末の記録(日記、ウェイポイント、軌跡、地図メモ、備蓄、メディカルカード、チェックリスト、お気に入り)が置き換えられます。元に戻すことはできません。地図、AIモデル、パック、メッシュのフレンドはバックアップに含まれません。完了後にアプリが再起動します。</string>
+    <string name="bk_restore_go">復元</string>
+    <string name="bk_cancel">キャンセル</string>
+    <string name="bk_restore_failed">このアプリのバックアップではないか、ファイルが破損しています。変更は行われていません。</string>
+    <string name="bk_busy_checkin">帰還チェックが実行中です。アプリが再起動するため、復元の前に終了してください。</string>
+</resources>

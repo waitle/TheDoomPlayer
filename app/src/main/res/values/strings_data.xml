@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xd_title">Offline data</string>
+    <string name="xd_ai_title">AI settings</string>
+    <string name="xd_grp_kb">Answer sources</string>
+    <string name="xd_grp_guide">Field guide</string>
+    <string name="xd_grp_map">Maps</string>
+    <string name="xd_chat_model">Chat model</string>
+    <string name="xd_get">Get</string>
+    <string name="xd_update">Update</string>
+    <string name="xd_go">Get it in Offline data</string>
+    <string name="xd_drugs_desc">Pill photos and official label texts used by drug search.</string>
+    <string name="xd_no_folder">No folder chosen</string>
+</resources>

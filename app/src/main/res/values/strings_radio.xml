@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Walkie-talkie screen -->
+    <string name="wk_perm_needed">Microphone and nearby devices permissions are required to use the walkie-talkie</string>
+    <string name="wk_title">Walkie-talkie</string>
+    <string name="wk_nick_label">My name</string>
+    <string name="wk_room_open">Open walkie channel for this chat</string>
+    <string name="wk_channel_label">Channel code</string>
+    <string name="wk_public_channel">Public %1$s</string>
+    <string name="wk_mode_label">Mode</string>
+    <string name="wk_mode_ble">Distance priority</string>
+    <string name="wk_mode_nearby">Quality priority</string>
+    <string name="wk_ble_unsupported">This device does not support BLE advertising, so only quality priority mode can be used</string>
+    <string name="wk_no_play_services">This device has no Google Play services, so quality priority mode cannot be used</string>
+    <string name="wk_enter">Join channel</string>
+    <string name="wk_output_label">Audio output</string>
+    <string name="wk_output_speaker">Speaker</string>
+    <string name="wk_output_earpiece">Earpiece</string>
+    <string name="wk_channel_name">Channel: %1$s</string>
+    <string name="wk_status_searching">Looking for nearby devices…</string>
+    <string name="wk_status_alone">Waiting for connection (only you)</string>
+    <string name="wk_status_members">Connected: %1$d</string>
+    <string name="wk_talk_talking">Talking</string>
+    <string name="wk_talk_requesting">Requesting to talk…</string>
+    <string name="wk_talk_speaker">%1$s is talking</string>
+    <string name="wk_talk_idle">Standby</string>
+    <string name="wk_press_to_talk">Hold to talk</string>
+    <string name="wk_mesh_paused">Nearby offline messenger cannot run together with distance priority mode, so it is turned off. It turns back on when you leave the channel.</string>
+    <string name="wk_leave">Leave channel</string>
+    <string name="wk_default_nick">Unnamed</string>
+
+    <!-- Walkie-talkie link and error messages -->
+    <string name="wk_link_coded">Long-range BLE (Coded PHY) connection</string>
+    <string name="wk_link_mixed">Mixed long-range and regular BLE connection</string>
+    <string name="wk_link_normal">Regular BLE connection (the other phone or this phone does not support long-range mode)</string>
+    <string name="wk_err_bt_off">Bluetooth is off. Turn it on and join again.</string>
+    <string name="wk_err_server_open">Could not open the Bluetooth server.</string>
+    <string name="wk_err_server_open_code">Could not open the Bluetooth server (code %1$d).</string>
+    <string name="wk_err_no_adv_connect_only">This device does not support BLE advertising, so it can only connect to a device that joined earlier.</string>
+    <string name="wk_err_adv">Could not start BLE advertising.</string>
+    <string name="wk_err_adv_code">Could not start BLE advertising (code %1$d).</string>
+    <string name="wk_err_scan_start">Could not start scanning for nearby devices.</string>
+    <string name="wk_err_scan_code">Scanning for nearby devices failed (code %1$d).</string>
+    <string name="wk_err_nearby_open">Opening the channel failed (%1$s). Check that Bluetooth, Wi-Fi and location are on.</string>
+    <string name="wk_err_nearby_scan">Scanning for nearby devices failed (%1$s). Check that Bluetooth, Wi-Fi and location are on.</string>
+    <string name="wk_err_nearby_connect">Connecting failed (%1$s). Check that Bluetooth, Wi-Fi and location are on.</string>
+    <string name="wk_err_mesh_resume">Could not turn the nearby offline messenger back on. Turn it on from its screen.</string>
+    <string name="wk_err_mic">Could not open the microphone. Check whether another app is using it.</string>
+    <string name="wk_err_playback">Could not play the audio.</string>
+
+    <!-- Walkie-talkie notification -->
+    <string name="wk_notif_channel">Walkie-talkie</string>
+    <string name="wk_notif_title">Connecting to walkie-talkie channel</string>
+    <string name="wk_notif_text">Channel: %1$s · Leave when not in use to save battery</string>
+    <string name="wk_notif_leave">Leave</string>
+
+    <!-- Beacon screen -->
+    <string name="wk_beacon_perm_needed">Bluetooth permission is required to use the beacon</string>
+    <string name="wk_beacon_title">Beacon mode</string>
+    <string name="wk_beacon_safe_title">✅ I\'m safe</string>
+    <string name="wk_beacon_sos_title">🆘 SOS rescue request</string>
+    <string name="wk_beacon_location_title">📡 Location only</string>
+    <string name="wk_beacon_off_hint">%1$s — tap to turn off</string>
+    <string name="wk_beacon_sending_sos">Sending SOS beacon</string>
+    <string name="wk_beacon_sending_safe">Sending \"I\'m safe\" beacon</string>
+    <string name="wk_beacon_sending_location">Sending location beacon</string>
+    <string name="wk_beacon_no_loc_perm">No location permission, so it is sent without a location.</string>
+    <string name="wk_beacon_allow_loc">Allow location permission</string>
+    <string name="wk_beacon_gps_wait">Looking for GPS. Your location is added to the signal once found.</string>
+    <string name="wk_beacon_sent_pos">Location sent: %1$s</string>
+    <string name="wk_beacon_battery_pct">Battery: %1$d%%</string>
+    <string name="wk_beacon_battery_unknown">Battery: -</string>
+    <string name="wk_beacon_received_title">Beacons received nearby</string>
+    <string name="wk_beacon_listen_on">Receiving on</string>
+    <string name="wk_beacon_listen_off">Receiving off</string>
+    <string name="wk_beacon_listen_off_note">Receiving is off, so other people\'s beacons are not shown.</string>
+    <string name="wk_beacon_no_bt_perm">Cannot receive without Bluetooth permission.</string>
+    <string name="wk_beacon_allow_perm">Allow permission</string>
+    <string name="wk_beacon_none">No beacons received yet. When someone using this app turns on a beacon, it appears here and on the map.</string>
+
+    <!-- Beacon sightings -->
+    <string name="wk_beacon_type_safe">Safe</string>
+    <string name="wk_beacon_type_sos">SOS</string>
+    <string name="wk_beacon_type_location">Location</string>
+    <string name="wk_age_now">just now</string>
+    <string name="wk_age_min">%1$d min ago</string>
+    <string name="wk_age_hour_min">%1$dh %2$dmin ago</string>
+    <string name="wk_device_name">Device %1$s</string>
+    <string name="wk_sighting_sos">🆘 SOS %1$s</string>
+    <string name="wk_sighting_safe">✅ Safe %1$s</string>
+    <string name="wk_sighting_location">📡 Location %1$s</string>
+    <string name="wk_sighting_received">Received %1$s</string>
+    <string name="wk_sighting_direction">%1$s %2$s</string>
+    <string name="wk_sighting_fix">Location %1$s</string>
+    <string name="wk_sighting_no_pos">No location info</string>
+    <string name="wk_sighting_battery">Battery %1$d%%</string>
+    <string name="wk_sighting_battery_est">Battery %1$d%% (about %2$dh %3$dmin)</string>
+
+    <!-- Beacon errors and notification -->
+    <string name="wk_beacon_err_bt_off">Bluetooth is off</string>
+    <string name="wk_beacon_err_unsupported">This device does not support Bluetooth advertising</string>
+    <string name="wk_beacon_err_too_many">Other Bluetooth features are using all advertising slots. Turn off the messenger and walkie-talkie and try again</string>
+    <string name="wk_beacon_err_fail_code">Could not send the beacon (error %1$d)</string>
+    <string name="wk_beacon_err_perm">Bluetooth permission is required</string>
+    <string name="wk_beacon_err_fail">Could not send the beacon</string>
+    <string name="wk_beacon_notif_channel">Beacon transmission</string>
+    <string name="wk_beacon_notif_title_sos">Sending SOS beacon</string>
+    <string name="wk_beacon_notif_title_safe">Sending \"I\'m safe\" beacon</string>
+    <string name="wk_beacon_notif_title_location">Sending location beacon</string>
+    <string name="wk_beacon_notif_text">Announces your location and battery to nearby devices. %1$s</string>
+    <string name="wk_beacon_notif_off">Turn off</string>
+    <string name="wk_channel_add">Add channel code</string>
+    <string name="wk_channel_delete_q">Delete channel code \"%1$s\"?</string>
+    <string name="wk_channels_title">Channels</string>
+    <string name="wk_presence_scanning">Auto-scanning</string>
+    <string name="wk_presence_allow">Allow scanning</string>
+    <string name="wk_presence_none">No one nearby</string>
+    <string name="wk_me">Me</string>
+    <string name="wk_status_idle">Not in a channel</string>
+    <string name="wk_joined_badge">Joined</string>
+    <string name="wk_pick_channel">Pick a channel below</string>
+    <string name="wk_presence_count">%1$d on this channel</string>
+    <string name="wk_talk_toggle_a11y">Start or stop talking</string>
+    <string name="wk_list_sep">", "</string>
+    <string name="wk_presence_location">Turn on location</string>
+    <string name="wk_settings">Radio settings</string>
+</resources>

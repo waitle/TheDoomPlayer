@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_medical">メディカルカード</string>
+    <string name="tool_medical_sub">血液型、アレルギー、薬、連絡先</string>
+    <string name="md_fill">カードを入力</string>
+    <string name="md_for_rescuer">救助者・医療関係者向け</string>
+    <string name="md_name">氏名</string>
+    <string name="md_birth">生年月日</string>
+    <string name="md_blood">血液型</string>
+    <string name="md_allergies">アレルギー(薬、食べ物、虫)</string>
+    <string name="md_conditions">持病</string>
+    <string name="md_meds">服用中の薬</string>
+    <string name="md_notes">その他のメモ(インプラント、妊娠、保険、言語)</string>
+    <string name="md_contacts">緊急連絡先</string>
+    <string name="md_open_dialer">ダイヤラーを開く</string>
+    <string name="md_edit">編集</string>
+    <string name="md_share">テキストで共有</string>
+    <string name="md_edit_title">メディカルカードを編集</string>
+    <string name="md_med_hint">薬の名前と用量</string>
+    <string name="md_add">追加</string>
+    <string name="md_from_drugs">保存して錠剤検索から選ぶ</string>
+    <string name="md_c_name">連絡先の名前</string>
+    <string name="md_c_phone">電話番号</string>
+    <string name="md_c_relation">続柄</string>
+    <string name="md_c_add">連絡先を追加</string>
+    <string name="md_save">保存</string>
+    <string name="md_add_my_med">服用中の薬に追加</string>
+    <string name="md_med_added">メディカルカードに追加しました</string>
+    <string name="md_med_exists">すでにメディカルカードにあります</string>
+</resources>

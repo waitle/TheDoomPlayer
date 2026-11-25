@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rn_pressure_big">%1$.1f гПа</string>
+    <string name="rn_altitude">Высота %1$.0f м</string>
+    <string name="rn_title">Прогноз дождя</string>
+    <string name="rn_collecting">Собираем историю давления — для первой оценки нужен 1 час (пока %1$d мин). Держите телефон на одной высоте.</string>
+    <string name="rn_window_first">В течение %1$d ч</string>
+    <string name="rn_window">Через %1$d–%2$d ч</string>
+    <string name="rn_row_usual">обычно %1$d%%</string>
+    <string name="rn_level_low">Дождь пока маловероятен</string>
+    <string name="rn_level_possible">Возможен дождь</string>
+    <string name="rn_level_likely">Дождь вероятен</string>
+    <string name="rn_basis_p">Основано на изменении давления за %1$d ч</string>
+    <string name="rn_basis_ph">Основано на изменении давления за %1$d ч + температура и влажность</string>
+    <string name="rn_weak">Одно давление — слабый сигнал, лишь немного лучше сезонного среднего. Добавьте температуру и влажность для гораздо более точной оценки.</string>
+    <string name="rn_more_hist">Оценка станет точнее, когда накопится 6 часов истории.</string>
+    <string name="rn_moved">Обнаружено изменение высоты; оно исключено из истории давления. Оценка точнее, если оставаться на одной высоте.</string>
+    <string name="rn_disclaimer">Статистическая оценка, подобранная по сезонам на корейских метеоданных. Это не официальный прогноз, она может ошибаться.</string>
+    <string name="rn_ambient_title">Температура и влажность</string>
+    <string name="rn_ambient_sensor">Датчик: %1$.1f °C · %2$.0f%%</string>
+    <string name="rn_temp">Темп. (°C)</string>
+    <string name="rn_hum">Влажность (%)</string>
+    <string name="rn_apply">Применить</string>
+    <string name="rn_ambient_used">Используется: %1$.1f °C · %2$.0f%% (%3$d мин назад)</string>
+    <string name="rn_ambient_expired">Показания устарели. Используется только давление.</string>
+    <string name="rn_share_title">Автоматически отправлять друзьям</string>
+    <string name="rn_share_none">Пока нет сопряжённых друзей. Сначала добавьте их в мессенджере.</string>
+    <string name="rn_share_now">Отправить сейчас</string>
+    <string name="rn_share_sent">Отправлено в чаты: %1$d</string>
+    <string name="rn_share_head">🌧 Прогноз дождя (%1$s)</string>
+    <string name="rn_notif_running">Прогнозируем дождь</string>
+    <string name="rn_ambient_auto">Заполнять с датчика устройства</string>
+    <string name="rn_ask_title">Обновите температуру и влажность</string>
+    <string name="rn_ask_text">С текущими показаниями прогноз дождя точнее. Нажмите, чтобы ввести показания термометра.</string>
+    <string name="alt_sec_rain">Дождь и погода</string>
+    <string name="alt_sec_altitude">Высота</string>
+    <string name="alt_graph_span">Показания за последние %1$.1f ч · последнее %2$d мин назад</string>
+</resources>

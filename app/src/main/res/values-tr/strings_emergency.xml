@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="em_medical">Ambulans</string>
+    <string name="em_fire">İtfaiye</string>
+    <string name="em_police">Polis</string>
+    <string name="em_coast">Sahil güvenlik</string>
+    <string name="em_country_title">Acil durum numaraları</string>
+    <string name="em_country_auto">Otomatik: %1$s (%2$s)</string>
+    <string name="em_unknown_country">Ülke listede yok</string>
+    <string name="em_unknown_note">Bu ülke uygulamanın listesinde olmadığından yaygın GSM numarası 112 gösteriliyor. Her yerde çalışmayabilir. Yerel numarayı kontrol edin.</string>
+</resources>

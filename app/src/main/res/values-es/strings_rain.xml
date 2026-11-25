@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rn_pressure_big">%1$.1f hPa</string>
+    <string name="rn_altitude">Altitud %1$.0f m</string>
+    <string name="rn_title">Previsión de lluvia</string>
+    <string name="rn_collecting">Recogiendo el historial de presión: la primera estimación necesita 1 hora (%1$d min hasta ahora). Mantén el teléfono a la misma altura.</string>
+    <string name="rn_window_first">En %1$d h</string>
+    <string name="rn_window">En %1$d–%2$d h</string>
+    <string name="rn_row_usual">habitual %1$d%%</string>
+    <string name="rn_level_low">Lluvia poco probable por ahora</string>
+    <string name="rn_level_possible">Posible lluvia</string>
+    <string name="rn_level_likely">Lluvia probable</string>
+    <string name="rn_basis_p">Basado en %1$d h de cambio de presión</string>
+    <string name="rn_basis_ph">Basado en %1$d h de cambio de presión + temperatura y humedad</string>
+    <string name="rn_weak">La presión sola es una señal débil, apenas mejor que la media estacional. Añade temperatura y humedad para una estimación mucho mejor.</string>
+    <string name="rn_more_hist">La estimación mejora cuando se reúnen 6 horas de historial.</string>
+    <string name="rn_moved">Se detectó un cambio de altitud y se eliminó del historial de presión. La estimación es mejor si permaneces a la misma altura.</string>
+    <string name="rn_disclaimer">Estimación estadística ajustada a registros meteorológicos de Corea por estación. No es un pronóstico oficial y puede fallar.</string>
+    <string name="rn_ambient_title">Temperatura y humedad</string>
+    <string name="rn_ambient_sensor">Sensor: %1$.1f °C · %2$.0f%%</string>
+    <string name="rn_temp">Temp. (°C)</string>
+    <string name="rn_hum">Humedad (%)</string>
+    <string name="rn_apply">Aplicar</string>
+    <string name="rn_ambient_used">En uso: %1$.1f °C · %2$.0f%% (hace %3$d min)</string>
+    <string name="rn_ambient_expired">La lectura ha caducado. Se usa solo la presión.</string>
+    <string name="rn_share_title">Enviar a amigos automáticamente</string>
+    <string name="rn_share_none">Aún no hay amigos emparejados. Añádelos primero en el mensajero.</string>
+    <string name="rn_share_now">Enviar ahora</string>
+    <string name="rn_share_sent">Enviado a %1$d chat(s)</string>
+    <string name="rn_share_head">🌧 Previsión de lluvia (%1$s)</string>
+    <string name="rn_notif_running">Previendo lluvia</string>
+    <string name="rn_ambient_auto">Rellenar con el sensor del dispositivo</string>
+    <string name="rn_ask_title">Actualiza temperatura y humedad</string>
+    <string name="rn_ask_text">La previsión de lluvia es más precisa con una lectura actual. Toca para introducir lo que marca tu termómetro.</string>
+    <string name="alt_sec_rain">Lluvia y tiempo</string>
+    <string name="alt_sec_altitude">Altitud</string>
+    <string name="alt_graph_span">Últimas %1$.1f h de lecturas · la más reciente hace %2$d min</string>
+</resources>

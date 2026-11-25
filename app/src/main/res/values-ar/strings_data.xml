@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xd_title">البيانات الخارجية</string>
+    <string name="xd_ai_title">إعدادات الذكاء الاصطناعي</string>
+    <string name="xd_grp_kb">مصادر الإجابات</string>
+    <string name="xd_grp_guide">الدليل الميداني</string>
+    <string name="xd_grp_map">الخرائط</string>
+    <string name="xd_chat_model">نموذج المحادثة</string>
+    <string name="xd_get">تنزيل</string>
+    <string name="xd_update">تحديث</string>
+    <string name="xd_go">نزّله من البيانات الخارجية</string>
+    <string name="xd_drugs_desc">صور الأقراص والنشرات الرسمية التي يستخدمها البحث عن الأدوية.</string>
+    <string name="xd_no_folder">لم يتم اختيار مجلد</string>
+</resources>

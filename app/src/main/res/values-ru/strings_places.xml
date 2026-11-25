@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_places">Укрытия · АВД · вода</string>
+    <string name="tool_places_sub">Ближайшие места из импортированного пакета местоположений</string>
+    <string name="pl_import_body">Этот инструмент показывает ближайшее укрытие, АВД, пункт аварийной воды или больницу без сети. Нужен пакет местоположений (.placepack), который вы собираете на ПК из открытых данных и копируете на телефон.</string>
+    <string name="pl_import_how">В приложении нет данных о местах. Как собрать пакет из CSV с координатами, см. docs/PACKAGING.md (packtool places-build).</string>
+    <string name="pl_import">Импортировать пакет местоположений</string>
+    <string name="pl_replace">Заменить пакет местоположений</string>
+    <string name="pl_import_failed">Не удалось прочитать этот файл как пакет местоположений.</string>
+    <string name="pl_kind_all">Все %1$d</string>
+    <string name="pl_kind_shelter">Укрытие</string>
+    <string name="pl_kind_aed">АВД</string>
+    <string name="pl_kind_water">Аварийная вода</string>
+    <string name="pl_kind_hospital">Больница · приёмное отделение</string>
+    <string name="pl_kind_other">Другое</string>
+    <string name="pl_data_basis">Данные на %1$s · источник: %2$s</string>
+    <string name="pl_warning">Места могут быть закрыты, перенесены или заперты. Расстояние дано по прямой, а не по пешему маршруту. Если кто-то упал без сознания, сначала позовите на помощь и начните СЛР; другого человека отправьте за АВД.</string>
+    <string name="pl_need_location">Для поиска ближайших мест нужно разрешение на определение местоположения.</string>
+    <string name="pl_allow_location">Разрешить местоположение</string>
+    <string name="pl_waiting_fix">Ждём позицию GPS… Выйдите на улицу или подойдите к окну.</string>
+    <string name="pl_none">В пакете нет такого в радиусе 300 км.</string>
+    <string name="pl_distance">%1$s · %2$s</string>
+    <string name="pl_save_waypoint">Сохранить как точку и открыть карту</string>
+    <string name="pl_copy">Копировать</string>
+    <string name="pl_saved">Сохранено как точка</string>
+    <string name="pl_copied">Скопировано</string>
+    <string name="pl_data_title">Убежища · расположение АНД</string>
+    <string name="pl_installed">%2$d мест · данные на %1$s</string>
+    <string name="pl_download">Скачать данные о местах</string>
+    <string name="pl_update">Обновить данные о местах</string>
+    <string name="pl_delete">Удалить данные о местах</string>
+    <string name="pl_dl_title">Расположение убежищ и АНД</string>
+    <string name="pl_latest">Данные о местах уже актуальны.</string>
+    <string name="pl_offline">Не удаётся связаться с сервером данных о местах. Проверьте подключение.</string>
+    <string name="pl_failed">Не удалось скачать данные о местах.</string>
+    <string name="pl_done">Данные о местах установлены.</string>
+    <string name="pl_bad">Скачанный файл с данными о местах повреждён и не был установлен.</string>
+    <string name="pl_spot_count">В этом месте: %d</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sp_read">🔊 Sesli oku</string>
+    <string name="sp_stop">■ Okumayı durdur</string>
+    <string name="sp_no_voice">Bu telefonda bu dil için ses yok. Bağlantınız varken telefonun metin okuma ayarlarından ses verisi yükleyin.</string>
+    <string name="sp_cpr_voice">Sesli komutlar (30 tamam, değiştir)</string>
+</resources>

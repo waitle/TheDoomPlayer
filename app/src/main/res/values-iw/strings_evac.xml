@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lg_evac">מקלט פינוי</string>
+    <string name="sh_displaced">מקלט למפונים</string>
+    <string name="sh_quake">מקלט רעידת אדמה</string>
+    <string name="sh_tsunami">מקלט צונאמי</string>
+</resources>

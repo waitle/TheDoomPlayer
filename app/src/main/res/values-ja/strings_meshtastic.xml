@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mt_title">Meshtastic (LoRa)</string>
+    <string name="mt_beta">BETA</string>
+    <string name="mt_intro">MeshtasticのLoRaノードをBluetoothで接続すると、数キロ離れた相手とも通信できます。スマホ同士のBluetoothメッセンジャーの代わりではなく、併用するものです。LoRaで送れるのは短いテキスト、位置情報、SOSのみです。このベータ版では、ノードの検索・ペアリング・接続確認ができます。LoRaでのメッセージ送信はまだ利用できません。</string>
+    <string name="mt_enable">Meshtasticを使う</string>
+    <string name="mt_sec_node">ノード</string>
+    <string name="mt_pair_hint">ノードの電源を入れ、先に公式のMeshtasticアプリとの接続を解除してください。ノードは一度に1つのBluetooth接続しか受け付けません。</string>
+    <string name="mt_scan">ノードを探す</string>
+    <string name="mt_scanning">検索中…</string>
+    <string name="mt_scan_empty">ノードがまだ見つかりません。ノードの電源が入っていて、近くにあるか確認してください。</string>
+    <string name="mt_rssi">%1$d dBm</string>
+    <string name="mt_pair">ペアリング</string>
+    <string name="mt_bonded">ペアリング済み</string>
+    <string name="mt_bonding">ペアリング中…</string>
+    <string name="mt_not_bonded">未ペアリング</string>
+    <string name="mt_bond_hint">Bluetoothのペアリングが完了していません。「接続を確認」または「ノードを変更」をタップして再試行し、ノードに表示されるPINを入力してください (画面のないノードでは123456のことが多いです)。</string>
+    <string name="mt_check">接続を確認</string>
+    <string name="mt_checking">ノードに接続中…</string>
+    <string name="mt_check_ok">接続しました。Meshtasticサービスを検出しました (MTU %1$d)。</string>
+    <string name="mt_change">ノードを変更</string>
+    <string name="mt_forget">このノードを削除</string>
+    <string name="mt_sec_node_setup">ノード側で設定する項目</string>
+    <string name="mt_guide_region">リージョン: 韓国ではKR (920–923 MHz)。それ以外の国では、その国のリージョンを使ってください。</string>
+    <string name="mt_guide_channel">グループ内のすべてのノードで、チャンネル名、キー、モデムプリセット (標準はLongFast) を同じにする必要があります。</string>
+    <string name="mt_guide_single">これらは公式のMeshtasticアプリで変更し、その後接続を解除してから、このアプリで接続してください。</string>
+    <string name="mt_guide_pin">ノードのBluetooth PINは安全な場所に控えておいてください。新しいスマホをペアリングするときに必要です。</string>
+    <string name="mt_sec_app">このアプリでの設定</string>
+    <string name="mt_channel">使用するノードのチャンネル</string>
+    <string name="mt_send_kinds">LoRaでも送信するもの</string>
+    <string name="mt_kind_dm">1対1のチャット</string>
+    <string name="mt_kind_group">グループ</string>
+    <string name="mt_kind_public">公開チャンネル</string>
+    <string name="mt_kind_public_hint">通信時間を節約するため、初期設定ではオフ</string>
+    <string name="mt_kind_sos">SOS</string>
+    <string name="mt_pending_note">この設定は保存され、今後のアップデートでLoRaメッセージ機能が追加された時点で有効になります。</string>
+    <string name="mt_err_no_bt">このスマホにはBluetoothがありません。</string>
+    <string name="mt_err_bt_off">先にBluetoothをオンにしてください。</string>
+    <string name="mt_err_permission">ノードを探すにはBluetoothの権限が必要です。</string>
+    <string name="mt_err_scan_busy">Bluetoothが使用中です。数秒後にもう一度お試しください。</string>
+    <string name="mt_err_timeout">ノードから応答がありません。電源が入っていて、近くにあり、他のアプリに接続されていないか確認してください。</string>
+    <string name="mt_err_connect">接続できませんでした。ノードが別のスマホやアプリに接続されている可能性があります。</string>
+    <string name="mt_err_not_node">接続しましたが、この機器にMeshtasticサービスが見つかりませんでした。</string>
+</resources>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fg_group_title">可下载的数据</string>
+    <string name="fg_data_title">图鉴(照片)</string>
+    <string name="fg_desc">收录毒蘑菇、可食用植物、有毒植物、蛇、危险动物和绳结,并附照片。约 185 MB,建议使用 Wi-Fi 下载。</string>
+    <string name="fg_installed">%2$d 项 · %3$s · 数据截至 %1$s</string>
+    <string name="fg_download">下载图鉴</string>
+    <string name="fg_update">更新图鉴</string>
+    <string name="fg_delete">删除图鉴</string>
+    <string name="fg_dl_title">图鉴数据包</string>
+    <string name="fg_latest">图鉴已是最新。</string>
+    <string name="fg_offline">无法连接图鉴服务器。请检查网络。</string>
+    <string name="fg_failed">图鉴下载失败。</string>
+    <string name="fg_done">图鉴已安装。</string>
+    <string name="fg_bad">下载的图鉴文件无效,未安装。</string>
+    <string name="fg_delete_confirm">删除 %1$s(%2$s)?以后可以重新下载。</string>
+    <string name="fg_places_desc">地图上的避难所、AED 和供水搜索会用到。下载韩国离线地图时也会一并下载。</string>
+    <string name="tool_fieldguide">图鉴</string>
+    <string name="tool_fieldguide_sub">蘑菇·植物·蛇·绳结</string>
+    <string name="fgs_data">图鉴数据</string>
+    <string name="fgs_search_hint">按名称或学名搜索</string>
+    <string name="fgs_cat_mushroom">蘑菇</string>
+    <string name="fgs_cat_plant_toxic">有毒植物</string>
+    <string name="fgs_cat_plant_edible">可食用植物</string>
+    <string name="fgs_cat_snake">蛇</string>
+    <string name="fgs_cat_hazard">危险动物</string>
+    <string name="fgs_cat_knot">绳结</string>
+    <string name="fgs_danger_deadly">致命</string>
+    <string name="fgs_danger_toxic">有毒</string>
+    <string name="fgs_danger_psychoactive">致幻</string>
+    <string name="fgs_danger_caution">注意</string>
+    <string name="fgs_danger_review">可能危险</string>
+    <string name="fgs_danger_edible">可食用</string>
+    <string name="fgs_danger_harmless">无害</string>
+    <string name="fgs_danger_unknown">无资料</string>
+    <string name="fgs_danger_only">只看危险的</string>
+    <string name="fgs_none">没有匹配的条目。</string>
+    <string name="fgs_photo_desc">%s 的照片</string>
+    <string name="fgs_credits">照片来源</string>
+    <string name="fgs_credit">照片 %1$d:%2$s(%3$s)</string>
+    <string name="fgs_toxin">毒素</string>
+    <string name="fgs_symptoms">症状</string>
+    <string name="fgs_first_aid">处理</string>
+    <string name="about_guide_photos">图鉴照片：作者与许可(CC BY、CC BY-SA、CC0、公有领域)</string>
+</resources>

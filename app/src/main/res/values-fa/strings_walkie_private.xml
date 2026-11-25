@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wk_private_title">اتاق خصوصی</string>
+    <string name="wk_private_channel">خصوصی %1$s</string>
+    <string name="wk_private_code_label">کد ۱۰ نویسه‌ای اتاق</string>
+    <string name="wk_private_join">پیوستن</string>
+    <string name="wk_private_invalid">کد ۱۰ نویسه‌ای را وارد کنید</string>
+    <string name="wk_private_create">ساخت اتاق خصوصی</string>
+    <string name="wk_private_add">افزودن به کانال‌های من</string>
+    <string name="wk_private_copy">کپی</string>
+    <string name="wk_private_copied">کد کپی شد</string>
+    <string name="wk_private_share">اشتراک‌گذاری</string>
+    <string name="wk_private_share_text">کد اتاق خصوصی بی‌سیم: %1$s</string>
+    <string name="wk_room_close">بستن بی‌سیم</string>
+    <string name="wk_room_full">باز کردن صفحهٔ بی‌سیم</string>
+    <string name="wk_room_other">شما در کانال دیگری (%1$s) هستید.</string>
+    <string name="wk_room_switch">رفتن به این اتاق</string>
+    <string name="wk_room_mesh_paused">تا وقتی بی‌سیم باز است، پیام‌های گفتگو و اعلان‌هایشان ارسال و دریافت نمی‌شوند. با بستن آن دوباره برقرار می‌شوند.</string>
+    <string name="wk_room_limit">حداکثر %1$d نفر</string>
+    <string name="wk_err_room_full">بی‌سیم پر است (حداکثر %1$d نفر). کمی بعد دوباره تلاش می‌شود.</string>
+</resources>

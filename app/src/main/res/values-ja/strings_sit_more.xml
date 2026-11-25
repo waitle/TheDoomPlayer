@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sx_places">最寄りの避難所 · AED · 給水所</string>
+    <string name="sx_medical">救助者に見せるメディカルカード</string>
+    <string name="sx_sec_long">長引く場合</string>
+    <string name="sx_outage">停電・断水：トイレ、衛生、食事</string>
+    <string name="sx_vulnerable">乳幼児、高齢者、患者、妊娠中、障害のある方、ペット</string>
+    <string name="sx_psych">パニック、ショック、自分や他の人を落ち着かせる</string>
+    <string name="sx_sec_where">どこで身動きが取れませんか？</string>
+    <string name="sx_car_winter">雪や寒さの中の車内</string>
+    <string name="sx_sea">海上または海岸(潮、離岸流、漂流)</string>
+    <string name="sx_avalanche">雪山</string>
+</resources>

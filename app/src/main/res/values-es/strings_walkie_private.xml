@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wk_private_title">Sala privada</string>
+    <string name="wk_private_channel">Privada %1$s</string>
+    <string name="wk_private_code_label">Código de sala de 10 caracteres</string>
+    <string name="wk_private_join">Unirse</string>
+    <string name="wk_private_invalid">Introduce el código de 10 caracteres</string>
+    <string name="wk_private_create">Crear sala privada</string>
+    <string name="wk_private_add">Añadir a mis canales</string>
+    <string name="wk_private_copy">Copiar</string>
+    <string name="wk_private_copied">Código copiado</string>
+    <string name="wk_private_share">Compartir</string>
+    <string name="wk_private_share_text">Código de sala privada del walkie-talkie: %1$s</string>
+    <string name="wk_room_close">Cerrar walkie-talkie</string>
+    <string name="wk_room_full">Abrir pantalla del walkie-talkie</string>
+    <string name="wk_room_other">Estás en otro canal (%1$s).</string>
+    <string name="wk_room_switch">Cambiar a esta sala</string>
+    <string name="wk_room_mesh_paused">Mientras el walkie-talkie esté abierto, no se envían ni reciben mensajes del chat ni sus notificaciones. Se reanudan al cerrarlo.</string>
+    <string name="wk_room_limit">hasta %1$d personas</string>
+    <string name="wk_err_room_full">El walkie-talkie está lleno (hasta %1$d personas). Se volverá a intentar en breve.</string>
+</resources>

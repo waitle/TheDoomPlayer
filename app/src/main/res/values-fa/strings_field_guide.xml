@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fg_group_title">داده‌های قابل دانلود</string>
+    <string name="fg_data_title">راهنمای میدانی (عکس)</string>
+    <string name="fg_desc">قارچ‌های سمی، گیاهان خوراکی و سمی، مارها، جانوران خطرناک و گره‌ها، همراه با عکس. حدود ۱۸۵ مگابایت؛ دانلود با Wi-Fi توصیه می‌شود.</string>
+    <string name="fg_installed">%2$d مورد · %3$s · داده تا %1$s</string>
+    <string name="fg_download">دانلود راهنما</string>
+    <string name="fg_update">به‌روزرسانی راهنما</string>
+    <string name="fg_delete">حذف راهنما</string>
+    <string name="fg_dl_title">بستهٔ راهنمای میدانی</string>
+    <string name="fg_latest">راهنما از قبل به‌روز است.</string>
+    <string name="fg_offline">دسترسی به سرور راهنما ممکن نیست. اتصال را بررسی کنید.</string>
+    <string name="fg_failed">دانلود راهنما ناموفق بود.</string>
+    <string name="fg_done">راهنما نصب شد.</string>
+    <string name="fg_bad">فایل دانلودشدهٔ راهنما نامعتبر بود و نصب نشد.</string>
+    <string name="fg_delete_confirm">%1$s (%2$s) حذف شود؟ بعداً می‌توانید دوباره دانلود کنید.</string>
+    <string name="fg_places_desc">جست‌وجوی پناهگاه، AED و آب در نقشه از آن استفاده می‌کند. همراه با نقشهٔ آفلاین کره هم دانلود می‌شود.</string>
+    <string name="tool_fieldguide">راهنمای میدانی</string>
+    <string name="tool_fieldguide_sub">قارچ · گیاه · مار · گره</string>
+    <string name="fgs_data">داده‌های راهنما</string>
+    <string name="fgs_search_hint">جست‌وجو با نام یا نام علمی</string>
+    <string name="fgs_cat_mushroom">قارچ‌ها</string>
+    <string name="fgs_cat_plant_toxic">گیاهان سمی</string>
+    <string name="fgs_cat_plant_edible">گیاهان خوراکی</string>
+    <string name="fgs_cat_snake">مارها</string>
+    <string name="fgs_cat_hazard">جانوران خطرناک</string>
+    <string name="fgs_cat_knot">گره‌ها</string>
+    <string name="fgs_danger_deadly">کشنده</string>
+    <string name="fgs_danger_toxic">سمی</string>
+    <string name="fgs_danger_psychoactive">توهم‌زا</string>
+    <string name="fgs_danger_caution">احتیاط</string>
+    <string name="fgs_danger_review">شاید خطرناک</string>
+    <string name="fgs_danger_edible">خوراکی</string>
+    <string name="fgs_danger_harmless">بی‌خطر</string>
+    <string name="fgs_danger_unknown">بدون داده</string>
+    <string name="fgs_danger_only">فقط خطرناک‌ها</string>
+    <string name="fgs_none">موردی پیدا نشد.</string>
+    <string name="fgs_photo_desc">عکس %s</string>
+    <string name="fgs_credits">منبع عکس‌ها</string>
+    <string name="fgs_credit">عکس %1$d: %2$s (%3$s)</string>
+    <string name="fgs_toxin">سم</string>
+    <string name="fgs_symptoms">علائم</string>
+    <string name="fgs_first_aid">چه باید کرد</string>
+    <string name="about_guide_photos">عکس‌های راهنمای میدانی: پدیدآورندگان و مجوزها (CC BY، CC BY-SA، CC0، مالکیت عمومی)</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hm_gps_on">قيد التشغيل</string>
+    <string name="lg_aed">AED</string>
+    <string name="dm_pick_title">ما نوع الكارثة؟</string>
+    <string name="dm_pick_body">اختر واحدًا لتناسب الإجابات وضعك. تم تشغيل وضع توفير الطاقة.</string>
+    <string name="dm_pick_other">أخرى / غير متأكد</string>
+    <string name="dm_pick_later">لاحقًا</string>
+    <string name="dm_current">الكارثة: %1$s</string>
+    <string name="tl_alt_mon_title">المراقبة في الخلفية</string>
+    <string name="tl_alt_mon_channel">مراقبة الضغط</string>
+    <string name="tl_alt_mon_notif_title">جارٍ تسجيل الضغط</string>
+    <string name="tl_alt_mon_notif_text">يُبقي البارومتر يعمل والشاشة مطفأة</string>
+    <string name="tl_alt_mon_notif_stop">إيقاف</string>
+    <string name="tl_alt_weather_channel">تحذير جوي</string>
+    <string name="tl_alt_weather_title">الضغط يهبط بسرعة</string>
+    <string name="wk_beacon_med_title">إرسال بطاقتي الطبية مع SOS</string>
+    <string name="wk_beacon_med_note">تُرسل فصيلة الدم والحساسية والأمراض وجهات الاتصال على شكل أجزاء صغيرة إلى المنقذين القريبين. يمكن لأي شخص قريب لديه هذا التطبيق قراءتها.</string>
+    <string name="wk_beacon_med_empty">بطاقتك الطبية فارغة فلن يُرسل شيء. املأها أولًا من المعلومات الطبية.</string>
+    <string name="wk_beacon_med_received">تم استلام بطاقة طبية</string>
+</resources>

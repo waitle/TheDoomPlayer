@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tl_sup_pack_label">1本・1袋の量</string>
+    <string name="tl_sup_pack_none">なし</string>
+    <string name="tl_sup_pack_custom">その他の量</string>
+    <string name="tl_sup_pack_count">本・袋の数（%1$sずつ）</string>
+    <string name="tl_sup_pack_total">合計 %1$s</string>
+    <string name="tl_sup_to_measure">量で数える（%1$sずつ）</string>
+    <string name="tl_sup_restock_n">補充するもの %1$d件</string>
+    <string name="tl_sup_pack_vol">%1$s 本</string>
+    <string name="tl_sup_pack_mass">%1$s 袋</string>
+</resources>

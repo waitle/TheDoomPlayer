@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_sec_saver">חיסכון בחשמל</string>
+    <string name="set_saver_auto_now">מצב החיסכון פועל כי הסוללה חלשה.</string>
+    <string name="set_black_theme">מסך שחור מלא</string>
+    <string name="saver_warn_title">מצב חיסכון בחשמל הופעל</string>
+    <string name="saver_warn_body">כדי לחסוך בסוללה, אותות Bluetooth שאינם SOS (משואת בטיחות, מסנג׳ר, מכשיר קשר) משודרים כעת בעוצמה בינונית, ולכן טלפונים אחרים יזהו אותך רק ממרחק קצר יותר. אותות SOS ממשיכים להשתדר בעוצמה מלאה. גם מכשירים סמוכים מתקבלים בקבוצות, כך שמכשירים חדשים עשויים להופיע באיחור של עד 15 שניות.</string>
+    <string name="saver_warn_short">כשהמצב פועל, טווח ה-Bluetooth קצר יותר (מלבד SOS).</string>
+</resources>

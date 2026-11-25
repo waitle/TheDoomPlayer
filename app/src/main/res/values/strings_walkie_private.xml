@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wk_private_title">Private room</string>
+    <string name="wk_private_channel">Private %1$s</string>
+    <string name="wk_private_code_label">10-character room code</string>
+    <string name="wk_private_join">Join</string>
+    <string name="wk_private_invalid">Enter the 10-character code</string>
+    <string name="wk_private_create">Create private room</string>
+    <string name="wk_private_add">Add to my channels</string>
+    <string name="wk_private_copy">Copy</string>
+    <string name="wk_private_copied">Code copied</string>
+    <string name="wk_private_share">Share</string>
+    <string name="wk_private_share_text">Walkie-talkie private room code: %1$s</string>
+    <string name="wk_room_close">Close walkie-talkie</string>
+    <string name="wk_room_full">Open walkie-talkie screen</string>
+    <string name="wk_room_other">You are on another channel (%1$s).</string>
+    <string name="wk_room_switch">Switch to this room</string>
+    <string name="wk_room_mesh_paused">Chat messages and their notifications stop while this walkie-talkie is open. They resume when you close it.</string>
+    <string name="wk_room_limit">up to %1$d people</string>
+    <string name="wk_err_room_full">The walkie-talkie is full (up to %1$d people). Trying again shortly.</string>
+</resources>

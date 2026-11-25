@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="md_title">عرض الخريطة</string>
+    <string name="md_rot">تدوير الخريطة</string>
+    <string name="md_rot_north">الشمال دائمًا للأعلى</string>
+    <string name="md_rot_free">التدوير بإصبعين</string>
+    <string name="md_rot_heading">اتجاه نظري هو الأعلى</string>
+    <string name="md_compass">وضع تدوير الخريطة</string>
+    <string name="md_dark">خريطة داكنة</string>
+    <string name="md_soft">ألوان خريطة ناعمة</string>
+    <string name="md_hills">تظليل التضاريس</string>
+    <string name="md_hills_status">%1$d من مربعات الارتفاع · %2$s</string>
+    <string name="md_hills_clear">حذف كل بيانات الارتفاع</string>
+    <string name="md_hills_extracting">تظليل التضاريس: جارٍ فك الضغط…</string>
+    <string name="md_hills_applying">تظليل التضاريس: جارٍ تطبيق البيانات… %1$d%%</string>
+    <string name="md_buildings_3d">مبانٍ ثلاثية الأبعاد</string>
+</resources>

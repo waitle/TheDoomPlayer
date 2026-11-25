@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mt_title">Meshtastic (LoRa)</string>
+    <string name="mt_beta">BETA</string>
+    <string name="mt_intro">Birkaç kilometre uzaktaki kişilere ulaşmak için Bluetooth üzerinden bir Meshtastic LoRa düğümüne bağlanın. Telefondan telefona Bluetooth mesajlaşmanın yerini almaz, onunla birlikte çalışır: LoRa yalnızca kısa metin, konum ve SOS taşır. Bu beta sürümde düğümü bulabilir, eşleştirebilir ve kontrol edebilirsiniz; LoRa üzerinden mesaj gönderme henüz yok.</string>
+    <string name="mt_enable">Meshtastic kullan</string>
+    <string name="mt_sec_node">Düğüm</string>
+    <string name="mt_pair_hint">Önce düğümü açın ve resmî Meshtastic uygulamasıyla bağlantısını kesin. Bir düğüm aynı anda yalnızca bir Bluetooth bağlantısı kabul eder.</string>
+    <string name="mt_scan">Düğüm bul</string>
+    <string name="mt_scanning">Aranıyor…</string>
+    <string name="mt_scan_empty">Henüz düğüm yok. Düğümün açık ve yakında olduğundan emin olun.</string>
+    <string name="mt_rssi">%1$d dBm</string>
+    <string name="mt_pair">Eşleştir</string>
+    <string name="mt_bonded">Eşleşti</string>
+    <string name="mt_bonding">Eşleştiriliyor…</string>
+    <string name="mt_not_bonded">Eşleşmedi</string>
+    <string name="mt_bond_hint">Bluetooth eşleştirmesi tamamlanmadı. Yeniden denemek için Bağlantıyı kontrol et veya Düğümü değiştir\'e dokunun ve düğümde görünen PIN\'i girin (ekranı olmayan düğümlerde genellikle 123456).</string>
+    <string name="mt_check">Bağlantıyı kontrol et</string>
+    <string name="mt_checking">Düğüme bağlanılıyor…</string>
+    <string name="mt_check_ok">Bağlandı. Meshtastic hizmeti bulundu (MTU %1$d).</string>
+    <string name="mt_change">Düğümü değiştir</string>
+    <string name="mt_forget">Bu düğümü unut</string>
+    <string name="mt_sec_node_setup">Bunları düğümde ayarlayın</string>
+    <string name="mt_guide_region">Bölge: Kore\'de KR (920–923 MHz). Başka yerlerde kendi ülkenizin bölgesini kullanın.</string>
+    <string name="mt_guide_channel">Grubunuzdaki her düğümün aynı kanal adına, anahtarına ve modem ön ayarına sahip olması gerekir (varsayılan LongFast).</string>
+    <string name="mt_guide_single">Bunları resmî Meshtastic uygulamasında değiştirin, sonra bu uygulamanın bağlanabilmesi için bağlantısını kesin.</string>
+    <string name="mt_guide_pin">Düğümün Bluetooth PIN\'ini güvenli bir yerde saklayın; yeni bir telefonu eşleştirmek için gerekir.</string>
+    <string name="mt_sec_app">Bu uygulamada</string>
+    <string name="mt_channel">Kullanılacak düğüm kanalı</string>
+    <string name="mt_send_kinds">LoRa üzerinden de gönder</string>
+    <string name="mt_kind_dm">Birebir sohbetler</string>
+    <string name="mt_kind_group">Gruplar</string>
+    <string name="mt_kind_public">Herkese açık kanal</string>
+    <string name="mt_kind_public_hint">Yayın süresinden tasarruf için varsayılan olarak kapalı</string>
+    <string name="mt_kind_sos">SOS</string>
+    <string name="mt_pending_note">Bu seçimler şimdi kaydedilir ve LoRa mesajlaşma sonraki bir güncellemeyle gelince uygulanır.</string>
+    <string name="mt_err_no_bt">Bu telefonda Bluetooth yok.</string>
+    <string name="mt_err_bt_off">Önce Bluetooth\'u açın.</string>
+    <string name="mt_err_permission">Düğümleri bulmak için Bluetooth izni gerekir.</string>
+    <string name="mt_err_scan_busy">Bluetooth meşgul. Birkaç saniye sonra tekrar deneyin.</string>
+    <string name="mt_err_timeout">Düğüm yanıt vermedi. Açık, yakın ve başka bir uygulamaya bağlı olmadığından emin olun.</string>
+    <string name="mt_err_connect">Bağlanılamadı. Düğüm başka bir telefona veya uygulamaya bağlı olabilir.</string>
+    <string name="mt_err_not_node">Bağlandı, ancak bu cihazda Meshtastic hizmeti bulunamadı.</string>
+</resources>

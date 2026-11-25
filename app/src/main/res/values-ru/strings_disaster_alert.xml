@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dm_alert_listener">Обнаружение экстренных оповещений</string>
+    <string name="dm_alert_channel">Запросы при экстренных оповещениях</string>
+    <string name="dm_alert_title">Получено экстренное оповещение. Включить режим бедствия?</string>
+    <string name="dm_alert_on">Включить</string>
+    <string name="dm_alert_on_as">Включить: %1$s</string>
+    <string name="dm_alert_pick">Выбрать ситуацию</string>
+    <string name="dm_alert_ignore">Игнорировать</string>
+    <string name="dm_alert_done">Режим бедствия включён</string>
+    <string name="dm_alert_pick_hint">Нажмите «Выбрать ситуацию», чтобы указать, что происходит.</string>
+    <string name="dm_alert_change">Изменить ситуацию</string>
+    <string name="dm_alert_set_title">Спрашивать при экстренных оповещениях</string>
+    <string name="dm_alert_set_desc">При экстренном оповещении уведомление спросит, включить ли режим бедствия</string>
+    <string name="dm_alert_set_need_access">Разрешите доступ к уведомлениям, чтобы видеть экстренные оповещения</string>
+    <string name="dm_alert_set_need_notif">Разрешите уведомления, чтобы приложение могло спросить</string>
+    <string name="dm_alert_set_ready">Вкл. · ожидание экстренных оповещений</string>
+    <string name="dm_alert_set_grant">Разрешить доступ к уведомлениям</string>
+    <string name="dm_alert_set_grant_notif">Разрешить уведомления</string>
+</resources>

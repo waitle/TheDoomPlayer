@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ud_title">Dossier de mes documents</string>
+    <string name="ud_desc">Choisissez un dossier contenant vos propres documents : manuels d\'équipement, votre domicile et ses environs, notes médicales ou personnelles. L\'app les indexe sur le téléphone et l\'IA s\'en sert comme sources. Les fichiers ne quittent jamais le téléphone.</string>
+    <string name="ud_formats">Lit les fichiers texte : .md .txt .csv .json .html. Convertissez d\'abord les PDF ou Word en texte.</string>
+    <string name="ud_pick">Choisir un dossier</string>
+    <string name="ud_change">Changer de dossier</string>
+    <string name="ud_rebuild">Relire le dossier</string>
+    <string name="ud_clear">Déconnecter</string>
+    <string name="ud_clear_text">Cesse d\'utiliser ce dossier et supprime son index. Vos fichiers dans le dossier ne sont pas touchés.</string>
+    <string name="ud_scanning">Recherche des fichiers…</string>
+    <string name="ud_reading">Lecture des fichiers %1$d / %2$d</string>
+    <string name="ud_stats">%1$d documents · %2$d fichiers ignorés</string>
+    <string name="ud_empty">Aucun document lisible dans ce dossier.</string>
+    <string name="ud_read_failed">Impossible de lire le dossier. Choisissez-le à nouveau.</string>
+    <string name="ud_pack_title">Mes documents · %1$s</string>
+    <string name="ud_pack_desc">Documents du dossier choisi sur ce téléphone</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dm_alert_listener">Disaster alert detection</string>
+    <string name="dm_alert_channel">Disaster alert prompts</string>
+    <string name="dm_alert_title">Emergency alert received. Turn on disaster mode?</string>
+    <string name="dm_alert_on">Turn on</string>
+    <string name="dm_alert_on_as">Turn on: %1$s</string>
+    <string name="dm_alert_pick">Choose situation</string>
+    <string name="dm_alert_ignore">Ignore</string>
+    <string name="dm_alert_done">Disaster mode is on</string>
+    <string name="dm_alert_pick_hint">Tap Choose situation to pick what is happening.</string>
+    <string name="dm_alert_change">Change situation</string>
+    <string name="dm_alert_set_title">Ask on emergency alerts</string>
+    <string name="dm_alert_set_desc">When an emergency alert arrives, ask with a notification whether to turn on disaster mode</string>
+    <string name="dm_alert_set_need_access">Allow notification access so the app can see emergency alerts</string>
+    <string name="dm_alert_set_need_notif">Allow notifications so the app can ask you</string>
+    <string name="dm_alert_set_ready">On · watching for emergency alerts</string>
+    <string name="dm_alert_set_grant">Allow notification access</string>
+    <string name="dm_alert_set_grant_notif">Allow notifications</string>
+</resources>

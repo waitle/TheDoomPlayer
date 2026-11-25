@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ngx_board_desc">%1$s %2$d, %3$s %4$d. Доступно ходов: %5$d.</string>
+    <string name="ngx_board_flip_opp_passed">У соперника нет хода. Снова ваш ход</string>
+    <string name="ngx_board_flip_you_passed">У вас нет хода. Соперник ходит снова</string>
+    <string name="ngx_board_flip_black">● Чёрные %1$d</string>
+    <string name="ngx_board_flip_white">○ Белые %1$d</string>
+    <string name="ngx_board_ck_continue">Ваш ход: продолжайте бить той же шашкой</string>
+    <string name="ngx_board_ck_must_jump">Ваш ход: вы обязаны бить</string>
+    <string name="ngx_board_go_illegal">Сюда ходить нельзя (ко или самоубийство)</string>
+    <string name="ngx_board_go_limit">%1$s · Достигнут лимит ходов</string>
+    <string name="ngx_board_go_opp_passed">%1$s · Соперник пасует</string>
+    <string name="ngx_board_go_you_passed">%1$s · Вы пасуете</string>
+    <string name="ngx_board_go_pass_end">Пас (закончить игру)</string>
+    <string name="ngx_board_go_end_title">Закончить игру?</string>
+    <string name="ngx_board_go_end_body">Второй пас завершает игру и начинает подсчёт. Отметьте мёртвые группы, затем оба игрока подтверждают.</string>
+    <string name="ngx_board_five_tap_preview">Нажмите на пункт, чтобы увидеть камень</string>
+    <string name="ngx_board_five_tap_confirm">Нажмите на тот же пункт ещё раз, чтобы поставить</string>
+    <string name="ngx_board_bs_tap_confirm">Нажмите на ту же клетку ещё раз для подтверждения</string>
+    <string name="ngx_board_bs_misfit">Корабль сюда не помещается</string>
+    <string name="ngx_board_bs_radar_desc">Воды врага. Попаданий: %1$d из %2$d. Клеток для выстрела: %3$d.</string>
+    <string name="ngx_board_chess_your_white">Ваш ход (белые)</string>
+    <string name="ngx_board_chess_your_black">Ваш ход (чёрные)</string>
+    <string name="ngx_board_chess_move_white">Ход белых</string>
+    <string name="ngx_board_chess_move_black">Ход чёрных</string>
+    <string name="ngx_board_chess_check_white">Шах! Ход белых</string>
+    <string name="ngx_board_chess_check_black">Шах! Ход чёрных</string>
+    <string name="ngx_board_chess_promote">Превратить в</string>
+    <string name="ngx_board_go_white_komi">Белые · Коми %1$.1f</string>
+    <string name="ngx_board_go_score_mark">Подсчёт: отметьте мёртвые группы и подтвердите</string>
+    <string name="ngx_board_go_score_opp_ok">Соперник подтвердил. Подтвердите или нажмите, чтобы изменить</string>
+    <string name="ngx_board_go_score_wait">Ждём подтверждения соперника</string>
+    <string name="ngx_board_go_score_confirm">Подтвердить</string>
+    <string name="ngx_board_go_score_limit">%1$s · Слишком много изменений, засчитаны все камни</string>
+    <string name="ngx_board_ck_draw_rule">Ничья после %2$d ходов дамок подряд без взятия (%1$d)</string>
+    <string name="ngx_board_five_free_rule">Свободные правила: пять и больше в ряд — победа</string>
+</resources>

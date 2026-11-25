@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ngx_board_desc">%1$s %2$d, %3$s %4$d. %5$d hamle mevcut.</string>
+    <string name="ngx_board_flip_opp_passed">Rakibin hamlesi yok. Sıra yine sizde</string>
+    <string name="ngx_board_flip_you_passed">Hamleniz yok. Rakip yine oynuyor</string>
+    <string name="ngx_board_flip_black">● Siyah %1$d</string>
+    <string name="ngx_board_flip_white">○ Beyaz %1$d</string>
+    <string name="ngx_board_ck_continue">Sıra sizde: aynı taşla atlamaya devam edin</string>
+    <string name="ngx_board_ck_must_jump">Sıra sizde: taş yemek zorundasınız</string>
+    <string name="ngx_board_go_illegal">Oraya oynanamaz (ko veya intihar)</string>
+    <string name="ngx_board_go_limit">%1$s · Hamle sınırına ulaşıldı</string>
+    <string name="ngx_board_go_opp_passed">%1$s · Rakip pas geçti</string>
+    <string name="ngx_board_go_you_passed">%1$s · Pas geçtiniz</string>
+    <string name="ngx_board_go_pass_end">Pas (oyunu bitir)</string>
+    <string name="ngx_board_go_end_title">Oyun bitirilsin mi?</string>
+    <string name="ngx_board_go_end_body">İkinci pas oyunu bitirir ve puanlamayı başlatır. Ölü grupları işaretleyin, sonra iki oyuncu da onaylasın.</string>
+    <string name="ngx_board_five_tap_preview">Taşınızı önizlemek için bir noktaya dokunun</string>
+    <string name="ngx_board_five_tap_confirm">Yerleştirmek için aynı noktaya tekrar dokunun</string>
+    <string name="ngx_board_bs_tap_confirm">Onaylamak için aynı hücreye tekrar dokunun</string>
+    <string name="ngx_board_bs_misfit">Gemi oraya sığmıyor</string>
+    <string name="ngx_board_bs_radar_desc">Rakip deniz. %2$d isabetten %1$d. Ateş edilecek %3$d hücre kaldı.</string>
+    <string name="ngx_board_chess_your_white">Hamle sizde (Beyaz)</string>
+    <string name="ngx_board_chess_your_black">Hamle sizde (Siyah)</string>
+    <string name="ngx_board_chess_move_white">Beyazın hamlesi</string>
+    <string name="ngx_board_chess_move_black">Siyahın hamlesi</string>
+    <string name="ngx_board_chess_check_white">Şah! Beyazın hamlesi</string>
+    <string name="ngx_board_chess_check_black">Şah! Siyahın hamlesi</string>
+    <string name="ngx_board_chess_promote">Terfi ettir</string>
+    <string name="ngx_board_go_white_komi">Beyaz · Komi %1$.1f</string>
+    <string name="ngx_board_go_score_mark">Puanlama: ölü gruplara dokunun, sonra onaylayın</string>
+    <string name="ngx_board_go_score_opp_ok">Rakip onayladı. Onaylayın veya değiştirmek için dokunun</string>
+    <string name="ngx_board_go_score_wait">Rakibin onayı bekleniyor</string>
+    <string name="ngx_board_go_score_confirm">Onayla</string>
+    <string name="ngx_board_go_score_limit">%1$s · Çok fazla değişiklik, tüm taşlar sayıldı</string>
+    <string name="ngx_board_ck_draw_rule">Taş yemeden art arda %2$d şah hamlesinden sonra berabere (%1$d)</string>
+    <string name="ngx_board_five_free_rule">Serbest kural: arka arkaya beş veya daha fazlası kazanır</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pk_title">Knowledge packs</string>
+    <string name="pk_import">Import file</string>
+    <string name="pk_download">Download from URL</string>
+    <string name="pk_url_hint">Address of a .kbpack file or .json manifest</string>
+    <string name="pk_tasks">In progress</string>
+    <string name="pk_installed">Installed packs</string>
+    <string name="pk_none">No knowledge packs installed. Import a .kbpack file built with packtool.</string>
+    <string name="pk_downloading">Downloading %1$s · %2$s / %3$s</string>
+    <string name="pk_importing">Importing %1$s · %2$s / %3$s</string>
+    <string name="pk_failed">Failed: %1$s</string>
+    <string name="pk_invalid">Not a knowledge pack or an unsupported format</string>
+    <string name="pk_no_space">Not enough storage</string>
+    <string name="pk_manifest_failed">Could not read the manifest</string>
+    <string name="pk_stats">%1$d documents · %2$d passages · %3$s</string>
+    <string name="pk_shards">%1$d files</string>
+    <string name="pk_delete_title">Delete knowledge pack</string>
+    <string name="pk_delete_text">Deletes %1$s (%2$s). You will need to import it again to use it.</string>
+    <plurals name="pk_count">
+        <item quantity="one">%1$d pack · %2$s</item>
+        <item quantity="other">%1$d packs · %2$s</item>
+    </plurals>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hm_slot_pick_title">为此格选择工具</string>
+    <string name="hm_slot_reset">恢复默认</string>
+    <string name="tg_signal">信号与救援</string>
+    <string name="tg_comms">通信</string>
+    <string name="tg_nav">导航</string>
+    <string name="tg_aid">急救</string>
+    <string name="tg_prep">准备</string>
+    <string name="tg_more">更多</string>
+    <string name="ch_load">加载AI模型</string>
+    <string name="lg_none_all">整张地图上都没有找到。请换个词或图例再试。</string>
+</resources>

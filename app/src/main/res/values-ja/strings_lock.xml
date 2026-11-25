@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_title">アプリがロックされています</string>
+    <string name="lock_enter">パスコードを入力してください</string>
+    <string name="lock_wrong">パスコードが違います</string>
+    <string name="lock_wait">試行が多すぎます。%1$d秒後にもう一度お試しください</string>
+    <string name="lock_emergency">ロックを解除せずに使う</string>
+    <string name="lock_group">セキュリティ</string>
+    <string name="lock_setting">アプリロック</string>
+    <string name="lock_change">パスコードを変更</string>
+    <string name="lock_set_title">パスコードを設定</string>
+    <string name="lock_off_title">アプリロックをオフにする</string>
+    <string name="lock_current">現在のパスコード</string>
+    <string name="lock_new">新しいパスコード（4〜8桁）</string>
+    <string name="lock_again">もう一度入力</string>
+    <string name="lock_mismatch">パスコードが一致しません</string>
+    <string name="lock_too_short">4桁以上の数字を入力してください</string>
+    <string name="lock_satellite_required">補助デバイスとして動作中はオフにできません</string>
+    <string name="lock_satellite_note">%1$s の補助デバイス</string>
+</resources>

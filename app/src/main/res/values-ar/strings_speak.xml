@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sp_read">🔊 قراءة بصوت عالٍ</string>
+    <string name="sp_stop">■ إيقاف القراءة</string>
+    <string name="sp_no_voice">لا يوجد صوت لهذه اللغة على هذا الهاتف. ثبّت بيانات الصوت من إعدادات تحويل النص إلى كلام في الهاتف أثناء توفر الاتصال.</string>
+    <string name="sp_cpr_voice">التوجيهات الصوتية (تم 30، بدّل)</string>
+</resources>

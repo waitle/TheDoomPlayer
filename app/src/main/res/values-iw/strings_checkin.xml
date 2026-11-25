@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_checkin">דיווח חזרה</string>
+    <string name="tool_checkin_sub">משואת SOS אם לא תגיבו</string>
+    <string name="ci_no_call">היא אף פעם לא מתקשרת ולא שולחת הודעות. תמיד ספרו לאדם אחר על המסלול ועל שעת החזרה.</string>
+    <string name="ci_back_in">אחזור בעוד</string>
+    <string name="ci_hours">%1$d שע\'</string>
+    <string name="ci_minutes">%1$d דק\'</string>
+    <string name="ci_custom_minutes">או הזינו דקות</string>
+    <string name="ci_due_preview">התראה ב-%1$s</string>
+    <string name="ci_impact">עקוב גם אחר פגיעה חזקה שאחריה אין תנועה</string>
+    <string name="ci_bt_off">ה-Bluetooth כבוי. אי אפשר לשלוח את משואת ה-SOS עד שתפעילו אותו.</string>
+    <string name="ci_start">התחלת מעקב</string>
+    <string name="ci_start_failed">לא ניתן להתחיל. בדקו את ההרשאות ל-Bluetooth ולהתראות.</string>
+    <string name="ci_armed_title">במעקב · חזרה עד %1$s</string>
+    <string name="ci_armed_text">כשהזמן יחלוף תושמע התראה למשך 5 דקות. אם לא תגיבו, משואת ה-SOS תופעל.</string>
+    <string name="ci_armed_text_impact">כשהזמן יחלוף, או אחרי פגיעה חזקה ללא תנועה, תושמע התראה. אם לא תגיבו, משואת ה-SOS תופעל.</string>
+    <string name="ci_im_safe">אני בטוח/ה</string>
+    <string name="ci_im_safe_end">חזרתי בשלום (הפסקת מעקב)</string>
+    <string name="ci_im_safe_stop_sos">אני בטוח/ה (כיבוי SOS)</string>
+    <string name="ci_extend">+%1$d דק\'</string>
+    <string name="ci_alert_text">אם לא תגיבו לפני סיום הספירה לאחור, משואת ה-SOS תופעל.</string>
+    <string name="ci_escalated_text">לא התקבלה תגובה, ולכן הטלפון הזה שולח את משואת ה-SOS עם מיקומכם האחרון. אם אתם בטוחים, כבו אותה.</string>
+    <string name="ci_open_beacon">פתיחת מסך המשואה</string>
+    <string name="ci_channel_watch">דיווח חזרה</string>
+    <string name="ci_channel_alert">התראת דיווח חזרה</string>
+    <string name="ci_notif_armed">במעקב · חזרה עד %1$s</string>
+    <string name="ci_notif_armed_text">אם לא תגיבו אחרי ההתראה, משואת ה-SOS תופעל</string>
+    <string name="ci_notif_alert_due">זמן החזרה עבר. האם אתם בטוחים?</string>
+    <string name="ci_notif_alert_impact">זוהתה פגיעה חזקה. האם אתם בטוחים?</string>
+    <string name="ci_notif_alert_text">משואת ה-SOS תופעל ב-%1$s אם לא תגיבו</string>
+    <string name="ci_notif_escalated">אין תגובה. משואת ה-SOS פועלת</string>
+    <string name="ci_notif_escalated_text">אם אתם בטוחים, הקישו על \"אני בטוח/ה\" כדי לכבות אותה</string>
+    <string name="ci_start_point">נקודת יציאה: %1$s</string>
+    <string name="ci_now_point">מיקום אחרי שעת החזרה: %1$s</string>
+    <string name="ci_point_locating">מאתר מיקום…</string>
+    <string name="ci_point_stale">לא התקבל מיקום חדש, זה המיקום האחרון הידוע.</string>
+    <string name="ci_distance_from_start">%1$s מנקודת היציאה</string>
+    <string name="ci_notif_position">%1$s · %2$s מנקודת היציאה</string>
+</resources>

@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="knot_how">Як зав\'язати</string>
+    <string name="knot_all">Цілком</string>
+    <string name="knot_picture">Схема: %1$s</string>
+
+    <string name="knot_overhand_name">Простий вузол</string>
+    <string name="knot_overhand_use">Не дає кінцю мотузки розпускатися чи вислизати; основа багатьох вузлів</string>
+    <string-array name="knot_overhand_steps">
+        <item>Зробіть петлю, перехрестивши кінець поверх ходового кінця.</item>
+        <item>Протягніть кінець у петлю ззаду.</item>
+        <item>Потягніть за обидва кінці, щоб затягнути.</item>
+    </string-array>
+
+    <string name="knot_figure_eight_name">Вузол «вісімка»</string>
+    <string name="knot_figure_eight_use">Стопорний вузол на кінці мотузки</string>
+    <string-array name="knot_figure_eight_steps">
+        <item>Зробіть петлю біля кінця.</item>
+        <item>Заведіть кінець за ходовий кінець.</item>
+        <item>Протягніть кінець донизу в петлю спереду.</item>
+        <item>Затягніть. Вузол має виглядати як цифра 8.</item>
+    </string-array>
+
+    <string name="knot_figure_eight_loop_name">Провідник «вісімка»</string>
+    <string name="knot_figure_eight_loop_use">Міцна нерухома петля навколо стовпа або на страхувальній системі; скелелазіння</string>
+    <string-array name="knot_figure_eight_loop_steps">
+        <item>Зав\'яжіть вільну «вісімку» на відстані витягнутої руки від кінця.</item>
+        <item>Проведіть кінець навколо стовпа або крізь страхувальну систему.</item>
+        <item>Повторіть шлях першого вузла у зворотному напрямку, притискаючись до кожної нитки.</item>
+        <item>Переконайтеся, що всі нитки йдуть парами, залиште хвіст щонайменше 10 см і затягніть.</item>
+    </string-array>
+
+    <string name="knot_bowline_name">Булінь</string>
+    <string name="knot_bowline_use">Нерухома петля, що не затягується під навантаженням; рятувальна мотузка</string>
+    <string-array name="knot_bowline_steps">
+        <item>Зробіть невелику петлю так, щоб кінець лежав зверху.</item>
+        <item>Проведіть кінець угору крізь петлю ззаду.</item>
+        <item>Заведіть його за ходовий кінець.</item>
+        <item>Протягніть його назад донизу в малу петлю.</item>
+        <item>Тримайте кінець разом із великою петлею й тягніть ходовий кінець, щоб затягнути.</item>
+    </string-array>
+
+    <string name="knot_alpine_butterfly_name">Австрійський провідник (метелик)</string>
+    <string name="knot_alpine_butterfly_use">Петля посередині мотузки; витримує навантаження в будь-якому напрямку</string>
+    <string-array name="knot_alpine_butterfly_steps">
+        <item>Двічі скрутіть середину мотузки, щоб утворилися дві петлі.</item>
+        <item>Складіть верхню петлю донизу поверх решти мотузки.</item>
+        <item>Просуньте її вгору крізь нижню петлю ззаду.</item>
+        <item>Тримайте петлю й потягніть за обидва кінці, щоб затягнути.</item>
+    </string-array>
+
+    <string name="knot_reef_name">Рифовий вузол</string>
+    <string name="knot_reef_use">Для пов\'язок і косинок. Не годиться для з\'єднання мотузок під навантаженням</string>
+    <string-array name="knot_reef_steps">
+        <item>Правий кінець поверх лівого й підвести знизу.</item>
+        <item>Лівий кінець поверх правого й підвести знизу.</item>
+        <item>Затягніть. Обидві частини кожної мотузки виходять з одного боку.</item>
+    </string-array>
+
+    <string name="knot_sheet_bend_name">Шкотовий вузол</string>
+    <string name="knot_sheet_bend_use">З\'єднує дві мотузки різної товщини</string>
+    <string-array name="knot_sheet_bend_steps">
+        <item>Складіть товстішу мотузку в петлю.</item>
+        <item>Проведіть тонку мотузку вгору крізь петлю ззаду.</item>
+        <item>Обведіть її за обома гілками петлі.</item>
+        <item>Підсуньте її під саму себе, а не в петлю.</item>
+        <item>Потягніть за всі чотири кінці, щоб затягнути.</item>
+    </string-array>
+
+    <string name="knot_double_fisherman_name">Подвійний рибальський вузол</string>
+    <string name="knot_double_fisherman_use">Міцно з\'єднує дві мотузки; важко розв\'язується</string>
+    <string-array name="knot_double_fisherman_steps">
+        <item>Покладіть два кінці поруч, спрямувавши їх у протилежні боки.</item>
+        <item>Двічі обмотайте одним кінцем обидві мотузки, у бік його власного ходового кінця.</item>
+        <item>Протягніть кінець назад усередину витків і затягніть.</item>
+        <item>Так само зав\'яжіть другий кінець, потім потягніть за ходові кінці, щоб вузли зійшлися.</item>
+    </string-array>
+
+    <string name="knot_clove_hitch_name">Констриктор (подвійний зашморг)</string>
+    <string name="knot_clove_hitch_use">Швидке кріплення до жердини; початок і кінець обв\'язок</string>
+    <string-array name="knot_clove_hitch_steps">
+        <item>Проведіть кінець поверх жердини й навколо неї.</item>
+        <item>Перетніть ходовий кінець і ще раз обведіть жердину.</item>
+        <item>Підсуньте кінець під останній перетин.</item>
+        <item>Затягніть, потягнувши за обидва кінці.</item>
+    </string-array>
+
+    <string name="knot_two_half_hitches_name">Закріплена вибленка з двома півштиками</string>
+    <string name="knot_two_half_hitches_use">Надійно прив\'язує мотузку до дерева чи стовпа</string>
+    <string-array name="knot_two_half_hitches_steps">
+        <item>Двічі оберніть мотузку навколо стовпа.</item>
+        <item>Проведіть кінець навколо ходового кінця й крізь власну петлю (перший півштик).</item>
+        <item>Повторіть у тому самому напрямку (другий півштик).</item>
+        <item>Посуньте півштики до стовпа й затягніть.</item>
+    </string-array>
+
+    <string name="knot_taut_line_name">Стопорний вузол (ковзний)</string>
+    <string name="knot_taut_line_use">Регульована петля для відтяжок намету й тенту</string>
+    <string-array name="knot_taut_line_steps">
+        <item>Проведіть кінець навколо кілка.</item>
+        <item>Двічі обмотайте ходовий кінець усередині петлі, рухаючись до кілка.</item>
+        <item>Зробіть ще один виток зовні петлі, від кілка.</item>
+        <item>Підсуньте кінець під цей останній виток і затягніть.</item>
+        <item>Пересувайте вузол, щоб змінити натяг.</item>
+    </string-array>
+
+    <string name="knot_truckers_hitch_name">Вузол «далекобійника» (поліспастний)</string>
+    <string name="knot_truckers_hitch_use">Сильно натягує мотузку, щоб закріпити вантаж або тент</string>
+    <string-array name="knot_truckers_hitch_steps">
+        <item>Зав\'яжіть нерухому петлю на ходовому кінці (підійде австрійський провідник).</item>
+        <item>Проведіть кінець навколо опори нижче.</item>
+        <item>Поверніть кінець угору крізь петлю.</item>
+        <item>Потягніть кінець донизу, щоб затягнути (зусилля приблизно вдвічі більше).</item>
+        <item>Утримуючи натяг, закріпіть двома півштиками нижче петлі.</item>
+    </string-array>
+
+    <string name="knot_timber_hitch_name">Грейпвайн (лісовий вузол)</string>
+    <string name="knot_timber_hitch_use">Підіймання або буксирування колод</string>
+    <string-array name="knot_timber_hitch_steps">
+        <item>Оберніть кінець навколо колоди.</item>
+        <item>Заведіть його навколо ходового кінця.</item>
+        <item>Тричі закрутіть кінець навколо самого себе.</item>
+        <item>Затягніть. Для буксирування додайте півштик далі по колоді.</item>
+    </string-array>
+
+    <string name="knot_prusik_name">Вузол Прусика</string>
+    <string name="knot_prusik_use">Схоплює мотузку для підйому або править за страхувальне гальмо</string>
+    <string-array name="knot_prusik_steps">
+        <item>Візьміть петлю зі шнура приблизно вдвічі тоншого за основну мотузку.</item>
+        <item>Тричі обведіть її навколо основної мотузки, щоразу протягуючи саму в себе.</item>
+        <item>Укладіть витки охайно, поруч один з одним, потім потягніть петлю донизу.</item>
+        <item>Без навантаження він ковзає, під навантаженням схоплює. Перевірте його, перш ніж довіряти.</item>
+    </string-array>
+
+    <string name="knot_square_lashing_name">Пряма обв\'язка</string>
+    <string name="knot_square_lashing_use">Зв\'язує дві жердини під прямим кутом</string>
+    <string-array name="knot_square_lashing_steps">
+        <item>Зав\'яжіть констриктор на вертикальній жердині трохи нижче поперечки.</item>
+        <item>Обведіть поверх поперечки й за вертикальною жердиною, роблячи 3–4 витки.</item>
+        <item>Витки вкладайте поруч, не перетинаючи, кожен щільно затягуючи.</item>
+        <item>Зробіть 2–3 стягувальні витки між жердинами, щоб стягнути обв\'язку.</item>
+        <item>Закінчіть констриктором на поперечці.</item>
+    </string-array>
+
+    <string name="knot_tripod_lashing_name">Обв\'язка триноги</string>
+    <string name="knot_tripod_lashing_use">Робить триногу для підставки під казанок або для укриття</string>
+    <string-array name="knot_tripod_lashing_steps">
+        <item>Покладіть три жердини поруч і зав\'яжіть констриктор на крайній жердині.</item>
+        <item>Переплітайте жердини зверху й знизу вільною «вісімкою», 5–6 разів.</item>
+        <item>Зробіть стягувальні витки між жердинами.</item>
+        <item>Закінчіть констриктором на іншій крайній жердині.</item>
+        <item>Схрестіть крайні жердини й розведіть їх, щоб поставити триногу.</item>
+    </string-array>
+</resources>

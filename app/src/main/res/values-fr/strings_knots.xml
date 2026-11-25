@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="knot_how">Comment le faire</string>
+    <string name="knot_all">Ensemble</string>
+    <string name="knot_picture">Schéma : %1$s</string>
+
+    <string name="knot_overhand_name">Nœud simple</string>
+    <string name="knot_overhand_use">Empêche le bout d\'une corde de s\'effilocher ou de filer ; base de nombreux nœuds</string>
+    <string-array name="knot_overhand_steps">
+        <item>Fais une boucle en croisant le bout sur le brin dormant.</item>
+        <item>Passe le bout dans la boucle par derrière.</item>
+        <item>Tire sur les deux brins pour serrer.</item>
+    </string-array>
+
+    <string name="knot_figure_eight_name">Nœud de huit</string>
+    <string name="knot_figure_eight_use">Nœud d\'arrêt au bout d\'une corde</string>
+    <string-array name="knot_figure_eight_steps">
+        <item>Fais une boucle près du bout.</item>
+        <item>Passe le bout derrière le brin dormant.</item>
+        <item>Fais redescendre le bout dans la boucle par l\'avant.</item>
+        <item>Serre. Il doit ressembler à un 8.</item>
+    </string-array>
+
+    <string name="knot_figure_eight_loop_name">Huit double (boucle de huit)</string>
+    <string name="knot_figure_eight_loop_use">Boucle fixe solide autour d\'un poteau ou d\'un baudrier ; escalade</string>
+    <string-array name="knot_figure_eight_loop_steps">
+        <item>Fais un nœud de huit lâche à une longueur de bras du bout.</item>
+        <item>Passe le bout autour du poteau ou dans le baudrier.</item>
+        <item>Suis le premier nœud en sens inverse, en restant le long de chaque brin.</item>
+        <item>Vérifie que chaque brin est doublé, laisse un bout d\'au moins 10 cm et serre.</item>
+    </string-array>
+
+    <string name="knot_bowline_name">Nœud de chaise</string>
+    <string name="knot_bowline_use">Boucle fixe qui ne se resserre pas sous charge ; corde de secours</string>
+    <string-array name="knot_bowline_steps">
+        <item>Fais une petite boucle, le bout au-dessus.</item>
+        <item>Fais remonter le bout dans la boucle par derrière.</item>
+        <item>Passe-le derrière le brin dormant.</item>
+        <item>Fais-le redescendre dans la petite boucle.</item>
+        <item>Tiens le bout avec la grande boucle et tire sur le brin dormant pour serrer.</item>
+    </string-array>
+
+    <string name="knot_alpine_butterfly_name">Nœud de papillon</string>
+    <string name="knot_alpine_butterfly_use">Boucle au milieu d\'une corde ; supporte la traction dans toutes les directions</string>
+    <string-array name="knot_alpine_butterfly_steps">
+        <item>Tords deux fois le milieu de la corde pour faire deux boucles.</item>
+        <item>Rabats la boucle du haut vers le bas, par l\'avant.</item>
+        <item>Pousse-la vers le haut dans la boucle du bas, par derrière.</item>
+        <item>Tiens la boucle et tire sur les deux brins pour serrer.</item>
+    </string-array>
+
+    <string name="knot_reef_name">Nœud plat</string>
+    <string name="knot_reef_use">Pour nouer bandages et écharpes. Pas pour joindre des cordes sous charge</string>
+    <string-array name="knot_reef_steps">
+        <item>Passe le brin droit sur le gauche et glisse-le dessous.</item>
+        <item>Passe le brin gauche sur le droit et glisse-le dessous.</item>
+        <item>Serre. Les deux parties de chaque corde ressortent du même côté.</item>
+    </string-array>
+
+    <string name="knot_sheet_bend_name">Nœud d\'écoute</string>
+    <string name="knot_sheet_bend_use">Joint deux cordes de grosseurs différentes</string>
+    <string-array name="knot_sheet_bend_steps">
+        <item>Fais une boucle dans la corde la plus grosse.</item>
+        <item>Fais remonter la corde fine dans la boucle par derrière.</item>
+        <item>Passe-la derrière les deux brins de la boucle.</item>
+        <item>Glisse-la sous elle-même, pas dans la boucle.</item>
+        <item>Tire sur les quatre bouts pour serrer.</item>
+    </string-array>
+
+    <string name="knot_double_fisherman_name">Nœud de pêcheur double</string>
+    <string name="knot_double_fisherman_use">Joint deux cordes solidement ; difficile à défaire</string>
+    <string-array name="knot_double_fisherman_steps">
+        <item>Place les deux bouts côte à côte, dans des sens opposés.</item>
+        <item>Enroule un bout deux fois autour des deux cordes, vers son propre brin dormant.</item>
+        <item>Repasse le bout à l\'intérieur des tours et serre.</item>
+        <item>Fais de même avec l\'autre bout, puis tire sur les brins dormants pour que les nœuds se rejoignent.</item>
+    </string-array>
+
+    <string name="knot_clove_hitch_name">Demi-clef à capeler (nœud de cabestan)</string>
+    <string name="knot_clove_hitch_use">Amarrage rapide à un piquet ; débute et termine les ligatures</string>
+    <string-array name="knot_clove_hitch_steps">
+        <item>Passe le bout par-dessus et autour du piquet.</item>
+        <item>Croise par-dessus le brin dormant et fais un second tour autour du piquet.</item>
+        <item>Glisse le bout sous le dernier croisement.</item>
+        <item>Tire sur les deux bouts pour serrer.</item>
+    </string-array>
+
+    <string name="knot_two_half_hitches_name">Tour mort et deux demi-clefs</string>
+    <string name="knot_two_half_hitches_use">Attache solidement une corde à un arbre ou à un poteau</string>
+    <string-array name="knot_two_half_hitches_steps">
+        <item>Fais deux tours de corde autour du poteau.</item>
+        <item>Passe le bout autour du brin dormant et dans sa propre boucle (première demi-clef).</item>
+        <item>Répète dans le même sens (seconde demi-clef).</item>
+        <item>Fais glisser les demi-clefs jusqu\'au poteau et serre.</item>
+    </string-array>
+
+    <string name="knot_taut_line_name">Nœud tendeur (nœud coulant réglable)</string>
+    <string name="knot_taut_line_use">Boucle réglable pour les haubans de tente et de bâche</string>
+    <string-array name="knot_taut_line_steps">
+        <item>Passe le bout autour du piquet.</item>
+        <item>Enroule deux fois le brin dormant à l\'intérieur de la boucle, en allant vers le piquet.</item>
+        <item>Fais un tour de plus à l\'extérieur de la boucle, en t\'éloignant du piquet.</item>
+        <item>Glisse le bout sous ce dernier tour et serre.</item>
+        <item>Fais coulisser le nœud pour régler la tension.</item>
+    </string-array>
+
+    <string name="knot_truckers_hitch_name">Nœud de camionneur</string>
+    <string name="knot_truckers_hitch_use">Tend très fort une corde pour arrimer une charge ou une bâche</string>
+    <string-array name="knot_truckers_hitch_steps">
+        <item>Fais une boucle fixe dans le brin dormant (un nœud de papillon convient).</item>
+        <item>Passe le bout autour de l\'ancrage, plus bas.</item>
+        <item>Fais remonter le bout dans la boucle.</item>
+        <item>Tire le bout vers le bas pour serrer (environ deux fois la force).</item>
+        <item>Maintiens-le et termine par deux demi-clefs sous la boucle.</item>
+    </string-array>
+
+    <string name="knot_timber_hitch_name">Nœud de bois (nœud de gueule de raie)</string>
+    <string name="knot_timber_hitch_use">Pour lever ou tirer des troncs</string>
+    <string-array name="knot_timber_hitch_steps">
+        <item>Passe le bout autour du tronc.</item>
+        <item>Fais-le passer autour du brin dormant.</item>
+        <item>Enroule le bout trois fois sur lui-même.</item>
+        <item>Serre. Pour tirer, ajoute une demi-clef plus loin sur le tronc.</item>
+    </string-array>
+
+    <string name="knot_prusik_name">Nœud de Prusik</string>
+    <string name="knot_prusik_use">Se bloque sur une corde pour grimper ou comme frein de sécurité</string>
+    <string-array name="knot_prusik_steps">
+        <item>Utilise une boucle de cordelette d\'environ la moitié du diamètre de la corde principale.</item>
+        <item>Enroule-la trois fois autour de la corde principale, en passant chaque fois dans elle-même.</item>
+        <item>Garde les tours bien rangés côte à côte, puis tire la boucle vers le bas.</item>
+        <item>Il coulisse quand il est lâche et se bloque sous charge. Teste-le avant de lui faire confiance.</item>
+    </string-array>
+
+    <string name="knot_square_lashing_name">Ligature carrée</string>
+    <string name="knot_square_lashing_use">Assemble deux piquets à angle droit</string>
+    <string-array name="knot_square_lashing_steps">
+        <item>Fais une demi-clef à capeler sur le montant, juste sous la traverse.</item>
+        <item>Passe par-dessus la traverse et derrière le montant, en faisant 3 à 4 tours.</item>
+        <item>Garde les tours côte à côte, sans les croiser, en serrant chacun.</item>
+        <item>Fais 2 à 3 tours de serrage entre les piquets pour cintrer les tours.</item>
+        <item>Termine par une demi-clef à capeler sur la traverse.</item>
+    </string-array>
+
+    <string name="knot_tripod_lashing_name">Ligature en trépied</string>
+    <string name="knot_tripod_lashing_use">Fabrique un trépied pour un support de marmite ou un abri</string>
+    <string-array name="knot_tripod_lashing_steps">
+        <item>Pose trois piquets côte à côte et fais une demi-clef à capeler sur un piquet extérieur.</item>
+        <item>Tisse par-dessus et par-dessous les piquets en un huit lâche, 5 à 6 fois.</item>
+        <item>Fais des tours de serrage entre les piquets.</item>
+        <item>Termine par une demi-clef à capeler sur l\'autre piquet extérieur.</item>
+        <item>Croise les pieds extérieurs et écarte les piquets pour dresser le trépied.</item>
+    </string-array>
+</resources>

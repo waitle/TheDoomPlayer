@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="knot_how">How to tie</string>
+    <string name="knot_all">Whole</string>
+    <string name="knot_picture">%1$s diagram</string>
+
+    <string name="knot_overhand_name">Overhand knot</string>
+    <string name="knot_overhand_use">Stops a rope end from fraying or slipping; the base of many knots</string>
+    <string-array name="knot_overhand_steps">
+        <item>Make a loop by crossing the end over the standing part.</item>
+        <item>Pass the end through the loop from behind.</item>
+        <item>Pull both ends to tighten.</item>
+    </string-array>
+
+    <string name="knot_figure_eight_name">Figure-eight knot</string>
+    <string name="knot_figure_eight_use">Stopper knot at a rope end</string>
+    <string-array name="knot_figure_eight_steps">
+        <item>Make a loop near the end.</item>
+        <item>Take the end around behind the standing part.</item>
+        <item>Pass the end down through the loop from the front.</item>
+        <item>Pull tight. It should look like an 8.</item>
+    </string-array>
+
+    <string name="knot_figure_eight_loop_name">Figure-eight loop</string>
+    <string name="knot_figure_eight_loop_use">Strong fixed loop around a post or harness; climbing</string>
+    <string-array name="knot_figure_eight_loop_steps">
+        <item>Tie a loose figure-eight about an arm\'s length from the end.</item>
+        <item>Pass the end around the post or through the harness.</item>
+        <item>Follow the first knot back, keeping beside every strand.</item>
+        <item>Check every strand is doubled, leave a tail of at least 10 cm, and tighten.</item>
+    </string-array>
+
+    <string name="knot_bowline_name">Bowline</string>
+    <string name="knot_bowline_use">Fixed loop that does not tighten under load; rescue line</string>
+    <string-array name="knot_bowline_steps">
+        <item>Make a small loop with the end side on top.</item>
+        <item>Bring the end up through the loop from behind.</item>
+        <item>Take it around behind the standing part.</item>
+        <item>Pass it back down through the small loop.</item>
+        <item>Hold the end with the big loop and pull the standing part to tighten.</item>
+    </string-array>
+
+    <string name="knot_alpine_butterfly_name">Alpine butterfly</string>
+    <string name="knot_alpine_butterfly_use">Loop in the middle of a rope; takes pull in any direction</string>
+    <string-array name="knot_alpine_butterfly_steps">
+        <item>Twist the middle of the rope twice to make two loops.</item>
+        <item>Fold the top loop down over the front.</item>
+        <item>Push it up through the lower loop from behind.</item>
+        <item>Hold the loop and pull both ends to tighten.</item>
+    </string-array>
+
+    <string name="knot_reef_name">Reef knot</string>
+    <string name="knot_reef_use">Tying bandages and slings. Not for joining ropes under load</string>
+    <string-array name="knot_reef_steps">
+        <item>Right end over left and tuck under.</item>
+        <item>Left end over right and tuck under.</item>
+        <item>Pull tight. Both parts of each rope come out on the same side.</item>
+    </string-array>
+
+    <string name="knot_sheet_bend_name">Sheet bend</string>
+    <string name="knot_sheet_bend_use">Joins two ropes of different thickness</string>
+    <string-array name="knot_sheet_bend_steps">
+        <item>Fold a bight in the thicker rope.</item>
+        <item>Bring the thin rope up through the bight from behind.</item>
+        <item>Take it around behind both legs of the bight.</item>
+        <item>Tuck it under itself, not through the bight.</item>
+        <item>Pull all four ends to tighten.</item>
+    </string-array>
+
+    <string name="knot_double_fisherman_name">Double fisherman\'s knot</string>
+    <string name="knot_double_fisherman_use">Joins two ropes strongly; hard to untie</string>
+    <string-array name="knot_double_fisherman_steps">
+        <item>Lay the two ends side by side, pointing opposite ways.</item>
+        <item>Wrap one end twice around both ropes, back toward its own standing part.</item>
+        <item>Pass the end back through the inside of the wraps and tighten.</item>
+        <item>Do the same with the other end, then pull the standing parts so the knots meet.</item>
+    </string-array>
+
+    <string name="knot_clove_hitch_name">Clove hitch</string>
+    <string name="knot_clove_hitch_use">Quick hitch to a pole; starts and ends lashings</string>
+    <string-array name="knot_clove_hitch_steps">
+        <item>Pass the end over and around the pole.</item>
+        <item>Cross over the standing part and go around the pole again.</item>
+        <item>Tuck the end under the last crossing.</item>
+        <item>Pull both ends tight.</item>
+    </string-array>
+
+    <string name="knot_two_half_hitches_name">Round turn and two half hitches</string>
+    <string name="knot_two_half_hitches_use">Ties a rope securely to a tree or post</string>
+    <string-array name="knot_two_half_hitches_steps">
+        <item>Take the rope around the post twice.</item>
+        <item>Pass the end around the standing part and through its own loop (first half hitch).</item>
+        <item>Repeat in the same direction (second half hitch).</item>
+        <item>Slide the hitches up to the post and tighten.</item>
+    </string-array>
+
+    <string name="knot_taut_line_name">Taut-line hitch</string>
+    <string name="knot_taut_line_use">Adjustable loop for tent and tarp lines</string>
+    <string-array name="knot_taut_line_steps">
+        <item>Pass the end around the stake.</item>
+        <item>Wrap twice around the standing part inside the loop, working toward the stake.</item>
+        <item>Make one more turn outside the loop, away from the stake.</item>
+        <item>Tuck the end under that last turn and tighten.</item>
+        <item>Slide the knot to adjust the tension.</item>
+    </string-array>
+
+    <string name="knot_truckers_hitch_name">Trucker\'s hitch</string>
+    <string name="knot_truckers_hitch_use">Pulls a line very tight to tie down a load or tarp</string>
+    <string-array name="knot_truckers_hitch_steps">
+        <item>Make a fixed loop in the standing part (an alpine butterfly works).</item>
+        <item>Pass the end around the anchor below.</item>
+        <item>Bring the end back up through the loop.</item>
+        <item>Pull the end down to tighten (about twice the force).</item>
+        <item>Hold it and finish with two half hitches below the loop.</item>
+    </string-array>
+
+    <string name="knot_timber_hitch_name">Timber hitch</string>
+    <string name="knot_timber_hitch_use">Lifting or dragging logs</string>
+    <string-array name="knot_timber_hitch_steps">
+        <item>Pass the end around the log.</item>
+        <item>Take it around the standing part.</item>
+        <item>Twist the end around its own part three times.</item>
+        <item>Pull tight. For dragging, add a half hitch further along the log.</item>
+    </string-array>
+
+    <string name="knot_prusik_name">Prusik knot</string>
+    <string name="knot_prusik_use">Grips a rope for climbing or as a safety brake</string>
+    <string-array name="knot_prusik_steps">
+        <item>Use a loop of cord about half the thickness of the main rope.</item>
+        <item>Wrap it around the main rope three times, passing through itself each time.</item>
+        <item>Keep the wraps neat and side by side, then pull the loop down.</item>
+        <item>It slides when loose and grips under load. Test it before trusting it.</item>
+    </string-array>
+
+    <string name="knot_square_lashing_name">Square lashing</string>
+    <string name="knot_square_lashing_use">Binds two poles at a right angle</string>
+    <string-array name="knot_square_lashing_steps">
+        <item>Tie a clove hitch on the upright just below the crossbar.</item>
+        <item>Wrap over the crossbar and behind the upright, going around 3–4 times.</item>
+        <item>Keep the wraps side by side, never crossing, pulling each one tight.</item>
+        <item>Make 2–3 frapping turns between the poles to cinch the wraps.</item>
+        <item>Finish with a clove hitch on the crossbar.</item>
+    </string-array>
+
+    <string name="knot_tripod_lashing_name">Tripod lashing</string>
+    <string name="knot_tripod_lashing_use">Makes a tripod for a pot stand or shelter</string>
+    <string-array name="knot_tripod_lashing_steps">
+        <item>Lay three poles side by side and tie a clove hitch on an outer pole.</item>
+        <item>Weave over and under the poles in a loose figure-eight, 5–6 times.</item>
+        <item>Make frapping turns between the poles.</item>
+        <item>Finish with a clove hitch on the other outer pole.</item>
+        <item>Cross the outer legs and spread the poles to stand the tripod.</item>
+    </string-array>
+</resources>

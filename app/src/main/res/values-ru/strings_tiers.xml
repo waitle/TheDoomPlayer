@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tr_title">Пакеты данных для выживания</string>
+    <string name="tr_level">Уровень %1$d</string>
+    <string name="tr_desc">Выберите уровень под объём памяти, чтобы скачать все его пакеты сразу. Каждый уровень включает всё из меньших уровней.</string>
+    <string name="tr_stats">Пакетов: %1$d · %2$s</string>
+    <string name="tr_soon">Скоро</string>
+    <string name="tr_installed">Установлено</string>
+    <string name="tr_get">Скачать</string>
+    <string name="tr_confirm">Скачать пакеты (%1$d, %2$s)? Свободно: %3$s.</string>
+</resources>

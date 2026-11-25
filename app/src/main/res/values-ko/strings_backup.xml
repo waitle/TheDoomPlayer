@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bk_backup">기록 백업</string>
+    <string name="bk_backup_sub">일기·지점·경로·물품·의료 카드</string>
+    <string name="bk_restore">기록 복원</string>
+    <string name="bk_done">기록 파일 %1$d개를 저장했습니다. 암호화되지 않은 파일이며 의료 카드와 일기가 들어 있습니다.</string>
+    <string name="bk_failed">백업을 쓰지 못했습니다.</string>
+    <string name="bk_restore_confirm">백업에 든 기록이 이 휴대폰의 기록을 바꿉니다(일기·지점·경로·지도 메모·물품·의료 카드·체크리스트·즐겨찾기). 되돌릴 수 없습니다. 지도·AI 모델·팩·메시 친구는 백업에 들어 있지 않습니다. 복원한 뒤 앱이 다시 시작됩니다.</string>
+    <string name="bk_restore_go">복원</string>
+    <string name="bk_cancel">취소</string>
+    <string name="bk_restore_failed">이 앱의 백업 파일이 아니거나 손상됐습니다. 아무것도 바꾸지 않았습니다.</string>
+    <string name="bk_busy_checkin">귀환 확인이 진행 중입니다. 복원하면 앱이 다시 시작되므로 먼저 끝내 주세요.</string>
+</resources>

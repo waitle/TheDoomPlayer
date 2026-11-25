@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_morse">모스 수신기</string>
+    <string name="tool_morse_sub">깜빡이는 빛 읽기</string>
+    <string name="mr_permission">깜빡이는 빛을 읽으려면 카메라가 필요합니다. 영상은 이 휴대폰 안에서 분석만 하고 저장하거나 보내지 않습니다.</string>
+    <string name="mr_permission_btn">카메라 허용</string>
+    <string name="mr_lens_ultra">초광각 %1$s</string>
+    <string name="mr_lens_main">일반 %1$s</string>
+    <string name="mr_lens_tele">망원 %1$s</string>
+    <string name="mr_zoom">줌 %1$s</string>
+    <string name="mr_received">받은 문구</string>
+    <string name="mr_received_empty">아직 받은 문구가 없습니다</string>
+    <string name="mr_clear">지우기</string>
+    <string name="mr_copy">복사</string>
+    <string name="mr_live">읽는 중 · 약 %1$d WPM</string>
+    <string name="mr_error">카메라를 열 수 없습니다. 다른 앱이 쓰고 있는지 확인하세요.</string>
+    <string name="mr_retry">다시 시도</string>
+    <string name="mr_lens_failed">이 렌즈를 열 수 없어 일반 렌즈로 돌아갑니다.</string>
+    <string name="mr_no_camera">이 기기에는 쓸 수 있는 후면 카메라가 없습니다.</string>
+    <string name="mr_send_speed">모스 속도 %1$d WPM (점 %2$d ms)</string>
+    <string name="camera_permission_denied">사진을 찍으려면 카메라 권한이 필요합니다.</string>
+    <string name="mr_open_settings">설정 열기</string>
+    <string name="mr_start">수신 시작</string>
+    <string name="mr_stop">정지</string>
+    <string name="mr_paused">멈춤. 빛을 겨누고 수신 시작을 누르세요.</string>
+    <string name="mr_calibrating">노출 맞추는 중…</string>
+    <string name="mr_moving">휴대폰이 움직이고 있습니다. 멈추면 다시 읽습니다.</string>
+    <string name="mr_banner_moving">휴대폰을 움직이지 마세요!</string>
+    <string name="mr_banner_shaky">흔들림: 더 단단히 잡으세요</string>
+    <string name="mr_aim">네모 안에서 깜빡이는 빛을 찾는 중</string>
+    <string name="mr_light_found">빛을 찾았습니다. 읽는 중…</string>
+    <string name="mr_recalibrate">노출 다시 맞추기</string>
+    <string name="mr_expected_speed">예상 속도 %1$d WPM (점 %2$d ms)</string>
+    <string name="mr_credit">수신 방식은 MorseLightCrypt(© 2026 javimentallab, MIT 라이선스)를 옮겨 왔습니다. 눌러서 라이선스 보기.</string>
+    <string name="mr_speed_short">속도 %1$d WPM</string>
+    <string name="mr_mirror">리피터 모드</string>
+</resources>

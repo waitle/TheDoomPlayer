@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_satellite">補助デバイス</string>
+    <string name="tool_satellite_sub">余ったスマホを中継・見張りに</string>
+
+    <string name="sat_tab_owner">自分の補助デバイス</string>
+    <string name="sat_tab_self">このスマホを補助デバイスにする</string>
+    <string name="sat_owner_intro">余ったスマホを補助デバイスとして近くに置いておけます。メッセージの中継、ビーコンの再送信、他のビーコンの監視、弱い信号の補完を行い、見張り役にもなります。「デバイスを登録」をタップし、余ったスマホとPIN/QRで接続してください。補助デバイスは友だちリストとは別に管理されます。</string>
+    <string name="sat_add">デバイスを登録</string>
+    <string name="sat_pair_first">スマホをペアリング</string>
+    <string name="sat_close">閉じる</string>
+
+    <string name="sat_edge_title">エッジ放送 (合成受信)</string>
+    <string name="sat_edge_off">オフ。補助デバイスにエッジ放送の役割があるとオンになります。</string>
+    <string name="sat_edge_on">オン。メッセージは符号化された放送の断片としても送信され、補助デバイスが受信した断片を合成して弱いメッセージを復元します。</string>
+    <string name="sat_edge_rx_only">このスマホは符号化拡張アドバタイズを送信できないため、受信と合成のみ行います。</string>
+    <string name="sat_edge_stats">復元%1$d · 断片%2$d · 処理中%3$d · 送信待ち%4$d</string>
+
+    <string name="sat_status_unknown">まだ状態がありません。補助デバイスが通信範囲に入ると届きます。</string>
+    <string name="sat_status_line">電池%1$s (%2$s) · リンク%3$d · 中継%4$d · 復元%5$d · %6$s</string>
+    <string name="sat_charging">充電中</string>
+    <string name="sat_on_battery">電池駆動</string>
+    <string name="sat_some_paused">一部の役割は停止中です (電池駆動のみ、または補助デバイスの画面がオフ)。</string>
+    <string name="sat_backup_held">暗号化バックアップを保持中: %1$d KB (%2$s)</string>
+    <string name="sat_fold">たたむ</string>
+    <string name="sat_unfold">表示</string>
+    <string name="sat_roles">役割</string>
+    <string name="sat_roles_hint">電池駆動では、中継、ビーコン、監視、アンカー、バックアップのみ動作し続けます。充電中はすべて動作します。カメラ、音、モールス監視には、補助デバイスの画面を開いておく必要があります。</string>
+    <string name="sat_actions">操作</string>
+    <string name="sat_cmd_ping">状態を更新</string>
+    <string name="sat_cmd_snapshot">写真を撮る</string>
+    <string name="sat_cmd_torch">ライトでSOS</string>
+    <string name="sat_cmd_screen">画面でSOS</string>
+    <string name="sat_cmd_stop">信号を停止</string>
+    <string name="sat_cmd_ring">鳴らす</string>
+    <string name="sat_cmd_anchor">ここに設置</string>
+    <string name="sat_cmd_backup">バックアップを送る</string>
+    <string name="sat_cmd_restore">バックアップから復元</string>
+    <string name="sat_no_fix">位置情報をまだ取得できていません。</string>
+    <string name="sat_remove">削除</string>
+    <string name="sat_remove_confirm">%1$sを補助デバイスから削除しますか? もう一度使うには、再度接続する必要があります。</string>
+
+    <string name="sat_role_relay">中継</string>
+    <string name="sat_role_beacon_proxy">自分のビーコンを代理送信</string>
+    <string name="sat_role_beacon_watch">ビーコンを監視</string>
+    <string name="sat_role_edge">エッジ放送</string>
+    <string name="sat_role_anchor">位置アンカー</string>
+    <string name="sat_role_storm">嵐の警報</string>
+    <string name="sat_role_vibration">振動</string>
+    <string name="sat_role_sound">音</string>
+    <string name="sat_role_camera">カメラの動き検知</string>
+    <string name="sat_role_morse">モールス監視</string>
+    <string name="sat_role_ai">AIの回答</string>
+    <string name="sat_role_backup">バックアップ保存</string>
+
+    <string name="sat_ai_title">補助デバイスのAIに質問</string>
+    <string name="sat_ai_hint">質問</string>
+    <string name="sat_ai_ask">質問する</string>
+    <string name="sat_ai_waiting">回答を待っています…</string>
+
+    <string name="sat_located_title">ビーコンの位置 (推定)</string>
+    <string name="sat_located_hint">あなたと補助デバイスが受信した信号強度から推定しています。精度は数十メートル程度です。</string>
+    <string name="sat_located_row">%1$s: %2$s (±%3$d m、%4$d地点)</string>
+    <string name="sat_log_title">補助デバイスの報告</string>
+
+    <string name="sat_backup_sending">バックアップを送信中 %1$d/%2$d</string>
+    <string name="sat_backup_receiving">バックアップを受信中 %1$d/%2$d</string>
+    <string name="sat_backup_sent">バックアップを送信しました。保存されると補助デバイスから報告があります。</string>
+    <string name="sat_backup_failed">バックアップを作成できませんでした。</string>
+    <string name="sat_backup_too_big">バックアップが大きすぎてメッシュで送信できません (最大512 KB)。設定のファイルバックアップを使ってください。</string>
+    <string name="sat_backup_no_key">メッセンジャーの準備がまだできていません。</string>
+    <string name="sat_backup_bad">バックアップを開けませんでした。別のスマホのものか、破損している可能性があります。</string>
+    <string name="sat_restore">記録を復元</string>
+    <string name="sat_restore_confirm">このスマホの記録を%1$sのバックアップで置き換えますか? アプリが再起動します。</string>
+    <string name="sat_restore_go">復元</string>
+    <string name="sat_backup_scope">バックアップはこのスマホのメッセンジャーキーでロックされているため、補助デバイスは内容を読めません。復元できるのはこのスマホのみです (記録を元に戻す用途)。初期化後や新しいスマホでは、設定のファイルバックアップを使ってください。</string>
+
+    <string name="sat_self_intro">このスマホを別のスマホ (オーナー) の補助デバイスにします。オーナーの鍵は一切保持せず、接続したオーナーの指示だけを受け付けます。</string>
+    <string name="sat_self_owner">%1$sの補助デバイス</string>
+    <string name="sat_self_power">電池%1$s (%2$s)</string>
+    <string name="sat_policy_charging">充電中: すべての役割が動作し、中継もフルパワーで行います。</string>
+    <string name="sat_policy_battery">電池駆動: 中継、ビーコン代理、ビーコン監視、アンカー、バックアップのみ動作します。すべて動作させるには充電してください。</string>
+    <string name="sat_mirroring">オーナーのビーコンを再送信中</string>
+    <string name="sat_mirroring_sos">オーナーのSOSビーコンを再送信中</string>
+    <string name="sat_anchor_set">%1$sに設置</string>
+    <string name="sat_self_counts">報告%1$d · 回答%2$d · 復元%3$d</string>
+    <string name="sat_waiting_config">オーナーが役割を選ぶのを待っています。</string>
+    <string name="sat_roles_owner_sets">役割はオーナーが自分のスマホから選びます。</string>
+    <string name="sat_grant_sensors">カメラとマイクを許可</string>
+    <string name="sat_keep_open">カメラ、音、モールス監視を動かすには、この画面を開いたままにしてください。他の役割はバックグラウンドで動作し続けます。</string>
+    <string name="sat_leave">補助デバイスをやめる</string>
+    <string name="sat_leave_confirm">補助デバイスとしての動作をやめ、オーナーとの接続を解除しますか? 保存されたバックアップは、アプリを削除するまで残ります。</string>
+    <string name="sat_morse_waiting">光信号を監視中…</string>
+
+    <string name="sat_channel">補助デバイスの報告</string>
+    <string name="sat_channel_urgent">補助デバイスの警報</string>
+    <string name="sat_notify_title">%1$s: %2$s</string>
+    <string name="sat_snapshot_caption">補助デバイスの写真</string>
+    <string name="sat_err_snapshot_screen">写真を撮るには、補助デバイスの画面を開いておく必要があります (モールス監視はオフにしてください)。</string>
+    <string name="sat_err_snapshot">写真を撮れませんでした。</string>
+    <string name="sat_err_snapshot_link">写真は撮れましたが、送信できる高速リンクがありません。</string>
+    <string name="sat_err_ai_off">この補助デバイスではAIの回答がオフです (または充電中ではありません)。</string>
+    <string name="sat_err_ai_model">この補助デバイスには、使えるAIモデルがありません。</string>
+    <string name="sat_err_no_backup">保存されたバックアップはありません。</string>
+
+    <string name="sat_ev_vibration">振動</string>
+    <string name="sat_ev_sound">大きな音</string>
+    <string name="sat_ev_camera">動きを検知</string>
+    <string name="sat_ev_storm">気圧が急降下</string>
+    <string name="sat_ev_morse">モールスを受信</string>
+    <string name="sat_ev_beacon_sos">SOSビーコンを受信</string>
+    <string name="sat_ev_beacon_new">ビーコンを受信</string>
+    <string name="sat_ev_low_battery">電池残量わずか</string>
+    <string name="sat_ev_backup">バックアップを保存</string>
+    <string name="sat_ev_info">お知らせ</string>
+    <string name="sat_clock_ahead">補助デバイスの時計がこのスマホより約%1$d分進んでいます。時刻は補正されています。</string>
+    <string name="sat_clock_behind">補助デバイスの時計がこのスマホより約%1$d分遅れています。時刻は補正されています。</string>
+    <string name="sat_only_one_owner">この端末は補助デバイスなので、補助デバイスを持てません。先に補助デバイスをやめてください。</string>
+    <string name="sat_only_one_self">この端末には補助デバイスが%1$d台あるため、補助デバイスになれません。先にすべて解除してください。</string>
+    <string name="sat_lock_required">補助デバイスはオーナーのバックアップを保管し、オーナーの指示に従うため、アプリロックが必須です。接続する前にパスコードを設定してください。</string>
+    <string name="sat_lock_missing">アプリロックがオフのため、補助デバイスの役割はすべて停止中です。パスコードを設定すると再開します。</string>
+    <!-- 보조 디바이스 전용 연결 -->
+    <string name="sat_none">補助デバイスはまだありません。「デバイスを登録」をタップして余ったスマホを接続してください。</string>
+    <string name="sat_list_title">接続中のデバイス (%1$d)</string>
+    <string name="sat_delegate">任せる機能</string>
+    <string name="sat_delegate_hint">オンにした機能だけをこのデバイスが担当します。</string>
+    <string name="sat_lock_title">アプリロックが必要です</string>
+    <string name="sat_lock_on">アプリロックはオンです</string>
+    <string name="sat_connect">接続</string>
+    <string name="sat_linked_owner">%1$sを補助デバイスとして登録しました。</string>
+    <string name="sat_linked_self">このスマホは%1$sの補助デバイスになりました。</string>
+    <string name="sat_link_failed">接続はできましたが、補助デバイスとして登録できませんでした。1台のスマホがオーナーと補助デバイスを兼ねることはできず、補助デバイスにはアプリロックが必要です。</string>
+    <string name="sat_pair_mine">自分のコード</string>
+    <string name="sat_pair_theirs">相手のコードを入力</string>
+    <string name="sat_pair_hint_owner">補助デバイスにするスマートフォンでは「%1$s」タブの「%2$s」をタップしてください。そのあと片方のコードをもう片方に入力します。友だちリストには追加されません。</string>
+    <string name="sat_pair_hint_self">メインのスマートフォンでは「%1$s」タブの「%2$s」をタップしてください。そのあと片方のコードをもう片方に入力します。友だちリストには追加されません。</string>
+    <string name="sat_link_waiting">相手のスマートフォンの確認を待っています…</string>
+    <string name="sat_conflict_owners">両方のスマートフォンでデバイス登録を選んだため、どちらもメインになろうとしました。%1$s との接続を取り消しました。補助デバイスにするスマートフォンで「%2$s」タブの「%3$s」をタップして、もう一度接続してください。</string>
+    <string name="sat_conflict_helpers">両方のスマートフォンで補助デバイスになることを選びました。%1$s との接続を取り消しました。メインのスマートフォンで「%2$s」タブの「%3$s」をタップして、もう一度接続してください。</string>
+    <string name="sat_photos">受け取った写真</string>
+    <string name="sat_motion_caption">動き検知の写真</string>
+    <string name="sat_live">ライブ表示</string>
+    <string name="sat_live_close">閉じる</string>
+    <string name="sat_live_connecting">カメラに接続中…</string>
+    <string name="sat_live_stats">毎秒%1$.1f枚 · %2$d KB/s</string>
+    <string name="sat_live_fail_screen">先に補助デバイスの画面を開いてください。画面が開いていないと Android がカメラを止めます。</string>
+    <string name="sat_live_fail_camera">補助デバイスのカメラを使えません（権限がないか、モールス監視が使用中）。</string>
+    <string name="sat_live_fail_bt">補助デバイスが Bluetooth の映像チャンネルを開けませんでした。</string>
+    <string name="sat_live_fail_connect">接続できませんでした。ライブ表示は、2台が他のスマートフォンを経由せず直接つながっているときだけ使えます。</string>
+    <string name="sat_live_timeout">補助デバイスから応答がありません。メッセンジャーがオンで、補助デバイスの画面が開いているか確認してください。</string>
+    <string name="sat_live_ended">ライブ表示が終了しました。</string>
+    <string name="sat_live_on_helper">%1$s がこのカメラをライブで見ています。</string>
+</resources>

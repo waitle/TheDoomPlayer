@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_pulse">قياس النبض</string>
+    <string name="tool_pulse_sub">بالكاميرا والفلاش</string>
+    <string name="hr_permission">قياس النبض يحتاج إلى الكاميرا. تُستخدم الصور على هذا الهاتف لقياس السطوع فقط، ولا تُحفظ ولا تُرسل.</string>
+    <string name="hr_no_flash">لا توجد في هذا الجهاز كاميرا خلفية بفلاش.</string>
+    <string name="hr_start">بدء القياس</string>
+    <string name="hr_again">القياس مرة أخرى</string>
+    <string name="hr_no_finger">غطِّ العدسة والفلاش بطرف إصبعك</string>
+    <string name="hr_settling">تم اكتشاف الإصبع. لا تتحرك…</string>
+    <string name="hr_measuring">جارٍ القياس — لا تتحرك</string>
+    <string name="hr_weak">الإشارة ضعيفة. غيّر قوة الضغط قليلاً وابقَ ثابتاً.</string>
+    <string name="hr_done">تم · %1$d نبضة في الدقيقة</string>
+    <string name="hr_timeout">تعذّر القياس. إذا كانت يداك باردتين فدفّئهما ثم حاول مجدداً.</string>
+    <string name="hr_sos_busy">مصباح الاستغاثة يعمل. أطفئه لتتمكن من القياس.</string>
+    <string name="hr_disclaimer">هذا ليس جهازاً طبياً وقد تكون القيمة خاطئة. القياس ضعيف عندما يكون النبض ضعيفاً أو غير منتظم (يدان باردتان، صدمة، اضطراب نظم القلب). إذا كان الشخص لا يستجيب ولا يتنفس طبيعياً فلا تقِس، اطلب المساعدة وابدأ الضغطات الصدرية.</string>
+</resources>

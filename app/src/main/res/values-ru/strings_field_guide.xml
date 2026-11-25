@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fg_group_title">Загружаемые данные</string>
+    <string name="fg_data_title">Справочник (фото)</string>
+    <string name="fg_desc">Ядовитые грибы, съедобные и ядовитые растения, змеи, опасные животные и узлы с фотографиями. Около 185 МБ; лучше по Wi-Fi.</string>
+    <string name="fg_installed">%2$d записей · %3$s · данные на %1$s</string>
+    <string name="fg_download">Скачать справочник</string>
+    <string name="fg_update">Обновить справочник</string>
+    <string name="fg_delete">Удалить справочник</string>
+    <string name="fg_dl_title">Пакет справочника</string>
+    <string name="fg_latest">Справочник уже актуален.</string>
+    <string name="fg_offline">Нет связи с сервером справочника. Проверьте подключение.</string>
+    <string name="fg_failed">Не удалось скачать справочник.</string>
+    <string name="fg_done">Справочник установлен.</string>
+    <string name="fg_bad">Скачанный файл справочника повреждён и не установлен.</string>
+    <string name="fg_delete_confirm">Удалить %1$s (%2$s)? Позже его можно скачать снова.</string>
+    <string name="fg_places_desc">Нужен для поиска укрытий, AED и воды на карте. Также скачивается вместе с офлайн-картой Кореи.</string>
+    <string name="tool_fieldguide">Справочник</string>
+    <string name="tool_fieldguide_sub">Грибы · растения · змеи · узлы</string>
+    <string name="fgs_data">Данные справочника</string>
+    <string name="fgs_search_hint">Поиск по названию или латинскому имени</string>
+    <string name="fgs_cat_mushroom">Грибы</string>
+    <string name="fgs_cat_plant_toxic">Ядовитые растения</string>
+    <string name="fgs_cat_plant_edible">Съедобные растения</string>
+    <string name="fgs_cat_snake">Змеи</string>
+    <string name="fgs_cat_hazard">Опасные животные</string>
+    <string name="fgs_cat_knot">Узлы</string>
+    <string name="fgs_danger_deadly">Смертельно</string>
+    <string name="fgs_danger_toxic">Ядовито</string>
+    <string name="fgs_danger_psychoactive">Галлюциноген</string>
+    <string name="fgs_danger_caution">Осторожно</string>
+    <string name="fgs_danger_review">Может быть опасно</string>
+    <string name="fgs_danger_edible">Съедобно</string>
+    <string name="fgs_danger_harmless">Безвредно</string>
+    <string name="fgs_danger_unknown">Нет данных</string>
+    <string name="fgs_danger_only">Только опасные</string>
+    <string name="fgs_none">Ничего не найдено.</string>
+    <string name="fgs_photo_desc">Фото: %s</string>
+    <string name="fgs_credits">Авторы фото</string>
+    <string name="fgs_credit">Фото %1$d: %2$s (%3$s)</string>
+    <string name="fgs_toxin">Яд</string>
+    <string name="fgs_symptoms">Симптомы</string>
+    <string name="fgs_first_aid">Что делать</string>
+    <string name="about_guide_photos">Фото справочника: авторы и лицензии (CC BY, CC BY-SA, CC0, общественное достояние)</string>
+</resources>

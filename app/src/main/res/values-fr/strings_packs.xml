@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pk_title">Packs de connaissances</string>
+    <string name="pk_import">Importer un fichier</string>
+    <string name="pk_download">Télécharger depuis une URL</string>
+    <string name="pk_url_hint">Adresse d\'un fichier .kbpack ou d\'un manifeste .json</string>
+    <string name="pk_tasks">En cours</string>
+    <string name="pk_installed">Packs installés</string>
+    <string name="pk_none">Aucun pack installé. Importez un fichier .kbpack créé avec packtool.</string>
+    <string name="pk_downloading">Téléchargement de %1$s · %2$s / %3$s</string>
+    <string name="pk_importing">Importation de %1$s · %2$s / %3$s</string>
+    <string name="pk_failed">Échec : %1$s</string>
+    <string name="pk_invalid">Ce n\'est pas un pack de connaissances ou le format n\'est pas pris en charge</string>
+    <string name="pk_no_space">Espace de stockage insuffisant</string>
+    <string name="pk_manifest_failed">Impossible de lire le manifeste</string>
+    <string name="pk_stats">%1$d documents · %2$d passages · %3$s</string>
+    <string name="pk_shards">%1$d fichiers</string>
+    <string name="pk_delete_title">Supprimer le pack</string>
+    <string name="pk_delete_text">Supprime %1$s (%2$s). Il faudra l\'importer à nouveau pour l\'utiliser.</string>
+    <plurals name="pk_count">
+        <item quantity="one">%1$d pack · %2$s</item>
+        <item quantity="many">%1$d packs · %2$s</item>
+        <item quantity="other">%1$d packs · %2$s</item>
+    </plurals>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_sec_saver">Экономия заряда</string>
+    <string name="set_saver_auto_now">Экономия заряда включена из-за низкого заряда батареи.</string>
+    <string name="set_black_theme">Полностью чёрный экран</string>
+    <string name="saver_warn_title">Режим энергосбережения включён</string>
+    <string name="saver_warn_body">Для экономии заряда сигналы Bluetooth, кроме SOS (маяк безопасности, мессенджер, рация), теперь передаются со средней мощностью, поэтому другие телефоны смогут обнаружить вас только на меньшем расстоянии. Сигналы SOS по-прежнему передаются на полной мощности. Устройства поблизости также принимаются пакетами, поэтому новые могут появляться с задержкой до 15 секунд.</string>
+    <string name="saver_warn_short">Пока режим включён, дальность Bluetooth меньше (кроме SOS).</string>
+</resources>

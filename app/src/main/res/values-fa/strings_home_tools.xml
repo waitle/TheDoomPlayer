@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hm_slot_pick_title">ابزاری برای این خانه انتخاب کنید</string>
+    <string name="hm_slot_reset">پیش‌فرض</string>
+    <string name="tg_signal">سیگنال و نجات</string>
+    <string name="tg_comms">ارتباط</string>
+    <string name="tg_nav">مسیریابی</string>
+    <string name="tg_aid">کمک‌های اولیه</string>
+    <string name="tg_prep">آمادگی</string>
+    <string name="tg_more">بیشتر</string>
+    <string name="ch_load">بارگذاری مدل هوش مصنوعی</string>
+    <string name="lg_none_all">در کل نقشه چیزی پیدا نشد. کلمه یا نماد دیگری امتحان کنید.</string>
+</resources>

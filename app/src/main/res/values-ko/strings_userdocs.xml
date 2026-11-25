@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ud_title">내 자료 폴더</string>
+    <string name="ud_desc">장비 설명서, 집과 주변 환경, 건강·개인 메모처럼 나만 가진 자료를 담은 폴더를 고르세요. 휴대폰 안에서 색인을 만들어 AI가 답할 때 근거로 함께 찾습니다. 파일은 휴대폰 밖으로 나가지 않습니다.</string>
+    <string name="ud_formats">글 파일을 읽습니다: .md .txt .csv .json .html. PDF·워드 파일은 글로 바꿔 넣어 주세요.</string>
+    <string name="ud_pick">폴더 고르기</string>
+    <string name="ud_change">폴더 바꾸기</string>
+    <string name="ud_rebuild">폴더 다시 읽기</string>
+    <string name="ud_clear">연결 해제</string>
+    <string name="ud_clear_text">이 폴더를 더 쓰지 않고 만든 색인을 지웁니다. 폴더 안의 원본 파일은 그대로 둡니다.</string>
+    <string name="ud_scanning">파일을 찾는 중…</string>
+    <string name="ud_reading">파일 읽는 중 %1$d / %2$d</string>
+    <string name="ud_stats">문서 %1$d개 · 건너뛴 파일 %2$d개</string>
+    <string name="ud_empty">이 폴더에 읽을 수 있는 문서가 없습니다.</string>
+    <string name="ud_read_failed">폴더를 읽을 수 없습니다. 다시 골라 주세요.</string>
+    <string name="ud_pack_title">내 자료 · %1$s</string>
+    <string name="ud_pack_desc">이 휴대폰에서 고른 폴더의 자료</string>
+</resources>

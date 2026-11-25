@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_pulse">Pouls</string>
+    <string name="tool_pulse_sub">Avec caméra et flash</string>
+    <string name="hr_permission">La mesure du pouls nécessite la caméra. Les images servent uniquement à mesurer la luminosité sur ce téléphone ; elles ne sont ni enregistrées ni envoyées.</string>
+    <string name="hr_no_flash">Cet appareil n\'a pas de caméra arrière avec flash.</string>
+    <string name="hr_start">Lancer la mesure</string>
+    <string name="hr_again">Mesurer à nouveau</string>
+    <string name="hr_no_finger">Couvrez l\'objectif et le flash du bout du doigt</string>
+    <string name="hr_settling">Doigt détecté. Ne bougez pas…</string>
+    <string name="hr_measuring">Mesure en cours — ne bougez pas</string>
+    <string name="hr_weak">Signal faible. Modifiez légèrement la pression et restez immobile.</string>
+    <string name="hr_done">Terminé · %1$d battements par minute</string>
+    <string name="hr_timeout">Mesure impossible. Si vos mains sont froides, réchauffez-les puis réessayez.</string>
+    <string name="hr_sos_busy">La lampe SOS est allumée. Éteignez-la pour mesurer.</string>
+    <string name="hr_disclaimer">Ce n\'est pas un dispositif médical et la valeur peut être fausse. La mesure est mauvaise si le pouls est faible ou irrégulier (mains froides, choc, arythmie). Si une personne ne réagit pas et ne respire pas normalement, ne mesurez pas : appelez les secours et commencez les compressions thoraciques.</string>
+</resources>

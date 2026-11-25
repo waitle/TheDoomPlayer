@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sx_places">أقرب ملجأ · AED · نقطة مياه</string>
+    <string name="sx_medical">البطاقة الطبية لعرضها على المنقذ</string>
+    <string name="sx_sec_long">إذا استمر الوضع لأيام</string>
+    <string name="sx_outage">انقطاع الكهرباء أو المياه: المراحيض والنظافة والطعام</string>
+    <string name="sx_vulnerable">الرضّع وكبار السن والمرضى والحمل والإعاقة والحيوانات الأليفة</string>
+    <string name="sx_psych">الذعر والصدمة وتهدئة نفسك والآخرين</string>
+    <string name="sx_sec_where">أين أنت عالق؟</string>
+    <string name="sx_car_winter">في سيارة وسط الثلج أو البرد</string>
+    <string name="sx_sea">في البحر أو على الشاطئ (المدّ، تيار الشد، الانجراف)</string>
+    <string name="sx_avalanche">على جبل ثلجي</string>
+</resources>

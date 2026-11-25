@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_pulse">心拍測定</string>
+    <string name="tool_pulse_sub">カメラとライトで測る</string>
+    <string name="hr_permission">心拍を測るにはカメラが必要です。映像はこの端末内で明るさを測るだけで、保存も送信もしません。</string>
+    <string name="hr_no_flash">この端末にはライト付きの背面カメラがありません。</string>
+    <string name="hr_start">測定開始</string>
+    <string name="hr_again">もう一度測る</string>
+    <string name="hr_no_finger">指先でレンズとライトを覆ってください</string>
+    <string name="hr_settling">指を確認しました。動かないでください…</string>
+    <string name="hr_measuring">測定中 — 動かないでください</string>
+    <string name="hr_weak">信号が弱いです。押す力を少し変えて、じっとしてください。</string>
+    <string name="hr_done">測定完了 · 毎分%1$d回</string>
+    <string name="hr_timeout">測定できませんでした。手が冷たい場合は温めてからもう一度試してください。</string>
+    <string name="hr_sos_busy">SOSライトが点灯中です。消してから測ってください。</string>
+    <string name="hr_disclaimer">医療機器ではなく、値が誤っていることがあります。脈が弱い・不規則なとき（冷えた手、ショック、不整脈）はうまく測れません。反応がなく普段どおりの呼吸をしていない人は測らず、すぐに通報して胸骨圧迫を始めてください。</string>
+</resources>

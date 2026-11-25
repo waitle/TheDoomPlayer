@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mp_pending_title">Lugar seleccionado</string>
+    <string name="mp_drawing_title">✏️ Dibujo</string>
+    <string name="mp_drawing_meta">Unos %1$s de largo · %2$s</string>
+    <string name="mp_del_drawing_title">Eliminar dibujo</string>
+    <string name="mp_del_drawing_confirm">Se eliminará este dibujo.</string>
+    <string name="mp_route_visible">Ruta en el mapa</string>
+    <string name="mp_fit">Ver todo</string>
+</resources>

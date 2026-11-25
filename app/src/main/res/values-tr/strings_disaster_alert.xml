@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dm_alert_listener">Acil durum uyarısı algılama</string>
+    <string name="dm_alert_channel">Acil durum uyarısı istemleri</string>
+    <string name="dm_alert_title">Acil durum uyarısı alındı. Afet modu açılsın mı?</string>
+    <string name="dm_alert_on">Aç</string>
+    <string name="dm_alert_on_as">Aç: %1$s</string>
+    <string name="dm_alert_pick">Durumu seç</string>
+    <string name="dm_alert_ignore">Yoksay</string>
+    <string name="dm_alert_done">Afet modu açık</string>
+    <string name="dm_alert_pick_hint">Ne olduğunu seçmek için Durumu seç’e dokunun.</string>
+    <string name="dm_alert_change">Durumu değiştir</string>
+    <string name="dm_alert_set_title">Acil uyarılarda sor</string>
+    <string name="dm_alert_set_desc">Acil durum uyarısı geldiğinde afet modunun açılıp açılmayacağını bildirimle sorar</string>
+    <string name="dm_alert_set_need_access">Acil uyarıları görmek için bildirim erişimine izin verin</string>
+    <string name="dm_alert_set_need_notif">Uygulamanın sorabilmesi için bildirimlere izin verin</string>
+    <string name="dm_alert_set_ready">Açık · acil uyarılar bekleniyor</string>
+    <string name="dm_alert_set_grant">Bildirim erişimine izin ver</string>
+    <string name="dm_alert_set_grant_notif">Bildirimlere izin ver</string>
+</resources>

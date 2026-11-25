@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tl_sup_pack_label">مقدار یک بطری یا کیسه</string>
+    <string name="tl_sup_pack_none">هیچ</string>
+    <string name="tl_sup_pack_custom">مقدار دیگر</string>
+    <string name="tl_sup_pack_count">تعداد بطری یا کیسه (هر کدام %1$s)</string>
+    <string name="tl_sup_pack_total">مجموع %1$s</string>
+    <string name="tl_sup_to_measure">شمارش با مقدار (هر کدام %1$s)</string>
+    <string name="tl_sup_restock_n">%1$d مورد برای تکمیل</string>
+    <string name="tl_sup_pack_vol">بطری %1$s</string>
+    <string name="tl_sup_pack_mass">کیسه %1$s</string>
+</resources>

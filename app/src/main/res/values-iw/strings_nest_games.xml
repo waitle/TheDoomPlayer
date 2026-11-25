@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ng_ttt">איקס עיגול</string>
+    <string name="ng_ttt_sub">שלוש ברצף</string>
+    <string name="ng_drop4">ארבע ברצף</string>
+    <string name="ng_drop4_sub">הפילו דיסקים, השלימו ארבעה</string>
+    <string name="ng_flip">היפוך דיסקים</string>
+    <string name="ng_flip_sub">תפסו וקלפו את הצד השני</string>
+    <string name="ng_checkers">דמקה</string>
+    <string name="ng_checkers_sub">תפיסה בחובה, הכתירו את החיילים</string>
+    <string name="ng_go9">גו 9×9</string>
+    <string name="ng_go9_sub">הקיפו שטח על לוח קטן</string>
+    <string name="ng_xiangqi">שחמט סיני</string>
+    <string name="ng_xiangqi_sub">שיאנגצ\'י: גנרלים, תותחים וכרכרות</string>
+    <string name="ng_five">חמש ברצף · דו-קרב</string>
+    <string name="ng_five_sub">השלימו חמש עם חבר</string>
+    <string name="ng_chess">שחמט · דו-קרב</string>
+    <string name="ng_chess_sub">כללים מלאים, עם חבר</string>
+    <string name="ng_battleship">צוללות</string>
+    <string name="ng_battleship_sub">הסתירו את הצי שלכם, שקעו את שלהם</string>
+    <string name="ng_numberbomb">פצצת מספרים</string>
+    <string name="ng_numberbomb_sub">התחמקו מהמספר המוסתר, האחרון שנשאר מנצח</string>
+    <string name="ng_twentyfour">הגיעו ל-24</string>
+    <string name="ng_twentyfour_sub">מרוץ ליצירת 24 מארבעה מספרים</string>
+    <string name="ng_tilesheep">התאמת אריחים</string>
+    <string name="ng_tilesheep_sub">נקו שלשות זהות לפני שהמגש מתמלא</string>
+    <string name="ng_minerace">מרוץ מוקשים</string>
+    <string name="ng_minerace_sub">אותו שדה מוקשים, הראשון שמנקה מנצח</string>
+    <string name="ng_sudokurace">מרוץ סודוקו</string>
+    <string name="ng_sudokurace_sub">אותה חידה, הראשון שממלא אותה מנצח</string>
+    <string name="ng_race2048">מרוץ 2048</string>
+    <string name="ng_race2048_sub">אותם אריחים, הראשון ל-512</string>
+    <string name="ng_oldmaid">הזקנה השחורה</string>
+    <string name="ng_oldmaid_sub">הרכיבו זוגות, אל תישארו עם הג\'וקר</string>
+    <string name="ng_colorcards">קלפי צבע</string>
+    <string name="ng_colorcards_sub">התאימו צבע או סמל, רוקנו את היד</string>
+    <string name="ng_bombcards">קלפי פצצה</string>
+    <string name="ng_bombcards_sub">משכו בזהירות, נטרלו או הודחו</string>
+    <string name="ng_liardeck">חפיסת השקרן</string>
+    <string name="ng_liardeck_sub">בלפו על הקלף, קראו שקר</string>
+    <string name="ng_numbertiles">אריחי מספרים</string>
+    <string name="ng_numbertiles_sub">נחשו את המספרים המוסתרים של היריבים</string>
+    <string name="ng_hearts">לבבות</string>
+    <string name="ng_hearts_sub">הימנעו מלבבות ומהמלכה השחורה</string>
+    <string name="ng_bigtwo">הדו הגדול</string>
+    <string name="ng_bigtwo_sub">נצחו את השולחן, רוקנו את היד</string>
+    <string name="ng_landlord">בעל האדמות</string>
+    <string name="ng_landlord_sub">שלושה שחקנים, הציעו והיפטרו מהקלפים</string>
+    <string name="ng_holdem">פוקר הולדם</string>
+    <string name="ng_holdem_sub">חוקי טקסס, קופות צד, עד 8 ידיים</string>
+    <string name="ng_snakebattle">דו-קרב נחשים</string>
+    <string name="ng_snakebattle_sub">נחשים לפי תורות, האחרון בחיים מנצח</string>
+    <string name="ng_fruitmerge">מיזוג פירות</string>
+    <string name="ng_fruitmerge_sub">הפילו ומזגו פירות, הראשון לגדול מנצח</string>
+    <string name="ng_drawguess">צייר וגלה</string>
+    <string name="ng_drawguess_sub">ציירו אימוג\'י בפיקסלים, האחרים בוחרים אותו</string>
+    <string name="ng_truthdare">אמת או חובה</string>
+    <string name="ng_truthdare_sub">משימות למסיבה, כל אחד בתורו</string>
+    <string name="ng_flightchess">מרוץ קוביות</string>
+    <string name="ng_flightchess_sub">המריאו עם שש, שלחו יריבים הביתה</string>
+    <string name="ng_werewolf">אנשי זאב</string>
+    <string name="ng_werewolf_sub">כפר נגד זאבים, לילה ויום</string>
+    <string name="ng_mahjong">מהג\'ונג</string>
+    <string name="ng_mahjong_sub">4 שחקנים, בחרו את הכללים בפנים</string>
+    <string name="ng_rule_guang">גואנגדונג</string>
+    <string name="ng_rule_guang_sub">4 שחקנים, צ\'או, פונג, קונג. הניצחון הראשון מסיים את המשחק; בלי קונג סמוי</string>
+    <string name="ng_rule_si">סצ\'ואן</string>
+    <string name="ng_rule_si_sub"></string>
+    <string name="ng_mahjongguang">משחק אריחים (גואנג)</string>
+    <string name="ng_mahjongguang_sub">4 שחקנים, צ\'או, פונג, קונג</string>
+    <string name="ng_mahjongsi">משחק אריחים (סצ\'ואן)</string>
+    <string name="ng_mahjongsi_sub">4 שחקנים, ויתור על סוג אחד</string>
+    <string name="ng_tilerows">שורות אריחים</string>
+    <string name="ng_tilerows_sub">צרו רצפים וקבוצות, רוקנו את המעמד</string>
+    <string name="ng_propertyrace">מרוץ נדל\"ן</string>
+    <string name="ng_propertyrace_sub">הטילו, קנו קרקע, גבו שכירות</string>
+    <string name="ng_heroduel">דו-קרב גיבורים</string>
+    <string name="ng_heroduel_sub">קלפי מכה, התחמקות וריפוי</string>
+    <string name="nm_enemy">מימי היריב</string>
+    <string name="nm_fleet">הצי שלכם</string>
+    <string-array name="nm_truths">
+        <item>מה הדבר המביך ביותר שעשיתם השנה?</item>
+        <item>את מי בקבוצה הזו הייתם סומכים עליו עם סוד?</item>
+        <item>איזה הרגל שלכם קצת מביך אתכם?</item>
+        <item>מה היה הפחד הגדול ביותר שלכם בילדות?</item>
+        <item>מה השקר הכי טוב שאמרתם אי פעם?</item>
+        <item>באיזו אפליקציה אתם משתמשים יותר מדי?</item>
+        <item>איזה כישרון יש לכם שאף אחד כאן לא יודע עליו?</item>
+        <item>מה הדבר המגוחך ביותר שאתם מפחדים ממנו?</item>
+        <item>מתי בכיתם לאחרונה, ולמה?</item>
+        <item>מהי המיומנות הכי חסרת תועלת שלכם?</item>
+        <item>אם יכולתם להחליף חיים עם מישהו כאן ליום אחד, עם מי ולמה?</item>
+        <item>איזה כלל אתם אוהבים להפר בסתר?</item>
+    </string-array>
+    <string-array name="nm_dares">
+        <item>חקו מישהו בקבוצה כמיטב יכולתכם.</item>
+        <item>שירו בקול את הפזמון של שיר כלשהו.</item>
+        <item>דברו רק בשאלות עד התור הבא שלכם.</item>
+        <item>עשו עשרה קפיצות פיסוק.</item>
+        <item>אמרו את האלפבית מהסוף להתחלה מהר ככל האפשר.</item>
+        <item>ספרו בדיחה בלי לחייך.</item>
+        <item>לכו כמו פינגווין עד קצה החדר וחזרה.</item>
+        <item>תנו לקבוצה לבחור תנוחה מצחיקה והחזיקו בה עשר שניות.</item>
+        <item>דברו בלחש עד התור הבא שלכם.</item>
+        <item>ציינו חמישה דברים בחדר בחמש שניות.</item>
+        <item>החמיאו לכל אחד כאן במשפט אחד.</item>
+        <item>ציירו דיוקן של מישהו בקבוצה בעיניים עצומות.</item>
+    </string-array>
+</resources>

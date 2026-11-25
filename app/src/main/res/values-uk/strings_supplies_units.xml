@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tl_sup_pack_label">Обʼєм однієї пляшки чи пакета</string>
+    <string name="tl_sup_pack_none">Немає</string>
+    <string name="tl_sup_pack_custom">Інший обʼєм</string>
+    <string name="tl_sup_pack_count">Пляшок чи пакетів (по %1$s)</string>
+    <string name="tl_sup_pack_total">Усього %1$s</string>
+    <string name="tl_sup_to_measure">Рахувати за обʼємом (по %1$s)</string>
+    <string name="tl_sup_restock_n">Поповнити: %1$d</string>
+    <string name="tl_sup_pack_vol">пляшка %1$s</string>
+    <string name="tl_sup_pack_mass">пакет %1$s</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tl_sup_people_basis">Personnes (jours restants)</string>
+    <string name="tl_sup_people_n">%1$d</string>
+    <string name="tl_sup_people_less">Moins de personnes</string>
+    <string name="tl_sup_people_more">Plus de personnes</string>
+    <string name="cmp_coord_target">Cible par coordonnées</string>
+    <string name="cmp_clear_target">Effacer la cible</string>
+    <string name="cmp_paste_coord">Coller des coordonnées</string>
+    <string name="cmp_pick_map">Choisir sur la carte</string>
+    <string name="cmp_keep_on">Garder l\'écran allumé</string>
+    <string name="cmp_coord_label">Coordonnées</string>
+    <string name="cmp_coord_hint">ex. 37.5665, 126.9780 ou 37°33\'59\"N 126°58\'40\"E</string>
+    <string name="cmp_coord_invalid">Coordonnées illisibles</string>
+    <string name="cmp_paste">Coller</string>
+    <string name="cmp_coord_name">Nom (facultatif)</string>
+    <string name="cmp_set_target">Définir comme cible</string>
+    <string name="cmp_pick_banner">Appuyez longuement sur la carte puis sur « Cible boussole »</string>
+    <string name="cmp_aim_here">Cible boussole</string>
+    <string name="ux_set_dark_detail">Détails du mode sombre</string>
+    <string name="ux_set_dark_green">Efficacité max.</string>
+    <string name="ux_set_dark_red">Chambre noire</string>
+    <string name="wk_private_phrase_body">Toute personne saisissant le même mot de passe rejoint le même salon. Un mot court suffit, mais un mot rare est plus sûr.</string>
+    <string name="wk_private_phrase_label">Mot de passe du salon</string>
+    <string name="wk_private_phrase_hint">Un mot convenu avec votre groupe</string>
+    <string name="wk_private_phrase_short">Saisissez au moins 2 caractères</string>
+    <string name="wk_private_phrase_code">Code du salon %1$s</string>
+    <string name="wk_private_share_phrase">Mot de passe du salon privé talkie-walkie : %1$s</string>
+    <string name="set_tool_group_up">Monter %1$s</string>
+    <string name="set_tool_group_down">Descendre %1$s</string>
+</resources>

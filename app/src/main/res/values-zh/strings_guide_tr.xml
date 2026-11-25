@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gt_translated">这是韩文原文的英文翻译，由 AI 完成，未经医学专业人士审核。文中的电话号码为韩国号码；请使用顶部显示的号码。</string>
+    <string name="gt_untranslated">本指南仅提供韩文版。</string>
+</resources>

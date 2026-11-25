@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tf_title">העברה בין מכשירים</string>
+    <string name="tf_send">שליחה</string>
+    <string name="tf_send_note">משתף את כל %1$d מודלי ה-AI והמפות המותקנים (%2$s). הטלפון השני בוחר מה לקבל.</string>
+    <string name="tf_nothing">עדיין לא מותקנים בטלפון זה מודלי AI או מפות.</string>
+    <string name="tf_fast">שימוש ב-5 GHz (מהיר יותר)</string>
+    <string name="tf_receive">קבלה</string>
+    <string name="tf_code_label">הקוד מהטלפון השני</string>
+    <string name="tf_delete_partial">מחיקת העברות שלא הסתיימו (%1$s)</string>
+    <string name="tf_perm_needed">לחיבור הטלפונים נדרשת הרשאת מכשירי Wi-Fi בקרבת מקום.</string>
+    <string name="tf_starting">מפעיל Wi-Fi Direct…</string>
+    <string name="tf_show_code">הזינו קוד זה בטלפון השני</string>
+    <string name="tf_clients">מחוברים: %1$d · נשלח: %2$s</string>
+    <string name="tf_sharing">משותף</string>
+    <string name="tf_joining">מחפש את הטלפון השני…</string>
+    <string name="tf_choose">בחרו מה לקבל</string>
+    <string name="tf_none_offered">בטלפון השני אין דבר שגרסה זו של האפליקציה יכולה להשתמש בו.</string>
+    <string name="tf_have">" · כבר מותקן"</string>
+    <string name="tf_other_version">" · מותקנת גרסה אחרת והיא תוחלף"</string>
+    <string name="tf_busy">" · בהורדה או בשימוש"</string>
+    <string name="tf_resume">" · %1$s כבר התקבלו, ממשיך משם"</string>
+    <string name="tf_low_ram">ייתכן שהמודל גדול מדי לזיכרון של טלפון זה.</string>
+    <string name="tf_with_hills">לקבל גם נתוני גובה (%1$s)</string>
+    <string name="tf_selected">נבחר: %1$s · מקום פנוי: %2$s</string>
+    <string name="tf_start">התחלה</string>
+    <string name="tf_stop">עצירה</string>
+    <string name="tf_receiving">מקבל %1$d מתוך %2$d: %3$s</string>
+    <string name="tf_progress">%1$s / %2$s · %3$s/שנ׳</string>
+    <string name="tf_done">ההעברה הסתיימה</string>
+    <string name="tf_fail_wifi_off">ה-Wi-Fi כבוי. הפעילו אותו ונסו שוב.</string>
+    <string name="tf_fail_unsupported">טלפון זה אינו תומך ב-Wi-Fi Direct.</string>
+    <string name="tf_fail_group">לא ניתן להפעיל Wi-Fi Direct. כבו והפעילו את ה-Wi-Fi ונסו שוב. אם מכשיר הקשר בשימוש, צאו ממנו תחילה.</string>
+    <string name="tf_fail_not_found">הטלפון השני לא נמצא. בדקו את הקוד והתקרבו. אם זה עדיין נכשל, כבו 5 GHz בטלפון השולח.</string>
+    <string name="tf_fail_lost">החיבור אבד. מה שהתקבל נשמר; התחילו שוב כדי להמשיך.</string>
+    <string name="tf_fail_data">הנתונים שהתקבלו לא עברו אימות ולא נשמרו. נסו שוב.</string>
+    <string name="tf_fail_no_space">אין מספיק מקום פנוי לפריטים שנבחרו.</string>
+    <string name="tf_fail_install">לא ניתן להתקין את הקובץ שהתקבל. ודאו שהוא אינו בהורדה, ואם זה אותו מודל AI, פרקו אותו בהגדרות והתחילו שוב.</string>
+    <string name="tf_fail_source">בטלפון השני כבר אין קובץ זה. התחילו שוב עם קוד חדש.</string>
+    <string name="tf_service_channel">העברה בין מכשירים</string>
+    <string name="tf_service_title">מעביר מודלים ומפות</string>
+    <string name="tf_service_text">שליחה או קבלה דרך Wi-Fi Direct</string>
+    <string name="tf_fail_location">המיקום כבוי. בגרסת Android זו, Wi-Fi Direct זקוק לו. הפעילו את המיקום בהגדרות המכשיר ונסו שוב.</string>
+</resources>

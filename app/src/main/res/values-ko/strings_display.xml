@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="md_title">지도 표시</string>
+    <string name="md_rot">지도 회전</string>
+    <string name="md_rot_north">북쪽을 항상 위로</string>
+    <string name="md_rot_free">두 손가락으로 돌리기</string>
+    <string name="md_rot_heading">내가 보는 방향이 위</string>
+    <string name="md_compass">지도 회전 방식</string>
+    <string name="md_dark">어두운 지도</string>
+    <string name="md_soft">부드러운 지도 색</string>
+    <string name="md_hills">지형 음영</string>
+    <string name="md_hills_status">고도 타일 %1$d개 · %2$s</string>
+    <string name="md_hills_clear">고도 데이터 모두 삭제</string>
+    <string name="md_hills_extracting">지형 음영: 압축 해제 중…</string>
+    <string name="md_hills_applying">지형 음영: 데이터 적용 중… %1$d%%</string>
+    <string name="md_buildings_3d">3D 건물</string>
+</resources>

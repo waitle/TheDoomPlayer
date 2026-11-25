@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ud_title">مجلد مستنداتي</string>
+    <string name="ud_desc">اختر مجلدًا يحتوي على مستنداتك الخاصة: أدلة المعدات، منزلك ومحيطه، ملاحظات صحية أو شخصية. يفهرسها التطبيق على الهاتف ويستخدمها الذكاء الاصطناعي مصادرَ عند الإجابة. لا تغادر الملفات الهاتف.</string>
+    <string name="ud_formats">يقرأ الملفات النصية: .md .txt .csv .json .html. حوّل ملفات PDF أو Word إلى نص أولًا.</string>
+    <string name="ud_pick">اختيار مجلد</string>
+    <string name="ud_change">تغيير المجلد</string>
+    <string name="ud_rebuild">إعادة قراءة المجلد</string>
+    <string name="ud_clear">فصل</string>
+    <string name="ud_clear_text">يتوقف عن استخدام هذا المجلد ويحذف فهرسه. لا تُمس ملفاتك في المجلد.</string>
+    <string name="ud_scanning">جارٍ البحث عن الملفات…</string>
+    <string name="ud_reading">جارٍ قراءة الملفات %1$d / %2$d</string>
+    <string name="ud_stats">%1$d مستند · تم تخطي %2$d ملف</string>
+    <string name="ud_empty">لا توجد مستندات قابلة للقراءة في هذا المجلد.</string>
+    <string name="ud_read_failed">تعذّرت قراءة المجلد. اختره مجددًا.</string>
+    <string name="ud_pack_title">مستنداتي · %1$s</string>
+    <string name="ud_pack_desc">مستندات من المجلد المختار على هذا الهاتف</string>
+</resources>

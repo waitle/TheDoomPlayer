@@ -1,0 +1,287 @@
+{
+ "mushroom/chlorophyllum-neomastoideum": {
+  "ko": "독흰갈대버섯",
+  "sci": "Chlorophyllum neomastoideum",
+  "inat_id": 1264087
+ },
+ "mushroom/naematelia-aurantialba": {
+  "ko": "",
+  "sci": "Naematelia aurantialba",
+  "inat_id": 1255747
+ },
+ "mushroom/alloclavaria-orientalis": {
+  "ko": "",
+  "sci": "Alloclavaria orientalis",
+  "inat_id": 1507619
+ },
+ "mushroom/mycena-lux-coeli": {
+  "ko": "",
+  "sci": "Mycena lux-coeli",
+  "inat_id": 155182
+ },
+ "mushroom/ophiocordyceps-odonatae": {
+  "ko": "잠자리동충하초",
+  "sci": "Ophiocordyceps odonatae",
+  "inat_id": 960480
+ },
+ "mushroom/hydnoporia-tabacinoides": {
+  "ko": "",
+  "sci": "Hydnoporia tabacinoides",
+  "inat_id": 1038685
+ },
+ "mushroom/hydnochaete-tabacinoides": {
+  "ko": "갓소나무껍질버섯",
+  "sci": "Hydnochaete tabacinoides",
+  "inat_id": 1501038
+ },
+ "mushroom/amanita-perpasta": {
+  "ko": "",
+  "sci": "Amanita perpasta",
+  "inat_id": 350052
+ },
+ "mushroom/phaeotremella-roseotincta": {
+  "ko": "",
+  "sci": "Phaeotremella roseotincta",
+  "inat_id": 994059
+ },
+ "mushroom/erioscyphella-abnormis": {
+  "ko": "양털컵버섯",
+  "sci": "Erioscyphella abnormis",
+  "inat_id": 1040259
+ },
+ "mushroom/geastrum-mirabile": {
+  "ko": "",
+  "sci": "Geastrum mirabile",
+  "inat_id": 1085898
+ },
+ "mushroom/russula-alboareolata": {
+  "ko": "목련무당버섯",
+  "sci": "Russula alboareolata",
+  "inat_id": 1094669
+ },
+ "mushroom/fomitopsis-castanea": {
+  "ko": "검은갓잔나비버섯",
+  "sci": "Fomitopsis castanea",
+  "inat_id": 1097671
+ },
+ "mushroom/amanita-alboflavescens": {
+  "ko": "백황색광대버섯",
+  "sci": "Amanita alboflavescens",
+  "inat_id": 1132662
+ },
+ "mushroom/sanghuangporus-lonicericola": {
+  "ko": "",
+  "sci": "Sanghuangporus lonicericola",
+  "inat_id": 1156416
+ },
+ "mushroom/anthracoporus-nigropurpureus": {
+  "ko": "",
+  "sci": "Anthracoporus nigropurpureus",
+  "inat_id": 1395158
+ },
+ "mushroom/chiua-olivaceoreticulata": {
+  "ko": "진노란그물버섯",
+  "sci": "Chiua olivaceoreticulata",
+  "inat_id": 1407580
+ },
+ "mushroom/tylopilus-castanoides": {
+  "ko": "",
+  "sci": "Tylopilus castanoides",
+  "inat_id": 1407635
+ },
+ "mushroom/fomitopsis-nigra": {
+  "ko": "",
+  "sci": "Fomitopsis nigra",
+  "inat_id": 1537064
+ },
+ "mushroom/microstoma-longipilum": {
+  "ko": "",
+  "sci": "Microstoma longipilum",
+  "inat_id": 1610658
+ },
+ "mushroom/collybiopsis-polygramma": {
+  "ko": "대줄무늬낙하산버섯",
+  "sci": "Collybiopsis polygramma",
+  "inat_id": 1632108
+ },
+ "mushroom/stereum-peculiare": {
+  "ko": "",
+  "sci": "Stereum peculiare",
+  "inat_id": 1643452
+ },
+ "mushroom/laetiporus-miniatus": {
+  "ko": "붉은덕다리버섯",
+  "sci": "Laetiporus miniatus",
+  "inat_id": 1648202
+ },
+ "plant_toxic/aconitum-austrokoreense": {
+  "ko": "세뿔투구꽃",
+  "sci": "Aconitum austrokoreense",
+  "inat_id": 1149139
+ },
+ "plant_edible/taimingasa-firma": {
+  "ko": "병풍쌈",
+  "sci": "Taimingasa firma",
+  "inat_id": 936944
+ },
+ "plant_toxic/aconitum-chiisanense": {
+  "ko": "지리바꽃",
+  "sci": "Aconitum chiisanense",
+  "inat_id": 1579149
+ },
+ "plant_toxic/aconitum-ciliare": {
+  "ko": "놋젓가락나물",
+  "sci": "Aconitum ciliare",
+  "inat_id": 1643410
+ },
+ "plant_toxic/symplocarpus-nipponicus": {
+  "ko": "애기앉은부채",
+  "sci": "Symplocarpus nipponicus",
+  "inat_id": 500905
+ },
+ "hazard/rhamnosa-angulata": {
+  "ko": "참쐐기나방",
+  "sci": "Rhamnosa angulata",
+  "inat_id": 564047
+ },
+ "hazard/arctornis-album": {
+  "ko": "상제독나방",
+  "sci": "Arctornis album",
+  "inat_id": 1110144
+ },
+ "hazard/neothosea-suigensis": {
+  "ko": "새극동쐐기나방",
+  "sci": "Neothosea suigensis",
+  "inat_id": 905860
+ },
+ "hazard/polistes-mandarinus": {
+  "ko": "어리별쌍살벌",
+  "sci": "Polistes mandarinus",
+  "inat_id": 563383
+ },
+ "hazard/euodynerus-nipanicus": {
+  "ko": "점무늬별감탕벌",
+  "sci": "Euodynerus nipanicus",
+  "inat_id": 959997
+ },
+ "hazard/dolichovespula-kuami": {
+  "ko": "구암중땅벌",
+  "sci": "Dolichovespula kuami",
+  "inat_id": 751068
+ },
+ "hazard/paederus-gottschei": {
+  "ko": "곳체개미반날개",
+  "sci": "Paederus gottschei",
+  "inat_id": 132027
+ },
+ "hazard/meloe-auriculatus": {
+  "ko": "애남가뢰",
+  "sci": "Meloe auriculatus",
+  "inat_id": 563613
+ },
+ "hazard/gynaephora-olga": {
+  "ko": "끝검은독나방",
+  "sci": "Gynaephora olga",
+  "inat_id": 1260971
+ },
+ "hazard/polistes-daehanicus": {
+  "ko": "대한별쌍살벌",
+  "sci": "Polistes daehanicus",
+  "inat_id": 1705433
+ },
+ "hazard/euproctis-fulvatus": {
+  "ko": "띠무늬독나방",
+  "sci": "Euproctis fulvatus",
+  "inat_id": 1233957
+ },
+ "hazard/sebastes-longispinis": {
+  "ko": "흰꼬리볼락",
+  "sci": "Sebastes longispinis",
+  "inat_id": 620528
+ },
+ "hazard/stenodera-djakonovi": {
+  "ko": "",
+  "sci": "Stenodera djakonovi",
+  "inat_id": 1413856
+ },
+ "hazard/anterhynchium-melanopterum": {
+  "ko": "검은날개황슭감탕벌",
+  "sci": "Anterhynchium melanopterum",
+  "inat_id": 1480557
+ },
+ "hazard/alveopora-japonica": {
+  "ko": "거품돌산호",
+  "sci": "Alveopora japonica",
+  "inat_id": 503672
+ },
+ "hazard/cylista-nigropunctata": {
+  "ko": "",
+  "sci": "Cylista nigropunctata",
+  "inat_id": 1429622
+ },
+ "hazard/sebastes-koreanus": {
+  "ko": "황해볼락",
+  "sci": "Sebastes koreanus",
+  "inat_id": 112418
+ },
+ "hazard/erisphex-pottii": {
+  "ko": "풀미역치",
+  "sci": "Erisphex pottii",
+  "inat_id": 100363
+ },
+ "hazard/lymantria-grisescens": {
+  "ko": "",
+  "sci": "Lymantria grisescens",
+  "inat_id": 1246564
+ },
+ "hazard/naryciodes-koreana": {
+  "ko": "끝빨간쐐기나방",
+  "sci": "Naryciodes koreana",
+  "inat_id": 1244611
+ },
+ "hazard/euodynerus-quadrifasciatus": {
+  "ko": "털별감탕벌",
+  "sci": "Euodynerus quadrifasciatus",
+  "inat_id": 477880
+ },
+ "hazard/chromonephthea": {
+  "ko": "해면맨드라미속",
+  "sci": "Chromonephthea",
+  "inat_id": 709982
+ },
+ "hazard/dendronephthya-decussatospinosa": {
+  "ko": "십자긴수지맨드라미",
+  "sci": "Dendronephthya decussatospinosa",
+  "inat_id": 853765
+ },
+ "hazard/anthopleura-japonica": {
+  "ko": "갈색꽃해변말미잘",
+  "sci": "Anthopleura japonica",
+  "inat_id": 1023885
+ },
+ "hazard/ilema-jankowskii": {
+  "ko": "갈색독나방",
+  "sci": "Ilema jankowskii",
+  "inat_id": 1246572
+ },
+ "mushroom/tylopilus-neofelleus": {
+  "ko": "제주쓴맛그물버섯",
+  "sci": "Tylopilus neofelleus",
+  "inat_id": 1400548
+ },
+ "hazard/allodynerus-mandschuricus": {
+  "ko": "만주감탕벌",
+  "sci": "Allodynerus mandschuricus",
+  "inat_id": 1329348
+ },
+ "plant_edible/cirsium-setidens": {
+  "ko": "고려엉겅퀴",
+  "sci": "Cirsium setidens",
+  "inat_id": 938901
+ },
+ "hazard/carybdea-brevipedalia": {
+  "ko": "작은상자해파리",
+  "sci": "Carybdea brevipedalia",
+  "inat_id": 784488
+ }
+}

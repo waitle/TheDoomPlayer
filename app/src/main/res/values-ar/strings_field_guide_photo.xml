@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fgv_dl_title">نموذج البحث بالصور في الدليل</string>
+    <string name="fgv_done">تم تنزيل نموذج البحث بالصور</string>
+    <string name="fgv_title">نموذج البحث بالصور</string>
+    <string name="fgv_desc">يعثر في الدليل على الأنواع المشابهة انطلاقًا من صورة (BioCLIP 2، نحو 300 ميغابايت). يُنزَّل منفصلًا عن حزمة الدليل. يعمل على هذا الجهاز فقط ولا تُرسل الصور إلى أي مكان.</string>
+    <string name="fgv_installed">الإصدار %1$s · %2$s</string>
+    <string name="fgv_download">تنزيل النموذج</string>
+    <string name="fgv_update">تحديث النموذج</string>
+    <string name="fgv_delete">حذف النموذج</string>
+    <string name="fgp_camera">التقاط صورة</string>
+    <string name="fgp_gallery">اختيار صورة</string>
+    <string name="fgp_title">البحث بالصورة</string>
+    <string name="fgp_need_model">يحتاج البحث بالصورة إلى نموذج البحث بالصور.</string>
+    <string name="fgp_need_vectors">حزمة الدليل المثبتة لا تحتوي على بيانات البحث بالصور. حدِّث حزمة الدليل.</string>
+    <string name="fgp_model_mismatch">حزمة الدليل ونموذج البحث بالصور غير متوافقين. حدِّث كليهما.</string>
+    <string name="fgp_working">جارٍ مقارنة الصورة…</string>
+    <string name="fgp_failed">تعذّرت قراءة الصورة.</string>
+    <string name="fgp_results">مرشحون مشابهون (الأكثر شبهًا أولًا)</string>
+    <string name="fgp_danger_banner">بعض المرشحين قاتلون أو سامّون. لا تلمسه ولا تأكله وابقَ على مسافة.</string>
+    <string name="fgp_query_desc">الصورة المبحوث عنها</string>
+</resources>

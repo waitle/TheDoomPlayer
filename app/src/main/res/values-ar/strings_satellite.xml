@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_satellite">أجهزة مساعدة</string>
+    <string name="tool_satellite_sub">حوّل الهواتف الاحتياطية إلى مُرحِّلات ونقاط مراقبة</string>
+
+    <string name="sat_tab_owner">أجهزتي المساعدة</string>
+    <string name="sat_tab_self">استخدم هذا الهاتف كجهاز مساعد</string>
+    <string name="sat_owner_intro">اترك هواتف احتياطية قريبة لتعمل كأجهزة مساعدة. ترحّل الرسائل، وتعيد بث منارتك، وترصد المنارات الأخرى، وتساعد بعضها على التقاط الإشارات الضعيفة، ويمكنها العمل كنقاط مراقبة. اضغط «تسجيل جهاز» واربط الهاتف الاحتياطي برمز PIN أو رمز QR. تُدار الأجهزة المساعدة بمعزل عن قائمة أصدقائك.</string>
+    <string name="sat_add">تسجيل جهاز</string>
+    <string name="sat_pair_first">إقران هاتف</string>
+    <string name="sat_close">إغلاق</string>
+
+    <string name="sat_edge_title">البث الطرفي (استقبال مدمج)</string>
+    <string name="sat_edge_off">متوقف. يعمل عندما يكون لأحد الأجهزة المساعدة دور البث الطرفي.</string>
+    <string name="sat_edge_on">قيد التشغيل. تُبثّ الرسائل أيضًا كقطع بث مشفّرة، وتُدمج القطع التي تسمعها أجهزتك المساعدة لاسترجاع الرسائل الضعيفة.</string>
+    <string name="sat_edge_rx_only">لا يستطيع هذا الهاتف إرسال الإعلان الموسّع المشفّر، لذا يستمع ويدمج فقط.</string>
+    <string name="sat_edge_stats">استُرجعت %1$d · قطع %2$d · قيد المعالجة %3$d · في الانتظار %4$d</string>
+
+    <string name="sat_status_unknown">لا توجد حالة بعد. تصل عندما يصبح الجهاز المساعد في النطاق.</string>
+    <string name="sat_status_line">البطارية %1$s (%2$s) · وصلات %3$d · ترحيل %4$d · استُرجعت %5$d · %6$s</string>
+    <string name="sat_charging">قيد الشحن</string>
+    <string name="sat_on_battery">على البطارية</string>
+    <string name="sat_some_paused">بعض الأدوار متوقفة مؤقتًا (على البطارية فقط، أو شاشة الجهاز المساعد مطفأة).</string>
+    <string name="sat_backup_held">يحتفظ بنسخة احتياطية مشفّرة: %1$d ك.ب (%2$s)</string>
+    <string name="sat_fold">طي</string>
+    <string name="sat_unfold">عرض</string>
+    <string name="sat_roles">الأدوار</string>
+    <string name="sat_roles_hint">على البطارية تستمر فقط أدوار الترحيل والمنارة والمراقبة والمرساة والنسخ الاحتياطي. كل شيء يعمل أثناء الشحن. تتطلب الكاميرا والصوت ومراقبة مورس أن تكون شاشة الجهاز المساعد مفتوحة.</string>
+    <string name="sat_actions">الإجراءات</string>
+    <string name="sat_cmd_ping">تحديث الحالة</string>
+    <string name="sat_cmd_snapshot">التقاط صورة</string>
+    <string name="sat_cmd_torch">SOS بالمصباح</string>
+    <string name="sat_cmd_screen">SOS بالشاشة</string>
+    <string name="sat_cmd_stop">إيقاف الإشارة</string>
+    <string name="sat_cmd_ring">رنين</string>
+    <string name="sat_cmd_anchor">وُضع هنا</string>
+    <string name="sat_cmd_backup">نسخ احتياطي إليه</string>
+    <string name="sat_cmd_restore">استعادة منه</string>
+    <string name="sat_no_fix">لا يوجد تحديد للموقع بعد.</string>
+    <string name="sat_remove">حذف</string>
+    <string name="sat_remove_confirm">حذف %1$s من أجهزتك المساعدة؟ لاستخدامه مجددًا، اربطه من جديد.</string>
+
+    <string name="sat_role_relay">ترحيل</string>
+    <string name="sat_role_beacon_proxy">إعادة بث منارتي</string>
+    <string name="sat_role_beacon_watch">مراقبة المنارات</string>
+    <string name="sat_role_edge">البث الطرفي</string>
+    <string name="sat_role_anchor">مرساة الموقع</string>
+    <string name="sat_role_storm">تحذير العواصف</string>
+    <string name="sat_role_vibration">الاهتزاز</string>
+    <string name="sat_role_sound">الصوت</string>
+    <string name="sat_role_camera">حركة الكاميرا</string>
+    <string name="sat_role_morse">مراقبة مورس</string>
+    <string name="sat_role_ai">إجابات الذكاء الاصطناعي</string>
+    <string name="sat_role_backup">تخزين النسخ الاحتياطية</string>
+
+    <string name="sat_ai_title">اسأل الذكاء الاصطناعي في الجهاز المساعد</string>
+    <string name="sat_ai_hint">السؤال</string>
+    <string name="sat_ai_ask">اسأل</string>
+    <string name="sat_ai_waiting">في انتظار الإجابة…</string>
+
+    <string name="sat_located_title">مواقع المنارات (تقديرية)</string>
+    <string name="sat_located_hint">تقدير مبني على قوة الإشارة التي تسمعها أنت وأجهزتك المساعدة. الدقة بحدود عشرات الأمتار فقط.</string>
+    <string name="sat_located_row">%1$s: %2$s (±%3$d م، %4$d نقاط)</string>
+    <string name="sat_log_title">تقارير الأجهزة المساعدة</string>
+
+    <string name="sat_backup_sending">جارٍ إرسال النسخة الاحتياطية %1$d/%2$d</string>
+    <string name="sat_backup_receiving">جارٍ استلام النسخة الاحتياطية %1$d/%2$d</string>
+    <string name="sat_backup_sent">أُرسلت النسخة الاحتياطية. سيبلغ الجهاز المساعد عند تخزينها.</string>
+    <string name="sat_backup_failed">تعذر إنشاء النسخة الاحتياطية.</string>
+    <string name="sat_backup_too_big">النسخة الاحتياطية أكبر من أن تُرسل عبر الشبكة (الحد الأقصى 512 ك.ب). استخدم النسخ الاحتياطي إلى ملف في الإعدادات.</string>
+    <string name="sat_backup_no_key">المراسل غير جاهز بعد.</string>
+    <string name="sat_backup_bad">تعذر فتح النسخة الاحتياطية. قد تكون تخص هاتفًا آخر أو تالفة.</string>
+    <string name="sat_restore">استعادة السجلات</string>
+    <string name="sat_restore_confirm">استبدال السجلات في هذا الهاتف بالنسخة الاحتياطية من %1$s؟ سيُعاد تشغيل التطبيق.</string>
+    <string name="sat_restore_go">استعادة</string>
+    <string name="sat_backup_scope">النسخة الاحتياطية مقفلة بمفتاح المراسل الخاص بهذا الهاتف، لذا لا يستطيع الجهاز المساعد قراءتها. تُستعاد على هذا الهاتف فقط (للرجوع بالسجلات إلى حالة سابقة)؛ بعد إعادة الضبط أو على هاتف جديد، استخدم النسخ الاحتياطي إلى ملف في الإعدادات.</string>
+
+    <string name="sat_self_intro">حوّل هذا الهاتف إلى جهاز مساعد لهاتف آخر (المالك). لا يحتفظ بأي من مفاتيح المالك ولا يقبل أوامر إلا من المالك المتصل به.</string>
+    <string name="sat_self_owner">جهاز مساعد لـ %1$s</string>
+    <string name="sat_self_power">البطارية %1$s (%2$s)</string>
+    <string name="sat_policy_charging">قيد الشحن: تعمل كل الأدوار، والترحيل بكامل القدرة.</string>
+    <string name="sat_policy_battery">على البطارية: تعمل فقط أدوار الترحيل وإعادة بث المنارة ومراقبة المنارات والمرساة والنسخ الاحتياطي. وصّل الشاحن لتشغيل كل شيء.</string>
+    <string name="sat_mirroring">إعادة بث منارة المالك</string>
+    <string name="sat_mirroring_sos">إعادة بث منارة SOS الخاصة بالمالك</string>
+    <string name="sat_anchor_set">وُضع في %1$s</string>
+    <string name="sat_self_counts">تقارير %1$d · إجابات %2$d · استُرجعت %3$d</string>
+    <string name="sat_waiting_config">في انتظار أن يختار المالك الأدوار.</string>
+    <string name="sat_roles_owner_sets">يختار المالك الأدوار من هاتفه.</string>
+    <string name="sat_grant_sensors">السماح بالكاميرا والميكروفون</string>
+    <string name="sat_keep_open">أبقِ هذه الشاشة مفتوحة لتشغيل الكاميرا والصوت ومراقبة مورس. تستمر الأدوار الأخرى في الخلفية.</string>
+    <string name="sat_leave">التوقف عن العمل كجهاز مساعد</string>
+    <string name="sat_leave_confirm">التوقف عن العمل كجهاز مساعد وقطع الاتصال بالمالك؟ تبقى النسخة الاحتياطية المخزنة حتى تحذف التطبيق.</string>
+    <string name="sat_morse_waiting">في انتظار إشارات ضوئية…</string>
+
+    <string name="sat_channel">تقارير الأجهزة المساعدة</string>
+    <string name="sat_channel_urgent">تنبيهات الأجهزة المساعدة</string>
+    <string name="sat_notify_title">%1$s: %2$s</string>
+    <string name="sat_snapshot_caption">صورة من الجهاز المساعد</string>
+    <string name="sat_err_snapshot_screen">التقاط الصورة يتطلب أن تكون شاشة الجهاز المساعد مفتوحة (ومراقبة مورس متوقفة).</string>
+    <string name="sat_err_snapshot">تعذر التقاط صورة.</string>
+    <string name="sat_err_snapshot_link">التُقطت الصورة، لكن لا توجد وصلة سريعة لإرسالها.</string>
+    <string name="sat_err_ai_off">إجابات الذكاء الاصطناعي متوقفة على هذا الجهاز المساعد (أو أنه غير موصول بالشاحن).</string>
+    <string name="sat_err_ai_model">لا يوجد نموذج ذكاء اصطناعي جاهز على هذا الجهاز المساعد.</string>
+    <string name="sat_err_no_backup">لا توجد نسخة احتياطية مخزنة.</string>
+
+    <string name="sat_ev_vibration">اهتزاز</string>
+    <string name="sat_ev_sound">صوت عالٍ</string>
+    <string name="sat_ev_camera">رُصدت حركة</string>
+    <string name="sat_ev_storm">الضغط ينخفض بسرعة</string>
+    <string name="sat_ev_morse">استُلمت إشارة مورس</string>
+    <string name="sat_ev_beacon_sos">سُمعت منارة SOS</string>
+    <string name="sat_ev_beacon_new">سُمعت منارة</string>
+    <string name="sat_ev_low_battery">البطارية منخفضة</string>
+    <string name="sat_ev_backup">خُزّنت النسخة الاحتياطية</string>
+    <string name="sat_ev_info">إشعار</string>
+    <string name="sat_clock_ahead">ساعة الجهاز المساعد متقدمة بنحو %1$d دقيقة عن هذا الهاتف؛ تم تصحيح الأوقات.</string>
+    <string name="sat_clock_behind">ساعة الجهاز المساعد متأخرة بنحو %1$d دقيقة عن هذا الهاتف؛ تم تصحيح الأوقات.</string>
+    <string name="sat_only_one_owner">هذا الهاتف جهاز مساعد لهاتف آخر، فلا يمكن أن تكون له أجهزة مساعدة. أوقف وضع الجهاز المساعد أولًا.</string>
+    <string name="sat_only_one_self">لهذا الهاتف %1$d من الأجهزة المساعدة، فلا يمكنه أن يصبح جهازًا مساعدًا. أزلها أولًا.</string>
+    <string name="sat_lock_required">يجب أن يكون للجهاز المساعد قفل للتطبيق، لأنه يحتفظ بالنسخة الاحتياطية للمالك وينفّذ أوامره. عيّن رمز مرور قبل الاتصال.</string>
+    <string name="sat_lock_missing">قفل التطبيق متوقف، لذا توقفت كل مهام الجهاز المساعد. اضبط رمزًا للاستئناف.</string>
+    <!-- 보조 디바이스 전용 연결 -->
+    <string name="sat_none">لا توجد أجهزة مساعدة بعد. اضغط «تسجيل جهاز» لربط هاتف احتياطي.</string>
+    <string name="sat_list_title">الأجهزة المتصلة (%1$d)</string>
+    <string name="sat_delegate">الوظائف المُسندة إليه</string>
+    <string name="sat_delegate_hint">لا يؤدي هذا الجهاز إلا الوظائف التي تفعّلها.</string>
+    <string name="sat_lock_title">قفل التطبيق مطلوب</string>
+    <string name="sat_lock_on">قفل التطبيق مفعّل</string>
+    <string name="sat_connect">اتصال</string>
+    <string name="sat_linked_owner">أصبح %1$s جهازك المساعد.</string>
+    <string name="sat_linked_self">أصبح هذا الهاتف جهازًا مساعدًا لـ %1$s.</string>
+    <string name="sat_link_failed">تم الاتصال، لكن تعذّر تسجيله كجهاز مساعد. لا يمكن للهاتف أن يكون مالكًا وجهازًا مساعدًا في آن واحد، ويحتاج الجهاز المساعد إلى قفل للتطبيق.</string>
+    <string name="sat_pair_mine">رمزي</string>
+    <string name="sat_pair_theirs">أدخل رمز الطرف الآخر</string>
+    <string name="sat_pair_hint_owner">على الهاتف الذي ستستخدمه جهازًا مساعدًا، افتح علامة التبويب «%1$s» واضغط «%2$s». ثم أدخل رمز أحد الهاتفين في الآخر. لا يُضاف إلى قائمة أصدقائك.</string>
+    <string name="sat_pair_hint_self">على الهاتف الرئيسي، افتح علامة التبويب «%1$s» واضغط «%2$s». ثم أدخل رمز أحد الهاتفين في الآخر. لا يُضاف إلى قائمة أصدقائك.</string>
+    <string name="sat_link_waiting">في انتظار تأكيد الهاتف الآخر…</string>
+    <string name="sat_conflict_owners">اختار الهاتفان كلاهما تسجيل جهاز، فحاول كل منهما أن يكون الرئيسي. أُلغي الاتصال مع %1$s. على الهاتف الذي ستستخدمه جهازًا مساعدًا، افتح علامة التبويب «%2$s» واضغط «%3$s» ثم اقرن من جديد.</string>
+    <string name="sat_conflict_helpers">اختار الهاتفان كلاهما أن يكونا جهازًا مساعدًا. أُلغي الاتصال مع %1$s. على الهاتف الرئيسي، افتح علامة التبويب «%2$s» واضغط «%3$s» ثم اقرن من جديد.</string>
+    <string name="sat_photos">الصور المستلمة</string>
+    <string name="sat_motion_caption">صورة الحركة</string>
+    <string name="sat_live">عرض مباشر</string>
+    <string name="sat_live_close">إغلاق</string>
+    <string name="sat_live_connecting">جارٍ الاتصال بالكاميرا…</string>
+    <string name="sat_live_stats">%1$.1f إطار/ث · %2$d ك.بايت/ث</string>
+    <string name="sat_live_fail_screen">افتح شاشة الجهاز المساعد أولاً. يمنع أندرويد الكاميرا عندما لا تكون الشاشة مفتوحة.</string>
+    <string name="sat_live_fail_camera">كاميرا الجهاز المساعد غير متاحة (لا يوجد إذن، أو تستخدمها مراقبة مورس).</string>
+    <string name="sat_live_fail_bt">لم يتمكن الجهاز المساعد من فتح قناة فيديو بلوتوث.</string>
+    <string name="sat_live_fail_connect">تعذّر الاتصال. يعمل العرض المباشر فقط عندما يكون الجهازان متصلين مباشرة، لا عبر هواتف أخرى.</string>
+    <string name="sat_live_timeout">لا يرد الجهاز المساعد. تأكد من أن المراسلة فيه مفعّلة وأن شاشة الجهاز المساعد مفتوحة.</string>
+    <string name="sat_live_ended">انتهى العرض المباشر.</string>
+    <string name="sat_live_on_helper">%1$s يشاهد هذه الكاميرا مباشرة.</string>
+</resources>

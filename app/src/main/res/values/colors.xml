@@ -1,0 +1,6 @@
+<resources>
+    <color name="bg_dark">#0B0F0C</color>
+    <color name="ic_bg">#06142F</color>
+    <color name="widget_cell">#1C241E</color>
+    <color name="widget_text">#E6ECE7</color>
+</resources>

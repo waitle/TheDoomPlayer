@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ngx_board_desc">%1$s %2$d, %3$s %4$d. 둘 수 있는 수 %5$d개.</string>
+    <string name="ngx_board_flip_opp_passed">상대가 둘 곳이 없어 다시 내 차례입니다</string>
+    <string name="ngx_board_flip_you_passed">둘 곳이 없어 상대가 이어서 둡니다</string>
+    <string name="ngx_board_flip_black">● 흑 %1$d</string>
+    <string name="ngx_board_flip_white">○ 백 %1$d</string>
+    <string name="ngx_board_ck_continue">내 차례: 같은 말로 이어서 잡으세요</string>
+    <string name="ngx_board_ck_must_jump">내 차례: 잡을 수 있으면 반드시 잡아야 합니다</string>
+    <string name="ngx_board_go_illegal">둘 수 없는 자리입니다 (패 또는 자살수)</string>
+    <string name="ngx_board_go_limit">%1$s · 수 제한 도달</string>
+    <string name="ngx_board_go_opp_passed">%1$s · 상대 패스</string>
+    <string name="ngx_board_go_you_passed">%1$s · 내가 패스함</string>
+    <string name="ngx_board_go_pass_end">패스(종국)</string>
+    <string name="ngx_board_go_end_title">대국을 끝낼까요?</string>
+    <string name="ngx_board_go_end_body">이번에 패스하면 대국을 멈추고 계가를 시작합니다. 죽은 돌을 표시한 뒤 양쪽이 확인하면 끝납니다.</string>
+    <string name="ngx_board_five_tap_preview">점을 누르면 돌 위치를 미리 봅니다</string>
+    <string name="ngx_board_five_tap_confirm">같은 점을 한 번 더 누르면 둡니다</string>
+    <string name="ngx_board_bs_tap_confirm">같은 칸을 한 번 더 누르면 확정합니다</string>
+    <string name="ngx_board_bs_misfit">그 자리에는 배를 놓을 수 없습니다</string>
+    <string name="ngx_board_bs_radar_desc">상대 바다. 명중 %2$d칸 중 %1$d칸. 쏠 수 있는 칸 %3$d개.</string>
+    <string name="ngx_board_chess_your_white">내 차례 (백)</string>
+    <string name="ngx_board_chess_your_black">내 차례 (흑)</string>
+    <string name="ngx_board_chess_move_white">백 차례</string>
+    <string name="ngx_board_chess_move_black">흑 차례</string>
+    <string name="ngx_board_chess_check_white">체크! 백 차례</string>
+    <string name="ngx_board_chess_check_black">체크! 흑 차례</string>
+    <string name="ngx_board_chess_promote">승급할 말</string>
+    <string name="ngx_board_go_white_komi">백 · 덤 %1$.1f</string>
+    <string name="ngx_board_go_score_mark">계가: 죽은 돌 무리를 누른 뒤 확인하세요</string>
+    <string name="ngx_board_go_score_opp_ok">상대가 확인했습니다. 확인하거나 눌러서 고치세요</string>
+    <string name="ngx_board_go_score_wait">상대의 확인을 기다립니다</string>
+    <string name="ngx_board_go_score_confirm">확인</string>
+    <string name="ngx_board_go_score_limit">%1$s · 변경 횟수 초과, 모든 돌을 산 돌로 계산</string>
+    <string name="ngx_board_ck_draw_rule">잡기 없이 킹만 %2$d수 이어지면 무승부 (%1$d)</string>
+    <string name="ngx_board_five_free_rule">자유룰: 다섯 개 이상 이으면 승리</string>
+</resources>

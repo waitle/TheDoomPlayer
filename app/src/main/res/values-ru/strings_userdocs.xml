@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ud_title">Папка моих документов</string>
+    <string name="ud_desc">Выберите папку со своими документами: инструкции к снаряжению, сведения о доме и окрестностях, медицинские или личные заметки. Приложение индексирует их на телефоне, и ИИ использует их как источники. Файлы не покидают телефон.</string>
+    <string name="ud_formats">Читает текстовые файлы: .md .txt .csv .json .html. PDF и Word сначала преобразуйте в текст.</string>
+    <string name="ud_pick">Выбрать папку</string>
+    <string name="ud_change">Сменить папку</string>
+    <string name="ud_rebuild">Перечитать папку</string>
+    <string name="ud_clear">Отключить</string>
+    <string name="ud_clear_text">Папка больше не используется, её индекс удаляется. Файлы в папке не затрагиваются.</string>
+    <string name="ud_scanning">Поиск файлов…</string>
+    <string name="ud_reading">Чтение файлов %1$d / %2$d</string>
+    <string name="ud_stats">Документов: %1$d · пропущено файлов: %2$d</string>
+    <string name="ud_empty">В этой папке нет читаемых документов.</string>
+    <string name="ud_read_failed">Не удалось прочитать папку. Выберите её снова.</string>
+    <string name="ud_pack_title">Мои документы · %1$s</string>
+    <string name="ud_pack_desc">Документы из папки, выбранной на этом телефоне</string>
+</resources>

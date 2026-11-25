@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vt_title">גובה ביחס לקרקע</string>
+    <string name="vt_above">כ-%1$d מ\' מעל הקרקע</string>
+    <string name="vt_below">כ-%1$d מ\' מתחת לקרקע</string>
+    <string name="vt_ground">בגובה הקרקע</string>
+    <string name="vt_start_up">%1$d מ\' מעל נקודת ההתחלה</string>
+    <string name="vt_start_down">%1$d מ\' מתחת לנקודת ההתחלה</string>
+    <string name="vt_start_same">באותו גובה כמו נקודת ההתחלה</string>
+    <string name="vt_move_up">בעלייה (%1$.1f מ\'/שנ\')</string>
+    <string name="vt_move_down">בירידה (%1$.1f מ\'/שנ\')</string>
+    <string name="vt_move_level">הגובה יציב</string>
+    <string name="vt_set_ground">כאן גובה הקרקע</string>
+    <string name="vt_ground_set">הגובה הנוכחי הוגדר כגובה הקרקע (0 מ\')</string>
+    <string name="vt_start">התחלת הקלטת מסלול</string>
+    <string name="vt_hint">הערכה לפי לחץ האוויר שנמדד בכל עדכון GPS בזמן הקלטת מסלול. הליכה בחוץ מאפסת אותה לגובה הקרקע. מזג אוויר, אוורור ודלתות עלולים להסיט אותה בכמה מטרים.</string>
+    <string name="vt_off_hint">הקליטו מסלול כדי לדעת אם אתם עולים או יורדים וכמה מטרים אתם מעל הקרקע או מתחתיה.</string>
+    <string name="vt_route_updown">עלייה %1$d מ\' · ירידה %2$d מ\'</string>
+    <string name="vt_route_range">הנקודה הנמוכה: %1$s · הגבוהה: %2$s</string>
+    <string name="vt_rescue">גובה משוער: %1$s.</string>
+</resources>

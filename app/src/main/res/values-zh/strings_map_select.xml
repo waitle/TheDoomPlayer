@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mp_pending_title">选中的位置</string>
+    <string name="mp_drawing_title">✏️ 绘图</string>
+    <string name="mp_drawing_meta">长约 %1$s · %2$s</string>
+    <string name="mp_del_drawing_title">删除绘图</string>
+    <string name="mp_del_drawing_confirm">将删除此绘图。</string>
+    <string name="mp_route_visible">地图上的路线</string>
+    <string name="mp_fit">全部显示</string>
+</resources>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 도구 이름 -->
+    <string name="tool_sky">Gökyüzü</string>
+    <string name="tool_sky_sub">Güneş, ay, alacakaranlık, kuzey</string>
+    <string name="tool_calc">Hesaplayıcılar</string>
+    <string name="tool_calc_sub">Su, erzak, serpinti, hissedilen sıcaklık</string>
+    <string name="tool_phrases">İfade kartları</string>
+    <string name="tool_phrases_sub">15 dilde göster ve seslendir</string>
+    <string name="tool_training">Eğitim testi</string>
+    <string name="tool_training_sub">Ne yapılacağını çalışın</string>
+    <string name="tool_shareapp">Bu uygulamayı paylaş</string>
+    <string name="tool_shareapp_sub">İnternetsiz yakındaki telefonlara kur</string>
+
+    <!-- 훈련 -->
+    <string name="train_missing">İçerik yüklenemedi.</string>
+    <string name="train_all">Tüm konular (karışık)</string>
+    <string name="train_count">%1$d soru</string>
+    <string name="train_best">En iyi %%%1$d</string>
+    <string name="train_progress">Soru %1$d / %2$d</string>
+    <string name="train_quit">Çık</string>
+    <string name="train_right">Doğru</string>
+    <string name="train_wrong">Tam değil</string>
+    <string name="train_open_guide">Rehberi aç</string>
+    <string name="train_next">İleri</string>
+    <string name="train_see_result">Sonucu gör</string>
+    <string name="train_score">%1$d / %2$d</string>
+    <string name="train_new_best">Yeni en iyi puan!</string>
+    <string name="train_prev_best">Önceki en iyi: %%%1$d</string>
+    <string name="train_review">Yanlışlarınızı gözden geçirin</string>
+    <string name="train_retry">Tekrar dene</string>
+    <string name="train_menu">Başka bir konu seç</string>
+
+    <!-- 비상 회화 카드 -->
+    <string name="phr_target">Karşıdakinin dili</string>
+    <string name="phr_cat_urgent">Acil</string>
+    <string name="phr_cat_medical">Tıbbi</string>
+    <string name="phr_cat_needs">İhtiyaçlar ve yön tarifi</string>
+    <string name="phr_cat_talk">Konuşma</string>
+    <string name="phr_speak">Sesli oynat</string>
+    <string name="phr_flip">Çevir</string>
+    <string name="phr_close">Kapat</string>
+
+    <!-- 메시 음성 메모 -->
+    <string name="vm_panel">Ses</string>
+    <string name="vm_title">Sesli not</string>
+    <string name="vm_help">En fazla %1$d saniye. Fotoğraf gibi gönderilir, bu yüzden hızlı bağlantıyla yakında bir telefon gerekir.</string>
+    <string name="vm_need_mic">Kayıt için mikrofon izni gerekir.</string>
+    <string name="vm_allow_mic">Mikrofona izin ver</string>
+    <string name="vm_record">● Kaydet</string>
+    <string name="vm_rerecord">● Yeniden kaydet</string>
+    <string name="vm_stop">■ Durdur</string>
+    <string name="vm_send">Gönder</string>
+    <string name="vm_failed">Kayıt yapılamadı.</string>
+    <string name="vm_send_failed">Gönderilmedi. Fotoğraflar gibi sesli notlar da hızlı bağlantıyla yakında bir telefon gerektirir.</string>
+    <string name="vm_play_failed">Oynatılamadı.</string>
+    <string name="vm_unreadable">Bu sesli not okunamadı.</string>
+    <string name="vm_preview">🎙 Sesli not %1$s</string>
+    <string name="vm_notify">🎙 Sesli not %1$s</string>
+
+    <!-- AI 대화 음성 입력 -->
+    <string name="vi_start">Sesli giriş</string>
+    <string name="vi_stop">Dinlemeyi durdur</string>
+    <string name="vi_unavailable">Konuşma tanıma kullanılamıyor. İnternetsiz kullanmak için telefonun ses girişi ayarlarından dilinizin çevrimdışı konuşma paketini indirin.</string>
+    <string name="vi_nothing">Anlaşılamadı.</string>
+
+    <!-- 앱 나눠 주기 -->
+    <string name="sa_split_warning">Bu kopya bölünmüş paketler olarak kurulmuş (örneğin bir mağazadan), bu yüzden burada paylaşılan tek dosya kurulmayabilir. Başarısız olursa karşı tarafın uygulamayı özgün kaynağından alması gerekir.</string>
+    <string name="sa_apps_button">Quick Share veya Bluetooth ile gönder</string>
+    <string name="sa_preparing">Hazırlanıyor…</string>
+    <string name="sa_chooser">Uygulamayı şununla gönder</string>
+    <string name="sa_copy_failed">Yükleyici hazırlanamadı.</string>
+    <string name="sa_wifi_title">Wi-Fi üzerinden tarayıcıda indir</string>
+    <string name="sa_wifi_start">Paylaşımı başlat</string>
+    <string name="sa_step1">1. Diğer telefonda, bu telefonun Wi-Fi\'sine katılmak için bunu tarayın</string>
+    <string name="sa_step2">2. Sonra indirme sayfasını açmak için bunu tarayın</string>
+    <string name="sa_same_wifi">Aynı Wi-Fi\'deki bir telefonda, indirme sayfasını açmak için bunu tarayın</string>
+    <string name="sa_wifi_creds">Wi-Fi: %1$s\nŞifre: %2$s</string>
+    <string name="sa_no_address">Henüz Wi-Fi adresi yok. Wi-Fi\'ye bağlanın veya aşağıdan bir hotspot oluşturun.</string>
+    <string name="sa_downloads">Şimdiye kadarki indirmeler: %1$d</string>
+    <string name="sa_hotspot_start">Hotspot oluştur</string>
+    <string name="sa_hotspot_failed">Hotspot başlatılamadı. Normal hotspot\'u kapatın, Wi-Fi\'yi ve konumu açın ve tekrar deneyin.</string>
+    <string name="sa_server_failed">Paylaşım başlatılamadı.</string>
+    <string name="sa_stop">Paylaşımı durdur</string>
+    <string name="sa_keep_open">Diğerleri indirirken bu ekranı açık tutun.</string>
+    <string name="sa_page_title">Çevrimdışı hayatta kalma uygulaması</string>
+    <string name="sa_page_body">İndirmek için düğmeye dokunun, sonra kurmak için dosyayı açın.\nAndroid engellerse bu tarayıcı için \"Bilinmeyen uygulamaları yükle\" iznini verin.</string>
+    <string name="sa_page_button">Uygulamayı indir</string>
+</resources>

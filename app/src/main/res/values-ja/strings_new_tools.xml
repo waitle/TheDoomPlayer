@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 도구 이름 -->
+    <string name="tool_sky">空</string>
+    <string name="tool_sky_sub">太陽、月、薄明、北</string>
+    <string name="tool_calc">計算機</string>
+    <string name="tool_calc_sub">水、備蓄、放射性降下物、体感温度</string>
+    <string name="tool_phrases">会話カード</string>
+    <string name="tool_phrases_sub">15言語で表示・音声再生</string>
+    <string name="tool_training">トレーニングクイズ</string>
+    <string name="tool_training_sub">とるべき行動を練習</string>
+    <string name="tool_shareapp">このアプリを共有</string>
+    <string name="tool_shareapp_sub">インターネットなしで近くのスマホにインストール</string>
+
+    <!-- 훈련 -->
+    <string name="train_missing">内容を読み込めませんでした。</string>
+    <string name="train_all">すべてのテーマ (混合)</string>
+    <string name="train_count">%1$d問</string>
+    <string name="train_best">最高%1$d%%</string>
+    <string name="train_progress">問題 %1$d / %2$d</string>
+    <string name="train_quit">やめる</string>
+    <string name="train_right">正解</string>
+    <string name="train_wrong">惜しい</string>
+    <string name="train_open_guide">ガイドを開く</string>
+    <string name="train_next">次へ</string>
+    <string name="train_see_result">結果を見る</string>
+    <string name="train_score">%1$d / %2$d</string>
+    <string name="train_new_best">最高記録を更新しました!</string>
+    <string name="train_prev_best">これまでの最高: %1$d%%</string>
+    <string name="train_review">間違えた問題を復習</string>
+    <string name="train_retry">もう一度</string>
+    <string name="train_menu">別のテーマを選ぶ</string>
+
+    <!-- 비상 회화 카드 -->
+    <string name="phr_target">相手の言語</string>
+    <string name="phr_cat_urgent">緊急</string>
+    <string name="phr_cat_medical">医療</string>
+    <string name="phr_cat_needs">必要なものと道案内</string>
+    <string name="phr_cat_talk">会話</string>
+    <string name="phr_speak">音声で再生</string>
+    <string name="phr_flip">反転</string>
+    <string name="phr_close">閉じる</string>
+
+    <!-- 메시 음성 메모 -->
+    <string name="vm_panel">音声</string>
+    <string name="vm_title">ボイスメモ</string>
+    <string name="vm_help">最大%1$d秒。写真と同じ方式で送信するため、高速リンクで接続された近くのスマホが必要です。</string>
+    <string name="vm_need_mic">録音にはマイクの権限が必要です。</string>
+    <string name="vm_allow_mic">マイクを許可</string>
+    <string name="vm_record">● 録音</string>
+    <string name="vm_rerecord">● 録音し直す</string>
+    <string name="vm_stop">■ 停止</string>
+    <string name="vm_send">送信</string>
+    <string name="vm_failed">録音できませんでした。</string>
+    <string name="vm_send_failed">送信できませんでした。写真と同様に、ボイスメモには高速リンクで接続された近くのスマホが必要です。</string>
+    <string name="vm_play_failed">再生できませんでした。</string>
+    <string name="vm_unreadable">このボイスメモを読み取れませんでした。</string>
+    <string name="vm_preview">🎙 ボイスメモ %1$s</string>
+    <string name="vm_notify">🎙 ボイスメモ %1$s</string>
+
+    <!-- AI 대화 음성 입력 -->
+    <string name="vi_start">音声入力</string>
+    <string name="vi_stop">聞き取りを停止</string>
+    <string name="vi_unavailable">音声認識を利用できません。インターネットなしで使うには、スマホの音声入力設定で使用言語のオフライン音声パックをダウンロードしてください。</string>
+    <string name="vi_nothing">聞き取れませんでした。</string>
+
+    <!-- 앱 나눠 주기 -->
+    <string name="sa_split_warning">このアプリは分割パッケージ (ストアなど) からインストールされているため、ここで共有する単一ファイルはインストールできない場合があります。失敗した場合、相手は元の入手先からアプリを入手する必要があります。</string>
+    <string name="sa_apps_button">Quick Share・Bluetoothで送る</string>
+    <string name="sa_preparing">準備中…</string>
+    <string name="sa_chooser">アプリの送信方法</string>
+    <string name="sa_copy_failed">インストーラーを準備できませんでした。</string>
+    <string name="sa_wifi_title">Wi-Fi経由でブラウザからダウンロード</string>
+    <string name="sa_wifi_start">共有を開始</string>
+    <string name="sa_step1">1. 相手のスマホで、これを読み取ってこのスマホのWi-Fiに接続</string>
+    <string name="sa_step2">2. 次に、これを読み取ってダウンロードページを開く</string>
+    <string name="sa_same_wifi">同じWi-Fiにつながっているスマホで、これを読み取るとダウンロードページが開きます</string>
+    <string name="sa_wifi_creds">Wi-Fi: %1$s\nパスワード: %2$s</string>
+    <string name="sa_no_address">Wi-Fiアドレスがまだありません。Wi-Fiに接続するか、下でホットスポットを作成してください。</string>
+    <string name="sa_downloads">これまでのダウンロード数: %1$d</string>
+    <string name="sa_hotspot_start">ホットスポットを作成</string>
+    <string name="sa_hotspot_failed">ホットスポットを開始できませんでした。通常のホットスポットをオフにし、Wi-Fiと位置情報をオンにして、もう一度お試しください。</string>
+    <string name="sa_server_failed">共有を開始できませんでした。</string>
+    <string name="sa_stop">共有を停止</string>
+    <string name="sa_keep_open">他の人がダウンロードしている間は、この画面を開いたままにしてください。</string>
+    <string name="sa_page_title">オフライン サバイバルアプリ</string>
+    <string name="sa_page_body">ボタンをタップしてダウンロードし、ファイルを開いてインストールします。\nAndroidにブロックされた場合は、このブラウザに「不明なアプリのインストール」を許可してください。</string>
+    <string name="sa_page_button">アプリをダウンロード</string>
+</resources>

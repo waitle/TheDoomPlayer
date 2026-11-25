@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_quick_tools_name">빠른 도구</string>
+    <string name="widget_quick_tools_desc">SOS 신호, 내 위치, 나침반, CPR을 한 번에 엽니다</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hm_slot_pick_title">اختر أداة لهذه الخانة</string>
+    <string name="hm_slot_reset">الافتراضي</string>
+    <string name="tg_signal">الإشارات والإنقاذ</string>
+    <string name="tg_comms">الاتصال</string>
+    <string name="tg_nav">التنقل</string>
+    <string name="tg_aid">الإسعافات الأولية</string>
+    <string name="tg_prep">التجهيز</string>
+    <string name="tg_more">المزيد</string>
+    <string name="ch_load">تحميل نموذج الذكاء الاصطناعي</string>
+    <string name="lg_none_all">لم يُعثر على شيء في الخريطة كاملة. جرّب كلمة أو رمزًا آخر.</string>
+</resources>

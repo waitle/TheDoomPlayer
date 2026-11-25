@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vt_title">Altura respecto al suelo</string>
+    <string name="vt_above">Unos %1$d m sobre el suelo</string>
+    <string name="vt_below">Unos %1$d m bajo el suelo</string>
+    <string name="vt_ground">A nivel del suelo</string>
+    <string name="vt_start_up">%1$d m por encima del inicio</string>
+    <string name="vt_start_down">%1$d m por debajo del inicio</string>
+    <string name="vt_start_same">Misma altura que el inicio</string>
+    <string name="vt_move_up">Subiendo (%1$.1f m/s)</string>
+    <string name="vt_move_down">Bajando (%1$.1f m/s)</string>
+    <string name="vt_move_level">Altura estable</string>
+    <string name="vt_set_ground">Aquí es el nivel del suelo</string>
+    <string name="vt_ground_set">Altura actual fijada como nivel del suelo (0 m)</string>
+    <string name="vt_start">Iniciar grabación de ruta</string>
+    <string name="vt_hint">Estimación a partir de la presión medida con cada actualización del GPS mientras se graba una ruta. Al caminar al aire libre se reajusta al nivel del suelo. El tiempo, la ventilación y las puertas pueden desviarla unos metros.</string>
+    <string name="vt_off_hint">Graba una ruta para saber si subes o bajas y a cuántos metros sobre o bajo el suelo estás.</string>
+    <string name="vt_route_updown">Subida %1$d m · bajada %2$d m</string>
+    <string name="vt_route_range">Punto más bajo: %1$s · más alto: %2$s</string>
+    <string name="vt_rescue">Altura estimada: %1$s.</string>
+</resources>

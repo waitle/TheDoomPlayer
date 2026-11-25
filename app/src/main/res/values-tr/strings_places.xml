@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_places">Sığınak · AED · su</string>
+    <string name="tool_places_sub">İçe aktarılan konum paketinden en yakın yerler</string>
+    <string name="pl_import_body">Bu araç, ağ olmadan en yakın sığınağı, AED\'yi, acil su noktasını veya hastaneyi gösterir. Herkese açık verilerden bir bilgisayarda oluşturup telefona kopyaladığınız bir konum paketi (.placepack) gerekir.</string>
+    <string name="pl_import_how">Uygulama konum verisiyle birlikte gelmez. Koordinatlı bir CSV\'den paket oluşturmak için docs/PACKAGING.md dosyasına (packtool places-build) bakın.</string>
+    <string name="pl_import">Konum paketini içe aktar</string>
+    <string name="pl_replace">Konum paketini değiştir</string>
+    <string name="pl_import_failed">Bu dosya konum paketi olarak okunamadı.</string>
+    <string name="pl_kind_all">Tümü %1$d</string>
+    <string name="pl_kind_shelter">Sığınak</string>
+    <string name="pl_kind_aed">AED</string>
+    <string name="pl_kind_water">Acil su</string>
+    <string name="pl_kind_hospital">Hastane · Acil</string>
+    <string name="pl_kind_other">Diğer</string>
+    <string name="pl_data_basis">Veri tarihi: %1$s · kaynak: %2$s</string>
+    <string name="pl_warning">Yerler kapanmış, taşınmış veya kilitli olabilir. Mesafe kuş uçuşudur, yürüyüş rotası değildir. Biri yığılıp kaldıysa önce yardım çağırın ve CPR başlatın; AED için başka birini gönderin.</string>
+    <string name="pl_need_location">En yakın yerleri bulmak için konum izni gerekir.</string>
+    <string name="pl_allow_location">Konuma izin ver</string>
+    <string name="pl_waiting_fix">GPS konumu bekleniyor… Dışarı veya pencere yanına çıkın.</string>
+    <string name="pl_none">Pakette 300 km içinde bu türden bir şey yok.</string>
+    <string name="pl_distance">%1$s · %2$s</string>
+    <string name="pl_save_waypoint">Yer imi olarak kaydet ve haritayı aç</string>
+    <string name="pl_copy">Kopyala</string>
+    <string name="pl_saved">Yer imi olarak kaydedildi</string>
+    <string name="pl_copied">Kopyalandı</string>
+    <string name="pl_data_title">Sığınaklar · AED konumları</string>
+    <string name="pl_installed">%2$d yer · %1$s tarihli veri</string>
+    <string name="pl_download">Konumları indir</string>
+    <string name="pl_update">Konumları güncelle</string>
+    <string name="pl_delete">Konumları sil</string>
+    <string name="pl_dl_title">Sığınak ve AED konumları</string>
+    <string name="pl_latest">Konumlar zaten güncel.</string>
+    <string name="pl_offline">Konum verisi sunucusuna ulaşılamıyor. Bağlantınızı kontrol edin.</string>
+    <string name="pl_failed">Konumlar indirilemedi.</string>
+    <string name="pl_done">Konumlar yüklendi.</string>
+    <string name="pl_bad">İndirilen konum dosyası geçersizdi ve yüklenmedi.</string>
+    <string name="pl_spot_count">Bu noktada %d adet</string>
+</resources>

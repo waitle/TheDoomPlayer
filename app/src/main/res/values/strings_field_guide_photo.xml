@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fgv_dl_title">Field guide photo search model</string>
+    <string name="fgv_done">Photo search model downloaded</string>
+    <string name="fgv_title">Photo search model</string>
+    <string name="fgv_desc">Finds similar species in the field guide from a photo (BioCLIP 2, about 300 MB). Downloaded separately from the field guide pack. Runs only on this device; photos are never sent.</string>
+    <string name="fgv_installed">Version %1$s · %2$s</string>
+    <string name="fgv_download">Download model</string>
+    <string name="fgv_update">Update model</string>
+    <string name="fgv_delete">Delete model</string>
+    <string name="fgp_camera">Take photo</string>
+    <string name="fgp_gallery">Pick photo</string>
+    <string name="fgp_title">Search by photo</string>
+    <string name="fgp_need_model">Searching by photo needs the photo search model.</string>
+    <string name="fgp_need_vectors">The installed field guide pack has no photo search data. Update the field guide pack.</string>
+    <string name="fgp_model_mismatch">The field guide pack and the photo search model do not match. Update both.</string>
+    <string name="fgp_working">Comparing the photo…</string>
+    <string name="fgp_failed">Could not read the photo.</string>
+    <string name="fgp_results">Similar candidates (most similar first)</string>
+    <string name="fgp_danger_banner">Some candidates are deadly or poisonous. Do not touch or eat it, and keep your distance.</string>
+    <string name="fgp_query_desc">Photo being searched</string>
+</resources>

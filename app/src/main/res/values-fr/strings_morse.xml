@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_morse">Récepteur Morse</string>
+    <string name="tool_morse_sub">Lire les lumières clignotantes</string>
+    <string name="mr_permission">La caméra est nécessaire pour lire les lumières clignotantes. La vidéo est seulement analysée sur ce téléphone, sans être enregistrée ni envoyée.</string>
+    <string name="mr_permission_btn">Autoriser la caméra</string>
+    <string name="mr_lens_ultra">Ultra grand-angle %1$s</string>
+    <string name="mr_lens_main">Principal %1$s</string>
+    <string name="mr_lens_tele">Téléobjectif %1$s</string>
+    <string name="mr_zoom">Zoom %1$s</string>
+    <string name="mr_received">Texte reçu</string>
+    <string name="mr_received_empty">Rien reçu pour l\'instant</string>
+    <string name="mr_clear">Effacer</string>
+    <string name="mr_copy">Copier</string>
+    <string name="mr_live">Lecture · environ %1$d MPM</string>
+    <string name="mr_error">Impossible d\'ouvrir la caméra. Vérifiez qu\'aucune autre appli ne l\'utilise.</string>
+    <string name="mr_retry">Réessayer</string>
+    <string name="mr_lens_failed">Impossible d\'ouvrir cet objectif : retour à l\'objectif principal.</string>
+    <string name="mr_no_camera">Cet appareil n\'a pas de caméra arrière utilisable.</string>
+    <string name="mr_send_speed">Vitesse Morse %1$d MPM (point %2$d ms)</string>
+    <string name="camera_permission_denied">Prendre des photos nécessite l\'autorisation de la caméra.</string>
+    <string name="mr_open_settings">Ouvrir les réglages</string>
+    <string name="mr_start">Démarrer la réception</string>
+    <string name="mr_stop">Arrêter</string>
+    <string name="mr_paused">En pause. Visez la lumière et touchez Démarrer la réception.</string>
+    <string name="mr_calibrating">Réglage de l\'exposition…</string>
+    <string name="mr_moving">Le téléphone bouge. La lecture reprend quand il est immobile.</string>
+    <string name="mr_banner_moving">Ne bougez pas le téléphone !</string>
+    <string name="mr_banner_shaky">Tremblement : tenez-le plus fermement</string>
+    <string name="mr_aim">Recherche d\'une lumière clignotante dans le carré</string>
+    <string name="mr_light_found">Lumière trouvée, lecture…</string>
+    <string name="mr_recalibrate">Réajuster l\'exposition</string>
+    <string name="mr_expected_speed">Vitesse attendue %1$d MPM (point %2$d ms)</string>
+    <string name="mr_credit">Méthode de réception adaptée de MorseLightCrypt (© 2026 javimentallab, licence MIT). Touchez pour afficher la licence.</string>
+    <string name="mr_speed_short">Vitesse %1$d WPM</string>
+    <string name="mr_mirror">Mode répéteur</string>
+</resources>

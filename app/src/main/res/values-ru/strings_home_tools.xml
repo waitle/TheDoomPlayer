@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hm_slot_pick_title">Выберите инструмент для этой ячейки</string>
+    <string name="hm_slot_reset">По умолчанию</string>
+    <string name="tg_signal">Сигналы и спасение</string>
+    <string name="tg_comms">Связь</string>
+    <string name="tg_nav">Навигация</string>
+    <string name="tg_aid">Первая помощь</string>
+    <string name="tg_prep">Подготовка</string>
+    <string name="tg_more">Ещё</string>
+    <string name="ch_load">Загрузить модель ИИ</string>
+    <string name="lg_none_all">Ничего не найдено на всей карте. Попробуйте другое слово или значок.</string>
+</resources>

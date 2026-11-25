@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_satellite">Helper devices</string>
+    <string name="tool_satellite_sub">Turn spare phones into relays and lookouts</string>
+
+    <string name="sat_tab_owner">My helper devices</string>
+    <string name="sat_tab_self">Use this phone as one</string>
+    <string name="sat_owner_intro">Leave spare phones nearby as helper devices. They relay messages, re-broadcast your beacon, watch for other beacons, help each other catch weak signals, and can act as lookouts. Tap Register device and connect the spare phone with a PIN or QR code. Helper devices are kept separate from your friends list.</string>
+    <string name="sat_add">Register device</string>
+    <string name="sat_pair_first">Pair a phone</string>
+    <string name="sat_close">Close</string>
+
+    <string name="sat_edge_title">Edge broadcast (combined reception)</string>
+    <string name="sat_edge_off">Off. Turns on when a helper device has the edge broadcast role.</string>
+    <string name="sat_edge_on">On. Messages also go out as coded broadcast pieces, and pieces heard by your helper devices are combined to recover weak messages.</string>
+    <string name="sat_edge_rx_only">This phone cannot send coded extended advertising, so it only listens and combines.</string>
+    <string name="sat_edge_stats">Recovered %1$d · pieces %2$d · in progress %3$d · queued %4$d</string>
+
+    <string name="sat_status_unknown">No status yet. It arrives once the helper device is in range.</string>
+    <string name="sat_status_line">Battery %1$s (%2$s) · links %3$d · relaying %4$d · recovered %5$d · %6$s</string>
+    <string name="sat_charging">charging</string>
+    <string name="sat_on_battery">on battery</string>
+    <string name="sat_some_paused">Some roles are paused (battery only, or the helper device screen is off).</string>
+    <string name="sat_backup_held">Holding an encrypted backup: %1$d KB (%2$s)</string>
+    <string name="sat_fold">Fold</string>
+    <string name="sat_unfold">Show</string>
+    <string name="sat_roles">Roles</string>
+    <string name="sat_roles_hint">On battery only relay, beacon, watch, anchor and backup keep running. Everything runs while charging. Camera, sound and Morse watch need the helper device screen open.</string>
+    <string name="sat_actions">Actions</string>
+    <string name="sat_cmd_ping">Refresh status</string>
+    <string name="sat_cmd_snapshot">Take photo</string>
+    <string name="sat_cmd_torch">Torch SOS</string>
+    <string name="sat_cmd_screen">Screen SOS</string>
+    <string name="sat_cmd_stop">Stop signal</string>
+    <string name="sat_cmd_ring">Ring</string>
+    <string name="sat_cmd_anchor">Placed here</string>
+    <string name="sat_cmd_backup">Back up to it</string>
+    <string name="sat_cmd_restore">Restore from it</string>
+    <string name="sat_no_fix">No location fix yet.</string>
+    <string name="sat_remove">Delete</string>
+    <string name="sat_remove_confirm">Delete %1$s from your helper devices? To use it again, connect it again.</string>
+
+    <string name="sat_role_relay">Relay</string>
+    <string name="sat_role_beacon_proxy">Proxy my beacon</string>
+    <string name="sat_role_beacon_watch">Watch beacons</string>
+    <string name="sat_role_edge">Edge broadcast</string>
+    <string name="sat_role_anchor">Position anchor</string>
+    <string name="sat_role_storm">Storm warning</string>
+    <string name="sat_role_vibration">Vibration</string>
+    <string name="sat_role_sound">Sound</string>
+    <string name="sat_role_camera">Camera motion</string>
+    <string name="sat_role_morse">Morse watch</string>
+    <string name="sat_role_ai">AI answers</string>
+    <string name="sat_role_backup">Backup storage</string>
+
+    <string name="sat_ai_title">Ask the helper device\'s AI</string>
+    <string name="sat_ai_hint">Question</string>
+    <string name="sat_ai_ask">Ask</string>
+    <string name="sat_ai_waiting">Waiting for the answer…</string>
+
+    <string name="sat_located_title">Beacon positions (estimated)</string>
+    <string name="sat_located_hint">Estimated from signal strength heard by you and your helper devices. Accurate only to tens of metres.</string>
+    <string name="sat_located_row">%1$s: %2$s (±%3$d m, %4$d points)</string>
+    <string name="sat_log_title">Helper device reports</string>
+
+    <string name="sat_backup_sending">Sending backup %1$d/%2$d</string>
+    <string name="sat_backup_receiving">Receiving backup %1$d/%2$d</string>
+    <string name="sat_backup_sent">Backup sent. The helper device will report when it is stored.</string>
+    <string name="sat_backup_failed">Could not make the backup.</string>
+    <string name="sat_backup_too_big">The backup is too large to send over the mesh (512 KB max). Use the file backup in Settings.</string>
+    <string name="sat_backup_no_key">The messenger is not ready yet.</string>
+    <string name="sat_backup_bad">The backup could not be opened. It may belong to another phone or be damaged.</string>
+    <string name="sat_restore">Restore records</string>
+    <string name="sat_restore_confirm">Replace the records on this phone with the backup from %1$s? The app will restart.</string>
+    <string name="sat_restore_go">Restore</string>
+    <string name="sat_backup_scope">The backup is locked with this phone\'s messenger key, so the helper device cannot read it. It restores only on this phone (for rolling back records); after a reset or on a new phone, use the file backup in Settings.</string>
+
+    <string name="sat_self_intro">Turn this phone into a helper device for another phone (the owner). It holds none of the owner\'s keys and only takes orders from the owner it is connected to.</string>
+    <string name="sat_self_owner">Helper device of %1$s</string>
+    <string name="sat_self_power">Battery %1$s (%2$s)</string>
+    <string name="sat_policy_charging">Charging: all roles run, relaying at full power.</string>
+    <string name="sat_policy_battery">On battery: only relay, beacon proxy, beacon watch, anchor and backup run. Plug it in to run everything.</string>
+    <string name="sat_mirroring">Re-broadcasting the owner\'s beacon</string>
+    <string name="sat_mirroring_sos">Re-broadcasting the owner\'s SOS beacon</string>
+    <string name="sat_anchor_set">Placed at %1$s</string>
+    <string name="sat_self_counts">Reports %1$d · answers %2$d · recovered %3$d</string>
+    <string name="sat_waiting_config">Waiting for the owner to choose roles.</string>
+    <string name="sat_roles_owner_sets">The owner chooses roles from their phone.</string>
+    <string name="sat_grant_sensors">Allow camera and microphone</string>
+    <string name="sat_keep_open">Keep this screen open to run camera, sound and Morse watch. Other roles keep running in the background.</string>
+    <string name="sat_leave">Stop being a helper device</string>
+    <string name="sat_leave_confirm">Stop acting as a helper device and disconnect from the owner? The stored backup stays until you delete the app.</string>
+    <string name="sat_morse_waiting">Watching for light signals…</string>
+
+    <string name="sat_channel">Helper device reports</string>
+    <string name="sat_channel_urgent">Helper device alerts</string>
+    <string name="sat_notify_title">%1$s: %2$s</string>
+    <string name="sat_snapshot_caption">Helper device photo</string>
+    <string name="sat_err_snapshot_screen">Photo needs the helper device screen open (and Morse watch off).</string>
+    <string name="sat_err_snapshot">Could not take a photo.</string>
+    <string name="sat_err_snapshot_link">Photo taken, but there is no fast link to send it.</string>
+    <string name="sat_err_ai_off">AI answers are off on this helper device (or it is not charging).</string>
+    <string name="sat_err_ai_model">No AI model is ready on this helper device.</string>
+    <string name="sat_err_no_backup">No backup is stored.</string>
+
+    <string name="sat_ev_vibration">Vibration</string>
+    <string name="sat_ev_sound">Loud sound</string>
+    <string name="sat_ev_camera">Movement seen</string>
+    <string name="sat_ev_storm">Pressure falling fast</string>
+    <string name="sat_ev_morse">Morse received</string>
+    <string name="sat_ev_beacon_sos">SOS beacon heard</string>
+    <string name="sat_ev_beacon_new">Beacon heard</string>
+    <string name="sat_ev_low_battery">Battery low</string>
+    <string name="sat_ev_backup">Backup stored</string>
+    <string name="sat_ev_info">Notice</string>
+    <string name="sat_clock_ahead">The helper device clock is about %1$d min ahead of this phone; times are corrected.</string>
+    <string name="sat_clock_behind">The helper device clock is about %1$d min behind this phone; times are corrected.</string>
+    <string name="sat_only_one_owner">This phone is a helper device, so it cannot also have helper devices. Stop being a helper device first.</string>
+    <string name="sat_only_one_self">This phone has %1$d helper device(s), so it cannot become a helper device. Remove them first.</string>
+    <string name="sat_lock_required">A helper device must have an app lock, because it holds the owner\'s backup and follows the owner\'s orders. Set a passcode before connecting.</string>
+    <string name="sat_lock_missing">App lock is off, so every helper device role is paused. Set a passcode to resume.</string>
+    <!-- 보조 디바이스 전용 연결 -->
+    <string name="sat_none">No helper devices yet. Tap Register device to connect a spare phone.</string>
+    <string name="sat_list_title">Connected devices (%1$d)</string>
+    <string name="sat_delegate">Functions to hand over</string>
+    <string name="sat_delegate_hint">This device only does the functions you turn on.</string>
+    <string name="sat_lock_title">App lock required</string>
+    <string name="sat_lock_on">App lock is on</string>
+    <string name="sat_connect">Connect</string>
+    <string name="sat_linked_owner">%1$s is now your helper device.</string>
+    <string name="sat_linked_self">This phone is now a helper device of %1$s.</string>
+    <string name="sat_link_failed">Connected, but could not register it as a helper device. A phone cannot be an owner and a helper device at once, and a helper device needs an app lock.</string>
+    <string name="sat_pair_mine">My code</string>
+    <string name="sat_pair_theirs">Enter their code</string>
+    <string name="sat_pair_hint_owner">On the phone you will use as a helper, open the “%1$s” tab and tap “%2$s”. Then enter one phone\'s code on the other. It is not added to your friends list.</string>
+    <string name="sat_pair_hint_self">On the main phone, open the “%1$s” tab and tap “%2$s”. Then enter one phone\'s code on the other. It is not added to your friends list.</string>
+    <string name="sat_link_waiting">Waiting for the other phone to confirm…</string>
+    <string name="sat_conflict_owners">Both phones chose to register a device, so both tried to be the main phone. The link with %1$s was undone. On the phone you will use as a helper, open the “%2$s” tab and tap “%3$s”, then pair again.</string>
+    <string name="sat_conflict_helpers">Both phones chose to become a helper device. The link with %1$s was undone. On the main phone, open the “%2$s” tab and tap “%3$s”, then pair again.</string>
+    <string name="sat_photos">Photos received</string>
+    <string name="sat_motion_caption">Motion photo</string>
+    <string name="sat_live">Live view</string>
+    <string name="sat_live_close">Close</string>
+    <string name="sat_live_connecting">Connecting to the camera…</string>
+    <string name="sat_live_stats">%1$.1f fps · %2$d KB/s</string>
+    <string name="sat_live_fail_screen">Open the helper device screen first. Android blocks the camera when the screen isn\'t open.</string>
+    <string name="sat_live_fail_camera">The helper device camera is unavailable (no permission, or Morse watch is using it).</string>
+    <string name="sat_live_fail_bt">The helper device couldn\'t open a Bluetooth video channel.</string>
+    <string name="sat_live_fail_connect">Couldn\'t connect. Live view works only when the two devices are connected directly, not through other phones.</string>
+    <string name="sat_live_timeout">No answer from the helper device. Check that its messenger is on and its helper device screen is open.</string>
+    <string name="sat_live_ended">Live view ended.</string>
+    <string name="sat_live_on_helper">%1$s is watching this camera live.</string>
+</resources>

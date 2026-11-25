@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="md_title">Вигляд карти</string>
+    <string name="md_rot">Обертання карти</string>
+    <string name="md_rot_north">Північ завжди вгорі</string>
+    <string name="md_rot_free">Обертання двома пальцями</string>
+    <string name="md_rot_heading">Угорі — куди я дивлюся</string>
+    <string name="md_compass">Режим обертання карти</string>
+    <string name="md_dark">Темна карта</string>
+    <string name="md_soft">М’які кольори карти</string>
+    <string name="md_hills">Рельєф із тінями</string>
+    <string name="md_hills_status">Плиток висот: %1$d · %2$s</string>
+    <string name="md_hills_clear">Видалити всі дані висот</string>
+    <string name="md_hills_extracting">Відмивання рельєфу: розпакування…</string>
+    <string name="md_hills_applying">Відмивання рельєфу: застосування даних… %1$d%%</string>
+    <string name="md_buildings_3d">3D-будівлі</string>
+</resources>

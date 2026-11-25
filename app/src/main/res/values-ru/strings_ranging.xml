@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_radar">Радар группы</string>
+    <string name="tool_radar_sub">Поиск друзей, принявших запрос</string>
+    <string name="rg_find_btn">Найти это устройство</string>
+    <string name="rg_find_title">Поиск устройства</string>
+    <string name="rg_bad_target">Не удалось прочитать данные устройства.</string>
+    <string name="rg_not_seen">От этого устройства пока нет сигнала.</string>
+    <string name="rg_mode_uwb">Измерение UWB</string>
+    <string name="rg_mode_signal">Сила сигнала Bluetooth</string>
+    <string name="rg_mode_gps">По координатам GPS</string>
+    <string name="rg_mode_none">Ожидание сигнала</string>
+    <string name="rg_uwb_connecting">Попытка подключения по UWB…</string>
+    <string name="rg_uwb_no_direction">Этот телефон не определяет направление. Двигайтесь туда, где расстояние уменьшается.</string>
+    <string name="rg_gps_error">Погрешность GPS около ±%1$s</string>
+    <string name="rg_gps_bearing">Направление: %1$s</string>
+    <string name="rg_gps_inside">Вы в пределах погрешности GPS. Когда появится сигнал, подсказка пойдёт по его силе.</string>
+    <string name="rg_level_very_near">Очень сильно</string>
+    <string name="rg_level_near">Сильно</string>
+    <string name="rg_level_medium">Средне</string>
+    <string name="rg_level_far">Слабо</string>
+    <string name="rg_trend_closer">Приближаетесь</string>
+    <string name="rg_trend_farther">Удаляетесь</string>
+    <string name="rg_trend_steady">Без изменений</string>
+    <string name="rg_trend_unknown">Двигайтесь, чтобы сравнить</string>
+    <string name="rg_cue_vibrate">Вибрация при приближении</string>
+    <string name="rg_cue_sound">Звук при приближении</string>
+    <string name="rg_radar_title">Радар группы</string>
+    <string name="rg_mesh_off">Включите мессенджер, чтобы отправить запрос.</string>
+    <string name="rg_open_mesh">Открыть мессенджер</string>
+    <string name="rg_no_friends">Друзей пока нет. Сначала добавьте их в мессенджере.</string>
+    <string name="rg_pick_friends">Кого найти</string>
+    <string name="rg_start_btn">Отправить запрос</string>
+    <string name="rg_stop_btn">Завершить радар</string>
+    <string name="rg_perm_needed">Нужно разрешение Bluetooth.</string>
+    <string name="rg_status_invited">Ожидание ответа</string>
+    <string name="rg_status_ended">Собеседник завершил</string>
+    <string name="rg_channel_invite">Запросы радара группы</string>
+    <string name="rg_channel_active">Радар группы работает</string>
+    <string name="rg_invite_title">%1$s хочет найти вас с помощью радара группы</string>
+    <string name="rg_invite_note">Если примете, вы будете делиться позициями до 30 минут.</string>
+    <string name="rg_accept">Принять</string>
+    <string name="rg_decline">Отклонить</string>
+    <string name="rg_active_title">Радар группы включён</string>
+    <string name="rg_active_note">Ваша позиция передаётся группе. Нажмите, чтобы завершить.</string>
+    <plurals name="rg_time_left">
+        <item quantity="one">Автозавершение через %1$d минуту</item>
+        <item quantity="few">Автозавершение через %1$d минуты</item>
+        <item quantity="many">Автозавершение через %1$d минут</item>
+        <item quantity="other">Автозавершение через %1$d минуты</item>
+    </plurals>
+    <string name="rg_relayed_warning">Сигнал принят через вспомогательное устройство этого человека, а не с его собственного телефона. Сила сигнала указывает на вспомогательное устройство — идите по координатам.</string>
+</resources>

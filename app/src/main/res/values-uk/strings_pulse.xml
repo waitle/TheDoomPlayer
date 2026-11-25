@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_pulse">Пульс</string>
+    <string name="tool_pulse_sub">Камера і спалах</string>
+    <string name="hr_permission">Для вимірювання пульсу потрібна камера. Кадри використовуються лише на цьому телефоні для вимірювання яскравості, не зберігаються і не надсилаються.</string>
+    <string name="hr_no_flash">На цьому пристрої немає задньої камери зі спалахом.</string>
+    <string name="hr_start">Почати вимірювання</string>
+    <string name="hr_again">Виміряти знову</string>
+    <string name="hr_no_finger">Закрийте об\'єктив і спалах кінчиком пальця</string>
+    <string name="hr_settling">Палець виявлено. Не рухайтеся…</string>
+    <string name="hr_measuring">Вимірювання — не рухайтеся</string>
+    <string name="hr_weak">Слабкий сигнал. Трохи змініть натиск і не рухайтеся.</string>
+    <string name="hr_done">Готово · %1$d ударів за хвилину</string>
+    <string name="hr_timeout">Не вдалося виміряти. Якщо руки холодні, зігрійте їх і спробуйте знову.</string>
+    <string name="hr_sos_busy">Увімкнено ліхтарик SOS. Вимкніть його, щоб виміряти.</string>
+    <string name="hr_disclaimer">Це не медичний прилад, значення може бути хибним. За слабкого або нерівного пульсу (холодні руки, шок, аритмія) вимірює погано. Якщо людина не реагує і не дихає нормально, не вимірюйте — кличте допомогу і починайте натискання на грудну клітку.</string>
+</resources>

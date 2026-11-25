@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux3_my_places">Mis lugares</string>
+    <string name="ux3_drawings">Dibujos</string>
+    <string name="ux3_no_drawings">Aún no hay dibujos.</string>
+    <string name="ux3_drawing_untitled">Dibujo sin nombre</string>
+    <string name="ux3_pen">Lápiz</string>
+    <string name="ux3_route">Ruta</string>
+    <string name="ux3_save_current">Guardar ubicación actual</string>
+    <string name="ux3_count_places">%1$d lugares</string>
+    <string name="ux3_not_installed">No descargado</string>
+    <string name="ux3_places_hint">Datos públicos de refugios y DEA (Corea). También se descargan con el mapa de Corea. Una vez instalados, al acercar el mapa aparecen los refugios cercanos y, al acercar más, los DEA.</string>
+    <string name="ux3_hills_data">Datos de sombreado del relieve</string>
+    <string name="ux3_hills_hint">Datos de elevación para sombrear el relieve. Se descargan con cada región del mapa; aquí puedes descargarlos o borrarlos por región.</string>
+    <string name="ux3_hills_regions">Por región</string>
+    <string name="ux3_hills_no_maps">Primero descarga un mapa sin conexión.</string>
+    <string name="ux3_hills_of">Sombreado de %1$s</string>
+</resources>

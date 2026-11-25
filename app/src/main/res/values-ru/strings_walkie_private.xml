@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wk_private_title">Закрытая комната</string>
+    <string name="wk_private_channel">Закрытая %1$s</string>
+    <string name="wk_private_code_label">10-символьный код комнаты</string>
+    <string name="wk_private_join">Войти</string>
+    <string name="wk_private_invalid">Введите 10-символьный код</string>
+    <string name="wk_private_create">Создать закрытую комнату</string>
+    <string name="wk_private_add">Добавить в мои каналы</string>
+    <string name="wk_private_copy">Копировать</string>
+    <string name="wk_private_copied">Код скопирован</string>
+    <string name="wk_private_share">Поделиться</string>
+    <string name="wk_private_share_text">Код закрытой комнаты рации: %1$s</string>
+    <string name="wk_room_close">Закрыть рацию</string>
+    <string name="wk_room_full">Открыть экран рации</string>
+    <string name="wk_room_other">Вы на другом канале (%1$s).</string>
+    <string name="wk_room_switch">Перейти в эту комнату</string>
+    <string name="wk_room_mesh_paused">Пока рация открыта, сообщения чата и уведомления о них не отправляются и не приходят. Они возобновятся, когда вы её закроете.</string>
+    <string name="wk_room_limit">до %1$d человек</string>
+    <string name="wk_err_room_full">В рации нет мест (до %1$d человек). Скоро попробуем снова.</string>
+</resources>

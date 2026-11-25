@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sp_read">🔊 Читать вслух</string>
+    <string name="sp_stop">■ Остановить чтение</string>
+    <string name="sp_no_voice">Для этого языка на телефоне нет голоса. Пока есть связь, установите голосовые данные в настройках синтеза речи.</string>
+    <string name="sp_cpr_voice">Голосовые подсказки (30 выполнено, переключить)</string>
+</resources>

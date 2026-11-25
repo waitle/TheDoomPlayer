@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fg_group_title">נתונים להורדה</string>
+    <string name="fg_data_title">מדריך שטח (תמונות)</string>
+    <string name="fg_desc">פטריות רעילות, צמחי מאכל וצמחים רעילים, נחשים, בעלי חיים מסוכנים וקשרים, עם תמונות. כ-185 MB; מומלץ Wi-Fi.</string>
+    <string name="fg_installed">%2$d רשומות · %3$s · נתונים נכון ל-%1$s</string>
+    <string name="fg_download">הורדת המדריך</string>
+    <string name="fg_update">עדכון המדריך</string>
+    <string name="fg_delete">מחיקת המדריך</string>
+    <string name="fg_dl_title">חבילת מדריך השטח</string>
+    <string name="fg_latest">המדריך כבר מעודכן.</string>
+    <string name="fg_offline">אין גישה לשרת המדריך. בדקו את החיבור.</string>
+    <string name="fg_failed">לא ניתן היה להוריד את המדריך.</string>
+    <string name="fg_done">המדריך הותקן.</string>
+    <string name="fg_bad">קובץ המדריך שהורד לא תקין ולא הותקן.</string>
+    <string name="fg_delete_confirm">למחוק את %1$s (%2$s)? אפשר להוריד שוב מאוחר יותר.</string>
+    <string name="fg_places_desc">משמש לחיפוש מקלטים, AED ומים במפה. מורד גם יחד עם המפה הלא מקוונת של קוריאה.</string>
+    <string name="tool_fieldguide">מדריך שטח</string>
+    <string name="tool_fieldguide_sub">פטריות · צמחים · נחשים · קשרים</string>
+    <string name="fgs_data">נתוני המדריך</string>
+    <string name="fgs_search_hint">חיפוש לפי שם או שם מדעי</string>
+    <string name="fgs_cat_mushroom">פטריות</string>
+    <string name="fgs_cat_plant_toxic">צמחים רעילים</string>
+    <string name="fgs_cat_plant_edible">צמחי מאכל</string>
+    <string name="fgs_cat_snake">נחשים</string>
+    <string name="fgs_cat_hazard">בעלי חיים מסוכנים</string>
+    <string name="fgs_cat_knot">קשרים</string>
+    <string name="fgs_danger_deadly">קטלני</string>
+    <string name="fgs_danger_toxic">רעיל</string>
+    <string name="fgs_danger_psychoactive">הזייתי</string>
+    <string name="fgs_danger_caution">זהירות</string>
+    <string name="fgs_danger_review">עלול להיות מסוכן</string>
+    <string name="fgs_danger_edible">אכיל</string>
+    <string name="fgs_danger_harmless">לא מזיק</string>
+    <string name="fgs_danger_unknown">אין נתונים</string>
+    <string name="fgs_danger_only">רק מסוכנים</string>
+    <string name="fgs_none">אין תוצאות.</string>
+    <string name="fgs_photo_desc">תמונה של %s</string>
+    <string name="fgs_credits">קרדיט לתמונות</string>
+    <string name="fgs_credit">תמונה %1$d: %2$s (%3$s)</string>
+    <string name="fgs_toxin">רעל</string>
+    <string name="fgs_symptoms">תסמינים</string>
+    <string name="fgs_first_aid">מה לעשות</string>
+    <string name="about_guide_photos">תמונות מדריך השדה: יוצרים ורישיונות (CC BY, CC BY-SA, CC0, נחלת הכלל)</string>
+</resources>

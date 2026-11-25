@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sx_places">Ближайшее укрытие · АВД · пункт воды</string>
+    <string name="sx_medical">Медицинская карта для спасателя</string>
+    <string name="sx_sec_long">Если это надолго</string>
+    <string name="sx_outage">Нет электричества или воды: туалет, гигиена, еда</string>
+    <string name="sx_vulnerable">Младенцы, пожилые, больные, беременность, инвалидность, питомцы</string>
+    <string name="sx_psych">Паника, шок, как успокоить себя и других</string>
+    <string name="sx_sec_where">Где вы застряли?</string>
+    <string name="sx_car_winter">В машине на снегу или морозе</string>
+    <string name="sx_sea">В море или на берегу (прилив, обратное течение, дрейф)</string>
+    <string name="sx_avalanche">В заснеженных горах</string>
+</resources>

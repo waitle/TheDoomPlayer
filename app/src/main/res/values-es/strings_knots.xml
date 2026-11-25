@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="knot_how">Cómo hacerlo</string>
+    <string name="knot_all">Completo</string>
+    <string name="knot_picture">Diagrama de %1$s</string>
+
+    <string name="knot_overhand_name">Nudo simple</string>
+    <string name="knot_overhand_use">Evita que el extremo de la cuerda se deshilache o se escape; base de muchos nudos</string>
+    <string-array name="knot_overhand_steps">
+        <item>Haz un seno cruzando el cabo sobre la parte fija.</item>
+        <item>Pasa el cabo por el seno desde atrás.</item>
+        <item>Tira de ambos extremos para apretar.</item>
+    </string-array>
+
+    <string name="knot_figure_eight_name">Nudo ocho</string>
+    <string name="knot_figure_eight_use">Nudo de tope en el extremo de una cuerda</string>
+    <string-array name="knot_figure_eight_steps">
+        <item>Haz un seno cerca del extremo.</item>
+        <item>Lleva el cabo por detrás de la parte fija.</item>
+        <item>Pasa el cabo hacia abajo por el seno desde delante.</item>
+        <item>Aprieta. Debe parecer un 8.</item>
+    </string-array>
+
+    <string name="knot_figure_eight_loop_name">Ocho doble (lazada en ocho)</string>
+    <string name="knot_figure_eight_loop_use">Lazo fijo y resistente alrededor de un poste o arnés; escalada</string>
+    <string-array name="knot_figure_eight_loop_steps">
+        <item>Haz un ocho flojo a un brazo de distancia del extremo.</item>
+        <item>Pasa el cabo alrededor del poste o por el arnés.</item>
+        <item>Sigue el primer nudo de vuelta, junto a cada tramo.</item>
+        <item>Comprueba que todos los tramos van dobles, deja un sobrante de al menos 10 cm y aprieta.</item>
+    </string-array>
+
+    <string name="knot_bowline_name">As de guía</string>
+    <string name="knot_bowline_use">Lazo fijo que no se aprieta bajo carga; cuerda de rescate</string>
+    <string-array name="knot_bowline_steps">
+        <item>Haz un lazo pequeño con el cabo por encima.</item>
+        <item>Sube el cabo por el lazo desde atrás.</item>
+        <item>Llévalo por detrás de la parte fija.</item>
+        <item>Vuelve a pasarlo hacia abajo por el lazo pequeño.</item>
+        <item>Sujeta el cabo junto con el lazo grande y tira de la parte fija para apretar.</item>
+    </string-array>
+
+    <string name="knot_alpine_butterfly_name">Nudo mariposa</string>
+    <string name="knot_alpine_butterfly_use">Lazo en medio de la cuerda; aguanta tirones en cualquier dirección</string>
+    <string-array name="knot_alpine_butterfly_steps">
+        <item>Retuerce dos veces el centro de la cuerda para hacer dos lazos.</item>
+        <item>Dobla el lazo de arriba hacia abajo por delante.</item>
+        <item>Empújalo hacia arriba por el lazo inferior desde atrás.</item>
+        <item>Sujeta el lazo y tira de ambos extremos para apretar.</item>
+    </string-array>
+
+    <string name="knot_reef_name">Nudo cuadrado</string>
+    <string name="knot_reef_use">Para atar vendajes y cabestrillos. No sirve para unir cuerdas bajo carga</string>
+    <string-array name="knot_reef_steps">
+        <item>Pasa el extremo derecho sobre el izquierdo y mételo por debajo.</item>
+        <item>Pasa el extremo izquierdo sobre el derecho y mételo por debajo.</item>
+        <item>Aprieta. Los dos tramos de cada cuerda salen por el mismo lado.</item>
+    </string-array>
+
+    <string name="knot_sheet_bend_name">Nudo de tejedor</string>
+    <string name="knot_sheet_bend_use">Une dos cuerdas de distinto grosor</string>
+    <string-array name="knot_sheet_bend_steps">
+        <item>Dobla un seno en la cuerda más gruesa.</item>
+        <item>Sube la cuerda fina por el seno desde atrás.</item>
+        <item>Rodea por detrás los dos ramales del seno.</item>
+        <item>Métela por debajo de sí misma, no por el seno.</item>
+        <item>Tira de los cuatro extremos para apretar.</item>
+    </string-array>
+
+    <string name="knot_double_fisherman_name">Nudo de pescador doble</string>
+    <string name="knot_double_fisherman_use">Une dos cuerdas con firmeza; difícil de deshacer</string>
+    <string-array name="knot_double_fisherman_steps">
+        <item>Pon los dos extremos lado a lado, apuntando en sentidos opuestos.</item>
+        <item>Da dos vueltas con un cabo alrededor de ambas cuerdas, hacia su propia parte fija.</item>
+        <item>Pasa el cabo de vuelta por dentro de las vueltas y aprieta.</item>
+        <item>Haz lo mismo con el otro cabo y tira de las partes fijas para que los nudos se junten.</item>
+    </string-array>
+
+    <string name="knot_clove_hitch_name">Nudo de cabeza de ratón (vuelta de braza)</string>
+    <string name="knot_clove_hitch_use">Amarre rápido a un poste; inicia y termina las ligaduras</string>
+    <string-array name="knot_clove_hitch_steps">
+        <item>Pasa el cabo por encima y alrededor del poste.</item>
+        <item>Cruza sobre la parte fija y rodea el poste otra vez.</item>
+        <item>Mete el cabo bajo el último cruce.</item>
+        <item>Tira de ambos extremos para apretar.</item>
+    </string-array>
+
+    <string name="knot_two_half_hitches_name">Vuelta redonda y dos cotes</string>
+    <string name="knot_two_half_hitches_use">Amarra una cuerda con seguridad a un árbol o poste</string>
+    <string-array name="knot_two_half_hitches_steps">
+        <item>Da dos vueltas con la cuerda alrededor del poste.</item>
+        <item>Pasa el cabo alrededor de la parte fija y por su propio lazo (primer cote).</item>
+        <item>Repite en el mismo sentido (segundo cote).</item>
+        <item>Desliza los cotes hasta el poste y aprieta.</item>
+    </string-array>
+
+    <string name="knot_taut_line_name">Nudo de tensor (lazo corredizo)</string>
+    <string name="knot_taut_line_use">Lazo regulable para cuerdas de tienda y lona</string>
+    <string-array name="knot_taut_line_steps">
+        <item>Pasa el cabo alrededor de la estaca.</item>
+        <item>Da dos vueltas a la parte fija dentro del lazo, hacia la estaca.</item>
+        <item>Da una vuelta más fuera del lazo, alejándote de la estaca.</item>
+        <item>Mete el cabo bajo esa última vuelta y aprieta.</item>
+        <item>Desliza el nudo para ajustar la tensión.</item>
+    </string-array>
+
+    <string name="knot_truckers_hitch_name">Nudo de camionero</string>
+    <string name="knot_truckers_hitch_use">Tensa mucho una cuerda para sujetar una carga o una lona</string>
+    <string-array name="knot_truckers_hitch_steps">
+        <item>Haz un lazo fijo en la parte fija (sirve el nudo mariposa).</item>
+        <item>Pasa el cabo alrededor del anclaje, más abajo.</item>
+        <item>Vuelve a subir el cabo por el lazo.</item>
+        <item>Tira del cabo hacia abajo para apretar (casi el doble de fuerza).</item>
+        <item>Sujétalo y termina con dos cotes por debajo del lazo.</item>
+    </string-array>
+
+    <string name="knot_timber_hitch_name">Nudo de leñador</string>
+    <string name="knot_timber_hitch_use">Para levantar o arrastrar troncos</string>
+    <string-array name="knot_timber_hitch_steps">
+        <item>Pasa el cabo alrededor del tronco.</item>
+        <item>Llévalo alrededor de la parte fija.</item>
+        <item>Retuerce el cabo sobre sí mismo tres veces.</item>
+        <item>Aprieta. Para arrastrar, añade un cote más adelante en el tronco.</item>
+    </string-array>
+
+    <string name="knot_prusik_name">Nudo Prusik</string>
+    <string name="knot_prusik_use">Se agarra a una cuerda para trepar o como freno de seguridad</string>
+    <string-array name="knot_prusik_steps">
+        <item>Usa un lazo de cordino de aproximadamente la mitad del grosor de la cuerda principal.</item>
+        <item>Dale tres vueltas a la cuerda principal, pasando cada vez por dentro de sí mismo.</item>
+        <item>Mantén las vueltas ordenadas y juntas, y tira del lazo hacia abajo.</item>
+        <item>Desliza cuando está suelto y muerde bajo carga. Pruébalo antes de fiarte.</item>
+    </string-array>
+
+    <string name="knot_square_lashing_name">Ligadura cuadrada</string>
+    <string name="knot_square_lashing_use">Une dos palos en ángulo recto</string>
+    <string-array name="knot_square_lashing_steps">
+        <item>Haz un nudo de cabeza de ratón en el palo vertical, justo debajo del travesaño.</item>
+        <item>Pasa por encima del travesaño y por detrás del vertical, dando 3–4 vueltas.</item>
+        <item>Mantén las vueltas juntas, sin cruzarlas, apretando cada una.</item>
+        <item>Da 2–3 vueltas de ajuste entre los palos para estrechar las vueltas.</item>
+        <item>Termina con un nudo de cabeza de ratón en el travesaño.</item>
+    </string-array>
+
+    <string name="knot_tripod_lashing_name">Ligadura de trípode</string>
+    <string name="knot_tripod_lashing_use">Forma un trípode para soporte de olla o refugio</string>
+    <string-array name="knot_tripod_lashing_steps">
+        <item>Pon tres palos lado a lado y haz un nudo de cabeza de ratón en uno de los extremos.</item>
+        <item>Teje por encima y por debajo de los palos en un ocho flojo, 5–6 veces.</item>
+        <item>Da vueltas de ajuste entre los palos.</item>
+        <item>Termina con un nudo de cabeza de ratón en el otro palo exterior.</item>
+        <item>Cruza las patas exteriores y abre los palos para levantar el trípode.</item>
+    </string-array>
+</resources>

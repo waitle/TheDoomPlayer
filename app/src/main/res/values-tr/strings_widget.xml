@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_quick_tools_name">Hızlı araçlar</string>
+    <string name="widget_quick_tools_desc">SOS sinyalini, konumunuzu, pusulayı ve CPR\'yi tek dokunuşla açın</string>
+</resources>

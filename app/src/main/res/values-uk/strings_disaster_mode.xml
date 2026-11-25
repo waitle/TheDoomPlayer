@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dm_title">Режим лиха</string>
+    <string name="dm_failed">Не вдалося змінити значок застосунку. Спробуйте ще раз.</string>
+</resources>

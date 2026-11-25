@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tour_welcome_title">Bienvenue</string>
+    <string name="tour_welcome_body">Un assistant de survie qui fonctionne même sans internet. Voici une courte visite des fonctions principales.</string>
+    <string name="tour_status_title">Ligne d’état</string>
+    <string name="tour_status_body">Batterie, GPS, connexion à proximité et temps avant le coucher du soleil en un coup d’œil. Touchez une case pour activer ou désactiver l’économie d’énergie, le GPS ou la connexion. Appuyez longuement pour ouvrir l’écran correspondant.</string>
+    <string name="tour_quick_title">Outils rapides</string>
+    <string name="tour_quick_body">Ouvrez en un geste les outils que vous utilisez le plus. Appuyez longuement sur une case pour choisir l’outil qui s’y trouve.</string>
+    <string name="tour_beacon_body">Sans internet, par Bluetooth, signale en continu aux téléphones proches qui utilisent cette appli votre position, un SOS ou que vous allez bien. Choisissez ici, et activez « %1$s » pour capter les balises des autres.</string>
+    <string name="tour_sos_body">Ouvre l’écran de signalisation : lampe, écran clignotant et sirène. En cas d’urgence, appuyez longuement pour tout allumer d’un coup.</string>
+    <string name="tour_ai_body">Interrogez l’IA embarquée sur les premiers secours et la survie. Téléchargez un modèle d’IA dans %1$s → %2$s tant que vous avez internet. Sans modèle, la recherche dans les guides reste possible.</string>
+    <string name="tour_guide_body">Lisez et recherchez hors ligne les guides de premiers secours, d’eau, de feu, d’abri et de catastrophes.</string>
+    <string name="tour_map_body">Repérez-vous sur une carte hors ligne et enregistrez des lieux et des itinéraires. Téléchargez votre région dans %1$s → %2$s tant que vous avez internet.</string>
+    <string name="tour_tools_body">%1$s, %2$s, %3$s, %4$s et tous les autres outils sont ici.</string>
+    <string name="tour_replay_hint">Vous pouvez revoir cette visite dans %1$s.</string>
+    <string name="tour_replay">Revoir la visite guidée</string>
+    <string name="tour_next">Suivant</string>
+    <string name="tour_skip">Passer</string>
+    <string name="tour_done">Commencer</string>
+</resources>

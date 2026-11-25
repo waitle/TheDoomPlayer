@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ngx_party_blocked">Engellendi. Diğerleri bekleniyor</string>
+    <string name="ngx_party_out_wait">Elendiniz. Diğerleri bekleniyor</string>
+    <string name="ngx_party_round_of">Tur %1$d / %2$d</string>
+    <string name="ngx_party_bomb_hint">Tur %1$d. Aralıktan bir sayı söyleyin. Bombaya denk gelirseniz elenirsiniz</string>
+    <string name="ngx_party_bomb_boom">💥 %1$s bombaya denk geldi: %2$d</string>
+    <string name="ngx_party_24_hint">İki sayı seçip birleştirin. 24\'e ulaşmak için dördünü de kullanın</string>
+    <string name="ngx_party_24_ab">a = %1$s   b = %2$s</string>
+    <string name="ngx_party_mine_board">%2$d güvenli hücreden %1$d tanesi açık, %3$d mayın kaldı</string>
+    <string name="ngx_party_sudoku_wrong">Yanlış sayı. 2 saniye bekleyin</string>
+    <string name="ngx_party_sudoku_cell">%1$d. satır, %2$d. sütun, değer %3$d</string>
+    <string name="ngx_party_sudoku_board">Sudoku tahtası, yüzde %1$d dolu</string>
+    <string name="ngx_party_2048_max">en yüksek %1$d</string>
+    <string name="ngx_party_2048_board">2048 tahtası, en yüksek taş %1$d</string>
+    <string name="ngx_party_dir_left">Sola git</string>
+    <string name="ngx_party_dir_right">Sağa git</string>
+    <string name="ngx_party_dir_up">Yukarı git</string>
+    <string name="ngx_party_dir_down">Aşağı git</string>
+    <string name="ngx_party_snake_board">Yılan tahtası, uzunluğunuz %1$d</string>
+    <string name="ngx_party_fruit_rule">Birbirine değen iki veya daha fazla aynı meyve bir sonrakine birleşir</string>
+    <string name="ngx_party_fruit_board">Meyve tahtası, sıradaki meyve %1$s</string>
+    <string name="ngx_party_dg_last_right">Cevap %1$s idi. %2$s bildi</string>
+    <string name="ngx_party_dg_last_none">Cevap %1$s idi. Kimse bilemedi</string>
+    <string name="ngx_party_dg_guessing">Diğerleri tahmin ediyor…</string>
+    <string name="ngx_party_dg_cells">Hücre %1$d/%2$d</string>
+    <string name="ngx_party_dg_board">Çizim, %1$d hücre dolu</string>
+    <string name="ngx_party_flight_board">Uçuş tahtası, zar %1$d</string>
+    <string name="ngx_party_ww_out">Elendiniz. İzleyicisiniz</string>
+    <string name="ngx_party_ww_quiet">Gece sessiz geçti. Kimse ölmedi</string>
+    <string name="ngx_party_ww_wolf_lead">Geceleri en düşük numaralı kurt seçer</string>
+    <string name="ngx_party_ww_dead">elendi</string>
+    <string name="ngx_party_ww_alive">hayatta</string>
+    <string name="ngx_party_hd_dodged">%1$s kaçındı!</string>
+    <string name="ngx_party_hd_hit">%1$s darbe aldı!</string>
+    <string name="ngx_party_hd_pick_target">Saldırmak için bir rakibe dokunun</string>
+    <string name="ngx_party_hd_panel">%1$s, can %2$d, %3$d kart</string>
+    <string name="ngx_party_tf_solution">Bir çözüm: %1$s</string>
+    <string name="ngx_party_tf_undo">Geri al</string>
+    <string name="ngx_party_sudoku_mode_cell">Giriş: önce hücre</string>
+    <string name="ngx_party_sudoku_mode_digit">Giriş: önce sayı</string>
+    <string name="ngx_party_td_skip">Atla (bir kez)</string>
+    <string name="ngx_party_flight_stuck">Hareket edebilecek uçak yok. Pas\'a dokunun</string>
+    <string name="ngx_party_flight_stuck_again">Hareket edebilecek uçak yok. Tekrar zar atmak için Pas\'a dokunun</string>
+    <string name="ngx_party_flight_third">Art arda üçüncü 6 turu bitirir</string>
+    <string name="ngx_party_hd_fatigue_hit">Yorgunluk! Herkes 1 can kaybetti</string>
+    <string name="ngx_party_hd_fatigue_from">%1$d. turdan itibaren herkes her tur 1 can kaybeder</string>
+    <string name="ngx_party_ww_rules_title">Kurt Adam kuralları</string>
+    <string name="ngx_party_ww_rules_body">Gece: en düşük numaralı yaşayan kurt bir hedef seçer, kâhin bir oyuncuyu kontrol eder ve doktor (6+ oyuncuda) bir oyuncuyu korur.\n\nGündüz: herkes oy verir veya çekimser kalır. En çok oy alan oyuncu sürgün edilir. Beraberlikte kimse sürgün edilmez.\n\nKöylüler tüm kurtlar gidince kazanır. Kurtlar diğerlerine eşitlenince veya onları geçince kazanır. 12 günden sonra oyun berabere biter.</string>
+</resources>

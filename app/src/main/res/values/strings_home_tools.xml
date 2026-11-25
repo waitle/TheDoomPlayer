@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hm_slot_pick_title">Choose a tool for this slot</string>
+    <string name="hm_slot_reset">Default</string>
+    <string name="tg_signal">Signals &amp; rescue</string>
+    <string name="tg_comms">Communication</string>
+    <string name="tg_nav">Navigation</string>
+    <string name="tg_aid">First aid</string>
+    <string name="tg_prep">Preparation</string>
+    <string name="tg_more">More</string>
+    <string name="ch_load">Load AI model</string>
+    <string name="lg_none_all">Nothing found on the whole map. Try another word or legend.</string>
+</resources>

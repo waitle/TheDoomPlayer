@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_medical">البطاقة الطبية</string>
+    <string name="tool_medical_sub">فصيلة الدم والحساسية والأدوية وجهات الاتصال</string>
+    <string name="md_fill">املأ البطاقة</string>
+    <string name="md_for_rescuer">لرجال الإنقاذ والعاملين الطبيين</string>
+    <string name="md_name">الاسم</string>
+    <string name="md_birth">تاريخ الميلاد</string>
+    <string name="md_blood">فصيلة الدم</string>
+    <string name="md_allergies">الحساسية (أدوية، أطعمة، حشرات)</string>
+    <string name="md_conditions">الحالات الطبية</string>
+    <string name="md_meds">الأدوية التي أتناولها</string>
+    <string name="md_notes">ملاحظات أخرى (زراعات، حمل، تأمين، لغة)</string>
+    <string name="md_contacts">جهات اتصال الطوارئ</string>
+    <string name="md_open_dialer">فتح لوحة الاتصال</string>
+    <string name="md_edit">تعديل</string>
+    <string name="md_share">مشاركة كنص</string>
+    <string name="md_edit_title">تعديل البطاقة الطبية</string>
+    <string name="md_med_hint">اسم الدواء والجرعة</string>
+    <string name="md_add">إضافة</string>
+    <string name="md_from_drugs">حفظ والاختيار من باحث الأقراص</string>
+    <string name="md_c_name">اسم جهة الاتصال</string>
+    <string name="md_c_phone">الهاتف</string>
+    <string name="md_c_relation">صلة القرابة</string>
+    <string name="md_c_add">إضافة جهة اتصال</string>
+    <string name="md_save">حفظ</string>
+    <string name="md_add_my_med">إضافة إلى أدويتي</string>
+    <string name="md_med_added">تمت الإضافة إلى البطاقة الطبية</string>
+    <string name="md_med_exists">موجود بالفعل في البطاقة الطبية</string>
+</resources>

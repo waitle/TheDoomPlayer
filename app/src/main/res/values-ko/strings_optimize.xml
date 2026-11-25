@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_optimize">앱 최적화</string>
+    <string name="tool_optimize_sub">기능별 센서 · 모드 · 전력</string>
+
+    <string name="opt_col_feature">기능</string>
+    <string name="opt_col_sensor">센서 · 모드</string>
+    <string name="opt_col_power">전력</string>
+    <string name="opt_level_low">낮음</string>
+    <string name="opt_level_mid">보통</string>
+    <string name="opt_level_high">높음</string>
+    <string name="opt_legend_low">0.1 W 미만</string>
+    <string name="opt_legend_mid">0.1–0.5 W</string>
+    <string name="opt_legend_high">0.5 W 이상</string>
+    <string name="opt_baseline_note">기능이 켜져 있는 동안 더 드는 전력의 고정 어림값입니다(측정값 아님). %%는 화면을 켜고 쓰는 평상시(약 %1$s) 대비입니다.</string>
+    <string name="pw_extra_battery">배터리 사용 약 +%1$s (평상시 대비 +%2$d%%)</string>
+
+    <string name="opt_f_map">지도</string>
+    <string name="opt_f_locate">내 위치 알리기</string>
+    <string name="opt_f_compass">나침반</string>
+    <string name="opt_f_altimeter">고도계</string>
+    <string name="opt_f_track">경로 기록</string>
+    <string name="opt_f_diary">일지</string>
+    <string name="opt_f_beacon_tx">비콘 보내기</string>
+    <string name="opt_f_beacon_rx">비콘 듣기</string>
+    <string name="opt_f_finder">기기 찾아가기</string>
+    <string name="opt_f_radar">일행 레이더</string>
+    <string name="opt_f_mesh">메신저(메시)</string>
+    <string name="opt_f_walkie">무전기</string>
+    <string name="opt_f_radio">라디오</string>
+    <string name="opt_f_transfer">기기 간 전송</string>
+    <string name="opt_f_ai">AI 답변</string>
+    <string name="opt_f_sos_torch">SOS 손전등</string>
+    <string name="opt_f_sos_screen">SOS 화면 깜빡임</string>
+    <string name="opt_f_sos_siren">SOS 사이렌</string>
+    <string name="opt_f_morse_rx">모스 수신</string>
+    <string name="opt_f_cpr">CPR 메트로놈</string>
+
+    <string name="opt_d_map">GPS · 2초마다 (절전 10초)\nGPU · 지도 그리기, 최대 60 fps (절전 30)</string>
+    <string name="opt_d_locate">GPS · 5초마다 (절전 10초)</string>
+    <string name="opt_d_compass">회전 벡터·자기·중력 센서 · UI\nGPS · 5초마다 (절전 10초)</string>
+    <string name="opt_d_altimeter">기압계 · NORMAL, 백그라운드 모니터링은 5초 표본을 1분씩 묶어 받음\nGPS · 화면에서 5초마다 (절전 10초)</string>
+    <string name="opt_d_track">GPS · 5초마다, 앱 밖에서도 (절전 15초)\n기압계 · NORMAL, 5초 중앙값, 기압계가 있는 기기에서</string>
+    <string name="opt_d_diary">GPS · 10초마다, 위치를 켜고 쓰는 동안</string>
+    <string name="opt_d_beacon_tx">BLE 광고 · BALANCED 250 ms (절전 LOW_POWER 1 s)\nGPS · SOS 3분, 일반 10분마다 최대 1분 측정 (절전 2배 간격)</string>
+    <string name="opt_d_beacon_rx">BLE 스캔 · 홈·지도·비콘 화면에서 BALANCED, 그 밖에는 LOW_POWER (절전 LOW_POWER)</string>
+    <string name="opt_d_finder">BLE 스캔 · LOW_LATENCY\n회전 벡터 센서 · UI\nGPS · 3초마다 (절전 10초)\nUWB · 지원하는 폰끼리</string>
+    <string name="opt_d_radar">BLE 스캔·광고 · BALANCED\nGPS · 5초마다\nUWB · 가까운 사람과</string>
+    <string name="opt_d_mesh">BLE 스캔 · LOW_POWER, 메신저 화면에서 BALANCED (절전 LOW_POWER)\nBLE 광고 · BALANCED, 1M + Coded (절전 LOW_POWER)\nBLE 연결 · GATT\nGPS · 메신저 화면에서 10초마다</string>
+    <string name="opt_d_walkie">거리 우선 · BLE 스캔: 찾는 동안 LOW_LATENCY, 중심 기기는 LOW_POWER 로 30초 켜고 90초 쉼 (절전 20초, 160초)\n중심 기기 광고 · 400 ms, Coded (절전 1초)\nGATT 음성\n품질 우선 · Nearby(Wi-Fi·블루투스)\n마이크 · 8 kHz AMR, 말하는 동안</string>
+    <string name="opt_d_radio">Wi-Fi 또는 모바일 데이터 · 인터넷 방송 스트리밍\n오디오 · 재생</string>
+    <string name="opt_d_transfer">Wi-Fi Direct · 5 GHz 우선</string>
+    <string name="opt_d_ai">CPU 또는 GPU · 온디바이스 모델 실행, 답변을 만드는 동안만 (절전: 짧은 답, 생각 끔)</string>
+    <string name="opt_d_games">CPU · AI 상대의 수 읽기 (절전 얕게)\nBLE · 함께 하는 대전은 메신저로</string>
+    <string name="opt_d_sos_torch">손전등 LED · 모스 부호 깜빡임</string>
+    <string name="opt_d_sos_screen">화면 · 최대 밝기 깜빡임</string>
+    <string name="opt_d_sos_siren">스피커 · 최대 음량 사이렌</string>
+    <string name="opt_d_morse_rx">카메라 · Camera2 미리보기 약 640×480, 30 fps</string>
+    <string name="opt_d_cpr">스피커 · 분당 110회 박자음\n진동 · 박자마다</string>
+    <string name="opt_d_readiness">GPS · 5초마다 (절전 10초)</string>
+    <string name="opt_d_checkin">알람 · 예정 시각에 깨움\n가속도 센서 · GAME, 충격 감지를 켰을 때, CPU를 깨워 둠\nGPS · 출발할 때와 예정 시각에 잠깐 1초마다</string>
+    <string name="opt_d_pulse">카메라 · Camera2 미리보기 약 320×240\n손전등 LED · 재는 동안 켜짐</string>
+</resources>

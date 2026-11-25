@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux3_my_places">Мои места</string>
+    <string name="ux3_drawings">Рисунки</string>
+    <string name="ux3_no_drawings">Рисунков пока нет.</string>
+    <string name="ux3_drawing_untitled">Рисунок без названия</string>
+    <string name="ux3_pen">Перо</string>
+    <string name="ux3_route">Маршрут</string>
+    <string name="ux3_save_current">Сохранить текущее место</string>
+    <string name="ux3_count_places">Мест: %1$d</string>
+    <string name="ux3_not_installed">Не загружено</string>
+    <string name="ux3_places_hint">Открытые данные об укрытиях и AED (Корея). Загружаются и вместе с картой Кореи. После установки при приближении карты видны ближайшие укрытия, а при большем приближении — AED.</string>
+    <string name="ux3_hills_data">Данные отмывки рельефа</string>
+    <string name="ux3_hills_hint">Данные высот для отмывки рельефа. Загружаются вместе с каждым регионом карты; здесь их можно загрузить или удалить по регионам.</string>
+    <string name="ux3_hills_regions">По регионам</string>
+    <string name="ux3_hills_no_maps">Сначала загрузите офлайн-карту.</string>
+    <string name="ux3_hills_of">Отмывка: %1$s</string>
+</resources>

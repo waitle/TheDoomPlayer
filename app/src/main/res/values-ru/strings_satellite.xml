@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_satellite">Вспомогательные устройства</string>
+    <string name="tool_satellite_sub">Запасные телефоны как ретрансляторы и посты</string>
+
+    <string name="sat_tab_owner">Мои вспомогательные устройства</string>
+    <string name="sat_tab_self">Использовать этот телефон</string>
+    <string name="sat_owner_intro">Оставьте запасные телефоны рядом как вспомогательные устройства. Они ретранслируют сообщения, повторяют ваш маяк, следят за другими маяками, помогают друг другу ловить слабые сигналы и могут служить наблюдательными постами. Нажмите «Добавить устройство» и подключите запасной телефон по PIN-коду или QR-коду. Вспомогательные устройства хранятся отдельно от списка друзей.</string>
+    <string name="sat_add">Добавить устройство</string>
+    <string name="sat_pair_first">Подключить телефон</string>
+    <string name="sat_close">Закрыть</string>
+
+    <string name="sat_edge_title">Широковещание на краю (совместный приём)</string>
+    <string name="sat_edge_off">Выключено. Включается, когда у вспомогательного устройства есть роль широковещания на краю.</string>
+    <string name="sat_edge_on">Включено. Сообщения также передаются закодированными фрагментами, а фрагменты, услышанные вашими вспомогательными устройствами, объединяются для восстановления слабых сообщений.</string>
+    <string name="sat_edge_rx_only">Этот телефон не может передавать закодированную расширенную рекламу, поэтому он только слушает и объединяет.</string>
+    <string name="sat_edge_stats">Восстановлено %1$d · фрагментов %2$d · в процессе %3$d · в очереди %4$d</string>
+
+    <string name="sat_status_unknown">Статуса пока нет. Он придёт, когда вспомогательное устройство окажется в зоне досягаемости.</string>
+    <string name="sat_status_line">Батарея %1$s (%2$s) · связей %3$d · ретрансляция %4$d · восстановлено %5$d · %6$s</string>
+    <string name="sat_charging">заряжается</string>
+    <string name="sat_on_battery">от батареи</string>
+    <string name="sat_some_paused">Некоторые роли приостановлены (только от батареи или экран вспомогательного устройства выключен).</string>
+    <string name="sat_backup_held">Хранится зашифрованная копия: %1$d КБ (%2$s)</string>
+    <string name="sat_fold">Свернуть</string>
+    <string name="sat_unfold">Показать</string>
+    <string name="sat_roles">Роли</string>
+    <string name="sat_roles_hint">От батареи продолжают работать только ретранслятор, маяк, наблюдение, якорь и резервное хранение. Во время зарядки работает всё. Камере, звуку и наблюдению за азбукой Морзе нужен включённый экран вспомогательного устройства.</string>
+    <string name="sat_actions">Действия</string>
+    <string name="sat_cmd_ping">Обновить статус</string>
+    <string name="sat_cmd_snapshot">Сделать фото</string>
+    <string name="sat_cmd_torch">SOS фонариком</string>
+    <string name="sat_cmd_screen">SOS экраном</string>
+    <string name="sat_cmd_stop">Остановить сигнал</string>
+    <string name="sat_cmd_ring">Звонок</string>
+    <string name="sat_cmd_anchor">Оставлен здесь</string>
+    <string name="sat_cmd_backup">Сохранить на нём копию</string>
+    <string name="sat_cmd_restore">Восстановить с него</string>
+    <string name="sat_no_fix">Местоположение пока не определено.</string>
+    <string name="sat_remove">Удалить</string>
+    <string name="sat_remove_confirm">Удалить %1$s из вспомогательных устройств? Чтобы снова использовать его, подключите его заново.</string>
+
+    <string name="sat_role_relay">Ретранслятор</string>
+    <string name="sat_role_beacon_proxy">Повторять мой маяк</string>
+    <string name="sat_role_beacon_watch">Следить за маяками</string>
+    <string name="sat_role_edge">Широковещание на краю</string>
+    <string name="sat_role_anchor">Якорь позиции</string>
+    <string name="sat_role_storm">Предупреждение о шторме</string>
+    <string name="sat_role_vibration">Вибрация</string>
+    <string name="sat_role_sound">Звук</string>
+    <string name="sat_role_camera">Движение в камере</string>
+    <string name="sat_role_morse">Наблюдение за Морзе</string>
+    <string name="sat_role_ai">Ответы ИИ</string>
+    <string name="sat_role_backup">Резервное хранилище</string>
+
+    <string name="sat_ai_title">Спросить ИИ вспомогательного устройства</string>
+    <string name="sat_ai_hint">Вопрос</string>
+    <string name="sat_ai_ask">Спросить</string>
+    <string name="sat_ai_waiting">Ожидание ответа…</string>
+
+    <string name="sat_located_title">Позиции маяков (оценка)</string>
+    <string name="sat_located_hint">Оценка по уровню сигнала, принятого вами и вашими вспомогательными устройствами. Точность лишь до десятков метров.</string>
+    <string name="sat_located_row">%1$s: %2$s (±%3$d м, точек: %4$d)</string>
+    <string name="sat_log_title">Отчёты вспомогательных устройств</string>
+
+    <string name="sat_backup_sending">Отправка копии %1$d/%2$d</string>
+    <string name="sat_backup_receiving">Получение копии %1$d/%2$d</string>
+    <string name="sat_backup_sent">Копия отправлена. Вспомогательное устройство сообщит, когда сохранит её.</string>
+    <string name="sat_backup_failed">Не удалось создать копию.</string>
+    <string name="sat_backup_too_big">Копия слишком велика для отправки по mesh-сети (максимум 512 КБ). Используйте резервное копирование в файл в настройках.</string>
+    <string name="sat_backup_no_key">Мессенджер ещё не готов.</string>
+    <string name="sat_backup_bad">Не удалось открыть копию. Возможно, она принадлежит другому телефону или повреждена.</string>
+    <string name="sat_restore">Восстановить записи</string>
+    <string name="sat_restore_confirm">Заменить записи на этом телефоне копией от %1$s? Приложение перезапустится.</string>
+    <string name="sat_restore_go">Восстановить</string>
+    <string name="sat_backup_scope">Копия защищена ключом мессенджера этого телефона, поэтому вспомогательное устройство не может её прочитать. Она восстанавливается только на этом телефоне (для отката записей); после сброса или на новом телефоне используйте резервное копирование в файл в настройках.</string>
+
+    <string name="sat_self_intro">Превратите этот телефон во вспомогательное устройство для другого телефона (владельца). У него нет ключей владельца, и он принимает команды только от владельца, к которому подключён.</string>
+    <string name="sat_self_owner">Вспомогательное устройство пользователя %1$s</string>
+    <string name="sat_self_power">Батарея %1$s (%2$s)</string>
+    <string name="sat_policy_charging">Зарядка: работают все роли, ретрансляция на полной мощности.</string>
+    <string name="sat_policy_battery">От батареи: работают только ретранслятор, повтор маяка, наблюдение за маяками, якорь и резервное хранение. Подключите зарядку, чтобы работало всё.</string>
+    <string name="sat_mirroring">Повтор маяка владельца</string>
+    <string name="sat_mirroring_sos">Повтор SOS-маяка владельца</string>
+    <string name="sat_anchor_set">Оставлен в точке %1$s</string>
+    <string name="sat_self_counts">Отчётов %1$d · ответов %2$d · восстановлено %3$d</string>
+    <string name="sat_waiting_config">Ожидание выбора ролей владельцем.</string>
+    <string name="sat_roles_owner_sets">Владелец выбирает роли со своего телефона.</string>
+    <string name="sat_grant_sensors">Разрешить камеру и микрофон</string>
+    <string name="sat_keep_open">Не закрывайте этот экран, чтобы работали камера, звук и наблюдение за Морзе. Остальные роли продолжают работать в фоне.</string>
+    <string name="sat_leave">Перестать быть вспомогательным устройством</string>
+    <string name="sat_leave_confirm">Перестать работать как вспомогательное устройство и отключиться от владельца? Сохранённая копия останется, пока вы не удалите приложение.</string>
+    <string name="sat_morse_waiting">Ожидание световых сигналов…</string>
+
+    <string name="sat_channel">Отчёты вспомогательных устройств</string>
+    <string name="sat_channel_urgent">Оповещения вспомогательных устройств</string>
+    <string name="sat_notify_title">%1$s: %2$s</string>
+    <string name="sat_snapshot_caption">Фото со вспомогательного устройства</string>
+    <string name="sat_err_snapshot_screen">Для фото нужен включённый экран вспомогательного устройства (и выключенное наблюдение за Морзе).</string>
+    <string name="sat_err_snapshot">Не удалось сделать фото.</string>
+    <string name="sat_err_snapshot_link">Фото сделано, но нет быстрого соединения для его отправки.</string>
+    <string name="sat_err_ai_off">Ответы ИИ на этом вспомогательном устройстве выключены (или оно не заряжается).</string>
+    <string name="sat_err_ai_model">На этом вспомогательном устройстве нет готовой модели ИИ.</string>
+    <string name="sat_err_no_backup">Резервной копии нет.</string>
+
+    <string name="sat_ev_vibration">Вибрация</string>
+    <string name="sat_ev_sound">Громкий звук</string>
+    <string name="sat_ev_camera">Замечено движение</string>
+    <string name="sat_ev_storm">Давление быстро падает</string>
+    <string name="sat_ev_morse">Принята азбука Морзе</string>
+    <string name="sat_ev_beacon_sos">Услышан SOS-маяк</string>
+    <string name="sat_ev_beacon_new">Услышан маяк</string>
+    <string name="sat_ev_low_battery">Низкий заряд</string>
+    <string name="sat_ev_backup">Копия сохранена</string>
+    <string name="sat_ev_info">Уведомление</string>
+    <string name="sat_clock_ahead">Часы вспомогательного устройства спешат примерно на %1$d мин относительно этого телефона; время скорректировано.</string>
+    <string name="sat_clock_behind">Часы вспомогательного устройства отстают примерно на %1$d мин относительно этого телефона; время скорректировано.</string>
+    <string name="sat_only_one_owner">Этот телефон — вспомогательное устройство, поэтому у него не может быть своих вспомогательных устройств. Сначала выйдите из режима вспомогательного устройства.</string>
+    <string name="sat_only_one_self">У этого телефона есть вспомогательные устройства (%1$d), поэтому он не может стать вспомогательным устройством. Сначала удалите их.</string>
+    <string name="sat_lock_required">Вспомогательному устройству обязательна блокировка приложения, потому что оно хранит резервную копию владельца и выполняет его команды. Задайте код перед подключением.</string>
+    <string name="sat_lock_missing">Блокировка выключена, все роли вспомогательного устройства приостановлены. Задайте код, чтобы возобновить.</string>
+    <!-- 보조 디바이스 전용 연결 -->
+    <string name="sat_none">Вспомогательных устройств пока нет. Нажмите «Добавить устройство», чтобы подключить запасной телефон.</string>
+    <string name="sat_list_title">Подключённые устройства (%1$d)</string>
+    <string name="sat_delegate">Функции для передачи</string>
+    <string name="sat_delegate_hint">Это устройство выполняет только те функции, которые вы включите.</string>
+    <string name="sat_lock_title">Нужна блокировка приложения</string>
+    <string name="sat_lock_on">Блокировка приложения включена</string>
+    <string name="sat_connect">Подключить</string>
+    <string name="sat_linked_owner">%1$s теперь ваше вспомогательное устройство.</string>
+    <string name="sat_linked_self">Этот телефон теперь вспомогательное устройство пользователя %1$s.</string>
+    <string name="sat_link_failed">Подключение выполнено, но зарегистрировать вспомогательное устройство не удалось. Телефон не может быть одновременно владельцем и вспомогательным устройством, а вспомогательному устройству нужна блокировка приложения.</string>
+    <string name="sat_pair_mine">Мой код</string>
+    <string name="sat_pair_theirs">Ввести код другого</string>
+    <string name="sat_pair_hint_owner">На телефоне, который будет вспомогательным, откройте вкладку «%1$s» и нажмите «%2$s». Затем введите код одного телефона на другом. В список друзей он не добавляется.</string>
+    <string name="sat_pair_hint_self">На основном телефоне откройте вкладку «%1$s» и нажмите «%2$s». Затем введите код одного телефона на другом. В список друзей он не добавляется.</string>
+    <string name="sat_link_waiting">Ожидание подтверждения от другого телефона…</string>
+    <string name="sat_conflict_owners">Оба телефона выбрали регистрацию устройства, и оба пытались стать основным. Связь с %1$s отменена. На телефоне, который будет вспомогательным, откройте вкладку «%2$s», нажмите «%3$s» и подключите заново.</string>
+    <string name="sat_conflict_helpers">Оба телефона выбрали роль вспомогательного устройства. Связь с %1$s отменена. На основном телефоне откройте вкладку «%2$s», нажмите «%3$s» и подключите заново.</string>
+    <string name="sat_photos">Полученные фото</string>
+    <string name="sat_motion_caption">Фото движения</string>
+    <string name="sat_live">Просмотр в реальном времени</string>
+    <string name="sat_live_close">Закрыть</string>
+    <string name="sat_live_connecting">Подключение к камере…</string>
+    <string name="sat_live_stats">%1$.1f к/с · %2$d КБ/с</string>
+    <string name="sat_live_fail_screen">Сначала откройте экран вспомогательного устройства. Android блокирует камеру, когда экран не открыт.</string>
+    <string name="sat_live_fail_camera">Камера вспомогательного устройства недоступна (нет разрешения или её использует слежение за Морзе).</string>
+    <string name="sat_live_fail_bt">Вспомогательному устройству не удалось открыть видеоканал Bluetooth.</string>
+    <string name="sat_live_fail_connect">Не удалось подключиться. Просмотр работает, только если два устройства соединены напрямую, без других телефонов.</string>
+    <string name="sat_live_timeout">Вспомогательное устройство не отвечает. Проверьте, что мессенджер на нём включён и открыт экран вспомогательного устройства.</string>
+    <string name="sat_live_ended">Просмотр завершён.</string>
+    <string name="sat_live_on_helper">%1$s смотрит эту камеру в реальном времени.</string>
+</resources>

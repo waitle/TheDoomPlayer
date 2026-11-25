@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="md_title">Harita görünümü</string>
+    <string name="md_rot">Harita döndürme</string>
+    <string name="md_rot_north">Kuzey her zaman yukarıda</string>
+    <string name="md_rot_free">İki parmakla döndür</string>
+    <string name="md_rot_heading">Baktığım yön yukarıda</string>
+    <string name="md_compass">Harita döndürme modu</string>
+    <string name="md_dark">Koyu harita</string>
+    <string name="md_soft">Yumuşak harita renkleri</string>
+    <string name="md_hills">Arazi gölgelemesi</string>
+    <string name="md_hills_status">%1$d yükseklik karosu · %2$s</string>
+    <string name="md_hills_clear">Tüm yükseklik verilerini sil</string>
+    <string name="md_hills_extracting">Arazi gölgelendirmesi: arşiv açılıyor…</string>
+    <string name="md_hills_applying">Arazi gölgelendirmesi: veriler uygulanıyor… %%%1$d</string>
+    <string name="md_buildings_3d">3B binalar</string>
+</resources>

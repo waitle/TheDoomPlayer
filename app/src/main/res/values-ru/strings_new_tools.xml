@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_sky">Небо</string>
+    <string name="tool_sky_sub">Солнце, Луна, сумерки, север</string>
+    <string name="tool_calc">Калькуляторы</string>
+    <string name="tool_calc_sub">Вода, запасы, осадки, ощущаемая температура</string>
+    <string name="tool_phrases">Карточки фраз</string>
+    <string name="tool_phrases_sub">Показ и озвучивание на 15 языках</string>
+    <string name="tool_training">Тренировочный тест</string>
+    <string name="tool_training_sub">Отработайте, что делать</string>
+    <string name="tool_shareapp">Поделиться приложением</string>
+    <string name="tool_shareapp_sub">Установка на телефоны рядом, без интернета</string>
+
+    <string name="train_missing">Не удалось загрузить содержимое.</string>
+    <string name="train_all">Все темы (вперемешку)</string>
+    <string name="train_count">Вопросов: %1$d</string>
+    <string name="train_best">Лучший результат %1$d%%</string>
+    <string name="train_progress">Вопрос %1$d / %2$d</string>
+    <string name="train_quit">Выйти</string>
+    <string name="train_right">Верно</string>
+    <string name="train_wrong">Не совсем</string>
+    <string name="train_open_guide">Открыть руководство</string>
+    <string name="train_next">Далее</string>
+    <string name="train_see_result">Показать результат</string>
+    <string name="train_score">%1$d / %2$d</string>
+    <string name="train_new_best">Новый рекорд!</string>
+    <string name="train_prev_best">Прежний рекорд: %1$d%%</string>
+    <string name="train_review">Повторить пропущенные</string>
+    <string name="train_retry">Попробовать снова</string>
+    <string name="train_menu">Выбрать другую тему</string>
+
+    <string name="phr_target">Их язык</string>
+    <string name="phr_cat_urgent">Срочно</string>
+    <string name="phr_cat_medical">Медицина</string>
+    <string name="phr_cat_needs">Нужды и направления</string>
+    <string name="phr_cat_talk">Разговор</string>
+    <string name="phr_speak">Воспроизвести вслух</string>
+    <string name="phr_flip">Перевернуть</string>
+    <string name="phr_close">Закрыть</string>
+
+    <string name="vm_panel">Голос</string>
+    <string name="vm_title">Голосовое сообщение</string>
+    <string name="vm_help">До %1$d секунд. Отправляется как фото, поэтому нужен ближайший телефон с быстрым соединением.</string>
+    <string name="vm_need_mic">Для записи нужно разрешение на микрофон.</string>
+    <string name="vm_allow_mic">Разрешить микрофон</string>
+    <string name="vm_record">● Запись</string>
+    <string name="vm_rerecord">● Записать заново</string>
+    <string name="vm_stop">■ Стоп</string>
+    <string name="vm_send">Отправить</string>
+    <string name="vm_failed">Не удалось записать.</string>
+    <string name="vm_send_failed">Не отправлено. Как и фото, голосовые сообщения требуют ближайшего телефона с быстрым соединением.</string>
+    <string name="vm_play_failed">Не удалось воспроизвести.</string>
+    <string name="vm_unreadable">Не удалось прочитать это голосовое сообщение.</string>
+    <string name="vm_preview">🎙 Голосовое сообщение %1$s</string>
+    <string name="vm_notify">🎙 Голосовое сообщение %1$s</string>
+
+    <string name="vi_start">Голосовой ввод</string>
+    <string name="vi_stop">Остановить прослушивание</string>
+    <string name="vi_unavailable">Распознавание речи недоступно. Чтобы пользоваться им без интернета, скачайте офлайн-пакет распознавания речи для вашего языка в настройках голосового ввода телефона.</string>
+    <string name="vi_nothing">Не расслышал.</string>
+
+    <string name="sa_split_warning">Эта копия установлена составными пакетами (например, из магазина), поэтому отправляемый здесь единый файл может не установиться. Если не получится, другому человеку нужно взять приложение из первоисточника.</string>
+    <string name="sa_apps_button">Отправить через Quick Share или Bluetooth</string>
+    <string name="sa_preparing">Подготовка…</string>
+    <string name="sa_chooser">Отправить приложение через</string>
+    <string name="sa_copy_failed">Не удалось подготовить установщик.</string>
+    <string name="sa_wifi_title">Скачивание в браузере по Wi-Fi</string>
+    <string name="sa_wifi_start">Начать раздачу</string>
+    <string name="sa_step1">1. На другом телефоне отсканируйте это, чтобы подключиться к Wi-Fi этого телефона</string>
+    <string name="sa_step2">2. Затем отсканируйте это, чтобы открыть страницу загрузки</string>
+    <string name="sa_same_wifi">На телефоне в той же сети Wi-Fi отсканируйте это, чтобы открыть страницу загрузки</string>
+    <string name="sa_wifi_creds">Wi-Fi: %1$s\nПароль: %2$s</string>
+    <string name="sa_no_address">Адреса Wi-Fi пока нет. Подключитесь к Wi-Fi или создайте точку доступа ниже.</string>
+    <string name="sa_downloads">Скачано раз: %1$d</string>
+    <string name="sa_hotspot_start">Создать точку доступа</string>
+    <string name="sa_hotspot_failed">Не удалось запустить точку доступа. Выключите обычную точку доступа, включите Wi-Fi и геолокацию и повторите.</string>
+    <string name="sa_server_failed">Не удалось начать раздачу.</string>
+    <string name="sa_stop">Остановить раздачу</string>
+    <string name="sa_keep_open">Не закрывайте этот экран, пока другие скачивают.</string>
+    <string name="sa_page_title">Офлайн-приложение для выживания</string>
+    <string name="sa_page_body">Нажмите кнопку, чтобы скачать, затем откройте файл для установки.\nЕсли Android блокирует установку, разрешите «Установку неизвестных приложений» для этого браузера.</string>
+    <string name="sa_page_button">Скачать приложение</string>
+</resources>

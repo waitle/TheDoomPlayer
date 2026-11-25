@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="em_medical">구급</string>
+    <string name="em_fire">소방</string>
+    <string name="em_police">경찰</string>
+    <string name="em_coast">해경</string>
+    <string name="em_country_title">긴급 번호 국가</string>
+    <string name="em_country_auto">자동: %1$s (%2$s)</string>
+    <string name="em_unknown_country">목록에 없는 나라</string>
+    <string name="em_unknown_note">앱의 목록에 없는 나라라서 GSM 공통 번호 112를 보여 줍니다. 통하지 않는 곳도 있으니 현지 번호를 확인하세요.</string>
+</resources>

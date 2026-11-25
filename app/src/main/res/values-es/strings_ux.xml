@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux_sos_channel">Señal de rescate</string>
+    <string name="ux_sos_notif_title">Enviando señal de rescate</string>
+    <string name="ux_sos_notif_text">La linterna y la sirena siguen funcionando con la pantalla apagada</string>
+    <string name="ux_sos_notif_stop">Detener todo</string>
+    <string name="ux_sos_all_on">Iniciar todo\nLinterna · Pantalla · Sirena</string>
+    <string name="ux_sos_all_off">■ Detener todo</string>
+    <string name="ux_sos_sending">Enviando señal</string>
+    <string name="ux_sos_tap_stop">Toca la pantalla para detener los destellos</string>
+    <string name="ux_sos_tile">Señal de rescate</string>
+    <string name="ux_timer_channel">Temporizadores</string>
+    <string name="ux_timer_notif_title">Temporizador terminado</string>
+    <string name="ux_timer_exact_hint">No se permiten alarmas exactas, así que un temporizador puede sonar unos minutos tarde con el teléfono inactivo.</string>
+    <string name="ux_timer_exact_allow">Permitir alarmas exactas</string>
+    <string name="ux_tools_recent">Recientes</string>
+    <string name="ux_tools_all">Todas</string>
+    <string name="ux_sit_urgent">Si es urgente</string>
+    <string name="ux_home_sos_active">La señal de rescate está activa</string>
+    <string name="ux_set_display">Pantalla</string>
+    <string name="ux_set_theme">Modo de pantalla</string>
+    <string name="ux_set_theme_dark">Oscuro</string>
+    <string name="ux_set_theme_light">Claro</string>
+    <string name="ux_set_theme_red">Noche roja</string>
+    <string name="ux_set_text_size">Tamaño del texto</string>
+    <string name="ux_set_text_normal">Normal</string>
+    <string name="ux_set_text_large">Grande</string>
+    <string name="ux_set_text_xlarge">Muy grande</string>
+</resources>

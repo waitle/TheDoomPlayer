@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 도구 이름 -->
+    <string name="tool_sky">하늘</string>
+    <string name="tool_sky_sub">해·달·박명·북쪽 찾기</string>
+    <string name="tool_calc">생존 계산기</string>
+    <string name="tool_calc_sub">물 소독·준비량·낙진·체감온도</string>
+    <string name="tool_phrases">비상 회화 카드</string>
+    <string name="tool_phrases_sub">15개 언어로 보여 주고 읽어 주기</string>
+    <string name="tool_training">훈련 퀴즈</string>
+    <string name="tool_training_sub">상황별 대처 연습</string>
+    <string name="tool_shareapp">앱 나눠 주기</string>
+    <string name="tool_shareapp_sub">인터넷 없이 옆 사람에게 설치</string>
+
+    <!-- 훈련 -->
+    <string name="train_missing">내용을 불러오지 못했습니다.</string>
+    <string name="train_all">전체 (섞어서)</string>
+    <string name="train_count">%1$d문제</string>
+    <string name="train_best">최고 %1$d%%</string>
+    <string name="train_progress">%1$d / %2$d번</string>
+    <string name="train_quit">그만하기</string>
+    <string name="train_right">정답</string>
+    <string name="train_wrong">오답</string>
+    <string name="train_open_guide">가이드 열기</string>
+    <string name="train_next">다음</string>
+    <string name="train_see_result">결과 보기</string>
+    <string name="train_score">%1$d / %2$d</string>
+    <string name="train_new_best">최고 점수입니다!</string>
+    <string name="train_prev_best">이전 최고: %1$d%%</string>
+    <string name="train_review">틀린 문제 다시 보기</string>
+    <string name="train_retry">다시 풀기</string>
+    <string name="train_menu">다른 주제 고르기</string>
+
+    <!-- 비상 회화 카드 -->
+    <string name="phr_target">상대 언어</string>
+    <string name="phr_cat_urgent">긴급</string>
+    <string name="phr_cat_medical">의료</string>
+    <string name="phr_cat_needs">필요한 것·길</string>
+    <string name="phr_cat_talk">대화</string>
+    <string name="phr_speak">읽어 주기</string>
+    <string name="phr_flip">뒤집기</string>
+    <string name="phr_close">닫기</string>
+
+    <!-- 메시 음성 메모 -->
+    <string name="vm_panel">음성</string>
+    <string name="vm_title">음성 메모</string>
+    <string name="vm_help">최대 %1$d초. 사진처럼 보내므로 가까이에 빠른 연결로 붙은 기기가 있어야 합니다.</string>
+    <string name="vm_need_mic">녹음하려면 마이크 권한이 필요합니다.</string>
+    <string name="vm_allow_mic">마이크 허용</string>
+    <string name="vm_record">● 녹음</string>
+    <string name="vm_rerecord">● 다시 녹음</string>
+    <string name="vm_stop">■ 멈춤</string>
+    <string name="vm_send">보내기</string>
+    <string name="vm_failed">녹음하지 못했습니다.</string>
+    <string name="vm_send_failed">보내지 못했습니다. 음성 메모도 사진처럼 가까운 빠른 연결이 필요합니다.</string>
+    <string name="vm_play_failed">재생하지 못했습니다.</string>
+    <string name="vm_unreadable">음성 메모를 읽을 수 없습니다.</string>
+    <string name="vm_preview">🎙 음성 메모 %1$s</string>
+    <string name="vm_notify">🎙 음성 메모 %1$s</string>
+
+    <!-- AI 대화 음성 입력 -->
+    <string name="vi_start">음성으로 입력</string>
+    <string name="vi_stop">듣기 멈춤</string>
+    <string name="vi_unavailable">음성 인식을 쓸 수 없습니다. 인터넷 없이 쓰려면 휴대폰의 음성 입력 설정에서 그 언어의 오프라인 음성 팩을 받아 두세요.</string>
+    <string name="vi_nothing">알아듣지 못했습니다.</string>
+
+    <!-- 앱 나눠 주기 -->
+    <string name="sa_split_warning">이 앱은 분할 패키지로 설치되어(예: 스토어에서 설치) 여기서 보내는 파일 하나로는 설치되지 않을 수 있습니다. 실패하면 원래 받은 곳에서 받아야 합니다.</string>
+    <string name="sa_apps_button">Quick Share·블루투스로 보내기</string>
+    <string name="sa_preparing">준비 중…</string>
+    <string name="sa_chooser">앱 보내기</string>
+    <string name="sa_copy_failed">설치 파일을 준비하지 못했습니다.</string>
+    <string name="sa_wifi_title">Wi-Fi로 브라우저에서 받기</string>
+    <string name="sa_wifi_start">나눠 주기 시작</string>
+    <string name="sa_step1">1. 받는 휴대폰으로 이 QR을 찍어 이 기기의 Wi-Fi에 연결</string>
+    <string name="sa_step2">2. 그다음 이 QR을 찍어 다운로드 쪽 열기</string>
+    <string name="sa_same_wifi">같은 Wi-Fi에 연결된 휴대폰으로 이 QR을 찍어 다운로드 쪽을 여세요</string>
+    <string name="sa_wifi_creds">Wi-Fi: %1$s\n암호: %2$s</string>
+    <string name="sa_no_address">아직 Wi-Fi 주소가 없습니다. Wi-Fi에 연결하거나 아래에서 핫스팟을 만드세요.</string>
+    <string name="sa_downloads">지금까지 받아 간 횟수: %1$d</string>
+    <string name="sa_hotspot_start">핫스팟 만들기</string>
+    <string name="sa_hotspot_failed">핫스팟을 켜지 못했습니다. 일반 핫스팟을 끄고 Wi-Fi와 위치를 켠 뒤 다시 해 보세요.</string>
+    <string name="sa_server_failed">나눠 주기를 시작하지 못했습니다.</string>
+    <string name="sa_stop">나눠 주기 끝내기</string>
+    <string name="sa_keep_open">다른 사람이 받는 동안 이 화면을 열어 두세요.</string>
+    <string name="sa_page_title">오프라인 생존 앱</string>
+    <string name="sa_page_body">버튼을 눌러 받은 뒤 파일을 열어 설치하세요.\n안드로이드가 막으면 이 브라우저에 \"출처를 알 수 없는 앱 설치\"를 허용하세요.</string>
+    <string name="sa_page_button">앱 받기</string>
+</resources>

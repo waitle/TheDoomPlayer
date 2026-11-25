@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nest_public_rooms">附近的公开房间</string>
+    <string name="nest_public_none">附近还没有公开房间。</string>
+    <string name="nest_friend_rooms">好友开的等候室</string>
+    <string name="nest_invite">邀请</string>
+    <string name="nest_invite_title">邀请好友</string>
+    <string name="nest_invite_again">再次发送</string>
+    <string name="nest_invited">已邀请：%1$s</string>
+    <string name="nest_public">公开</string>
+    <string name="nest_public_on">附近任何人都能看到并加入这个房间。</string>
+    <string name="nest_public_off">只有你邀请的人才能加入。</string>
+    <string name="nest_public_channel">公开房间</string>
+    <string name="nest_close">关闭</string>
+</resources>

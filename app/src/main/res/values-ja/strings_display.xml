@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="md_title">地図の表示</string>
+    <string name="md_rot">地図の回転</string>
+    <string name="md_rot_north">常に北が上</string>
+    <string name="md_rot_free">2本指で回す</string>
+    <string name="md_rot_heading">向いている方向が上</string>
+    <string name="md_compass">地図の回転方式</string>
+    <string name="md_dark">ダークマップ</string>
+    <string name="md_soft">やわらかい地図の色</string>
+    <string name="md_hills">地形の陰影</string>
+    <string name="md_hills_status">標高タイル %1$d 枚 · %2$s</string>
+    <string name="md_hills_clear">標高データをすべて削除</string>
+    <string name="md_hills_extracting">地形の陰影: 圧縮を解凍中…</string>
+    <string name="md_hills_applying">地形の陰影: データを適用中… %1$d%%</string>
+    <string name="md_buildings_3d">建物を3D表示</string>
+</resources>

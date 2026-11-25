@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dm_alert_listener">Détection des alertes d’urgence</string>
+    <string name="dm_alert_channel">Invites d’alerte d’urgence</string>
+    <string name="dm_alert_title">Alerte d’urgence reçue. Activer le mode catastrophe ?</string>
+    <string name="dm_alert_on">Activer</string>
+    <string name="dm_alert_on_as">Activer : %1$s</string>
+    <string name="dm_alert_pick">Choisir la situation</string>
+    <string name="dm_alert_ignore">Ignorer</string>
+    <string name="dm_alert_done">Le mode catastrophe est activé</string>
+    <string name="dm_alert_pick_hint">Appuyez sur Choisir la situation pour indiquer ce qui se passe.</string>
+    <string name="dm_alert_change">Changer la situation</string>
+    <string name="dm_alert_set_title">Demander lors d’une alerte d’urgence</string>
+    <string name="dm_alert_set_desc">Lorsqu’une alerte d’urgence arrive, demande par notification s’il faut activer le mode catastrophe</string>
+    <string name="dm_alert_set_need_access">Autorisez l’accès aux notifications pour voir les alertes d’urgence</string>
+    <string name="dm_alert_set_need_notif">Autorisez les notifications pour que l’app puisse vous demander</string>
+    <string name="dm_alert_set_ready">Activé · en attente d’alertes d’urgence</string>
+    <string name="dm_alert_set_grant">Autoriser l’accès aux notifications</string>
+    <string name="dm_alert_set_grant_notif">Autoriser les notifications</string>
+</resources>

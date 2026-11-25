@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pk_title">Пакети знань</string>
+    <string name="pk_import">Імпортувати файл</string>
+    <string name="pk_download">Завантажити за URL</string>
+    <string name="pk_url_hint">Адреса файлу .kbpack або маніфесту .json</string>
+    <string name="pk_tasks">Виконується</string>
+    <string name="pk_installed">Встановлені пакети</string>
+    <string name="pk_none">Пакети знань не встановлено. Імпортуйте файл .kbpack, створений за допомогою packtool.</string>
+    <string name="pk_downloading">Завантаження %1$s · %2$s / %3$s</string>
+    <string name="pk_importing">Імпорт %1$s · %2$s / %3$s</string>
+    <string name="pk_failed">Помилка: %1$s</string>
+    <string name="pk_invalid">Це не пакет знань або формат не підтримується</string>
+    <string name="pk_no_space">Недостатньо місця</string>
+    <string name="pk_manifest_failed">Не вдалося прочитати маніфест</string>
+    <string name="pk_stats">%1$d документів · %2$d фрагментів · %3$s</string>
+    <string name="pk_shards">%1$d файлів</string>
+    <string name="pk_delete_title">Видалити пакет знань</string>
+    <string name="pk_delete_text">Видаляє %1$s (%2$s). Щоб знову використовувати, потрібно імпортувати ще раз.</string>
+    <plurals name="pk_count">
+        <item quantity="one">%1$d пакет · %2$s</item>
+        <item quantity="few">%1$d пакети · %2$s</item>
+        <item quantity="many">%1$d пакетів · %2$s</item>
+        <item quantity="other">%1$d пакета · %2$s</item>
+    </plurals>
+</resources>

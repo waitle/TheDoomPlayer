@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux_sos_channel">إشارة الإنقاذ</string>
+    <string name="ux_sos_notif_title">جارٍ إرسال إشارة الإنقاذ</string>
+    <string name="ux_sos_notif_text">يستمر المصباح والصفارة حتى مع إطفاء الشاشة</string>
+    <string name="ux_sos_notif_stop">إيقاف الكل</string>
+    <string name="ux_sos_all_on">تشغيل الكل\nالمصباح · الشاشة · الصفارة</string>
+    <string name="ux_sos_all_off">■ إيقاف الكل</string>
+    <string name="ux_sos_sending">جارٍ إرسال الإشارة</string>
+    <string name="ux_sos_tap_stop">اضغط على الشاشة لإيقاف الوميض</string>
+    <string name="ux_sos_tile">إشارة الإنقاذ</string>
+    <string name="ux_timer_channel">المؤقتات</string>
+    <string name="ux_timer_notif_title">انتهى المؤقت</string>
+    <string name="ux_timer_exact_hint">التنبيهات الدقيقة غير مسموحة، لذلك قد يرنّ المؤقت متأخرًا بضع دقائق أثناء خمول الهاتف.</string>
+    <string name="ux_timer_exact_allow">السماح بالتنبيهات الدقيقة</string>
+    <string name="ux_tools_recent">الأحدث</string>
+    <string name="ux_tools_all">الكل</string>
+    <string name="ux_sit_urgent">إذا كان الأمر عاجلًا</string>
+    <string name="ux_home_sos_active">إشارة الإنقاذ تعمل</string>
+    <string name="ux_set_display">العرض</string>
+    <string name="ux_set_theme">وضع الشاشة</string>
+    <string name="ux_set_theme_dark">داكن</string>
+    <string name="ux_set_theme_light">فاتح</string>
+    <string name="ux_set_theme_red">ليل أحمر</string>
+    <string name="ux_set_text_size">حجم النص</string>
+    <string name="ux_set_text_normal">عادي</string>
+    <string name="ux_set_text_large">كبير</string>
+    <string name="ux_set_text_xlarge">الأكبر</string>
+</resources>

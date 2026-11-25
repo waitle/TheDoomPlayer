@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="knot_how">打结方法</string>
+    <string name="knot_all">整体</string>
+    <string name="knot_picture">%1$s 示意图</string>
+
+    <string name="knot_overhand_name">单结</string>
+    <string name="knot_overhand_use">防止绳端散开或脱落；许多绳结的基础</string>
+    <string-array name="knot_overhand_steps">
+        <item>将绳端压在主绳上交叉，做出一个环。</item>
+        <item>将绳端从环的后面穿过。</item>
+        <item>拉紧两端。</item>
+    </string-array>
+
+    <string name="knot_figure_eight_name">八字结</string>
+    <string name="knot_figure_eight_use">绳端的止结</string>
+    <string-array name="knot_figure_eight_steps">
+        <item>在靠近绳端处做一个环。</item>
+        <item>将绳端绕到主绳后面。</item>
+        <item>将绳端从前面向下穿过环。</item>
+        <item>拉紧。形状应像数字 8。</item>
+    </string-array>
+
+    <string name="knot_figure_eight_loop_name">八字环结</string>
+    <string name="knot_figure_eight_loop_use">系在立柱或安全带上的牢固固定环；攀岩用</string>
+    <string-array name="knot_figure_eight_loop_steps">
+        <item>在离绳端约一臂长处，松松地打一个八字结。</item>
+        <item>将绳端绕过立柱，或穿过安全带。</item>
+        <item>沿着第一个结的走向回穿，每一股都紧贴并排。</item>
+        <item>确认每一股都是双股，留出至少 10 厘米的绳尾，然后拉紧。</item>
+    </string-array>
+
+    <string name="knot_bowline_name">称人结</string>
+    <string name="knot_bowline_use">受力不会收紧的固定环；救援绳</string>
+    <string-array name="knot_bowline_steps">
+        <item>做一个小环，让绳端在上面。</item>
+        <item>将绳端从小环后面向上穿出。</item>
+        <item>绕到主绳后面。</item>
+        <item>再向下穿回小环。</item>
+        <item>握住绳端和大环，拉主绳收紧。</item>
+    </string-array>
+
+    <string name="knot_alpine_butterfly_name">蝴蝶结（高山蝴蝶结）</string>
+    <string name="knot_alpine_butterfly_use">绳中间的环；任何方向受力都可以</string>
+    <string-array name="knot_alpine_butterfly_steps">
+        <item>将绳中间扭两圈，做出两个环。</item>
+        <item>将上面的环向前折下。</item>
+        <item>从后面推入下面的环中。</item>
+        <item>握住环，拉紧两端。</item>
+    </string-array>
+
+    <string name="knot_reef_name">平结</string>
+    <string name="knot_reef_use">系绷带和三角巾。不要用于连接受力的绳子</string>
+    <string-array name="knot_reef_steps">
+        <item>右端压在左端上，向下穿过。</item>
+        <item>左端压在右端上，向下穿过。</item>
+        <item>拉紧。每根绳的两股应从同一侧出来。</item>
+    </string-array>
+
+    <string name="knot_sheet_bend_name">单编结（接绳结）</string>
+    <string name="knot_sheet_bend_use">连接两根粗细不同的绳子</string>
+    <string-array name="knot_sheet_bend_steps">
+        <item>将较粗的绳子折成一个绳圈。</item>
+        <item>将细绳从绳圈后面向上穿过。</item>
+        <item>绕到绳圈两股的后面。</item>
+        <item>从自身下面穿过，不要穿过绳圈。</item>
+        <item>拉紧全部四个绳端。</item>
+    </string-array>
+
+    <string name="knot_double_fisherman_name">双渔人结</string>
+    <string name="knot_double_fisherman_use">牢固连接两根绳子；很难解开</string>
+    <string-array name="knot_double_fisherman_steps">
+        <item>将两个绳端并排放好，方向相反。</item>
+        <item>用一个绳端绕两根绳两圈，朝自己的主绳方向绕回。</item>
+        <item>将绳端从缠绕圈的内侧穿回，拉紧。</item>
+        <item>另一端同样处理，然后拉主绳，让两个结靠在一起。</item>
+    </string-array>
+
+    <string name="knot_clove_hitch_name">丁香结（双套结）</string>
+    <string name="knot_clove_hitch_use">快速系在杆上；捆扎的起头和收尾</string>
+    <string-array name="knot_clove_hitch_steps">
+        <item>将绳端从杆上绕过一圈。</item>
+        <item>越过主绳交叉，再绕杆一圈。</item>
+        <item>将绳端塞到最后一道交叉的下面。</item>
+        <item>拉紧两端。</item>
+    </string-array>
+
+    <string name="knot_two_half_hitches_name">绕一圈加两个半结</string>
+    <string name="knot_two_half_hitches_use">把绳子牢牢系在树或立柱上</string>
+    <string-array name="knot_two_half_hitches_steps">
+        <item>将绳子绕立柱两圈。</item>
+        <item>将绳端绕过主绳，穿过自己形成的环（第一个半结）。</item>
+        <item>朝同一方向再做一次（第二个半结）。</item>
+        <item>将结推向立柱并拉紧。</item>
+    </string-array>
+
+    <string name="knot_taut_line_name">营绳结（可调紧绳结）</string>
+    <string name="knot_taut_line_use">可调节长度的帐篷和天幕拉绳</string>
+    <string-array name="knot_taut_line_steps">
+        <item>将绳端绕过营钉。</item>
+        <item>在环的内侧，朝营钉方向在主绳上缠两圈。</item>
+        <item>在环的外侧（远离营钉一侧）再缠一圈。</item>
+        <item>将绳端塞到最后一圈下面并拉紧。</item>
+        <item>滑动绳结来调节松紧。</item>
+    </string-array>
+
+    <string name="knot_truckers_hitch_name">货车司机结</string>
+    <string name="knot_truckers_hitch_use">将绳子拉得很紧，用来捆货物或天幕</string>
+    <string-array name="knot_truckers_hitch_steps">
+        <item>在主绳上做一个固定环（可以用蝴蝶结）。</item>
+        <item>将绳端绕过下方的固定点。</item>
+        <item>将绳端拉回向上，穿过环。</item>
+        <item>向下拉绳端收紧（力量约增加一倍）。</item>
+        <item>按住不放，在环的下方用两个半结收尾。</item>
+    </string-array>
+
+    <string name="knot_timber_hitch_name">木材结</string>
+    <string name="knot_timber_hitch_use">吊起或拖拽原木</string>
+    <string-array name="knot_timber_hitch_steps">
+        <item>将绳端绕过原木。</item>
+        <item>绕过主绳。</item>
+        <item>将绳端在自身绳段上缠三圈。</item>
+        <item>拉紧。拖拽时，在原木更前面再加一个半结。</item>
+    </string-array>
+
+    <string name="knot_prusik_name">普鲁士结</string>
+    <string name="knot_prusik_use">抓紧主绳，用于攀登或作为保护制动</string>
+    <string-array name="knot_prusik_steps">
+        <item>用粗细约为主绳一半的辅绳做一个绳环。</item>
+        <item>绕主绳三圈，每次都穿过自己的绳环。</item>
+        <item>让缠绕的绳圈整齐并排，然后向下拉紧绳环。</item>
+        <item>松开时会滑动，受力时会抓紧。使用前先测试。</item>
+    </string-array>
+
+    <string name="knot_square_lashing_name">方形捆绑</string>
+    <string name="knot_square_lashing_use">将两根杆成直角捆在一起</string>
+    <string-array name="knot_square_lashing_steps">
+        <item>在竖杆上紧靠横杆下方打一个丁香结。</item>
+        <item>从横杆前面、竖杆后面绕 3 到 4 圈。</item>
+        <item>绳圈并排放好，不要交叉，每一圈都拉紧。</item>
+        <item>在两根杆之间绕 2 到 3 圈勒紧绳圈。</item>
+        <item>在横杆上打一个丁香结收尾。</item>
+    </string-array>
+
+    <string name="knot_tripod_lashing_name">三脚架捆绑</string>
+    <string name="knot_tripod_lashing_use">做三脚架，用于架锅或搭庇护所</string>
+    <string-array name="knot_tripod_lashing_steps">
+        <item>将三根杆并排放好，在外侧一根杆上打一个丁香结。</item>
+        <item>在杆之间上下交替松松地编成八字，共 5 到 6 次。</item>
+        <item>在杆之间绕勒紧圈。</item>
+        <item>在另一根外侧杆上打一个丁香结收尾。</item>
+        <item>交叉外侧的两条腿并张开杆，把三脚架立起来。</item>
+    </string-array>
+</resources>

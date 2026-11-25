@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sx_places">המקלט, ה-AED ונקודת המים הקרובים</string>
+    <string name="sx_medical">כרטיס רפואי להצגה למציל</string>
+    <string name="sx_sec_long">אם זה נמשך ימים</string>
+    <string name="sx_outage">בלי חשמל או מים: שירותים, היגיינה, מזון</string>
+    <string name="sx_vulnerable">תינוקות, קשישים, חולים, היריון, מוגבלות, חיות מחמד</string>
+    <string name="sx_psych">פאניקה, הלם, הרגעה עצמית והרגעת אחרים</string>
+    <string name="sx_sec_where">איפה אתם תקועים?</string>
+    <string name="sx_car_winter">ברכב בשלג או בקור</string>
+    <string name="sx_sea">בים או על החוף (גאות, זרם שוחה, סחף)</string>
+    <string name="sx_avalanche">בהר מושלג</string>
+</resources>

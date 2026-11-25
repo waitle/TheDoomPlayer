@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ng_ttt">XOX</string>
+    <string name="ng_ttt_sub">Arka arkaya üç</string>
+    <string name="ng_drop4">Dörtlü Bırak</string>
+    <string name="ng_drop4_sub">Disk bırak, dördünü diz</string>
+    <string name="ng_flip">Disk Çevirme</string>
+    <string name="ng_flip_sub">Arada sıkıştır ve çevir</string>
+    <string name="ng_checkers">Dama</string>
+    <string name="ng_checkers_sub">Zorunlu yeme, taşını şaha çıkar</string>
+    <string name="ng_go9">Go 9×9</string>
+    <string name="ng_go9_sub">Küçük tahtada alanı çevrele</string>
+    <string name="ng_xiangqi">Çin Satrancı</string>
+    <string name="ng_xiangqi_sub">Xiangqi: general, top ve araba</string>
+    <string name="ng_five">Beşli Dizme · Düello</string>
+    <string name="ng_five_sub">Bir arkadaşınla beşini diz</string>
+    <string name="ng_chess">Satranç · Düello</string>
+    <string name="ng_chess_sub">Tam kurallarla, arkadaşınla</string>
+    <string name="ng_battleship">Amiral Battı</string>
+    <string name="ng_battleship_sub">Filonu gizle, rakibinkini batır</string>
+    <string name="ng_numberbomb">Sayı Bombası</string>
+    <string name="ng_numberbomb_sub">Gizli sayıdan kaçın, son kalan ol</string>
+    <string name="ng_twentyfour">24 Yap</string>
+    <string name="ng_twentyfour_sub">Dört sayıdan 24 yapmak için yarış</string>
+    <string name="ng_tilesheep">Taş Eşleştirme</string>
+    <string name="ng_tilesheep_sub">Tepsi dolmadan eş üçlüleri temizle</string>
+    <string name="ng_minerace">Mayın Yarışı</string>
+    <string name="ng_minerace_sub">Aynı mayın tarlası, ilk temizleyen kazanır</string>
+    <string name="ng_sudokurace">Sudoku Yarışı</string>
+    <string name="ng_sudokurace_sub">Aynı bulmaca, ilk dolduran kazanır</string>
+    <string name="ng_race2048">2048 Yarışı</string>
+    <string name="ng_race2048_sub">Aynı taşlar, 512\'ye ilk ulaşan</string>
+    <string name="ng_oldmaid">Kara Kız</string>
+    <string name="ng_oldmaid_sub">Çiftleri eşle, jokerle kalma</string>
+    <string name="ng_colorcards">Renkli Kartlar</string>
+    <string name="ng_colorcards_sub">Renk veya simgeyi eşle, elini bitir</string>
+    <string name="ng_bombcards">Bomba Kartları</string>
+    <string name="ng_bombcards_sub">Dikkatli çek, etkisiz hale getir ya da elen</string>
+    <string name="ng_liardeck">Yalancı Destesi</string>
+    <string name="ng_liardeck_sub">Kartı blöf et, yalanı yakala</string>
+    <string name="ng_numbertiles">Sayı Taşları</string>
+    <string name="ng_numbertiles_sub">Rakiplerin gizli sayılarını tahmin et</string>
+    <string name="ng_hearts">Kupa Oyunu</string>
+    <string name="ng_hearts_sub">Kupalardan ve maça kızından kaçın</string>
+    <string name="ng_bigtwo">Büyük İki</string>
+    <string name="ng_bigtwo_sub">Masayı geç, elini bitir</string>
+    <string name="ng_landlord">Toprak Sahibi</string>
+    <string name="ng_landlord_sub">Üç oyuncu, teklif ver ve kartlarını bitir</string>
+    <string name="ng_holdem">Hold\'em Poker</string>
+    <string name="ng_holdem_sub">Texas kuralları, yan havuzlar, en fazla 8 el</string>
+    <string name="ng_snakebattle">Yılan Düellosu</string>
+    <string name="ng_snakebattle_sub">Sıralı yılanlar, son hayatta kalan kazanır</string>
+    <string name="ng_fruitmerge">Meyve Birleştirme</string>
+    <string name="ng_fruitmerge_sub">Meyveleri bırak ve birleştir, büyüğüne ilk ulaşan kazanır</string>
+    <string name="ng_drawguess">Çiz &amp; Tahmin Et</string>
+    <string name="ng_drawguess_sub">Pikselle emoji çiz, diğerleri bulsun</string>
+    <string name="ng_truthdare">Doğruluk mu Cesaret mi</string>
+    <string name="ng_truthdare_sub">Parti soruları, sırayla</string>
+    <string name="ng_flightchess">Zar Yarışı</string>
+    <string name="ng_flightchess_sub">Altı atarak başla, rakipleri eve gönder</string>
+    <string name="ng_werewolf">Kurt Adam</string>
+    <string name="ng_werewolf_sub">Köy kurtlara karşı, gece ve gündüz</string>
+    <string name="ng_mahjong">Mahjong</string>
+    <string name="ng_mahjong_sub">4 oyuncu, kuralları içeride seçin</string>
+    <string name="ng_rule_guang">Guangdong</string>
+    <string name="ng_rule_guang_sub">4 oyuncu, chow, pung, kong. İlk kazanan oyunu bitirir; gizli kong yok</string>
+    <string name="ng_rule_si">Sichuan</string>
+    <string name="ng_rule_si_sub"></string>
+    <string name="ng_mahjongguang">Taş Oyunu (Guangdong)</string>
+    <string name="ng_mahjongguang_sub">4 oyuncu, chow, pung, kong</string>
+    <string name="ng_mahjongsi">Taş Oyunu (Sichuan)</string>
+    <string name="ng_mahjongsi_sub">4 oyuncu, bir takımı bırak</string>
+    <string name="ng_tilerows">Taş Dizileri</string>
+    <string name="ng_tilerows_sub">Seri ve gruplar yap, istakanı boşalt</string>
+    <string name="ng_propertyrace">Emlak Yarışı</string>
+    <string name="ng_propertyrace_sub">Zar at, arsa al, kira topla</string>
+    <string name="ng_heroduel">Kahraman Düellosu</string>
+    <string name="ng_heroduel_sub">Saldırı, kaçınma ve iyileştirme kartları</string>
+    <string name="nm_enemy">Rakip sular</string>
+    <string name="nm_fleet">Filonuz</string>
+    <string-array name="nm_truths">
+        <item>Bu yıl yaptığın en utandırıcı şey neydi?</item>
+        <item>Bu gruptan kime bir sır emanet edersin?</item>
+        <item>Biraz utandığın bir alışkanlığın ne?</item>
+        <item>Çocukken en büyük korkun neydi?</item>
+        <item>Söylediğin en iyi yalan neydi?</item>
+        <item>Hangi uygulamayı fazla kullanıyorsun?</item>
+        <item>Burada kimsenin bilmediği bir yeteneğin ne?</item>
+        <item>En saçma korkun ne?</item>
+        <item>En son ne zaman ağladın ve neden?</item>
+        <item>En işe yaramaz becerin ne?</item>
+        <item>Buradaki biriyle bir günlüğüne hayat değiştirebilseydin kim ve neden?</item>
+        <item>Gizlice çiğnemeyi sevdiğin bir kural ne?</item>
+    </string-array>
+    <string-array name="nm_dares">
+        <item>Gruptaki birini en iyi taklidinle yap.</item>
+        <item>Herhangi bir şarkının nakaratını yüksek sesle söyle.</item>
+        <item>Sıran gelene kadar yalnızca soru sorarak konuş.</item>
+        <item>On kere zıpla-aç-kapa yap.</item>
+        <item>Alfabeyi olabildiğince hızlı tersten say.</item>
+        <item>Bir fıkra anlat ve yüzünü ciddi tut.</item>
+        <item>Penguen gibi odanın öbür ucuna yürü ve geri dön.</item>
+        <item>Grup komik bir poz seçsin ve on saniye o pozda kal.</item>
+        <item>Sıran gelene kadar fısıltıyla konuş.</item>
+        <item>Beş saniyede odadaki beş şeyi say.</item>
+        <item>Buradaki herkese birer cümleyle iltifat et.</item>
+        <item>Gözlerin kapalıyken gruptan birinin portresini çiz.</item>
+    </string-array>
+</resources>

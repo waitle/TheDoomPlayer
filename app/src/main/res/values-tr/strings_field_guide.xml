@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fg_group_title">İndirilebilir veriler</string>
+    <string name="fg_data_title">Doğa rehberi (fotoğraflı)</string>
+    <string name="fg_desc">Zehirli mantarlar, yenilebilir ve zehirli bitkiler, yılanlar, tehlikeli hayvanlar ve düğümler, fotoğraflarıyla. Yaklaşık 185 MB; Wi-Fi önerilir.</string>
+    <string name="fg_installed">%2$d kayıt · %3$s · veri tarihi %1$s</string>
+    <string name="fg_download">Rehberi indir</string>
+    <string name="fg_update">Rehberi güncelle</string>
+    <string name="fg_delete">Rehberi sil</string>
+    <string name="fg_dl_title">Doğa rehberi paketi</string>
+    <string name="fg_latest">Rehber zaten güncel.</string>
+    <string name="fg_offline">Rehber sunucusuna ulaşılamıyor. Bağlantınızı kontrol edin.</string>
+    <string name="fg_failed">Rehber indirilemedi.</string>
+    <string name="fg_done">Rehber yüklendi.</string>
+    <string name="fg_bad">İndirilen rehber dosyası geçersizdi ve yüklenmedi.</string>
+    <string name="fg_delete_confirm">%1$s (%2$s) silinsin mi? Daha sonra yeniden indirebilirsiniz.</string>
+    <string name="fg_places_desc">Haritadaki sığınak, AED ve su aramasında kullanılır. Kore çevrimdışı haritasıyla birlikte de indirilir.</string>
+    <string name="tool_fieldguide">Doğa rehberi</string>
+    <string name="tool_fieldguide_sub">Mantar · bitki · yılan · düğüm</string>
+    <string name="fgs_data">Rehber verisi</string>
+    <string name="fgs_search_hint">Ad veya bilimsel adla ara</string>
+    <string name="fgs_cat_mushroom">Mantarlar</string>
+    <string name="fgs_cat_plant_toxic">Zehirli bitkiler</string>
+    <string name="fgs_cat_plant_edible">Yenilebilir bitkiler</string>
+    <string name="fgs_cat_snake">Yılanlar</string>
+    <string name="fgs_cat_hazard">Tehlikeli hayvanlar</string>
+    <string name="fgs_cat_knot">Düğümler</string>
+    <string name="fgs_danger_deadly">Öldürücü</string>
+    <string name="fgs_danger_toxic">Zehirli</string>
+    <string name="fgs_danger_psychoactive">Halüsinojen</string>
+    <string name="fgs_danger_caution">Dikkat</string>
+    <string name="fgs_danger_review">Tehlikeli olabilir</string>
+    <string name="fgs_danger_edible">Yenilebilir</string>
+    <string name="fgs_danger_harmless">Zararsız</string>
+    <string name="fgs_danger_unknown">Veri yok</string>
+    <string name="fgs_danger_only">Yalnızca tehlikeliler</string>
+    <string name="fgs_none">Eşleşen kayıt yok.</string>
+    <string name="fgs_photo_desc">%s fotoğrafı</string>
+    <string name="fgs_credits">Fotoğraf kaynakları</string>
+    <string name="fgs_credit">Fotoğraf %1$d: %2$s (%3$s)</string>
+    <string name="fgs_toxin">Zehir</string>
+    <string name="fgs_symptoms">Belirtiler</string>
+    <string name="fgs_first_aid">Ne yapılmalı</string>
+    <string name="about_guide_photos">Saha rehberi fotoğrafları: yazarlar ve lisanslar (CC BY, CC BY-SA, CC0, kamu malı)</string>
+</resources>

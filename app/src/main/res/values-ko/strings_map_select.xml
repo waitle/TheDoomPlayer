@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mp_pending_title">선택한 위치</string>
+    <string name="mp_drawing_title">✏️ 그림</string>
+    <string name="mp_drawing_meta">길이 약 %1$s · %2$s</string>
+    <string name="mp_del_drawing_title">그림 삭제</string>
+    <string name="mp_del_drawing_confirm">이 그림을 지웁니다.</string>
+    <string name="mp_route_visible">화면의 경로</string>
+    <string name="mp_fit">전체 보기</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="md_title">Affichage de la carte</string>
+    <string name="md_rot">Rotation de la carte</string>
+    <string name="md_rot_north">Nord toujours en haut</string>
+    <string name="md_rot_free">Pivoter à deux doigts</string>
+    <string name="md_rot_heading">Le haut est ma direction</string>
+    <string name="md_compass">Mode de rotation de la carte</string>
+    <string name="md_dark">Carte sombre</string>
+    <string name="md_soft">Couleurs de carte adoucies</string>
+    <string name="md_hills">Ombrage du relief</string>
+    <string name="md_hills_status">%1$d tuiles d\'altitude · %2$s</string>
+    <string name="md_hills_clear">Supprimer toutes les données d\'altitude</string>
+    <string name="md_hills_extracting">Ombrage du relief : décompression…</string>
+    <string name="md_hills_applying">Ombrage du relief : application des données… %1$d %%</string>
+    <string name="md_buildings_3d">Bâtiments en 3D</string>
+</resources>

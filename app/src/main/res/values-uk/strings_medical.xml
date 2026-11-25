@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_medical">Медична картка</string>
+    <string name="tool_medical_sub">Група крові, алергії, ліки, контакти</string>
+    <string name="md_fill">Заповнити картку</string>
+    <string name="md_for_rescuer">ДЛЯ РЯТУВАЛЬНИКІВ І МЕДИКІВ</string>
+    <string name="md_name">Ім’я</string>
+    <string name="md_birth">Дата народження</string>
+    <string name="md_blood">Група крові</string>
+    <string name="md_allergies">Алергії (на ліки, їжу, комах)</string>
+    <string name="md_conditions">Захворювання</string>
+    <string name="md_meds">Ліки, які я приймаю</string>
+    <string name="md_notes">Інші примітки (імпланти, вагітність, страховка, мова)</string>
+    <string name="md_contacts">Екстрені контакти</string>
+    <string name="md_open_dialer">Відкрити набір номера</string>
+    <string name="md_edit">Редагувати</string>
+    <string name="md_share">Поділитися текстом</string>
+    <string name="md_edit_title">Редагувати медичну картку</string>
+    <string name="md_med_hint">Назва ліків і доза</string>
+    <string name="md_add">Додати</string>
+    <string name="md_from_drugs">Зберегти й обрати в пошуку таблеток</string>
+    <string name="md_c_name">Ім’я контакту</string>
+    <string name="md_c_phone">Телефон</string>
+    <string name="md_c_relation">Ким доводиться</string>
+    <string name="md_c_add">Додати контакт</string>
+    <string name="md_save">Зберегти</string>
+    <string name="md_add_my_med">Додати до моїх ліків</string>
+    <string name="md_med_added">Додано до медичної картки</string>
+    <string name="md_med_exists">Уже є в медичній картці</string>
+</resources>

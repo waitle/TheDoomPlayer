@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tl_sup_people_basis">Люди (для розрахунку днів)</string>
+    <string name="tl_sup_people_n">%1$d</string>
+    <string name="tl_sup_people_less">Менше людей</string>
+    <string name="tl_sup_people_more">Більше людей</string>
+    <string name="cmp_coord_target">Ціль за координатами</string>
+    <string name="cmp_clear_target">Скинути ціль</string>
+    <string name="cmp_paste_coord">Вставити координати</string>
+    <string name="cmp_pick_map">Вибрати на мапі</string>
+    <string name="cmp_keep_on">Не вимикати екран</string>
+    <string name="cmp_coord_label">Координати</string>
+    <string name="cmp_coord_hint">напр. 37.5665, 126.9780 або 37°33\'59\"N 126°58\'40\"E</string>
+    <string name="cmp_coord_invalid">Не вдалося прочитати координати</string>
+    <string name="cmp_paste">Вставити</string>
+    <string name="cmp_coord_name">Назва (необов\'язково)</string>
+    <string name="cmp_set_target">Зробити ціллю</string>
+    <string name="cmp_pick_banner">Натисніть і утримуйте мапу, потім «Ціль компаса»</string>
+    <string name="cmp_aim_here">Ціль компаса</string>
+    <string name="ux_set_dark_detail">Налаштування темного режиму</string>
+    <string name="ux_set_dark_green">Макс. економія</string>
+    <string name="ux_set_dark_red">Фотолабораторія</string>
+    <string name="wk_private_phrase_body">Усі, хто введе той самий пароль, потраплять до однієї кімнати. Підійде й коротке слово, але рідкісне надійніше.</string>
+    <string name="wk_private_phrase_label">Пароль кімнати</string>
+    <string name="wk_private_phrase_hint">Будь-яке слово, про яке домовилася група</string>
+    <string name="wk_private_phrase_short">Введіть щонайменше 2 символи</string>
+    <string name="wk_private_phrase_code">Код кімнати %1$s</string>
+    <string name="wk_private_share_phrase">Пароль закритої кімнати рації: %1$s</string>
+    <string name="set_tool_group_up">Перемістити «%1$s» вгору</string>
+    <string name="set_tool_group_down">Перемістити «%1$s» вниз</string>
+</resources>

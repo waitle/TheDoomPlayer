@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hm_gps_on">Увімкнено</string>
+    <string name="lg_aed">АЗД</string>
+    <string name="dm_pick_title">Яка це катастрофа?</string>
+    <string name="dm_pick_body">Оберіть один варіант, щоб відповіді відповідали ситуації. Режим енергозбереження увімкнено.</string>
+    <string name="dm_pick_other">Інше / не знаю</string>
+    <string name="dm_pick_later">Пізніше</string>
+    <string name="dm_current">Катастрофа: %1$s</string>
+    <string name="tl_alt_mon_title">Спостереження у фоні</string>
+    <string name="tl_alt_mon_channel">Спостереження за тиском</string>
+    <string name="tl_alt_mon_notif_title">Запис тиску</string>
+    <string name="tl_alt_mon_notif_text">Барометр працює при вимкненому екрані</string>
+    <string name="tl_alt_mon_notif_stop">Зупинити</string>
+    <string name="tl_alt_weather_channel">Попередження про погоду</string>
+    <string name="tl_alt_weather_title">Тиск швидко падає</string>
+    <string name="wk_beacon_med_title">Надсилати мою медичну картку разом із SOS</string>
+    <string name="wk_beacon_med_note">Група крові, алергії, хвороби та контакти надсилаються дрібними частинами найближчим рятувальникам. Будь-хто поруч із цим застосунком може їх прочитати.</string>
+    <string name="wk_beacon_med_empty">Ваша медична картка порожня, надсилати нічого. Заповніть її в розділі «Медичні дані».</string>
+    <string name="wk_beacon_med_received">Отримано медичну картку</string>
+</resources>

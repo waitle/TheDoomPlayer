@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 생존 계산기 -->
+    <string name="calc_tab_water">Water</string>
+    <string name="calc_tab_stock">Supplies</string>
+    <string name="calc_tab_fallout">Fallout</string>
+    <string name="calc_tab_feel">Feels like</string>
+    <string name="calc_invalid">Check the numbers.</string>
+    <string name="calc_water_bleach">Disinfect with bleach</string>
+    <string name="calc_water_liters">Water (L)</string>
+    <string name="calc_water_percent" formatted="false">Bleach strength (% sodium hypochlorite, on the label)</string>
+    <string name="calc_water_cloudy">Cloudy or very cold water</string>
+    <string name="calc_water_drops">%d drops</string>
+    <string name="calc_water_ml">About %s mL (1 drop ≈ 0.05 mL)</string>
+    <string name="calc_water_wait">Stir and wait 30 minutes. It should smell slightly of chlorine; if not, add the same amount again and wait another 15 minutes.</string>
+    <string name="calc_water_wait_cloudy">Let it settle and filter through cloth first, then stir and wait 30 minutes. If there is no chlorine smell, repeat once.</string>
+    <string name="calc_water_boil">Boiling</string>
+    <string name="calc_water_boil_min">Keep at a rolling boil for %d min</string>
+    <string name="calc_water_boil_alt">GPS altitude: about %d m. Above 2,000 m boil for 3 minutes.</string>
+    <string name="calc_water_boil_noalt">No altitude yet. Above 2,000 m boil for 3 minutes.</string>
+    <string name="calc_stock_people">People</string>
+    <string name="calc_stock_days">Days</string>
+    <string name="calc_stock_hot">Hot weather or heavy work (extra water)</string>
+    <string name="calc_stock_water">Drinking water</string>
+    <string name="calc_stock_water_v">%1$s L (%2$d × 2 L bottles)</string>
+    <string name="calc_stock_food">Food energy</string>
+    <string name="calc_stock_food_v">%1$,d kcal (≈ %2$d energy bars of 250 kcal)</string>
+    <string name="calc_fallout_rate">Dose rate now (any unit, e.g. mSv/h)</string>
+    <string name="calc_fallout_hours">Hours since the blast</string>
+    <string name="calc_fallout_need">Enter the dose rate and the hours since the blast.</string>
+    <string name="calc_fallout_at">Rate at %s</string>
+    <string name="calc_fallout_dose24">Dose if you stay here for the next 24 h (rate unit × h)</string>
+    <string name="calc_fallout_target">Safe-enough rate to wait for (same unit)</string>
+    <string name="calc_fallout_until">Below it at %s after the blast</string>
+    <string name="calc_fallout_until_wait">That is %s from now. Stay deep inside a building or underground until then, unless told otherwise.</string>
+    <string name="calc_hours_fmt">%s h</string>
+    <string name="calc_days_fmt">%s days</string>
+    <string name="calc_feel_temp">Air temperature (°C)</string>
+    <string name="calc_feel_wind">Wind (km/h)</string>
+    <string name="calc_feel_rh">Humidity (0–100)</string>
+    <string name="calc_feel_need">Enter the air temperature.</string>
+    <string name="calc_feel_need_wind">At 10 °C or below, enter the wind speed for wind chill.</string>
+    <string name="calc_feel_need_rh">At 20 °C or above, enter the humidity for the heat index.</string>
+    <string name="calc_feel_mild">Between 10 and 20 °C neither wind chill nor heat index applies.</string>
+    <string name="calc_feel_chill">Wind chill</string>
+    <string name="calc_feel_heat">Heat index</string>
+    <string name="calc_cold_low">Low frostbite risk. Wet clothes still cause hypothermia.</string>
+    <string name="calc_cold_30">Exposed skin can freeze in 10–30 minutes. Cover face and hands.</string>
+    <string name="calc_cold_10">Exposed skin can freeze in 5–10 minutes.</string>
+    <string name="calc_cold_5">Exposed skin can freeze in 2–5 minutes. Stay sheltered.</string>
+    <string name="calc_cold_2">Exposed skin freezes in under 2 minutes. Do not go out.</string>
+    <string name="calc_heat_low">No heat warning level.</string>
+    <string name="calc_heat_caution">Caution: fatigue is possible with long exposure or work.</string>
+    <string name="calc_heat_xcaution">Extreme caution: heat cramps and exhaustion are possible. Rest in shade and drink often.</string>
+    <string name="calc_heat_danger">Danger: heat exhaustion is likely and heat stroke possible. Avoid work in the sun.</string>
+    <string name="calc_heat_xdanger">Extreme danger: heat stroke is likely. Get to a cool place.</string>
+
+    <!-- 하늘 -->
+    <string name="sky_need_location">Location is needed for rise and set times. Moon phase works without it.</string>
+    <string name="sky_allow_location">Allow location</string>
+    <string name="sky_today">Today</string>
+    <string name="sky_sun">Sun and twilight</string>
+    <string name="sky_astro_dawn">Astronomical dawn</string>
+    <string name="sky_nautical_dawn">Nautical dawn</string>
+    <string name="sky_civil_dawn">Civil dawn (enough light to walk)</string>
+    <string name="sky_sunrise">Sunrise</string>
+    <string name="sky_sunset">Sunset</string>
+    <string name="sky_civil_dusk">Civil dusk (light runs out)</string>
+    <string name="sky_nautical_dusk">Nautical dusk</string>
+    <string name="sky_astro_dusk">Astronomical dusk</string>
+    <string name="sky_moon">Moon</string>
+    <string name="sky_moonrise">Moonrise</string>
+    <string name="sky_moonset">Moonset</string>
+    <string name="sky_moon_now">Moon now</string>
+    <string name="sky_sun_now">Sun now</string>
+    <string name="sky_pos_fmt">%1$s %2$d°, %3$d° up</string>
+    <string name="sky_below">Below the horizon</string>
+    <string name="sky_always_up">Up all day</string>
+    <string name="sky_always_down">Not up today</string>
+    <string name="sky_none_today">None today</string>
+    <string name="sky_moon_illum">%1$d%% lit · %2$s days old</string>
+    <string name="sky_moon_next">Full in %1$d d · new in %2$d d</string>
+    <string name="sky_night_bright">A bright moon: you may see the ground at night while it is up, and you are also easier to see.</string>
+    <string name="sky_night_some">Partial moonlight while the moon is up.</string>
+    <string name="sky_night_dark">Dark nights: little moonlight. Good for seeing signal lights, hard for moving.</string>
+    <string name="sky_direction">Find north without a compass</string>
+    <string name="sky_shadow_rule">Hold a stick upright. Its shadow points away from the sun. True north is %d° clockwise from the shadow (red line).</string>
+    <string name="sky_polaris">The sun is down. In the northern sky find the Big Dipper; extend the two stars at the end of its bowl about 5 times to Polaris. Polaris sits about %d° above the horizon and marks true north.</string>
+    <string name="sky_southern_cross">The sun is down. Extend the long axis of the Southern Cross about 4.5 times its length; the point below it on the horizon is close to true south. The celestial south pole is about %d° up.</string>
+    <string name="sky_open_guide">Open the direction-finding guide</string>
+    <string name="sky_location_used">Position: %s</string>
+    <string-array name="sky_dirs">
+        <item>N</item><item>NE</item><item>E</item><item>SE</item><item>S</item><item>SW</item><item>W</item><item>NW</item>
+    </string-array>
+    <string-array name="sky_phases">
+        <item>New moon</item><item>Waxing crescent</item><item>First quarter</item><item>Waxing gibbous</item>
+        <item>Full moon</item><item>Waning gibbous</item><item>Last quarter</item><item>Waning crescent</item>
+    </string-array>
+</resources>

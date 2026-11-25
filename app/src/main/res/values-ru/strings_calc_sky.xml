@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calc_tab_water">Вода</string>
+    <string name="calc_tab_stock">Запасы</string>
+    <string name="calc_tab_fallout">Радиоактивные осадки</string>
+    <string name="calc_tab_feel">Ощущается</string>
+    <string name="calc_invalid">Проверьте числа.</string>
+    <string name="calc_water_bleach">Обеззараживание хлоркой</string>
+    <string name="calc_water_liters">Вода (л)</string>
+    <string name="calc_water_percent" formatted="false">Концентрация хлорки (% гипохлорита натрия, указана на этикетке)</string>
+    <string name="calc_water_cloudy">Мутная или очень холодная вода</string>
+    <string name="calc_water_drops">%d капель</string>
+    <string name="calc_water_ml">Около %s мл (1 капля ≈ 0,05 мл)</string>
+    <string name="calc_water_wait">Перемешайте и подождите 30 минут. Должен слегка ощущаться запах хлора; если нет, добавьте столько же и подождите ещё 15 минут.</string>
+    <string name="calc_water_wait_cloudy">Сначала дайте воде отстояться и процедите через ткань, затем перемешайте и подождите 30 минут. Если запаха хлора нет, повторите один раз.</string>
+    <string name="calc_water_boil">Кипячение</string>
+    <string name="calc_water_boil_min">Кипятите на сильном огне %d мин</string>
+    <string name="calc_water_boil_alt">Высота по GPS: около %d м. Выше 2000 м кипятите 3 минуты.</string>
+    <string name="calc_water_boil_noalt">Высота пока неизвестна. Выше 2000 м кипятите 3 минуты.</string>
+    <string name="calc_stock_people">Людей</string>
+    <string name="calc_stock_days">Дней</string>
+    <string name="calc_stock_hot">Жара или тяжёлая работа (больше воды)</string>
+    <string name="calc_stock_water">Питьевая вода</string>
+    <string name="calc_stock_water_v">%1$s л (%2$d бутылок по 2 л)</string>
+    <string name="calc_stock_food">Энергия из еды</string>
+    <string name="calc_stock_food_v">%1$,d ккал (≈ %2$d энергетических батончиков по 250 ккал)</string>
+    <string name="calc_fallout_rate">Мощность дозы сейчас (в любых единицах, напр. мЗв/ч)</string>
+    <string name="calc_fallout_hours">Часов после взрыва</string>
+    <string name="calc_fallout_need">Введите мощность дозы и число часов после взрыва.</string>
+    <string name="calc_fallout_at">Мощность дозы через %s</string>
+    <string name="calc_fallout_dose24">Доза, если остаться здесь на следующие 24 ч (единица мощности × ч)</string>
+    <string name="calc_fallout_target">Достаточно безопасный уровень, которого нужно дождаться (в тех же единицах)</string>
+    <string name="calc_fallout_until">Ниже него через %s после взрыва</string>
+    <string name="calc_fallout_until_wait">Это через %s с настоящего момента. До тех пор оставайтесь глубоко внутри здания или под землёй, если не сказано иначе.</string>
+    <string name="calc_hours_fmt">%s ч</string>
+    <string name="calc_days_fmt">%s дн.</string>
+    <string name="calc_feel_temp">Температура воздуха (°C)</string>
+    <string name="calc_feel_wind">Ветер (км/ч)</string>
+    <string name="calc_feel_rh">Влажность (0–100)</string>
+    <string name="calc_feel_need">Введите температуру воздуха.</string>
+    <string name="calc_feel_need_wind">При 10 °C и ниже введите скорость ветра для расчёта холода с ветром.</string>
+    <string name="calc_feel_need_rh">При 20 °C и выше введите влажность для расчёта индекса жары.</string>
+    <string name="calc_feel_mild">Между 10 и 20 °C ни холод с ветром, ни индекс жары не применяются.</string>
+    <string name="calc_feel_chill">Холод с ветром</string>
+    <string name="calc_feel_heat">Индекс жары</string>
+    <string name="calc_cold_low">Риск обморожения низкий. Мокрая одежда всё равно вызывает переохлаждение.</string>
+    <string name="calc_cold_30">Открытая кожа может замёрзнуть за 10–30 минут. Закройте лицо и руки.</string>
+    <string name="calc_cold_10">Открытая кожа может замёрзнуть за 5–10 минут.</string>
+    <string name="calc_cold_5">Открытая кожа может замёрзнуть за 2–5 минут. Оставайтесь в укрытии.</string>
+    <string name="calc_cold_2">Открытая кожа замерзает менее чем за 2 минуты. Не выходите на улицу.</string>
+    <string name="calc_heat_low">Уровня предупреждения о жаре нет.</string>
+    <string name="calc_heat_caution">Осторожно: при долгом пребывании или работе возможна усталость.</string>
+    <string name="calc_heat_xcaution">Повышенная осторожность: возможны тепловые судороги и истощение. Отдыхайте в тени и чаще пейте.</string>
+    <string name="calc_heat_danger">Опасно: вероятно тепловое истощение, возможен тепловой удар. Не работайте на солнце.</string>
+    <string name="calc_heat_xdanger">Крайне опасно: вероятен тепловой удар. Уйдите в прохладное место.</string>
+
+    <string name="sky_need_location">Для времени восхода и захода нужно местоположение. Фаза Луны определяется и без него.</string>
+    <string name="sky_allow_location">Разрешить местоположение</string>
+    <string name="sky_today">Сегодня</string>
+    <string name="sky_sun">Солнце и сумерки</string>
+    <string name="sky_astro_dawn">Астрономический рассвет</string>
+    <string name="sky_nautical_dawn">Навигационный рассвет</string>
+    <string name="sky_civil_dawn">Гражданский рассвет (света достаточно, чтобы идти)</string>
+    <string name="sky_sunrise">Восход</string>
+    <string name="sky_sunset">Закат</string>
+    <string name="sky_civil_dusk">Гражданские сумерки (свет кончается)</string>
+    <string name="sky_nautical_dusk">Навигационные сумерки</string>
+    <string name="sky_astro_dusk">Астрономические сумерки</string>
+    <string name="sky_moon">Луна</string>
+    <string name="sky_moonrise">Восход Луны</string>
+    <string name="sky_moonset">Заход Луны</string>
+    <string name="sky_moon_now">Луна сейчас</string>
+    <string name="sky_sun_now">Солнце сейчас</string>
+    <string name="sky_pos_fmt">%1$s %2$d°, %3$d° над горизонтом</string>
+    <string name="sky_below">Под горизонтом</string>
+    <string name="sky_always_up">Весь день над горизонтом</string>
+    <string name="sky_always_down">Сегодня не восходит</string>
+    <string name="sky_none_today">Сегодня нет</string>
+    <string name="sky_moon_illum">Освещено %1$d%% · возраст %2$s дн.</string>
+    <string name="sky_moon_next">Полнолуние через %1$d дн. · новолуние через %2$d дн.</string>
+    <string name="sky_night_bright">Яркая Луна: пока она над горизонтом, ночью можно различать землю, но и вас легче заметить.</string>
+    <string name="sky_night_some">Частичный лунный свет, пока Луна над горизонтом.</string>
+    <string name="sky_night_dark">Тёмные ночи: лунного света мало. Хорошо видны сигнальные огни, но двигаться трудно.</string>
+    <string name="sky_direction">Найти север без компаса</string>
+    <string name="sky_shadow_rule">Поставьте палку вертикально. Её тень указывает от Солнца. Истинный север находится на %d° по часовой стрелке от тени (красная линия).</string>
+    <string name="sky_polaris">Солнце село. В северной части неба найдите Большую Медведицу; продлите примерно в 5 раз линию через две крайние звезды ковша — она приведёт к Полярной звезде. Полярная звезда находится примерно на %d° над горизонтом и указывает на истинный север.</string>
+    <string name="sky_southern_cross">Солнце село. Продлите длинную ось Южного Креста примерно в 4,5 раза; точка на горизонте под ним близка к истинному югу. Южный полюс мира находится примерно на %d° над горизонтом.</string>
+    <string name="sky_open_guide">Открыть руководство по определению направления</string>
+    <string name="sky_location_used">Позиция: %s</string>
+    <string-array name="sky_dirs">
+        <item>С</item><item>СВ</item><item>В</item><item>ЮВ</item><item>Ю</item><item>ЮЗ</item><item>З</item><item>СЗ</item>
+    </string-array>
+    <string-array name="sky_phases">
+        <item>Новолуние</item><item>Растущий серп</item><item>Первая четверть</item><item>Растущая Луна</item>
+        <item>Полнолуние</item><item>Убывающая Луна</item><item>Последняя четверть</item><item>Убывающий серп</item>
+    </string-array>
+</resources>

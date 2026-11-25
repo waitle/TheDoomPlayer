@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rn_pressure_big">%1$.1f hPa</string>
+    <string name="rn_altitude">ارتفاع %1$.0f متر</string>
+    <string name="rn_title">پیش‌بینی باران</string>
+    <string name="rn_collecting">در حال جمع‌آوری سابقهٔ فشار — نخستین برآورد به ۱ ساعت نیاز دارد (تاکنون %1$d دقیقه). گوشی را در یک ارتفاع نگه دارید.</string>
+    <string name="rn_window_first">تا %1$d ساعت</string>
+    <string name="rn_window">%1$d–%2$d ساعت بعد</string>
+    <string name="rn_row_usual">معمولاً %1$d%%</string>
+    <string name="rn_level_low">فعلاً باران بعید است</string>
+    <string name="rn_level_possible">احتمال باران هست</string>
+    <string name="rn_level_likely">باران محتمل است</string>
+    <string name="rn_basis_p">بر پایهٔ تغییر فشار در %1$d ساعت</string>
+    <string name="rn_basis_ph">بر پایهٔ تغییر فشار در %1$d ساعت + دما و رطوبت</string>
+    <string name="rn_weak">فشار به‌تنهایی نشانهٔ ضعیفی است و فقط کمی بهتر از میانگین فصلی است. برای برآورد بسیار بهتر دما و رطوبت را وارد کنید.</string>
+    <string name="rn_more_hist">با جمع شدن ۶ ساعت سابقه، برآورد دقیق‌تر می‌شود.</string>
+    <string name="rn_moved">تغییر ارتفاع تشخیص داده و از سابقهٔ فشار حذف شد. برآورد وقتی در یک ارتفاع بمانید دقیق‌تر است.</string>
+    <string name="rn_disclaimer">برآورد آماری که به‌صورت فصلی بر داده‌های هواشناسی کره برازش شده است. پیش‌بینی رسمی نیست و ممکن است اشتباه باشد.</string>
+    <string name="rn_ambient_title">دما و رطوبت</string>
+    <string name="rn_ambient_sensor">حسگر: %1$.1f °C · %2$.0f%%</string>
+    <string name="rn_temp">دما (°C)</string>
+    <string name="rn_hum">رطوبت (%)</string>
+    <string name="rn_apply">اعمال</string>
+    <string name="rn_ambient_used">در حال استفاده: %1$.1f °C · %2$.0f%% (%3$d دقیقه پیش)</string>
+    <string name="rn_ambient_expired">مقدار واردشده منقضی شد. فقط از فشار استفاده می‌شود.</string>
+    <string name="rn_share_title">ارسال خودکار به دوستان</string>
+    <string name="rn_share_none">هنوز دوست جفت‌شده‌ای ندارید. ابتدا در پیام‌رسان اضافه کنید.</string>
+    <string name="rn_share_now">اکنون بفرست</string>
+    <string name="rn_share_sent">به %1$d گفتگو فرستاده شد</string>
+    <string name="rn_share_head">🌧 پیش‌بینی باران (%1$s)</string>
+    <string name="rn_notif_running">در حال پیش‌بینی باران</string>
+    <string name="rn_ambient_auto">پر کردن از حسگر دستگاه</string>
+    <string name="rn_ask_title">دما و رطوبت را به‌روز کنید</string>
+    <string name="rn_ask_text">پیش‌بینی باران با مقدار فعلی دقیق‌تر است. بزنید تا عدد دماسنج را وارد کنید.</string>
+    <string name="alt_sec_rain">باران و هوا</string>
+    <string name="alt_sec_altitude">ارتفاع</string>
+    <string name="alt_graph_span">اندازه‌های %1$.1f ساعت اخیر · آخرین %2$d دقیقه پیش</string>
+</resources>

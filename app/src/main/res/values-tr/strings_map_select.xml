@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mp_pending_title">Seçilen yer</string>
+    <string name="mp_drawing_title">✏️ Çizim</string>
+    <string name="mp_drawing_meta">Yaklaşık %1$s uzunluk · %2$s</string>
+    <string name="mp_del_drawing_title">Çizimi sil</string>
+    <string name="mp_del_drawing_confirm">Bu çizim silinecek.</string>
+    <string name="mp_route_visible">Haritadaki rota</string>
+    <string name="mp_fit">Tümünü göster</string>
+</resources>

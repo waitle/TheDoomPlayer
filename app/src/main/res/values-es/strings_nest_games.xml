@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ng_ttt">Tres en raya</string>
+    <string name="ng_ttt_sub">Tres en línea</string>
+    <string name="ng_drop4">Cuatro en línea</string>
+    <string name="ng_drop4_sub">Suelta fichas y alinea cuatro</string>
+    <string name="ng_flip">Reversi</string>
+    <string name="ng_flip_sub">Atrapa y voltea las fichas del rival</string>
+    <string name="ng_checkers">Damas</string>
+    <string name="ng_checkers_sub">Capturas obligatorias, corona tus piezas</string>
+    <string name="ng_go9">Go 9×9</string>
+    <string name="ng_go9_sub">Rodea territorio en un tablero pequeño</string>
+    <string name="ng_xiangqi">Ajedrez chino</string>
+    <string name="ng_xiangqi_sub">Xiangqi: generales, cañones y carros</string>
+    <string name="ng_five">Cinco en línea · Duelo</string>
+    <string name="ng_five_sub">Alinea cinco con un amigo</string>
+    <string name="ng_chess">Ajedrez · Duelo</string>
+    <string name="ng_chess_sub">Reglas completas, con un amigo</string>
+    <string name="ng_battleship">Hundir la flota</string>
+    <string name="ng_battleship_sub">Esconde tu flota y hunde la del rival</string>
+    <string name="ng_numberbomb">Número bomba</string>
+    <string name="ng_numberbomb_sub">Esquiva el número oculto, el último en pie gana</string>
+    <string name="ng_twentyfour">Hacer 24</string>
+    <string name="ng_twentyfour_sub">Carrera para formar 24 con cuatro números</string>
+    <string name="ng_tilesheep">Emparejar fichas</string>
+    <string name="ng_tilesheep_sub">Elimina tríos iguales antes de que se llene la bandeja</string>
+    <string name="ng_minerace">Carrera de minas</string>
+    <string name="ng_minerace_sub">Mismo campo de minas, gana quien lo despeje primero</string>
+    <string name="ng_sudokurace">Carrera de sudoku</string>
+    <string name="ng_sudokurace_sub">Mismo puzle, gana quien lo rellene primero</string>
+    <string name="ng_race2048">Carrera 2048</string>
+    <string name="ng_race2048_sub">Mismas fichas, gana quien llegue primero a 512</string>
+    <string name="ng_oldmaid">La solterona</string>
+    <string name="ng_oldmaid_sub">Haz parejas y no te quedes con el comodín</string>
+    <string name="ng_colorcards">Cartas de colores</string>
+    <string name="ng_colorcards_sub">Iguala color o símbolo y vacía tu mano</string>
+    <string name="ng_bombcards">Cartas bomba</string>
+    <string name="ng_bombcards_sub">Roba con cuidado, desactiva o queda fuera</string>
+    <string name="ng_liardeck">Baraja del mentiroso</string>
+    <string name="ng_liardeck_sub">Farolea con la carta y denuncia la mentira</string>
+    <string name="ng_numbertiles">Fichas numeradas</string>
+    <string name="ng_numbertiles_sub">Adivina los números ocultos de tus rivales</string>
+    <string name="ng_hearts">Corazones</string>
+    <string name="ng_hearts_sub">Evita los corazones y la dama negra</string>
+    <string name="ng_bigtwo">Big Two</string>
+    <string name="ng_bigtwo_sub">Supera la mesa y vacía tu mano</string>
+    <string name="ng_landlord">Terrateniente</string>
+    <string name="ng_landlord_sub">Tres jugadores, puja y descarta tus cartas</string>
+    <string name="ng_holdem">Póker Hold\'em</string>
+    <string name="ng_holdem_sub">Reglas de Texas, botes laterales, hasta 8 manos</string>
+    <string name="ng_snakebattle">Duelo de serpientes</string>
+    <string name="ng_snakebattle_sub">Serpientes por turnos, el último con vida gana</string>
+    <string name="ng_fruitmerge">Fusión de frutas</string>
+    <string name="ng_fruitmerge_sub">Suelta y fusiona frutas, gana quien llegue a la grande</string>
+    <string name="ng_drawguess">Dibuja y adivina</string>
+    <string name="ng_drawguess_sub">Dibuja un emoji en píxeles y los demás lo adivinan</string>
+    <string name="ng_truthdare">Verdad o reto</string>
+    <string name="ng_truthdare_sub">Preguntas y retos de fiesta, por turnos</string>
+    <string name="ng_flightchess">Carrera de dados</string>
+    <string name="ng_flightchess_sub">Despega con un seis y envía a los rivales a casa</string>
+    <string name="ng_werewolf">Hombres lobo</string>
+    <string name="ng_werewolf_sub">Pueblo contra lobos, de noche y de día</string>
+    <string name="ng_mahjong">Mahjong</string>
+    <string name="ng_mahjong_sub">4 jugadores, elige las reglas dentro</string>
+    <string name="ng_rule_guang">Cantón</string>
+    <string name="ng_rule_guang_sub">4 jugadores, chi, pung, kong. La primera victoria termina el juego; sin kong oculto</string>
+    <string name="ng_rule_si">Sichuan</string>
+    <string name="ng_rule_si_sub"></string>
+    <string name="ng_mahjongguang">Mahjong (Cantón)</string>
+    <string name="ng_mahjongguang_sub">4 jugadores, chi, pung, kong</string>
+    <string name="ng_mahjongsi">Mahjong (Sichuan)</string>
+    <string name="ng_mahjongsi_sub">4 jugadores, descarta un palo</string>
+    <string name="ng_tilerows">Filas de fichas</string>
+    <string name="ng_tilerows_sub">Forma escaleras y grupos, vacía tu atril</string>
+    <string name="ng_propertyrace">Carrera inmobiliaria</string>
+    <string name="ng_propertyrace_sub">Tira, compra terrenos y cobra alquiler</string>
+    <string name="ng_heroduel">Duelo de héroes</string>
+    <string name="ng_heroduel_sub">Cartas de golpe, esquiva y curación</string>
+    <string name="nm_enemy">Aguas enemigas</string>
+    <string name="nm_fleet">Tu flota</string>
+    <string-array name="nm_truths">
+        <item>¿Qué es lo más vergonzoso que has hecho este año?</item>
+        <item>¿A quién de este grupo confiarías un secreto?</item>
+        <item>¿Cuál es un hábito tuyo del que te avergüenzas un poco?</item>
+        <item>¿Cuál fue tu mayor miedo de niño?</item>
+        <item>¿Cuál es la mejor mentira que has dicho?</item>
+        <item>¿Qué app usas demasiado?</item>
+        <item>¿Qué talento tienes que nadie de aquí conoce?</item>
+        <item>¿Cuál es la cosa más tonta que te da miedo?</item>
+        <item>¿Cuándo lloraste por última vez y por qué?</item>
+        <item>¿Cuál es tu habilidad más inútil?</item>
+        <item>Si pudieras cambiar de vida con alguien de aquí por un día, ¿con quién y por qué?</item>
+        <item>¿Cuál es una norma que en secreto te gusta saltarte?</item>
+    </string-array>
+    <string-array name="nm_dares">
+        <item>Haz tu mejor imitación de alguien del grupo.</item>
+        <item>Canta en voz alta el estribillo de cualquier canción.</item>
+        <item>Habla solo con preguntas hasta tu próximo turno.</item>
+        <item>Haz diez saltos de tijera.</item>
+        <item>Di el abecedario al revés lo más rápido que puedas.</item>
+        <item>Cuenta un chiste sin reírte.</item>
+        <item>Camina como un pingüino hasta el otro lado de la sala y vuelve.</item>
+        <item>Deja que el grupo elija una pose graciosa y mantenla diez segundos.</item>
+        <item>Habla en susurros hasta tu próximo turno.</item>
+        <item>Nombra cinco cosas de la sala en cinco segundos.</item>
+        <item>Haz un cumplido a cada persona de aquí en una frase.</item>
+        <item>Dibuja con los ojos cerrados el retrato de alguien del grupo.</item>
+    </string-array>
+</resources>

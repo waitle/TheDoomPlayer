@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ngx_board_desc">%1$s %2$d, %3$s %4$d. Доступних ходів: %5$d.</string>
+    <string name="ngx_board_flip_opp_passed">У суперника немає ходу. Знову ваш хід</string>
+    <string name="ngx_board_flip_you_passed">У вас немає ходу. Суперник ходить знову</string>
+    <string name="ngx_board_flip_black">● Чорні %1$d</string>
+    <string name="ngx_board_flip_white">○ Білі %1$d</string>
+    <string name="ngx_board_ck_continue">Ваш хід: продовжуйте бити тією самою шашкою</string>
+    <string name="ngx_board_ck_must_jump">Ваш хід: ви мусите бити</string>
+    <string name="ngx_board_go_illegal">Сюди ходити не можна (ко або самогубство)</string>
+    <string name="ngx_board_go_limit">%1$s · Досягнуто ліміту ходів</string>
+    <string name="ngx_board_go_opp_passed">%1$s · Суперник спасував</string>
+    <string name="ngx_board_go_you_passed">%1$s · Ви спасували</string>
+    <string name="ngx_board_go_pass_end">Пас (завершити гру)</string>
+    <string name="ngx_board_go_end_title">Завершити гру?</string>
+    <string name="ngx_board_go_end_body">Другий пас завершує гру й починає підрахунок. Позначте мертві групи, потім обидва гравці підтверджують.</string>
+    <string name="ngx_board_five_tap_preview">Торкніться точки, щоб побачити камінь наперед</string>
+    <string name="ngx_board_five_tap_confirm">Торкніться тієї самої точки ще раз, щоб поставити</string>
+    <string name="ngx_board_bs_tap_confirm">Торкніться тієї самої клітинки ще раз для підтвердження</string>
+    <string name="ngx_board_bs_misfit">Корабель туди не вміщується</string>
+    <string name="ngx_board_bs_radar_desc">Води ворога. Влучань: %1$d з %2$d. Клітинок для пострілу лишилося: %3$d.</string>
+    <string name="ngx_board_chess_your_white">Ваш хід (білі)</string>
+    <string name="ngx_board_chess_your_black">Ваш хід (чорні)</string>
+    <string name="ngx_board_chess_move_white">Хід білих</string>
+    <string name="ngx_board_chess_move_black">Хід чорних</string>
+    <string name="ngx_board_chess_check_white">Шах! Хід білих</string>
+    <string name="ngx_board_chess_check_black">Шах! Хід чорних</string>
+    <string name="ngx_board_chess_promote">Перетворити на</string>
+    <string name="ngx_board_go_white_komi">Білі · Комі %1$.1f</string>
+    <string name="ngx_board_go_score_mark">Підрахунок: торкніться мертвих груп, потім підтвердьте</string>
+    <string name="ngx_board_go_score_opp_ok">Суперник підтвердив. Підтвердьте або торкніться, щоб змінити</string>
+    <string name="ngx_board_go_score_wait">Очікуємо підтвердження суперника</string>
+    <string name="ngx_board_go_score_confirm">Підтвердити</string>
+    <string name="ngx_board_go_score_limit">%1$s · Забагато змін, враховано всі камені</string>
+    <string name="ngx_board_ck_draw_rule">Нічия після %2$d ходів дамками поспіль без взяття (%1$d)</string>
+    <string name="ngx_board_five_free_rule">Вільні правила: п’ять і більше в ряд виграють</string>
+</resources>

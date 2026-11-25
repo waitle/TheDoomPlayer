@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_radar">Grup radarı</string>
+    <string name="tool_radar_sub">Kabul eden arkadaşları yakında bul</string>
+    <string name="rg_find_btn">Bu cihazı bul</string>
+    <string name="rg_find_title">Cihazı bul</string>
+    <string name="rg_bad_target">Bu cihaz okunamadı.</string>
+    <string name="rg_not_seen">Bu cihazdan henüz sinyal yok.</string>
+    <string name="rg_mode_uwb">UWB ölçümü</string>
+    <string name="rg_mode_signal">Bluetooth sinyal gücü</string>
+    <string name="rg_mode_gps">GPS konumlarına göre</string>
+    <string name="rg_mode_none">Sinyal bekleniyor</string>
+    <string name="rg_uwb_connecting">UWB ile bağlanılıyor…</string>
+    <string name="rg_uwb_no_direction">Bu telefon yön ölçemiyor. Mesafenin azaldığı yöne gidin.</string>
+    <string name="rg_gps_error">GPS hatası yaklaşık ±%1$s</string>
+    <string name="rg_gps_bearing">Yön: %1$s</string>
+    <string name="rg_gps_inside">GPS hata payının içindesiniz. Sinyal alınınca sinyal gücüyle yönlendirilir.</string>
+    <string name="rg_level_very_near">Çok güçlü</string>
+    <string name="rg_level_near">Güçlü</string>
+    <string name="rg_level_medium">Orta</string>
+    <string name="rg_level_far">Zayıf</string>
+    <string name="rg_trend_closer">Yaklaşıyorsunuz</string>
+    <string name="rg_trend_farther">Uzaklaşıyorsunuz</string>
+    <string name="rg_trend_steady">Değişiklik yok</string>
+    <string name="rg_trend_unknown">Karşılaştırmak için hareket edin</string>
+    <string name="rg_cue_vibrate">Yaklaşınca titret</string>
+    <string name="rg_cue_sound">Yaklaşınca bip sesi</string>
+    <string name="rg_radar_title">Grup radarı</string>
+    <string name="rg_mesh_off">İstek göndermek için mesajlaşmayı açın.</string>
+    <string name="rg_open_mesh">Mesajlaşmayı aç</string>
+    <string name="rg_no_friends">Henüz arkadaşınız yok. Önce mesajlaşmadan ekleyin.</string>
+    <string name="rg_pick_friends">Kimi bulacaksınız</string>
+    <string name="rg_start_btn">İstek gönder</string>
+    <string name="rg_stop_btn">Radarı bitir</string>
+    <string name="rg_perm_needed">Bluetooth izni gerekli.</string>
+    <string name="rg_status_invited">Kabul etmesi bekleniyor</string>
+    <string name="rg_status_ended">Karşı taraf bitirdi</string>
+    <string name="rg_channel_invite">Grup radarı istekleri</string>
+    <string name="rg_channel_active">Grup radarı çalışıyor</string>
+    <string name="rg_invite_title">%1$s sizi grup radarıyla bulmak istiyor</string>
+    <string name="rg_invite_note">Kabul ederseniz 30 dakikaya kadar konumlarınızı paylaşırsınız.</string>
+    <string name="rg_accept">Kabul et</string>
+    <string name="rg_decline">Reddet</string>
+    <string name="rg_active_title">Grup radarı açık</string>
+    <string name="rg_active_note">Konumunuz grubunuzla paylaşılıyor. Bitirmek için dokunun.</string>
+    <plurals name="rg_time_left">
+        <item quantity="one">%1$d dakika sonra otomatik biter</item>
+        <item quantity="other">%1$d dakika sonra otomatik biter</item>
+    </plurals>
+    <string name="rg_relayed_warning">Kişinin kendi telefonundan değil, yardımcı cihazı üzerinden alındı. Sinyal gücü yardımcı cihazı gösterir; koordinatları takip edin.</string>
+</resources>

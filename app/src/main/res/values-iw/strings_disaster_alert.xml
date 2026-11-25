@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dm_alert_listener">זיהוי התרעות חירום</string>
+    <string name="dm_alert_channel">בקשות בהתרעות חירום</string>
+    <string name="dm_alert_title">התקבלה התרעת חירום. להפעיל מצב אסון?</string>
+    <string name="dm_alert_on">הפעלה</string>
+    <string name="dm_alert_on_as">הפעלה: %1$s</string>
+    <string name="dm_alert_pick">בחירת מצב</string>
+    <string name="dm_alert_ignore">התעלמות</string>
+    <string name="dm_alert_done">מצב אסון מופעל</string>
+    <string name="dm_alert_pick_hint">יש להקיש על בחירת מצב כדי לציין מה קורה.</string>
+    <string name="dm_alert_change">שינוי מצב</string>
+    <string name="dm_alert_set_title">לשאול בהתרעות חירום</string>
+    <string name="dm_alert_set_desc">כשמגיעה התרעת חירום, תופיע התראה ששואלת אם להפעיל מצב אסון</string>
+    <string name="dm_alert_set_need_access">יש לאשר גישה להתראות כדי לראות התרעות חירום</string>
+    <string name="dm_alert_set_need_notif">יש לאשר התראות כדי שהאפליקציה תוכל לשאול</string>
+    <string name="dm_alert_set_ready">מופעל · ממתין להתרעות חירום</string>
+    <string name="dm_alert_set_grant">אישור גישה להתראות</string>
+    <string name="dm_alert_set_grant_notif">אישור התראות</string>
+</resources>

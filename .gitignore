@@ -1,0 +1,20 @@
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+/captures
+.omc/
+.kotlin/
+.cxx/
+*.log
+artifacts/
+
+# 개발 PC 실험실(모델 파일·llama.cpp 바이너리·대화 기록). 수 GB 라 저장소에 넣지 않는다.
+.lab/
+
+# llama.cpp 가속 백엔드(OpenCL, Hexagon). llama-jni/build-accel.sh 가 만든다.
+app/src/main/jniLibs/
+
+tools/field_guide/.cache/
+tools/field_guide/photos/**/*.jpg

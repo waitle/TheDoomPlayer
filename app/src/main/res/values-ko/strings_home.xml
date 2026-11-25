@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common helpers -->
+    <string name="hm_copied">복사했습니다</string>
+    <string name="hm_share">공유</string>
+
+    <!-- Library / article -->
+    <string name="hm_lib_title">가이드</string>
+    <string name="hm_lib_search">검색 (예: 저체온, 정수, 뱀)</string>
+    <string name="hm_lib_favorites">★ 즐겨찾기</string>
+    <string name="hm_lib_all">전체</string>
+    <string name="hm_lib_empty">결과가 없습니다</string>
+    <string name="hm_lib_cat_emergency">%1$s · 응급</string>
+    <string name="hm_lib_not_found">문서를 찾을 수 없음</string>
+    <string name="hm_lib_fav_cd">즐겨찾기</string>
+    <string name="hm_lib_dial">📞 119 다이얼 열기</string>
+    <string name="hm_lib_disclaimer">※ AI가 작성한 일반 참고 자료로, 공식 지침과의 대조·전문가 검수가 끝나지 않았습니다. 전문 의료·구조 활동을 대체하지 않습니다.</string>
+
+    <!-- Directions (Geo.cardinal) -->
+    <string name="hm_dir_n">북</string>
+    <string name="hm_dir_nne">북북동</string>
+    <string name="hm_dir_ne">북동</string>
+    <string name="hm_dir_ene">동북동</string>
+    <string name="hm_dir_e">동</string>
+    <string name="hm_dir_ese">동남동</string>
+    <string name="hm_dir_se">남동</string>
+    <string name="hm_dir_sse">남남동</string>
+    <string name="hm_dir_s">남</string>
+    <string name="hm_dir_ssw">남남서</string>
+    <string name="hm_dir_sw">남서</string>
+    <string name="hm_dir_wsw">서남서</string>
+    <string name="hm_dir_w">서</string>
+    <string name="hm_dir_wnw">서북서</string>
+    <string name="hm_dir_nw">북서</string>
+    <string name="hm_dir_nnw">북북서</string>
+
+    <!-- Rescue sentence read to dispatchers -->
+    <string name="hm_rescue_now">현재 위치는 위도 %1$s, 경도 %2$s 입니다.</string>
+    <string name="hm_rescue_stale_min">%3$d분 전 마지막으로 확인한 위치는 위도 %1$s, 경도 %2$s 입니다.</string>
+    <string name="hm_rescue_stale_hour">%3$d시간 전 마지막으로 확인한 위치는 위도 %1$s, 경도 %2$s 입니다.</string>
+    <string name="hm_rescue_stale_day">%3$d일 전 마지막으로 확인한 위치는 위도 %1$s, 경도 %2$s 입니다.</string>
+    <string name="hm_rescue_alt">고도 약 %1$d미터.</string>
+    <string name="hm_rescue_acc">GPS 오차 약 %1$d미터.</string>
+
+    <!-- Sun polar -->
+    <string name="hm_polar_night">일출 없음(극야)</string>
+    <string name="hm_polar_day">일몰 없음(백야)</string>
+
+    <!-- Battery remaining text -->
+    <string name="hm_batt_left_m">약 %1$d분 남음</string>
+    <string name="hm_batt_left_h">약 %1$d시간 남음</string>
+    <string name="hm_batt_left_hm">약 %1$d시간 %2$d분 남음</string>
+    <string name="hm_batt_full_m">완충까지 약 %1$d분</string>
+    <string name="hm_batt_full_h">완충까지 약 %1$d시간</string>
+    <string name="hm_batt_full_hm">완충까지 약 %1$d시간 %2$d분</string>
+
+    <!-- Elapsed time -->
+    <string name="hm_ago_min">%1$d분 전</string>
+    <string name="hm_ago_hour">%1$d시간 전</string>
+    <string name="hm_ago_day">%1$d일 전</string>
+    <string name="hm_ago_now">방금</string>
+    <string name="hm_dur_m">%1$d분</string>
+    <string name="hm_dur_hm">%1$d시간 %2$d분</string>
+
+    <!-- Mesh status cell -->
+    <string name="hm_mesh_links">%1$d대</string>
+    <string name="hm_mesh_problem">문제</string>
+    <string name="hm_mesh_unknown">-</string>
+    <string name="hm_mesh_off">꺼짐</string>
+
+    <!-- Home alerts -->
+    <string name="hm_alert_sos">주변 SOS 수신</string>
+    <string name="hm_alert_sos_many">주변 SOS 수신 %1$d건</string>
+    <string name="hm_sos_unverified">확인되지 않은 신호</string>
+    <string name="hm_alert_battery">배터리 %1$d%%</string>
+    <string name="hm_alert_battery_detail">오래 버티는 방법을 확인하세요</string>
+    <string name="hm_alert_sunset">일몰까지 %1$d분</string>
+    <string name="hm_alert_sunset_detail">밖에 있다면 어두워지기 전에 쉘터와 불을 준비하세요</string>
+    <string name="hm_alert_messages">새 메시지 %1$d개</string>
+    <string name="hm_alert_messages_detail">메신저에서 확인하세요</string>
+    <string name="hm_alert_missing_both">AI 모델과 오프라인 지도가 없습니다</string>
+    <string name="hm_alert_missing_model">AI 모델이 없습니다</string>
+    <string name="hm_alert_missing_map">오프라인 지도가 없습니다</string>
+    <string name="hm_alert_missing_detail">인터넷이 될 때 설정에서 미리 받아 두세요</string>
+    <string name="hm_alert_supplies">유통기한 임박 물품 %1$d종</string>
+    <string name="hm_alert_supplies_detail">물품 목록에서 확인하세요</string>
+
+    <!-- Home screen -->
+    <string name="hm_settings_cd">설정</string>
+    <string name="hm_status_charging">충전 중</string>
+    <string name="hm_status_battery">배터리</string>
+    <string name="hm_gps_need_perm">권한 필요</string>
+    <string name="hm_gps_locked">확보</string>
+    <string name="hm_gps_searching">찾는 중</string>
+    <string name="hm_gps_off">사용안함</string>
+    <string name="hm_gps_last">마지막 GPS</string>
+    <string name="hm_mesh_label">통신기능</string>
+    <string name="hm_sunset_passed_value">해 짐</string>
+    <string name="hm_sunset_passed">일몰 지남</string>
+    <string name="hm_sunset_left">일몰까지</string>
+    <string name="hm_beacon_sos">주변 SOS 비콘</string>
+    <string name="hm_beacon_sos_many">주변 SOS 비콘 %1$d건</string>
+    <string name="hm_home_prompt">지금 무슨 일인가요?</string>
+    <string name="hm_ask_hint">상황을 직접 적어 AI에게 묻기</string>
+    <string name="hm_ask_cd">AI에게 묻기</string>
+    <string name="hm_locate_action">내 위치 알리기</string>
+    <string name="hm_sos_action">구조 신호</string>
+    <string name="hm_beacon_quick_label">비콘</string>
+    <string name="hm_beacon_quick_off">OFF</string>
+    <string name="hm_beacon_quick_safe">안전</string>
+    <string name="hm_beacon_quick_receive">수신</string>
+
+    <!-- Locate -->
+    <string name="hm_locate_need_perm">위치 권한이 필요합니다. 구조 요청 시 좌표를 읽어줄 수 있어요.</string>
+    <string name="hm_locate_allow">위치 권한 허용</string>
+    <string name="hm_locate_searching">GPS 신호를 찾는 중… 하늘이 트인 곳으로 이동하세요</string>
+    <string name="hm_locate_gps_off">GPS가 꺼져 있습니다. 설정에서 위치를 켜세요</string>
+    <string name="hm_locate_stale">%1$s 위치입니다. 지금 있는 곳과 다를 수 있으니 하늘이 트인 곳에서 새 위치를 기다리세요.</string>
+    <string name="hm_locate_accuracy">정확도</string>
+    <string name="hm_locate_unknown">알 수 없음</string>
+    <string name="hm_locate_altitude">고도</string>
+    <string name="hm_locate_satellites">위성</string>
+    <string name="hm_locate_sentence">구조대에 읽어줄 문장</string>
+    <string name="hm_locate_clip_label">위치</string>
+    <string name="hm_locate_copy">복사</string>
+    <string name="hm_locate_sms">문자 작성</string>
+    <string name="hm_locate_share">공유</string>
+    <string name="hm_locate_call">전화 연결</string>
+    <string name="hm_locate_call_119">119 소방</string>
+    <string name="hm_locate_call_112">112 경찰</string>
+    <string name="hm_locate_call_122">122 해경</string>
+    <string name="hm_locate_report_tips">신고 요령 보기</string>
+
+    <!-- Situations -->
+    <string name="hm_sit_not_found">찾을 수 없는 상황</string>
+    <string name="hm_dg_more">자세한 가이드 보기</string>
+    <string name="hm_dg_disclaimer">내장 기본 대처 요령입니다 (AI 답변 아님). 공식 안내와 구조대 지시가 우선합니다.</string>
+
+    <string name="hm_sit_injury_title">사람이 다쳤어요</string>
+    <string name="hm_sit_disaster_title">재난이 났어요</string>
+    <string name="hm_sit_lost_title">길을 잃었어요</string>
+    <string name="hm_sit_isolated_title">고립됐어요</string>
+
+    <string name="hm_sit_sec_first">먼저</string>
+    <string name="hm_sit_sec_breath">숨·의식</string>
+    <string name="hm_sit_sec_bleed">출혈·외상</string>
+    <string name="hm_sit_sec_sudden">갑작스러운 증상</string>
+    <string name="hm_sit_sec_env">추위·더위·동물</string>
+    <string name="hm_sit_sec_which">어떤 재난인가요?</string>
+    <string name="hm_sit_sec_evac">대피 중에</string>
+    <string name="hm_sit_sec_now">지금 할 일</string>
+    <string name="hm_sit_sec_direction">방향 찾기</string>
+    <string name="hm_sit_sec_help">도움 요청</string>
+    <string name="hm_sit_sec_request">구조 요청</string>
+    <string name="hm_sit_sec_contact">주변과 연락</string>
+    <string name="hm_sit_sec_endure">버티기</string>
+
+    <string name="hm_sit_e_scene">현장 안전과 우선순위 확인</string>
+    <string name="hm_sit_e_cpr">의식이 없고 숨을 안 쉬어요</string>
+    <string name="hm_sit_e_cpr_tool">CPR 박자 맞추기</string>
+    <string name="hm_sit_e_recovery">의식은 없지만 숨은 쉬어요</string>
+    <string name="hm_sit_e_choking">목에 뭐가 걸렸어요</string>
+    <string name="hm_sit_e_anaphylaxis">숨쉬기 힘들고 온몸에 두드러기가 나요</string>
+    <string name="hm_sit_e_seizure">경련·발작을 해요</string>
+    <string name="hm_sit_e_drowning">물에 빠졌어요</string>
+    <string name="hm_sit_e_bleeding">피가 멈추지 않아요</string>
+    <string name="hm_sit_e_tourniquet_timer">지혈대 시간 재기</string>
+    <string name="hm_sit_e_shock">창백하고 식은땀을 흘려요</string>
+    <string name="hm_sit_e_head_spine">머리·목·허리를 다쳤어요</string>
+    <string name="hm_sit_e_fracture">뼈가 부러진 것 같아요</string>
+    <string name="hm_sit_e_burns">화상을 입었어요</string>
+    <string name="hm_sit_e_electric">감전됐어요</string>
+    <string name="hm_sit_e_stroke_heart">가슴이 아프거나 말이 어눌해요</string>
+    <string name="hm_sit_e_hypoglycemia">당뇨 환자가 어지러워하고 식은땀을 흘려요</string>
+    <string name="hm_sit_e_co_smoke">연기나 가스를 마셨어요</string>
+    <string name="hm_sit_e_poison">독버섯·독극물을 먹었어요</string>
+    <string name="hm_sit_e_hypothermia">몸이 차갑고 심하게 떨려요</string>
+    <string name="hm_sit_e_frostbite">손발이 얼었어요</string>
+    <string name="hm_sit_e_heat_illness">더위에 쓰러졌어요</string>
+    <string name="hm_sit_e_snakebite">뱀에 물렸어요</string>
+    <string name="hm_sit_e_bee_sting">벌에 쏘였어요</string>
+    <string name="hm_sit_e_mesh_contact">메신저로 주변과 연락</string>
+    <string name="hm_sit_e_radio_listen">라디오로 안내 듣기</string>
+    <string name="hm_sit_e_map">지도 보기</string>
+    <string name="hm_sit_e_supplies">생존 물품 확인</string>
+    <string name="hm_sit_e_lost_hiker">산에서 길을 잃었을 때</string>
+    <string name="hm_sit_e_map_position">지도에서 내 위치와 되돌아갈 길 보기</string>
+    <string name="hm_sit_e_compass">나침반</string>
+    <string name="hm_sit_e_compass_sun">나침반·해·별로 방향 찾기</string>
+    <string name="hm_sit_e_map_reading">지도 보기와 위치 파악</string>
+    <string name="hm_sit_e_night_travel">야간·악천후에 이동해야 할 때</string>
+    <string name="hm_sit_e_contact_119">119·112 신고 요령</string>
+    <string name="hm_sit_e_signals">구조 신호 보내기</string>
+    <string name="hm_sit_e_messenger">메신저</string>
+    <string name="hm_sit_e_walkie">무전기</string>
+    <string name="hm_sit_e_radio">라디오</string>
+    <string name="hm_sit_e_priorities">생존 우선순위 정하기</string>
+    <string name="hm_sit_e_battery">스마트폰 배터리 아끼기</string>
+    <string name="hm_sit_e_water_sources">물 찾기와 아끼기</string>
+    <string name="hm_sit_e_water_purify">물 정수하기</string>
+    <string name="hm_sit_e_fire">불 피우기</string>
+    <string name="hm_sit_e_shelter_site">쉘터 자리 고르기</string>
+    <string name="hm_sit_e_shelter_build">간이 쉘터 만들기</string>
+    <string name="hm_sit_e_food">먹을 것과 피할 것</string>
+    <string name="hm_alert_supplies_low">부족한 물품 %1$d종</string>
+</resources>

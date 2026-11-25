@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common helpers -->
+    <string name="hm_copied">Copied</string>
+    <string name="hm_share">Share</string>
+
+    <!-- Library / article -->
+    <string name="hm_lib_title">Guides</string>
+    <string name="hm_lib_search">Search (e.g. hypothermia, water purification, snakes)</string>
+    <string name="hm_lib_favorites">★ Favorites</string>
+    <string name="hm_lib_all">All</string>
+    <string name="hm_lib_empty">No results</string>
+    <string name="hm_lib_cat_emergency">%1$s · Emergency</string>
+    <string name="hm_lib_not_found">Article not found</string>
+    <string name="hm_lib_fav_cd">Favorite</string>
+    <string name="hm_lib_dial">📞 Open the 119 dialer</string>
+    <string name="hm_lib_disclaimer">※ This is general reference material written by AI. It has not been checked against official guidelines or reviewed by experts, and it does not replace professional medical or rescue care.</string>
+
+    <!-- Directions (Geo.cardinal) -->
+    <string name="hm_dir_n">N</string>
+    <string name="hm_dir_nne">NNE</string>
+    <string name="hm_dir_ne">NE</string>
+    <string name="hm_dir_ene">ENE</string>
+    <string name="hm_dir_e">E</string>
+    <string name="hm_dir_ese">ESE</string>
+    <string name="hm_dir_se">SE</string>
+    <string name="hm_dir_sse">SSE</string>
+    <string name="hm_dir_s">S</string>
+    <string name="hm_dir_ssw">SSW</string>
+    <string name="hm_dir_sw">SW</string>
+    <string name="hm_dir_wsw">WSW</string>
+    <string name="hm_dir_w">W</string>
+    <string name="hm_dir_wnw">WNW</string>
+    <string name="hm_dir_nw">NW</string>
+    <string name="hm_dir_nnw">NNW</string>
+
+    <!-- Rescue sentence read to dispatchers -->
+    <string name="hm_rescue_now">My current location is latitude %1$s, longitude %2$s.</string>
+    <string name="hm_rescue_stale_min">My last confirmed location, from %3$d min ago, is latitude %1$s, longitude %2$s.</string>
+    <string name="hm_rescue_stale_hour">My last confirmed location, from %3$d h ago, is latitude %1$s, longitude %2$s.</string>
+    <string name="hm_rescue_stale_day">My last confirmed location, from %3$d d ago, is latitude %1$s, longitude %2$s.</string>
+    <string name="hm_rescue_alt">Altitude about %1$d meters.</string>
+    <string name="hm_rescue_acc">GPS accuracy about %1$d meters.</string>
+
+    <!-- Sun polar -->
+    <string name="hm_polar_night">No sunrise (polar night)</string>
+    <string name="hm_polar_day">No sunset (midnight sun)</string>
+
+    <!-- Battery remaining text -->
+    <string name="hm_batt_left_m">About %1$d min left</string>
+    <string name="hm_batt_left_h">About %1$d h left</string>
+    <string name="hm_batt_left_hm">About %1$d h %2$d min left</string>
+    <string name="hm_batt_full_m">Full in about %1$d min</string>
+    <string name="hm_batt_full_h">Full in about %1$d h</string>
+    <string name="hm_batt_full_hm">Full in about %1$d h %2$d min</string>
+
+    <!-- Elapsed time -->
+    <string name="hm_ago_min">%1$d min ago</string>
+    <string name="hm_ago_hour">%1$d h ago</string>
+    <string name="hm_ago_day">%1$d d ago</string>
+    <string name="hm_ago_now">Just now</string>
+    <string name="hm_dur_m">%1$d min</string>
+    <string name="hm_dur_hm">%1$d h %2$d min</string>
+
+    <!-- Mesh status cell -->
+    <string name="hm_mesh_links">%1$d devices</string>
+    <string name="hm_mesh_problem">Problem</string>
+    <string name="hm_mesh_unknown">-</string>
+    <string name="hm_mesh_off">Off</string>
+
+    <!-- Home alerts -->
+    <string name="hm_alert_sos">SOS received nearby</string>
+    <string name="hm_alert_sos_many">SOS received nearby: %1$d</string>
+    <string name="hm_sos_unverified">Unverified signal</string>
+    <string name="hm_alert_battery">Battery %1$d%%</string>
+    <string name="hm_alert_battery_detail">Check how to make it last</string>
+    <string name="hm_alert_sunset">%1$d min until sunset</string>
+    <string name="hm_alert_sunset_detail">If you are outside, prepare shelter and fire before dark</string>
+    <string name="hm_alert_messages">New messages: %1$d</string>
+    <string name="hm_alert_messages_detail">Check them in Messenger</string>
+    <string name="hm_alert_missing_both">The AI model and offline map are missing</string>
+    <string name="hm_alert_missing_model">The AI model is missing</string>
+    <string name="hm_alert_missing_map">The offline map is missing</string>
+    <string name="hm_alert_missing_detail">Download them in Settings while you have internet</string>
+    <string name="hm_alert_supplies">Supplies near expiry: %1$d</string>
+    <string name="hm_alert_supplies_detail">Check the supplies list</string>
+
+    <!-- Home screen -->
+    <string name="hm_settings_cd">Settings</string>
+    <string name="hm_status_charging">Charging</string>
+    <string name="hm_status_battery">Battery</string>
+    <string name="hm_gps_need_perm">Permission needed</string>
+    <string name="hm_gps_locked">Locked</string>
+    <string name="hm_gps_searching">Searching</string>
+    <string name="hm_gps_off">Not in use</string>
+    <string name="hm_gps_last">Last GPS</string>
+    <string name="hm_mesh_label">Comms</string>
+    <string name="hm_sunset_passed_value">Set</string>
+    <string name="hm_sunset_passed">Past sunset</string>
+    <string name="hm_sunset_left">Until sunset</string>
+    <string name="hm_beacon_sos">SOS beacon nearby</string>
+    <string name="hm_beacon_sos_many">SOS beacons nearby: %1$d</string>
+    <string name="hm_home_prompt">What\'s happening?</string>
+    <string name="hm_ask_hint">Describe the situation and ask the AI</string>
+    <string name="hm_ask_cd">Ask the AI</string>
+    <string name="hm_locate_action">Share my location</string>
+    <string name="hm_sos_action">Rescue signal</string>
+    <string name="hm_beacon_quick_label">Beacon</string>
+    <string name="hm_beacon_quick_off">OFF</string>
+    <string name="hm_beacon_quick_safe">Safe</string>
+    <string name="hm_beacon_quick_receive">Receive</string>
+
+    <!-- Locate -->
+    <string name="hm_locate_need_perm">Location permission is required. It lets the app read out your coordinates when you ask for rescue.</string>
+    <string name="hm_locate_allow">Allow location</string>
+    <string name="hm_locate_searching">Searching for a GPS signal… Move to a spot with open sky</string>
+    <string name="hm_locate_gps_off">GPS is off. Turn on location in Settings</string>
+    <string name="hm_locate_stale">This location was recorded %1$s. It may differ from where you are now, so wait for a new fix in a spot with open sky.</string>
+    <string name="hm_locate_accuracy">Accuracy</string>
+    <string name="hm_locate_unknown">Unknown</string>
+    <string name="hm_locate_altitude">Altitude</string>
+    <string name="hm_locate_satellites">Satellites</string>
+    <string name="hm_locate_sentence">Sentence to read to rescuers</string>
+    <string name="hm_locate_clip_label">Location</string>
+    <string name="hm_locate_copy">Copy</string>
+    <string name="hm_locate_sms">Write text</string>
+    <string name="hm_locate_share">Share</string>
+    <string name="hm_locate_call">Call</string>
+    <string name="hm_locate_call_119">119 Fire &amp; Rescue</string>
+    <string name="hm_locate_call_112">112 Police</string>
+    <string name="hm_locate_call_122">122 Coast Guard</string>
+    <string name="hm_locate_report_tips">How to report</string>
+
+    <!-- Situations -->
+    <string name="hm_sit_not_found">Situation not found</string>
+    <string name="hm_dg_more">Read the detailed guide</string>
+    <string name="hm_dg_disclaimer">This is built-in basic guidance (not an AI answer). Official instructions and rescuers\' orders take priority.</string>
+
+    <string name="hm_sit_injury_title">Someone is hurt</string>
+    <string name="hm_sit_disaster_title">A disaster has happened</string>
+    <string name="hm_sit_lost_title">I\'m lost</string>
+    <string name="hm_sit_isolated_title">I\'m stranded</string>
+
+    <string name="hm_sit_sec_first">First</string>
+    <string name="hm_sit_sec_breath">Breathing and consciousness</string>
+    <string name="hm_sit_sec_bleed">Bleeding and trauma</string>
+    <string name="hm_sit_sec_sudden">Sudden symptoms</string>
+    <string name="hm_sit_sec_env">Cold, heat and animals</string>
+    <string name="hm_sit_sec_which">What kind of disaster?</string>
+    <string name="hm_sit_sec_evac">While evacuating</string>
+    <string name="hm_sit_sec_now">What to do now</string>
+    <string name="hm_sit_sec_direction">Finding direction</string>
+    <string name="hm_sit_sec_help">Asking for help</string>
+    <string name="hm_sit_sec_request">Request rescue</string>
+    <string name="hm_sit_sec_contact">Contact people nearby</string>
+    <string name="hm_sit_sec_endure">Holding out</string>
+
+    <string name="hm_sit_e_scene">Check scene safety and priorities</string>
+    <string name="hm_sit_e_cpr">Unconscious and not breathing</string>
+    <string name="hm_sit_e_cpr_tool">Keep the CPR beat</string>
+    <string name="hm_sit_e_recovery">Unconscious but breathing</string>
+    <string name="hm_sit_e_choking">Something is stuck in the throat</string>
+    <string name="hm_sit_e_anaphylaxis">Hard to breathe and hives all over</string>
+    <string name="hm_sit_e_seizure">Having convulsions or a seizure</string>
+    <string name="hm_sit_e_drowning">Fell into water</string>
+    <string name="hm_sit_e_bleeding">Bleeding will not stop</string>
+    <string name="hm_sit_e_tourniquet_timer">Time the tourniquet</string>
+    <string name="hm_sit_e_shock">Pale and in a cold sweat</string>
+    <string name="hm_sit_e_head_spine">Injured head, neck or back</string>
+    <string name="hm_sit_e_fracture">A bone may be broken</string>
+    <string name="hm_sit_e_burns">Burned</string>
+    <string name="hm_sit_e_electric">Electric shock</string>
+    <string name="hm_sit_e_stroke_heart">Chest pain or slurred speech</string>
+    <string name="hm_sit_e_hypoglycemia">A diabetic person is dizzy and in a cold sweat</string>
+    <string name="hm_sit_e_co_smoke">Breathed in smoke or gas</string>
+    <string name="hm_sit_e_poison">Ate poisonous mushrooms or a poison</string>
+    <string name="hm_sit_e_hypothermia">Body is cold and shivering hard</string>
+    <string name="hm_sit_e_frostbite">Hands or feet are frozen</string>
+    <string name="hm_sit_e_heat_illness">Collapsed from heat</string>
+    <string name="hm_sit_e_snakebite">Bitten by a snake</string>
+    <string name="hm_sit_e_bee_sting">Stung by a bee</string>
+    <string name="hm_sit_e_mesh_contact">Contact people nearby by messenger</string>
+    <string name="hm_sit_e_radio_listen">Listen to instructions on the radio</string>
+    <string name="hm_sit_e_map">View the map</string>
+    <string name="hm_sit_e_supplies">Check survival supplies</string>
+    <string name="hm_sit_e_lost_hiker">When lost in the mountains</string>
+    <string name="hm_sit_e_map_position">See my position and the way back on the map</string>
+    <string name="hm_sit_e_compass">Compass</string>
+    <string name="hm_sit_e_compass_sun">Find direction with a compass, the sun and stars</string>
+    <string name="hm_sit_e_map_reading">Reading a map and finding your position</string>
+    <string name="hm_sit_e_night_travel">When you must move at night or in bad weather</string>
+    <string name="hm_sit_e_contact_119">How to report to 119 or 112</string>
+    <string name="hm_sit_e_signals">Send rescue signals</string>
+    <string name="hm_sit_e_messenger">Messenger</string>
+    <string name="hm_sit_e_walkie">Walkie-talkie</string>
+    <string name="hm_sit_e_radio">Radio</string>
+    <string name="hm_sit_e_priorities">Set survival priorities</string>
+    <string name="hm_sit_e_battery">Save phone battery</string>
+    <string name="hm_sit_e_water_sources">Find and conserve water</string>
+    <string name="hm_sit_e_water_purify">Purify water</string>
+    <string name="hm_sit_e_fire">Build a fire</string>
+    <string name="hm_sit_e_shelter_site">Choose a shelter site</string>
+    <string name="hm_sit_e_shelter_build">Build a simple shelter</string>
+    <string name="hm_sit_e_food">What to eat and what to avoid</string>
+    <string name="hm_alert_supplies_low">Supplies running low: %1$d</string>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_places">대피소·AED·급수</string>
+    <string name="tool_places_sub">가져온 위치 팩에서 가장 가까운 곳</string>
+    <string name="pl_import_body">통신 없이 가장 가까운 대피소·AED·비상 급수 시설·병원을 보여 줍니다. PC에서 공공 데이터로 만든 위치 팩(.placepack)을 휴대폰으로 옮겨 가져와야 합니다.</string>
+    <string name="pl_import_how">앱에는 위치 자료가 들어 있지 않습니다. 좌표가 든 CSV로 팩을 만드는 방법은 docs/PACKAGING.md(packtool places-build)에 있습니다.</string>
+    <string name="pl_import">위치 팩 가져오기</string>
+    <string name="pl_replace">위치 팩 바꾸기</string>
+    <string name="pl_import_failed">위치 팩으로 읽을 수 없는 파일입니다.</string>
+    <string name="pl_kind_all">전체 %1$d</string>
+    <string name="pl_kind_shelter">대피소</string>
+    <string name="pl_kind_aed">AED(자동심장충격기)</string>
+    <string name="pl_kind_water">비상 급수</string>
+    <string name="pl_kind_hospital">병원·응급실</string>
+    <string name="pl_kind_other">기타</string>
+    <string name="pl_data_basis">자료 기준 %1$s · 출처: %2$s</string>
+    <string name="pl_warning">문을 닫았거나 옮겼거나 잠겨 있을 수 있습니다. 거리는 걸어가는 길이 아니라 직선거리입니다. 사람이 쓰러졌다면 신고와 가슴 압박이 먼저이고, AED는 다른 사람에게 가져오게 하세요.</string>
+    <string name="pl_need_location">가까운 곳을 찾으려면 위치 권한이 필요합니다.</string>
+    <string name="pl_allow_location">위치 허용</string>
+    <string name="pl_waiting_fix">GPS 위치를 기다리는 중… 실외나 창가로 가 보세요.</string>
+    <string name="pl_none">팩 안에 300km 이내의 해당 장소가 없습니다.</string>
+    <string name="pl_distance">%1$s · %2$s 방향</string>
+    <string name="pl_save_waypoint">지점으로 저장하고 지도 열기</string>
+    <string name="pl_copy">복사</string>
+    <string name="pl_saved">지점으로 저장했습니다</string>
+    <string name="pl_copied">복사했습니다</string>
+    <string name="pl_data_title">대피소 · AED 위치</string>
+    <string name="pl_installed">%2$d곳 · %1$s 기준</string>
+    <string name="pl_download">위치 자료 내려받기</string>
+    <string name="pl_update">위치 자료 업데이트</string>
+    <string name="pl_delete">위치 자료 삭제</string>
+    <string name="pl_dl_title">대피소·AED 위치 자료</string>
+    <string name="pl_latest">위치 자료가 이미 최신입니다.</string>
+    <string name="pl_offline">위치 자료 서버에 연결할 수 없습니다. 연결을 확인하세요.</string>
+    <string name="pl_failed">위치 자료를 내려받지 못했습니다.</string>
+    <string name="pl_done">위치 자료를 설치했습니다.</string>
+    <string name="pl_bad">받은 위치 자료 파일이 올바르지 않아 설치하지 않았습니다.</string>
+    <string name="pl_spot_count">이 자리에 %d대</string>
+</resources>

@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_satellite">Допоміжні пристрої</string>
+    <string name="tool_satellite_sub">Запасні телефони як ретранслятори й пости</string>
+
+    <string name="sat_tab_owner">Мої допоміжні пристрої</string>
+    <string name="sat_tab_self">Використати цей телефон як допоміжний пристрій</string>
+    <string name="sat_owner_intro">Залиште запасні телефони поруч як допоміжні пристрої. Вони ретранслюють повідомлення, повторно транслюють ваш маяк, стежать за іншими маяками, допомагають одне одному ловити слабкі сигнали й можуть служити постами спостереження. Торкніться «Додати пристрій» і з\'єднайте запасний телефон за PIN-кодом або QR-кодом. Допоміжні пристрої зберігаються окремо від списку друзів.</string>
+    <string name="sat_add">Додати пристрій</string>
+    <string name="sat_pair_first">З\'єднати телефон</string>
+    <string name="sat_close">Закрити</string>
+
+    <string name="sat_edge_title">Крайова трансляція (об\'єднаний прийом)</string>
+    <string name="sat_edge_off">Вимкнено. Вмикається, коли допоміжний пристрій має роль крайової трансляції.</string>
+    <string name="sat_edge_on">Увімкнено. Повідомлення також надсилаються як закодовані фрагменти трансляції, а фрагменти, почуті вашими допоміжними пристроями, об\'єднуються для відновлення слабких повідомлень.</string>
+    <string name="sat_edge_rx_only">Цей телефон не може надсилати кодовану розширену рекламу, тому лише слухає й об\'єднує.</string>
+    <string name="sat_edge_stats">Відновлено %1$d · фрагментів %2$d · в обробці %3$d · у черзі %4$d</string>
+
+    <string name="sat_status_unknown">Стану поки немає. Він надійде, коли допоміжний пристрій буде в зоні дії.</string>
+    <string name="sat_status_line">Батарея %1$s (%2$s) · з\'єднань %3$d · ретрансляція %4$d · відновлено %5$d · %6$s</string>
+    <string name="sat_charging">заряджається</string>
+    <string name="sat_on_battery">від батареї</string>
+    <string name="sat_some_paused">Деякі ролі призупинено (лише від батареї або екран допоміжного пристрою вимкнено).</string>
+    <string name="sat_backup_held">Зберігається зашифрована резервна копія: %1$d КБ (%2$s)</string>
+    <string name="sat_fold">Згорнути</string>
+    <string name="sat_unfold">Показати</string>
+    <string name="sat_roles">Ролі</string>
+    <string name="sat_roles_hint">Від батареї працюють лише ретранслятор, маяк, спостереження, якір і резервна копія. Під час заряджання працює все. Камері, звуку й спостереженню за Морзе потрібен відкритий екран допоміжного пристрою.</string>
+    <string name="sat_actions">Дії</string>
+    <string name="sat_cmd_ping">Оновити стан</string>
+    <string name="sat_cmd_snapshot">Зробити фото</string>
+    <string name="sat_cmd_torch">SOS ліхтарем</string>
+    <string name="sat_cmd_screen">SOS екраном</string>
+    <string name="sat_cmd_stop">Зупинити сигнал</string>
+    <string name="sat_cmd_ring">Дзвінок</string>
+    <string name="sat_cmd_anchor">Покладено тут</string>
+    <string name="sat_cmd_backup">Зберегти в нього копію</string>
+    <string name="sat_cmd_restore">Відновити з нього</string>
+    <string name="sat_no_fix">Місцеположення поки не визначено.</string>
+    <string name="sat_remove">Видалити</string>
+    <string name="sat_remove_confirm">Видалити %1$s з допоміжних пристроїв? Щоб знову ним користуватися, з\'єднайте його ще раз.</string>
+
+    <string name="sat_role_relay">Ретранслятор</string>
+    <string name="sat_role_beacon_proxy">Проксі мого маяка</string>
+    <string name="sat_role_beacon_watch">Стеження за маяками</string>
+    <string name="sat_role_edge">Крайова трансляція</string>
+    <string name="sat_role_anchor">Якір позиції</string>
+    <string name="sat_role_storm">Попередження про шторм</string>
+    <string name="sat_role_vibration">Вібрація</string>
+    <string name="sat_role_sound">Звук</string>
+    <string name="sat_role_camera">Рух у камері</string>
+    <string name="sat_role_morse">Стеження за Морзе</string>
+    <string name="sat_role_ai">Відповіді ШІ</string>
+    <string name="sat_role_backup">Сховище резервних копій</string>
+
+    <string name="sat_ai_title">Запитати ШІ допоміжного пристрою</string>
+    <string name="sat_ai_hint">Запитання</string>
+    <string name="sat_ai_ask">Запитати</string>
+    <string name="sat_ai_waiting">Очікування відповіді…</string>
+
+    <string name="sat_located_title">Позиції маяків (приблизні)</string>
+    <string name="sat_located_hint">Оцінено за силою сигналу, яку чуєте ви та ваші допоміжні пристрої. Точність лише до десятків метрів.</string>
+    <string name="sat_located_row">%1$s: %2$s (±%3$d м, точок: %4$d)</string>
+    <string name="sat_log_title">Звіти допоміжних пристроїв</string>
+
+    <string name="sat_backup_sending">Надсилання копії %1$d/%2$d</string>
+    <string name="sat_backup_receiving">Отримання копії %1$d/%2$d</string>
+    <string name="sat_backup_sent">Копію надіслано. Допоміжний пристрій повідомить, коли її буде збережено.</string>
+    <string name="sat_backup_failed">Не вдалося створити резервну копію.</string>
+    <string name="sat_backup_too_big">Резервна копія завелика для надсилання через mesh (макс. 512 КБ). Скористайтеся файловою копією в Налаштуваннях.</string>
+    <string name="sat_backup_no_key">Месенджер ще не готовий.</string>
+    <string name="sat_backup_bad">Резервну копію не вдалося відкрити. Вона може належати іншому телефону або бути пошкодженою.</string>
+    <string name="sat_restore">Відновити записи</string>
+    <string name="sat_restore_confirm">Замінити записи на цьому телефоні резервною копією від %1$s? Застосунок перезапуститься.</string>
+    <string name="sat_restore_go">Відновити</string>
+    <string name="sat_backup_scope">Резервна копія заблокована ключем месенджера цього телефона, тому допоміжний пристрій не може її прочитати. Вона відновлюється лише на цьому телефоні (для відкоту записів); після скидання або на новому телефоні скористайтеся файловою копією в Налаштуваннях.</string>
+
+    <string name="sat_self_intro">Зробіть із цього телефона допоміжний пристрій для іншого телефона (власника). Він не зберігає жодних ключів власника й виконує накази лише від власника, з яким з\'єднаний.</string>
+    <string name="sat_self_owner">Допоміжний пристрій користувача %1$s</string>
+    <string name="sat_self_power">Батарея %1$s (%2$s)</string>
+    <string name="sat_policy_charging">Заряджання: працюють усі ролі, ретрансляція на повну потужність.</string>
+    <string name="sat_policy_battery">Від батареї: працюють лише ретранслятор, проксі маяка, стеження за маяками, якір і резервна копія. Підключіть до живлення, щоб працювало все.</string>
+    <string name="sat_mirroring">Повторна трансляція маяка власника</string>
+    <string name="sat_mirroring_sos">Повторна трансляція SOS-маяка власника</string>
+    <string name="sat_anchor_set">Покладено в %1$s</string>
+    <string name="sat_self_counts">Звітів %1$d · відповідей %2$d · відновлено %3$d</string>
+    <string name="sat_waiting_config">Очікування, поки власник обере ролі.</string>
+    <string name="sat_roles_owner_sets">Власник обирає ролі зі свого телефона.</string>
+    <string name="sat_grant_sensors">Дозволити камеру й мікрофон</string>
+    <string name="sat_keep_open">Тримайте цей екран відкритим, щоб працювали камера, звук і стеження за Морзе. Інші ролі працюють у фоновому режимі.</string>
+    <string name="sat_leave">Припинити бути допоміжним пристроєм</string>
+    <string name="sat_leave_confirm">Припинити роботу як допоміжний пристрій і від\'єднатися від власника? Збережена резервна копія залишиться, доки ви не видалите застосунок.</string>
+    <string name="sat_morse_waiting">Очікування світлових сигналів…</string>
+
+    <string name="sat_channel">Звіти допоміжних пристроїв</string>
+    <string name="sat_channel_urgent">Сповіщення допоміжних пристроїв</string>
+    <string name="sat_notify_title">%1$s: %2$s</string>
+    <string name="sat_snapshot_caption">Фото з допоміжного пристрою</string>
+    <string name="sat_err_snapshot_screen">Для фото потрібен відкритий екран допоміжного пристрою (і вимкнене стеження за Морзе).</string>
+    <string name="sat_err_snapshot">Не вдалося зробити фото.</string>
+    <string name="sat_err_snapshot_link">Фото зроблено, але немає швидкого зв\'язку для його надсилання.</string>
+    <string name="sat_err_ai_off">Відповіді ШІ на цьому допоміжному пристрої вимкнено (або він не заряджається).</string>
+    <string name="sat_err_ai_model">На цьому допоміжному пристрої немає готової моделі ШІ.</string>
+    <string name="sat_err_no_backup">Резервної копії не збережено.</string>
+
+    <string name="sat_ev_vibration">Вібрація</string>
+    <string name="sat_ev_sound">Гучний звук</string>
+    <string name="sat_ev_camera">Помічено рух</string>
+    <string name="sat_ev_storm">Тиск швидко падає</string>
+    <string name="sat_ev_morse">Отримано Морзе</string>
+    <string name="sat_ev_beacon_sos">Почуто SOS-маяк</string>
+    <string name="sat_ev_beacon_new">Почуто маяк</string>
+    <string name="sat_ev_low_battery">Низький заряд батареї</string>
+    <string name="sat_ev_backup">Копію збережено</string>
+    <string name="sat_ev_info">Повідомлення</string>
+    <string name="sat_clock_ahead">Годинник допоміжного пристрою поспішає приблизно на %1$d хв порівняно з цим телефоном; час скориговано.</string>
+    <string name="sat_clock_behind">Годинник допоміжного пристрою відстає приблизно на %1$d хв від цього телефона; час скориговано.</string>
+    <string name="sat_only_one_owner">Цей телефон — допоміжний пристрій, тому не може мати власних допоміжних пристроїв. Спершу вийдіть із режиму допоміжного пристрою.</string>
+    <string name="sat_only_one_self">Цей телефон має допоміжні пристрої (%1$d), тому не може стати допоміжним пристроєм. Спершу видаліть їх.</string>
+    <string name="sat_lock_required">Допоміжному пристрою обов\'язкове блокування застосунку, бо він зберігає резервну копію власника й виконує його накази. Задайте код перед з\'єднанням.</string>
+    <string name="sat_lock_missing">Блокування вимкнено, усі ролі допоміжного пристрою призупинено. Задайте код, щоб відновити.</string>
+    <!-- 보조 디바이스 전용 연결 -->
+    <string name="sat_none">Допоміжних пристроїв поки немає. Торкніться «Додати пристрій», щоб з\'єднати запасний телефон.</string>
+    <string name="sat_list_title">З\'єднані пристрої (%1$d)</string>
+    <string name="sat_delegate">Функції для передачі</string>
+    <string name="sat_delegate_hint">Цей пристрій виконує лише ті функції, які ви ввімкнете.</string>
+    <string name="sat_lock_title">Потрібне блокування застосунку</string>
+    <string name="sat_lock_on">Блокування застосунку ввімкнено</string>
+    <string name="sat_connect">З\'єднати</string>
+    <string name="sat_linked_owner">%1$s тепер ваш допоміжний пристрій.</string>
+    <string name="sat_linked_self">Цей телефон тепер допоміжний пристрій користувача %1$s.</string>
+    <string name="sat_link_failed">З\'єднання встановлено, але зареєструвати допоміжний пристрій не вдалося. Телефон не може бути одночасно власником і допоміжним пристроєм, а допоміжному пристрою потрібне блокування застосунку.</string>
+    <string name="sat_pair_mine">Мій код</string>
+    <string name="sat_pair_theirs">Ввести код іншого</string>
+    <string name="sat_pair_hint_owner">На телефоні, який буде допоміжним, відкрийте вкладку «%1$s» і натисніть «%2$s». Потім введіть код одного телефона на іншому. До списку друзів він не додається.</string>
+    <string name="sat_pair_hint_self">На основному телефоні відкрийте вкладку «%1$s» і натисніть «%2$s». Потім введіть код одного телефона на іншому. До списку друзів він не додається.</string>
+    <string name="sat_link_waiting">Очікування підтвердження від іншого телефона…</string>
+    <string name="sat_conflict_owners">Обидва телефони обрали реєстрацію пристрою, і обидва намагалися стати основним. Зв\'язок із %1$s скасовано. На телефоні, який буде допоміжним, відкрийте вкладку «%2$s», натисніть «%3$s» і підключіть знову.</string>
+    <string name="sat_conflict_helpers">Обидва телефони обрали роль допоміжного пристрою. Зв\'язок із %1$s скасовано. На основному телефоні відкрийте вкладку «%2$s», натисніть «%3$s» і підключіть знову.</string>
+    <string name="sat_photos">Отримані фото</string>
+    <string name="sat_motion_caption">Фото руху</string>
+    <string name="sat_live">Перегляд наживо</string>
+    <string name="sat_live_close">Закрити</string>
+    <string name="sat_live_connecting">Підключення до камери…</string>
+    <string name="sat_live_stats">%1$.1f к/с · %2$d КБ/с</string>
+    <string name="sat_live_fail_screen">Спершу відкрийте екран допоміжного пристрою. Android блокує камеру, коли екран не відкритий.</string>
+    <string name="sat_live_fail_camera">Камера допоміжного пристрою недоступна (немає дозволу або її використовує стеження за Морзе).</string>
+    <string name="sat_live_fail_bt">Допоміжному пристрою не вдалося відкрити відеоканал Bluetooth.</string>
+    <string name="sat_live_fail_connect">Не вдалося підключитися. Перегляд наживо працює, лише коли два пристрої з’єднані напряму, без інших телефонів.</string>
+    <string name="sat_live_timeout">Допоміжний пристрій не відповідає. Перевірте, що месенджер на ньому увімкнений і відкритий екран допоміжного пристрою.</string>
+    <string name="sat_live_ended">Перегляд наживо завершено.</string>
+    <string name="sat_live_on_helper">%1$s дивиться цю камеру наживо.</string>
+</resources>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ngx_party_blocked">Заблоковано. Очікуємо інших</string>
+    <string name="ngx_party_out_wait">Ви вибули. Очікуємо інших</string>
+    <string name="ngx_party_round_of">Раунд %1$d / %2$d</string>
+    <string name="ngx_party_bomb_hint">Раунд %1$d. Називайте число в діапазоні. Натрапите на бомбу — вибуваєте</string>
+    <string name="ngx_party_bomb_boom">💥 %1$s натрапив(-ла) на бомбу: %2$d</string>
+    <string name="ngx_party_24_hint">Оберіть два числа й поєднайте їх. Використайте всі чотири, щоб отримати 24</string>
+    <string name="ngx_party_24_ab">a = %1$s   b = %2$s</string>
+    <string name="ngx_party_mine_board">Відкрито безпечних клітинок: %1$d з %2$d, лишилося мін: %3$d</string>
+    <string name="ngx_party_sudoku_wrong">Неправильне число. Зачекайте 2 секунди</string>
+    <string name="ngx_party_sudoku_cell">Рядок %1$d, стовпець %2$d, значення %3$d</string>
+    <string name="ngx_party_sudoku_board">Поле судоку, заповнено %1$d відсотків</string>
+    <string name="ngx_party_2048_max">макс. %1$d</string>
+    <string name="ngx_party_2048_board">Поле 2048, найбільша плитка %1$d</string>
+    <string name="ngx_party_dir_left">Рух ліворуч</string>
+    <string name="ngx_party_dir_right">Рух праворуч</string>
+    <string name="ngx_party_dir_up">Рух угору</string>
+    <string name="ngx_party_dir_down">Рух униз</string>
+    <string name="ngx_party_snake_board">Поле змійки, ваша довжина %1$d</string>
+    <string name="ngx_party_fruit_rule">Два чи більше однакових фруктів, що торкаються, зливаються в наступний</string>
+    <string name="ngx_party_fruit_board">Поле фруктів, наступний фрукт: %1$s</string>
+    <string name="ngx_party_dg_last_right">Відповідь: %1$s. Вгадав(-ла) %2$s</string>
+    <string name="ngx_party_dg_last_none">Відповідь: %1$s. Ніхто не вгадав</string>
+    <string name="ngx_party_dg_guessing">Інші вгадують…</string>
+    <string name="ngx_party_dg_cells">Клітинки %1$d/%2$d</string>
+    <string name="ngx_party_dg_board">Малювання, зафарбовано клітинок: %1$d</string>
+    <string name="ngx_party_flight_board">Поле гонки, на кубику %1$d</string>
+    <string name="ngx_party_ww_out">Ви вибули. Спостерігаєте</string>
+    <string name="ngx_party_ww_quiet">Ніч була тихою. Ніхто не загинув</string>
+    <string name="ngx_party_ww_wolf_lead">Уночі обирає вовк із найменшим номером</string>
+    <string name="ngx_party_ww_dead">вибув</string>
+    <string name="ngx_party_ww_alive">живий</string>
+    <string name="ngx_party_hd_dodged">%1$s ухилився(-лась)!</string>
+    <string name="ngx_party_hd_hit">%1$s отримав(-ла) удар!</string>
+    <string name="ngx_party_hd_pick_target">Торкніться суперника, щоб атакувати</string>
+    <string name="ngx_party_hd_panel">%1$s, здоров’я %2$d, карт: %3$d</string>
+    <string name="ngx_party_tf_solution">Одне з рішень: %1$s</string>
+    <string name="ngx_party_tf_undo">Скасувати</string>
+    <string name="ngx_party_sudoku_mode_cell">Введення: спершу клітинка</string>
+    <string name="ngx_party_sudoku_mode_digit">Введення: спершу цифра</string>
+    <string name="ngx_party_td_skip">Пропустити (раз)</string>
+    <string name="ngx_party_flight_stuck">Жоден літак не може рушити. Натисніть «Пас»</string>
+    <string name="ngx_party_flight_stuck_again">Жоден літак не може рушити. Натисніть «Пас», щоб кинути ще раз</string>
+    <string name="ngx_party_flight_third">Третя шістка поспіль завершує хід</string>
+    <string name="ngx_party_hd_fatigue_hit">Виснаження! Усі втратили 1 здоров’я</string>
+    <string name="ngx_party_hd_fatigue_from">Із раунду %1$d усі втрачають по 1 здоров’ю щораунду</string>
+    <string name="ngx_party_ww_rules_title">Правила «Вовкулаків»</string>
+    <string name="ngx_party_ww_rules_body">Ніч: живий вовк із найменшим номером обирає жертву, віщун перевіряє одного гравця, а лікар (від 6 гравців) захищає одного.\n\nДень: усі голосують або утримуються. Гравця з найбільшою кількістю голосів виганяють. За рівної кількості не виганяють нікого.\n\nСелянам перемога, коли вовків не лишилося. Вовки перемагають, коли їх стільки ж або більше, ніж інших. Після 12 днів — нічия.</string>
+</resources>

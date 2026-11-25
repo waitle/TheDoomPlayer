@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gt_translated">Korece aslının yapay zekâyla yapılmış İngilizce çevirisidir ve bir sağlık uzmanı tarafından gözden geçirilmemiştir. Metindeki telefon numaraları Kore\'ye aittir; en üstte gösterilen numarayı kullanın.</string>
+    <string name="gt_untranslated">Bu rehber yalnızca Korece olarak mevcuttur.</string>
+</resources>

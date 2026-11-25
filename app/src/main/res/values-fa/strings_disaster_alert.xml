@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dm_alert_listener">تشخیص هشدارهای اضطراری</string>
+    <string name="dm_alert_channel">درخواست‌های هشدار اضطراری</string>
+    <string name="dm_alert_title">هشدار اضطراری دریافت شد. حالت بحران روشن شود؟</string>
+    <string name="dm_alert_on">روشن کردن</string>
+    <string name="dm_alert_on_as">روشن کردن: %1$s</string>
+    <string name="dm_alert_pick">انتخاب وضعیت</string>
+    <string name="dm_alert_ignore">نادیده گرفتن</string>
+    <string name="dm_alert_done">حالت بحران روشن شد</string>
+    <string name="dm_alert_pick_hint">برای مشخص کردن اتفاق، «انتخاب وضعیت» را بزنید.</string>
+    <string name="dm_alert_change">تغییر وضعیت</string>
+    <string name="dm_alert_set_title">پرسیدن هنگام هشدار اضطراری</string>
+    <string name="dm_alert_set_desc">وقتی هشدار اضطراری می‌رسد، با یک اعلان می‌پرسد که حالت بحران روشن شود یا نه</string>
+    <string name="dm_alert_set_need_access">برای دیدن هشدارهای اضطراری، دسترسی به اعلان‌ها را مجاز کنید</string>
+    <string name="dm_alert_set_need_notif">برای اینکه برنامه بتواند بپرسد، اعلان‌ها را مجاز کنید</string>
+    <string name="dm_alert_set_ready">روشن · در انتظار هشدار اضطراری</string>
+    <string name="dm_alert_set_grant">مجاز کردن دسترسی به اعلان‌ها</string>
+    <string name="dm_alert_set_grant_notif">مجاز کردن اعلان‌ها</string>
+</resources>

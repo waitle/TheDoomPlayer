@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_morse">Приймач Морзе</string>
+    <string name="tool_morse_sub">Читання блимання світла</string>
+    <string name="mr_permission">Камера потрібна, щоб читати блимання світла. Відео аналізується лише на цьому телефоні, не зберігається і не надсилається.</string>
+    <string name="mr_permission_btn">Дозволити камеру</string>
+    <string name="mr_lens_ultra">Надширокий %1$s</string>
+    <string name="mr_lens_main">Основний %1$s</string>
+    <string name="mr_lens_tele">Телеоб\'єктив %1$s</string>
+    <string name="mr_zoom">Зум %1$s</string>
+    <string name="mr_received">Отриманий текст</string>
+    <string name="mr_received_empty">Поки нічого не отримано</string>
+    <string name="mr_clear">Очистити</string>
+    <string name="mr_copy">Копіювати</string>
+    <string name="mr_live">Читання · приблизно %1$d сл/хв</string>
+    <string name="mr_error">Не вдається відкрити камеру. Перевірте, чи не використовує її інший застосунок.</string>
+    <string name="mr_retry">Повторити</string>
+    <string name="mr_lens_failed">Цей об\'єктив не відкривається, повернення до основного.</string>
+    <string name="mr_no_camera">На цьому пристрої немає доступної задньої камери.</string>
+    <string name="mr_send_speed">Швидкість Морзе %1$d сл/хв (крапка %2$d мс)</string>
+    <string name="camera_permission_denied">Для зйомки фото потрібен дозвіл на камеру.</string>
+    <string name="mr_open_settings">Відкрити налаштування</string>
+    <string name="mr_start">Почати приймання</string>
+    <string name="mr_stop">Стоп</string>
+    <string name="mr_paused">Пауза. Наведіть на світло й натисніть «Почати приймання».</string>
+    <string name="mr_calibrating">Налаштування експозиції…</string>
+    <string name="mr_moving">Телефон рухається. Читання продовжиться, коли він зупиниться.</string>
+    <string name="mr_banner_moving">Не рухайте телефон!</string>
+    <string name="mr_banner_shaky">Тремтіння: тримайте міцніше</string>
+    <string name="mr_aim">Пошук миготливого світла в квадраті</string>
+    <string name="mr_light_found">Світло знайдено, читання…</string>
+    <string name="mr_recalibrate">Переналаштувати експозицію</string>
+    <string name="mr_expected_speed">Очікувана швидкість %1$d сл/хв (крапка %2$d мс)</string>
+    <string name="mr_credit">Спосіб приймання взято з MorseLightCrypt (© 2026 javimentallab, ліцензія MIT). Натисніть, щоб показати ліцензію.</string>
+    <string name="mr_speed_short">Швидкість %1$d WPM</string>
+    <string name="mr_mirror">Режим ретранслятора</string>
+</resources>

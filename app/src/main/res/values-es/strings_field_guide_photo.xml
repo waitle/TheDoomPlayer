@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fgv_dl_title">Modelo de búsqueda por foto de la guía</string>
+    <string name="fgv_done">Modelo de búsqueda por foto descargado</string>
+    <string name="fgv_title">Modelo de búsqueda por foto</string>
+    <string name="fgv_desc">Busca especies parecidas en la guía a partir de una foto (BioCLIP 2, unos 300 MB). Se descarga aparte del paquete de la guía. Funciona solo en este dispositivo; las fotos no se envían.</string>
+    <string name="fgv_installed">Versión %1$s · %2$s</string>
+    <string name="fgv_download">Descargar modelo</string>
+    <string name="fgv_update">Actualizar modelo</string>
+    <string name="fgv_delete">Eliminar modelo</string>
+    <string name="fgp_camera">Hacer foto</string>
+    <string name="fgp_gallery">Elegir foto</string>
+    <string name="fgp_title">Buscar por foto</string>
+    <string name="fgp_need_model">Para buscar por foto se necesita el modelo de búsqueda por foto.</string>
+    <string name="fgp_need_vectors">El paquete de la guía instalado no tiene datos de búsqueda por foto. Actualiza el paquete de la guía.</string>
+    <string name="fgp_model_mismatch">El paquete de la guía y el modelo de búsqueda por foto no coinciden. Actualiza ambos.</string>
+    <string name="fgp_working">Comparando la foto…</string>
+    <string name="fgp_failed">No se pudo leer la foto.</string>
+    <string name="fgp_results">Candidatos parecidos (más parecido primero)</string>
+    <string name="fgp_danger_banner">Algunos candidatos son mortales o venenosos. No lo toques ni lo comas y mantén la distancia.</string>
+    <string name="fgp_query_desc">Foto buscada</string>
+</resources>

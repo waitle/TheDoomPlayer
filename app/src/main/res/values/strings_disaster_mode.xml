@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dm_title">Disaster mode</string>
+    <string name="dm_failed">Could not change the app icon. Please try again.</string>
+</resources>

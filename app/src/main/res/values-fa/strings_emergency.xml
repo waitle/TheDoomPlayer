@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="em_medical">آمبولانس</string>
+    <string name="em_fire">آتش‌نشانی</string>
+    <string name="em_police">پلیس</string>
+    <string name="em_coast">گارد ساحلی</string>
+    <string name="em_country_title">شماره‌های اضطراری</string>
+    <string name="em_country_auto">خودکار: %1$s (%2$s)</string>
+    <string name="em_unknown_country">کشور در فهرست نیست</string>
+    <string name="em_unknown_note">این کشور در فهرست برنامه نیست، بنابراین شماره رایج GSM یعنی 112 نمایش داده می‌شود. ممکن است همه‌جا کار نکند. شماره محلی را بررسی کنید.</string>
+</resources>

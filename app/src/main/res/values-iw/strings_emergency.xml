@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="em_medical">אמבולנס</string>
+    <string name="em_fire">כיבוי אש</string>
+    <string name="em_police">משטרה</string>
+    <string name="em_coast">משמר החופים</string>
+    <string name="em_country_title">מספרי חירום</string>
+    <string name="em_country_auto">אוטומטי: %1$s (%2$s)</string>
+    <string name="em_unknown_country">המדינה אינה ברשימה</string>
+    <string name="em_unknown_note">המדינה הזו אינה ברשימת האפליקציה, ולכן מוצג מספר ה-GSM הנפוץ 112. ייתכן שהוא לא יעבוד בכל מקום. בדקו את המספר המקומי.</string>
+</resources>

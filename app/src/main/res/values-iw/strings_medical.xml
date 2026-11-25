@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_medical">כרטיס רפואי</string>
+    <string name="tool_medical_sub">סוג דם, אלרגיות, תרופות, אנשי קשר</string>
+    <string name="md_fill">מילוי הכרטיס</string>
+    <string name="md_for_rescuer">למצילים ולצוות רפואי</string>
+    <string name="md_name">שם</string>
+    <string name="md_birth">תאריך לידה</string>
+    <string name="md_blood">סוג דם</string>
+    <string name="md_allergies">אלרגיות (תרופות, מזון, חרקים)</string>
+    <string name="md_conditions">מצבים רפואיים</string>
+    <string name="md_meds">תרופות שאני נוטל/ת</string>
+    <string name="md_notes">הערות נוספות (שתלים, היריון, ביטוח, שפה)</string>
+    <string name="md_contacts">אנשי קשר לשעת חירום</string>
+    <string name="md_open_dialer">פתיחת חייגן</string>
+    <string name="md_edit">עריכה</string>
+    <string name="md_share">שיתוף כטקסט</string>
+    <string name="md_edit_title">עריכת כרטיס רפואי</string>
+    <string name="md_med_hint">שם התרופה והמינון</string>
+    <string name="md_add">הוספה</string>
+    <string name="md_from_drugs">שמירה ובחירה ממאתר הגלולות</string>
+    <string name="md_c_name">שם איש הקשר</string>
+    <string name="md_c_phone">טלפון</string>
+    <string name="md_c_relation">קרבה</string>
+    <string name="md_c_add">הוספת איש קשר</string>
+    <string name="md_save">שמירה</string>
+    <string name="md_add_my_med">הוספה לתרופות שלי</string>
+    <string name="md_med_added">נוסף לכרטיס הרפואי</string>
+    <string name="md_med_exists">כבר בכרטיס הרפואי</string>
+</resources>

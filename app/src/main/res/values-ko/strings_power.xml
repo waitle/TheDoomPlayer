@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_sec_saver">절전</string>
+    <string name="set_saver_auto_now">배터리가 부족해 절전 모드가 켜져 있습니다.</string>
+    <string name="set_black_theme">완전 검정 화면</string>
+    <string name="saver_warn_title">절전 모드가 켜졌습니다</string>
+    <string name="saver_warn_body">배터리를 아끼려고 SOS 를 뺀 블루투스 신호(안전 비콘, 메신저, 무전기)를 중간 세기로 보냅니다. 다른 휴대폰이 나를 알아챌 수 있는 거리가 짧아집니다. SOS 신호는 그대로 최대 세기로 보냅니다. 주변 기기도 모아서 받으므로 새 기기가 최대 15초 늦게 보일 수 있습니다.</string>
+    <string name="saver_warn_short">켜 두면 블루투스 신호가 닿는 거리가 짧아집니다(SOS 제외).</string>
+</resources>

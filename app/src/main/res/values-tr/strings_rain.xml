@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rn_pressure_big">%1$.1f hPa</string>
+    <string name="rn_altitude">Yükseklik %1$.0f m</string>
+    <string name="rn_title">Yağmur tahmini</string>
+    <string name="rn_collecting">Basınç geçmişi toplanıyor — ilk tahmin için 1 saat gerekir (şu ana kadar %1$d dk). Telefonu aynı yükseklikte tutun.</string>
+    <string name="rn_window_first">%1$d saat içinde</string>
+    <string name="rn_window">%1$d–%2$d saat sonra</string>
+    <string name="rn_row_usual">normalde %%%1$d</string>
+    <string name="rn_level_low">Şimdilik yağmur olası değil</string>
+    <string name="rn_level_possible">Yağmur olabilir</string>
+    <string name="rn_level_likely">Yağmur olası</string>
+    <string name="rn_basis_p">%1$d saatlik basınç değişimine göre</string>
+    <string name="rn_basis_ph">%1$d saatlik basınç değişimi + sıcaklık ve neme göre</string>
+    <string name="rn_weak">Tek başına basınç zayıf bir işarettir, mevsim ortalamasından yalnızca biraz iyidir. Çok daha iyi bir tahmin için sıcaklık ve nem girin.</string>
+    <string name="rn_more_hist">6 saatlik geçmiş toplandığında tahmin iyileşir.</string>
+    <string name="rn_moved">Yükseklik değişimi algılandı ve basınç geçmişinden çıkarıldı. Aynı yükseklikte kaldığınızda tahmin en iyisidir.</string>
+    <string name="rn_disclaimer">Kore hava kayıtlarına mevsime göre uydurulmuş istatistiksel bir tahmindir. Resmî tahmin değildir ve yanılabilir.</string>
+    <string name="rn_ambient_title">Sıcaklık ve nem</string>
+    <string name="rn_ambient_sensor">Sensör: %1$.1f °C · %%%2$.0f</string>
+    <string name="rn_temp">Sıcaklık (°C)</string>
+    <string name="rn_hum">Nem (%)</string>
+    <string name="rn_apply">Uygula</string>
+    <string name="rn_ambient_used">Kullanımda: %1$.1f °C · %%%2$.0f (%3$d dk önce)</string>
+    <string name="rn_ambient_expired">Değerin süresi doldu. Yalnızca basınç kullanılıyor.</string>
+    <string name="rn_share_title">Arkadaşlara otomatik gönder</string>
+    <string name="rn_share_none">Henüz eşleştirilmiş arkadaş yok. Önce mesajlaşmadan ekleyin.</string>
+    <string name="rn_share_now">Şimdi gönder</string>
+    <string name="rn_share_sent">%1$d sohbete gönderildi</string>
+    <string name="rn_share_head">🌧 Yağmur tahmini (%1$s)</string>
+    <string name="rn_notif_running">Yağmur tahmin ediliyor</string>
+    <string name="rn_ambient_auto">Cihaz sensöründen doldur</string>
+    <string name="rn_ask_title">Sıcaklık ve nemi güncelleyin</string>
+    <string name="rn_ask_text">Güncel bir değerle yağmur tahmini daha isabetli olur. Termometrenizin gösterdiğini girmek için dokunun.</string>
+    <string name="alt_sec_rain">Yağmur ve hava</string>
+    <string name="alt_sec_altitude">Yükseklik</string>
+    <string name="alt_graph_span">Son %1$.1f saatin ölçümleri · en son %2$d dk önce</string>
+</resources>

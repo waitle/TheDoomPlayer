@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tour_welcome_title">欢迎使用</string>
+    <string name="tour_welcome_body">这是一款断网也能用的生存助手。下面简单介绍主要功能。</string>
+    <string name="tour_status_title">状态栏</string>
+    <string name="tour_status_body">电量、GPS、附近通信和距日落的时间一目了然。点按可开关省电、GPS 和通信，长按可打开相关页面。</string>
+    <string name="tour_quick_title">快捷工具</string>
+    <string name="tour_quick_body">一键打开常用工具。长按某一格，可自行选择放在那里的工具。</string>
+    <string name="tour_beacon_body">无需网络，通过蓝牙持续向附近使用本应用的手机告知你的位置、SOS 或平安。在这里直接选择；打开“%1$s”开关即可接收他人的信标。</string>
+    <string name="tour_sos_body">打开用手电筒、屏幕闪烁和警报声发出信号的页面。紧急时长按可一次全部开启。</string>
+    <string name="tour_ai_body">向设备内运行的 AI 询问急救和求生方法。请在有网络时到“%1$s → %2$s”提前下载 AI 模型。没有模型时仍可搜索指南。</string>
+    <string name="tour_guide_body">离线阅读和搜索急救、取水、生火、庇护所和灾害应对指南。</string>
+    <string name="tour_map_body">在离线地图上查看自己的位置，并保存地点和路线。请在有网络时到“%1$s → %2$s”提前下载所在地区的地图。</string>
+    <string name="tour_tools_body">%1$s、%2$s、%3$s、%4$s等所有工具都在这里。</string>
+    <string name="tour_replay_hint">可在“%1$s”中再次查看本介绍。</string>
+    <string name="tour_replay">重新查看使用介绍</string>
+    <string name="tour_next">下一步</string>
+    <string name="tour_skip">跳过</string>
+    <string name="tour_done">开始使用</string>
+</resources>

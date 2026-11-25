@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_sec_saver">省電力</string>
+    <string name="set_saver_auto_now">電池残量が少ないため省電力モードがオンです。</string>
+    <string name="set_black_theme">完全な黒の画面</string>
+    <string name="saver_warn_title">省電力モードがオンになりました</string>
+    <string name="saver_warn_body">バッテリーを節約するため、SOS 以外の Bluetooth 信号(安全ビーコン、メッセンジャー、トランシーバー)を中程度の強さで送信します。他のスマートフォンがあなたを検出できる距離が短くなります。SOS 信号は引き続き最大の強さで送信します。周囲の機器もまとめて受信するため、新しい機器の表示が最大15秒遅れることがあります。</string>
+    <string name="saver_warn_short">オンの間は Bluetooth の届く距離が短くなります(SOS を除く)。</string>
+</resources>

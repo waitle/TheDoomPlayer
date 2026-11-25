@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gt_translated">Traducción al inglés del original en coreano, hecha por IA y no revisada por un profesional médico. Los números de teléfono del texto son coreanos; usa el número que aparece arriba.</string>
+    <string name="gt_untranslated">Esta guía solo está disponible en coreano.</string>
+</resources>

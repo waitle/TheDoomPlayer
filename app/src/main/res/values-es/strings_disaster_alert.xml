@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dm_alert_listener">Detección de alertas de emergencia</string>
+    <string name="dm_alert_channel">Avisos de alertas de emergencia</string>
+    <string name="dm_alert_title">Alerta de emergencia recibida. ¿Activar el modo desastre?</string>
+    <string name="dm_alert_on">Activar</string>
+    <string name="dm_alert_on_as">Activar: %1$s</string>
+    <string name="dm_alert_pick">Elegir situación</string>
+    <string name="dm_alert_ignore">Ignorar</string>
+    <string name="dm_alert_done">El modo desastre está activado</string>
+    <string name="dm_alert_pick_hint">Toca Elegir situación para indicar qué está pasando.</string>
+    <string name="dm_alert_change">Cambiar situación</string>
+    <string name="dm_alert_set_title">Preguntar con alertas de emergencia</string>
+    <string name="dm_alert_set_desc">Cuando llegue una alerta de emergencia, pregunta con una notificación si activar el modo desastre</string>
+    <string name="dm_alert_set_need_access">Permite el acceso a notificaciones para ver las alertas de emergencia</string>
+    <string name="dm_alert_set_need_notif">Permite las notificaciones para que la app pueda preguntarte</string>
+    <string name="dm_alert_set_ready">Activado · esperando alertas de emergencia</string>
+    <string name="dm_alert_set_grant">Permitir acceso a notificaciones</string>
+    <string name="dm_alert_set_grant_notif">Permitir notificaciones</string>
+</resources>

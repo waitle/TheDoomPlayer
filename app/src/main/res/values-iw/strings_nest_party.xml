@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ngx_party_blocked">חסום. ממתינים לאחרים</string>
+    <string name="ngx_party_out_wait">הודחתם. ממתינים לאחרים</string>
+    <string name="ngx_party_round_of">סיבוב %1$d / %2$d</string>
+    <string name="ngx_party_bomb_hint">סיבוב %1$d. קראו מספר בטווח. מי שפוגע בפצצה מודח</string>
+    <string name="ngx_party_bomb_boom">💥 %1$s פגע/ה בפצצה: %2$d</string>
+    <string name="ngx_party_24_hint">בחרו שני מספרים וחברו אותם. השתמשו בכל הארבעה כדי להגיע ל-24</string>
+    <string name="ngx_party_24_ab">a = %1$s   b = %2$s</string>
+    <string name="ngx_party_mine_board">%1$d מתוך %2$d תאים בטוחים פתוחים, נותרו %3$d מוקשים</string>
+    <string name="ngx_party_sudoku_wrong">מספר שגוי. המתינו 2 שניות</string>
+    <string name="ngx_party_sudoku_cell">שורה %1$d, עמודה %2$d, ערך %3$d</string>
+    <string name="ngx_party_sudoku_board">לוח סודוקו, %1$d אחוז מלא</string>
+    <string name="ngx_party_2048_max">מקס\' %1$d</string>
+    <string name="ngx_party_2048_board">לוח 2048, האריח הגבוה ביותר %1$d</string>
+    <string name="ngx_party_dir_left">הזזה שמאלה</string>
+    <string name="ngx_party_dir_right">הזזה ימינה</string>
+    <string name="ngx_party_dir_up">הזזה למעלה</string>
+    <string name="ngx_party_dir_down">הזזה למטה</string>
+    <string name="ngx_party_snake_board">לוח נחשים, האורך שלכם %1$d</string>
+    <string name="ngx_party_fruit_rule">שני פירות זהים או יותר שנוגעים זה בזה מתמזגים לפרי הבא</string>
+    <string name="ngx_party_fruit_board">לוח פירות, הפרי הבא %1$s</string>
+    <string name="ngx_party_dg_last_right">התשובה הייתה %1$s. %2$s ניחש/ה</string>
+    <string name="ngx_party_dg_last_none">התשובה הייתה %1$s. אף אחד לא ניחש</string>
+    <string name="ngx_party_dg_guessing">האחרים מנחשים…</string>
+    <string name="ngx_party_dg_cells">תאים %1$d/%2$d</string>
+    <string name="ngx_party_dg_board">ציור, %1$d תאים דלוקים</string>
+    <string name="ngx_party_flight_board">לוח מרוץ, הקובייה מראה %1$d</string>
+    <string name="ngx_party_ww_out">הודחתם. צופים</string>
+    <string name="ngx_party_ww_quiet">הלילה היה שקט. אף אחד לא מת</string>
+    <string name="ngx_party_ww_wolf_lead">בלילה הזאב עם המספר הנמוך ביותר בוחר</string>
+    <string name="ngx_party_ww_dead">הודח</string>
+    <string name="ngx_party_ww_alive">חי</string>
+    <string name="ngx_party_hd_dodged">%1$s התחמק/ה!</string>
+    <string name="ngx_party_hd_hit">%1$s ספג/ה מכה!</string>
+    <string name="ngx_party_hd_pick_target">הקישו על יריב כדי לתקוף</string>
+    <string name="ngx_party_hd_panel">%1$s, חיים %2$d, %3$d קלפים</string>
+    <string name="ngx_party_tf_solution">פתרון אחד: %1$s</string>
+    <string name="ngx_party_tf_undo">ביטול</string>
+    <string name="ngx_party_sudoku_mode_cell">קלט: קודם תא</string>
+    <string name="ngx_party_sudoku_mode_digit">קלט: קודם מספר</string>
+    <string name="ngx_party_td_skip">דילוג (פעם אחת)</string>
+    <string name="ngx_party_flight_stuck">אף מטוס לא יכול לזוז. הקישו פאס</string>
+    <string name="ngx_party_flight_stuck_again">אף מטוס לא יכול לזוז. הקישו פאס כדי להטיל שוב</string>
+    <string name="ngx_party_flight_third">שש שלישית ברצף מסיימת את התור</string>
+    <string name="ngx_party_hd_fatigue_hit">עייפות! כולם איבדו חיים אחד</string>
+    <string name="ngx_party_hd_fatigue_from">מסיבוב %1$d כולם מאבדים חיים אחד בכל סיבוב</string>
+    <string name="ngx_party_ww_rules_title">חוקי אנשי זאב</string>
+    <string name="ngx_party_ww_rules_body">לילה: הזאב החי עם המספר הנמוך ביותר בוחר מטרה, הנביא בודק שחקן אחד, והרופא (ב-6 שחקנים ומעלה) מגן על שחקן אחד.\n\nיום: כולם מצביעים או נמנעים. השחקן עם הכי הרבה קולות מורחק. בתיקו איש אינו מורחק.\n\nהכפריים מנצחים כשכל הזאבים הוסרו. הזאבים מנצחים כשהם שווים במספרם לאחרים או עולים עליהם. אחרי 12 ימים המשחק מסתיים בתיקו.</string>
+</resources>

@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_satellite">Appareils auxiliaires</string>
+    <string name="tool_satellite_sub">Transformez vos téléphones de rechange en relais et vigies</string>
+
+    <string name="sat_tab_owner">Mes appareils auxiliaires</string>
+    <string name="sat_tab_self">Utiliser ce téléphone comme appareil auxiliaire</string>
+    <string name="sat_owner_intro">Laissez des téléphones de rechange à proximité comme appareils auxiliaires. Ils relaient les messages, rediffusent votre balise, surveillent les autres balises, s\'entraident pour capter les signaux faibles et peuvent servir de vigies. Touchez Enregistrer un appareil et connectez le téléphone de rechange avec un PIN ou un code QR. Les appareils auxiliaires sont gérés séparément de votre liste d\'amis.</string>
+    <string name="sat_add">Enregistrer un appareil</string>
+    <string name="sat_pair_first">Associer un téléphone</string>
+    <string name="sat_close">Fermer</string>
+
+    <string name="sat_edge_title">Diffusion en périphérie (réception combinée)</string>
+    <string name="sat_edge_off">Désactivée. S\'active quand un appareil auxiliaire a le rôle de diffusion en périphérie.</string>
+    <string name="sat_edge_on">Activée. Les messages sont aussi émis sous forme de fragments de diffusion codés, et les fragments captés par vos appareils auxiliaires sont combinés pour récupérer les messages faibles.</string>
+    <string name="sat_edge_rx_only">Ce téléphone ne peut pas envoyer d\'annonces étendues codées : il se contente d\'écouter et de combiner.</string>
+    <string name="sat_edge_stats">Récupérés %1$d · fragments %2$d · en cours %3$d · en attente %4$d</string>
+
+    <string name="sat_status_unknown">Pas encore d\'état. Il arrive dès que l\'appareil auxiliaire est à portée.</string>
+    <string name="sat_status_line">Batterie %1$s (%2$s) · liaisons %3$d · relais %4$d · récupérés %5$d · %6$s</string>
+    <string name="sat_charging">en charge</string>
+    <string name="sat_on_battery">sur batterie</string>
+    <string name="sat_some_paused">Certains rôles sont en pause (sur batterie seulement, ou écran de l\'appareil auxiliaire éteint).</string>
+    <string name="sat_backup_held">Sauvegarde chiffrée conservée : %1$d Ko (%2$s)</string>
+    <string name="sat_fold">Replier</string>
+    <string name="sat_unfold">Afficher</string>
+    <string name="sat_roles">Rôles</string>
+    <string name="sat_roles_hint">Sur batterie, seuls le relais, la balise, la surveillance, l\'ancre et la sauvegarde restent actifs. Tout fonctionne en charge. La caméra, le son et la veille Morse nécessitent l\'écran de l\'appareil auxiliaire allumé.</string>
+    <string name="sat_actions">Actions</string>
+    <string name="sat_cmd_ping">Actualiser l\'état</string>
+    <string name="sat_cmd_snapshot">Prendre une photo</string>
+    <string name="sat_cmd_torch">SOS lampe torche</string>
+    <string name="sat_cmd_screen">SOS écran</string>
+    <string name="sat_cmd_stop">Arrêter le signal</string>
+    <string name="sat_cmd_ring">Faire sonner</string>
+    <string name="sat_cmd_anchor">Posé ici</string>
+    <string name="sat_cmd_backup">Sauvegarder dessus</string>
+    <string name="sat_cmd_restore">Restaurer depuis lui</string>
+    <string name="sat_no_fix">Pas encore de position.</string>
+    <string name="sat_remove">Supprimer</string>
+    <string name="sat_remove_confirm">Supprimer %1$s de vos appareils auxiliaires ? Pour l\'utiliser de nouveau, il faudra le reconnecter.</string>
+
+    <string name="sat_role_relay">Relais</string>
+    <string name="sat_role_beacon_proxy">Relayer ma balise</string>
+    <string name="sat_role_beacon_watch">Surveiller les balises</string>
+    <string name="sat_role_edge">Diffusion en périphérie</string>
+    <string name="sat_role_anchor">Ancre de position</string>
+    <string name="sat_role_storm">Alerte tempête</string>
+    <string name="sat_role_vibration">Vibration</string>
+    <string name="sat_role_sound">Son</string>
+    <string name="sat_role_camera">Mouvement caméra</string>
+    <string name="sat_role_morse">Veille Morse</string>
+    <string name="sat_role_ai">Réponses de l\'IA</string>
+    <string name="sat_role_backup">Stockage de sauvegarde</string>
+
+    <string name="sat_ai_title">Interroger l\'IA de l\'appareil auxiliaire</string>
+    <string name="sat_ai_hint">Question</string>
+    <string name="sat_ai_ask">Demander</string>
+    <string name="sat_ai_waiting">En attente de la réponse…</string>
+
+    <string name="sat_located_title">Positions des balises (estimées)</string>
+    <string name="sat_located_hint">Estimées d\'après la force du signal captée par vous et vos appareils auxiliaires. Précision de l\'ordre de quelques dizaines de mètres seulement.</string>
+    <string name="sat_located_row">%1$s : %2$s (±%3$d m, %4$d points)</string>
+    <string name="sat_log_title">Rapports des appareils auxiliaires</string>
+
+    <string name="sat_backup_sending">Envoi de la sauvegarde %1$d/%2$d</string>
+    <string name="sat_backup_receiving">Réception de la sauvegarde %1$d/%2$d</string>
+    <string name="sat_backup_sent">Sauvegarde envoyée. L\'appareil auxiliaire signalera quand elle sera stockée.</string>
+    <string name="sat_backup_failed">Impossible de créer la sauvegarde.</string>
+    <string name="sat_backup_too_big">La sauvegarde est trop volumineuse pour être envoyée par le réseau maillé (512 Ko max). Utilisez la sauvegarde dans un fichier depuis les Réglages.</string>
+    <string name="sat_backup_no_key">La messagerie n\'est pas encore prête.</string>
+    <string name="sat_backup_bad">Impossible d\'ouvrir la sauvegarde. Elle appartient peut-être à un autre téléphone ou est endommagée.</string>
+    <string name="sat_restore">Restaurer les données</string>
+    <string name="sat_restore_confirm">Remplacer les données de ce téléphone par la sauvegarde de %1$s ? L\'application va redémarrer.</string>
+    <string name="sat_restore_go">Restaurer</string>
+    <string name="sat_backup_scope">La sauvegarde est verrouillée avec la clé de messagerie de ce téléphone, donc l\'appareil auxiliaire ne peut pas la lire. Elle ne se restaure que sur ce téléphone (pour revenir à un état antérieur) ; après une réinitialisation ou sur un nouveau téléphone, utilisez la sauvegarde dans un fichier depuis les Réglages.</string>
+
+    <string name="sat_self_intro">Transformez ce téléphone en appareil auxiliaire d\'un autre téléphone (le propriétaire). Il ne détient aucune clé du propriétaire et n\'obéit qu\'au propriétaire auquel il est connecté.</string>
+    <string name="sat_self_owner">Appareil auxiliaire de %1$s</string>
+    <string name="sat_self_power">Batterie %1$s (%2$s)</string>
+    <string name="sat_policy_charging">En charge : tous les rôles fonctionnent, le relais à pleine puissance.</string>
+    <string name="sat_policy_battery">Sur batterie : seuls le relais, le relais de balise, la surveillance des balises, l\'ancre et la sauvegarde fonctionnent. Branchez-le pour tout activer.</string>
+    <string name="sat_mirroring">Rediffusion de la balise du propriétaire</string>
+    <string name="sat_mirroring_sos">Rediffusion de la balise SOS du propriétaire</string>
+    <string name="sat_anchor_set">Posé à %1$s</string>
+    <string name="sat_self_counts">Rapports %1$d · réponses %2$d · récupérés %3$d</string>
+    <string name="sat_waiting_config">En attente du choix des rôles par le propriétaire.</string>
+    <string name="sat_roles_owner_sets">Le propriétaire choisit les rôles depuis son téléphone.</string>
+    <string name="sat_grant_sensors">Autoriser la caméra et le microphone</string>
+    <string name="sat_keep_open">Gardez cet écran ouvert pour faire fonctionner la caméra, le son et la veille Morse. Les autres rôles continuent en arrière-plan.</string>
+    <string name="sat_leave">Ne plus être un appareil auxiliaire</string>
+    <string name="sat_leave_confirm">Cesser de fonctionner comme appareil auxiliaire et vous déconnecter du propriétaire ? La sauvegarde stockée reste jusqu\'à la suppression de l\'application.</string>
+    <string name="sat_morse_waiting">Surveillance des signaux lumineux…</string>
+
+    <string name="sat_channel">Rapports des appareils auxiliaires</string>
+    <string name="sat_channel_urgent">Alertes des appareils auxiliaires</string>
+    <string name="sat_notify_title">%1$s : %2$s</string>
+    <string name="sat_snapshot_caption">Photo de l\'appareil auxiliaire</string>
+    <string name="sat_err_snapshot_screen">La photo nécessite l\'écran de l\'appareil auxiliaire allumé (et la veille Morse désactivée).</string>
+    <string name="sat_err_snapshot">Impossible de prendre une photo.</string>
+    <string name="sat_err_snapshot_link">Photo prise, mais il n\'y a pas de liaison rapide pour l\'envoyer.</string>
+    <string name="sat_err_ai_off">Les réponses de l\'IA sont désactivées sur cet appareil auxiliaire (ou il n\'est pas en charge).</string>
+    <string name="sat_err_ai_model">Aucun modèle d\'IA n\'est prêt sur cet appareil auxiliaire.</string>
+    <string name="sat_err_no_backup">Aucune sauvegarde n\'est stockée.</string>
+
+    <string name="sat_ev_vibration">Vibration</string>
+    <string name="sat_ev_sound">Bruit fort</string>
+    <string name="sat_ev_camera">Mouvement détecté</string>
+    <string name="sat_ev_storm">Pression en chute rapide</string>
+    <string name="sat_ev_morse">Morse reçu</string>
+    <string name="sat_ev_beacon_sos">Balise SOS détectée</string>
+    <string name="sat_ev_beacon_new">Balise détectée</string>
+    <string name="sat_ev_low_battery">Batterie faible</string>
+    <string name="sat_ev_backup">Sauvegarde stockée</string>
+    <string name="sat_ev_info">Information</string>
+    <string name="sat_clock_ahead">L\'horloge de l\'appareil auxiliaire avance d\'environ %1$d min sur ce téléphone ; les heures sont corrigées.</string>
+    <string name="sat_clock_behind">L\'horloge de l\'appareil auxiliaire retarde d\'environ %1$d min sur ce téléphone ; les heures sont corrigées.</string>
+    <string name="sat_only_one_owner">Ce téléphone est un appareil auxiliaire : il ne peut pas avoir d\'appareils auxiliaires. Cessez d\'abord d\'être un appareil auxiliaire.</string>
+    <string name="sat_only_one_self">Ce téléphone a %1$d appareil(s) auxiliaire(s) : il ne peut pas devenir appareil auxiliaire. Retirez-les d\'abord.</string>
+    <string name="sat_lock_required">Un appareil auxiliaire doit avoir un verrouillage de l\'application, car il conserve la sauvegarde du propriétaire et obéit à ses ordres. Définissez un code avant de vous connecter.</string>
+    <string name="sat_lock_missing">Le verrouillage est désactivé : tous les rôles de l\'appareil auxiliaire sont en pause. Définissez un code pour les reprendre.</string>
+    <!-- 보조 디바이스 전용 연결 -->
+    <string name="sat_none">Aucun appareil auxiliaire pour l\'instant. Touchez Enregistrer un appareil pour connecter un téléphone de rechange.</string>
+    <string name="sat_list_title">Appareils connectés (%1$d)</string>
+    <string name="sat_delegate">Fonctions à confier</string>
+    <string name="sat_delegate_hint">Cet appareil n\'assure que les fonctions que vous activez.</string>
+    <string name="sat_lock_title">Verrouillage de l\'application requis</string>
+    <string name="sat_lock_on">Le verrouillage de l\'application est activé</string>
+    <string name="sat_connect">Connecter</string>
+    <string name="sat_linked_owner">%1$s est désormais votre appareil auxiliaire.</string>
+    <string name="sat_linked_self">Ce téléphone est désormais un appareil auxiliaire de %1$s.</string>
+    <string name="sat_link_failed">Connecté, mais impossible de l\'enregistrer comme appareil auxiliaire. Un téléphone ne peut pas être à la fois propriétaire et appareil auxiliaire, et un appareil auxiliaire doit avoir un verrouillage de l\'application.</string>
+    <string name="sat_pair_mine">Mon code</string>
+    <string name="sat_pair_theirs">Saisir son code</string>
+    <string name="sat_pair_hint_owner">Sur le téléphone qui servira d\'appareil auxiliaire, ouvrez l\'onglet « %1$s » et touchez « %2$s ». Saisissez ensuite le code de l\'un sur l\'autre. Il n\'est pas ajouté à votre liste d\'amis.</string>
+    <string name="sat_pair_hint_self">Sur le téléphone principal, ouvrez l\'onglet « %1$s » et touchez « %2$s ». Saisissez ensuite le code de l\'un sur l\'autre. Il n\'est pas ajouté à votre liste d\'amis.</string>
+    <string name="sat_link_waiting">En attente de la confirmation de l\'autre téléphone…</string>
+    <string name="sat_conflict_owners">Les deux téléphones ont choisi d\'enregistrer un appareil et voulaient tous deux être principal. La liaison avec %1$s a été annulée. Sur le téléphone qui servira d\'appareil auxiliaire, ouvrez l\'onglet « %2$s », touchez « %3$s » puis associez à nouveau.</string>
+    <string name="sat_conflict_helpers">Les deux téléphones ont choisi de devenir appareil auxiliaire. La liaison avec %1$s a été annulée. Sur le téléphone principal, ouvrez l\'onglet « %2$s », touchez « %3$s » puis associez à nouveau.</string>
+    <string name="sat_photos">Photos reçues</string>
+    <string name="sat_motion_caption">Photo de mouvement</string>
+    <string name="sat_live">Vue en direct</string>
+    <string name="sat_live_close">Fermer</string>
+    <string name="sat_live_connecting">Connexion à la caméra…</string>
+    <string name="sat_live_stats">%1$.1f i/s · %2$d Ko/s</string>
+    <string name="sat_live_fail_screen">Ouvrez d\'abord l\'écran de l\'appareil auxiliaire. Android bloque la caméra quand l\'écran n\'est pas ouvert.</string>
+    <string name="sat_live_fail_camera">La caméra de l\'appareil auxiliaire est indisponible (pas d\'autorisation, ou la veille Morse l\'utilise).</string>
+    <string name="sat_live_fail_bt">L\'appareil auxiliaire n\'a pas pu ouvrir de canal vidéo Bluetooth.</string>
+    <string name="sat_live_fail_connect">Connexion impossible. La vue en direct ne fonctionne que si les deux appareils sont reliés directement, sans passer par d\'autres téléphones.</string>
+    <string name="sat_live_timeout">L\'appareil auxiliaire ne répond pas. Vérifiez que sa messagerie est activée et que son écran d\'appareil auxiliaire est ouvert.</string>
+    <string name="sat_live_ended">Vue en direct terminée.</string>
+    <string name="sat_live_on_helper">%1$s regarde cette caméra en direct.</string>
+</resources>

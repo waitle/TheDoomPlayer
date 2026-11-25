@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fg_group_title">Downloadable data</string>
+    <string name="fg_data_title">Field guide (photos)</string>
+    <string name="fg_desc">Poisonous mushrooms, edible and toxic plants, snakes, dangerous animals and knots, with photos. About 185 MB; Wi-Fi recommended.</string>
+    <string name="fg_installed">%2$d entries · %3$s · data as of %1$s</string>
+    <string name="fg_download">Download field guide</string>
+    <string name="fg_update">Update field guide</string>
+    <string name="fg_delete">Delete field guide</string>
+    <string name="fg_dl_title">Field guide pack</string>
+    <string name="fg_latest">The field guide is already up to date.</string>
+    <string name="fg_offline">Cannot reach the field guide server. Check your connection.</string>
+    <string name="fg_failed">The field guide could not be downloaded.</string>
+    <string name="fg_done">Field guide installed.</string>
+    <string name="fg_bad">The downloaded field guide file was invalid and was not installed.</string>
+    <string name="fg_delete_confirm">Delete %1$s (%2$s)? You can download it again later.</string>
+    <string name="fg_places_desc">Used by shelter, AED and water search on the map. Also downloaded with the Korea offline map.</string>
+    <string name="tool_fieldguide">Field guide</string>
+    <string name="tool_fieldguide_sub">Mushrooms · plants · snakes · knots</string>
+    <string name="fgs_data">Field guide data</string>
+    <string name="fgs_search_hint">Search name or scientific name</string>
+    <string name="fgs_cat_mushroom">Mushrooms</string>
+    <string name="fgs_cat_plant_toxic">Toxic plants</string>
+    <string name="fgs_cat_plant_edible">Edible plants</string>
+    <string name="fgs_cat_snake">Snakes</string>
+    <string name="fgs_cat_hazard">Dangerous animals</string>
+    <string name="fgs_cat_knot">Knots</string>
+    <string name="fgs_danger_deadly">Deadly</string>
+    <string name="fgs_danger_toxic">Toxic</string>
+    <string name="fgs_danger_psychoactive">Hallucinogenic</string>
+    <string name="fgs_danger_caution">Caution</string>
+    <string name="fgs_danger_review">May be dangerous</string>
+    <string name="fgs_danger_edible">Edible</string>
+    <string name="fgs_danger_harmless">Harmless</string>
+    <string name="fgs_danger_unknown">No data</string>
+    <string name="fgs_danger_only">Dangerous only</string>
+    <string name="fgs_none">Nothing matches.</string>
+    <string name="fgs_photo_desc">Photo of %s</string>
+    <string name="fgs_credits">Photo credits</string>
+    <string name="fgs_credit">Photo %1$d: %2$s (%3$s)</string>
+    <string name="fgs_toxin">Toxin</string>
+    <string name="fgs_symptoms">Symptoms</string>
+    <string name="fgs_first_aid">What to do</string>
+    <string name="about_guide_photos">Field guide photos: authors and licenses (CC BY, CC BY-SA, CC0, public domain)</string>
+</resources>

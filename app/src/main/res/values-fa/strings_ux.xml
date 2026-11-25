@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux_sos_channel">علامت نجات</string>
+    <string name="ux_sos_notif_title">در حال ارسال علامت نجات</string>
+    <string name="ux_sos_notif_text">چراغ قوه و آژیر با صفحه خاموش ادامه می‌یابند</string>
+    <string name="ux_sos_notif_stop">توقف همه</string>
+    <string name="ux_sos_all_on">شروع همه\nچراغ قوه · صفحه · آژیر</string>
+    <string name="ux_sos_all_off">■ توقف همه</string>
+    <string name="ux_sos_sending">در حال ارسال علامت</string>
+    <string name="ux_sos_tap_stop">برای توقف چشمک، صفحه را لمس کنید</string>
+    <string name="ux_sos_tile">علامت نجات</string>
+    <string name="ux_timer_channel">تایمرها</string>
+    <string name="ux_timer_notif_title">تایمر تمام شد</string>
+    <string name="ux_timer_exact_hint">آلارم دقیق مجاز نیست، بنابراین وقتی گوشی بیکار است ممکن است تایمر چند دقیقه دیر زنگ بزند.</string>
+    <string name="ux_timer_exact_allow">اجازه آلارم دقیق</string>
+    <string name="ux_tools_recent">اخیر</string>
+    <string name="ux_tools_all">همه</string>
+    <string name="ux_sit_urgent">اگر فوری است</string>
+    <string name="ux_home_sos_active">علامت نجات روشن است</string>
+    <string name="ux_set_display">نمایش</string>
+    <string name="ux_set_theme">حالت صفحه</string>
+    <string name="ux_set_theme_dark">تیره</string>
+    <string name="ux_set_theme_light">روشن</string>
+    <string name="ux_set_theme_red">شب قرمز</string>
+    <string name="ux_set_text_size">اندازه متن</string>
+    <string name="ux_set_text_normal">معمولی</string>
+    <string name="ux_set_text_large">بزرگ</string>
+    <string name="ux_set_text_xlarge">بزرگ‌ترین</string>
+</resources>

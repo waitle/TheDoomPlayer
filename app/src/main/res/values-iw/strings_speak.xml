@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sp_read">🔊 הקראה</string>
+    <string name="sp_stop">■ הפסקת הקראה</string>
+    <string name="sp_no_voice">אין קול לשפה הזו בטלפון הזה. התקינו נתוני קול בהגדרות הטקסט לדיבור של הטלפון בזמן שיש חיבור.</string>
+    <string name="sp_cpr_voice">הנחיות קוליות (30 בוצעו, החלפה)</string>
+</resources>

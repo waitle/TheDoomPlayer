@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="md_title">Visualización del mapa</string>
+    <string name="md_rot">Rotación del mapa</string>
+    <string name="md_rot_north">Norte siempre arriba</string>
+    <string name="md_rot_free">Girar con dos dedos</string>
+    <string name="md_rot_heading">Arriba es hacia donde miro</string>
+    <string name="md_compass">Modo de rotación del mapa</string>
+    <string name="md_dark">Mapa oscuro</string>
+    <string name="md_soft">Colores suaves del mapa</string>
+    <string name="md_hills">Sombreado del terreno</string>
+    <string name="md_hills_status">%1$d teselas de elevación · %2$s</string>
+    <string name="md_hills_clear">Borrar todos los datos de elevación</string>
+    <string name="md_hills_extracting">Sombreado del relieve: descomprimiendo…</string>
+    <string name="md_hills_applying">Sombreado del relieve: aplicando datos… %1$d%%</string>
+    <string name="md_buildings_3d">Edificios en 3D</string>
+</resources>

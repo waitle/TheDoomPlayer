@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_title">Application verrouillée</string>
+    <string name="lock_enter">Saisissez votre code</string>
+    <string name="lock_wrong">Code incorrect</string>
+    <string name="lock_wait">Trop de tentatives. Réessayez dans %1$d s</string>
+    <string name="lock_emergency">Utiliser sans déverrouiller</string>
+    <string name="lock_group">Sécurité</string>
+    <string name="lock_setting">Verrouillage de l’application</string>
+    <string name="lock_change">Changer le code</string>
+    <string name="lock_set_title">Définir un code</string>
+    <string name="lock_off_title">Désactiver le verrouillage</string>
+    <string name="lock_current">Code actuel</string>
+    <string name="lock_new">Nouveau code (4 à 8 chiffres)</string>
+    <string name="lock_again">Saisissez-le à nouveau</string>
+    <string name="lock_mismatch">Les codes ne correspondent pas</string>
+    <string name="lock_too_short">Utilisez au moins 4 chiffres</string>
+    <string name="lock_satellite_required">Obligatoire tant que ce téléphone est un appareil auxiliaire</string>
+    <string name="lock_satellite_note">Appareil auxiliaire de %1$s</string>
+</resources>

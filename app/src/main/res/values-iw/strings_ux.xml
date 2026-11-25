@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux_sos_channel">אות הצלה</string>
+    <string name="ux_sos_notif_title">שולח אות הצלה</string>
+    <string name="ux_sos_notif_text">הפנס והצופר ממשיכים לפעול כשהמסך כבוי</string>
+    <string name="ux_sos_notif_stop">עצירת הכול</string>
+    <string name="ux_sos_all_on">הפעלת הכול\nפנס · מסך · צופר</string>
+    <string name="ux_sos_all_off">■ עצירת הכול</string>
+    <string name="ux_sos_sending">שולח אות</string>
+    <string name="ux_sos_tap_stop">הקישו על המסך כדי להפסיק את ההבהוב</string>
+    <string name="ux_sos_tile">אות הצלה</string>
+    <string name="ux_timer_channel">טיימרים</string>
+    <string name="ux_timer_notif_title">הטיימר הסתיים</string>
+    <string name="ux_timer_exact_hint">התראות מדויקות אינן מותרות, ולכן טיימר עשוי לצלצל באיחור של כמה דקות כשהטלפון במצב המתנה.</string>
+    <string name="ux_timer_exact_allow">אישור התראות מדויקות</string>
+    <string name="ux_tools_recent">אחרונים</string>
+    <string name="ux_tools_all">הכול</string>
+    <string name="ux_sit_urgent">אם זה דחוף</string>
+    <string name="ux_home_sos_active">אות ההצלה פועל</string>
+    <string name="ux_set_display">תצוגה</string>
+    <string name="ux_set_theme">מצב מסך</string>
+    <string name="ux_set_theme_dark">כהה</string>
+    <string name="ux_set_theme_light">בהיר</string>
+    <string name="ux_set_theme_red">לילה אדום</string>
+    <string name="ux_set_text_size">גודל טקסט</string>
+    <string name="ux_set_text_normal">רגיל</string>
+    <string name="ux_set_text_large">גדול</string>
+    <string name="ux_set_text_xlarge">הגדול ביותר</string>
+</resources>

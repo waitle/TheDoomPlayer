@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tl_sup_pack_label">תכולת בקבוק או שקית אחת</string>
+    <string name="tl_sup_pack_none">ללא</string>
+    <string name="tl_sup_pack_custom">כמות אחרת</string>
+    <string name="tl_sup_pack_count">בקבוקים או שקיות (%1$s כל אחד)</string>
+    <string name="tl_sup_pack_total">סה״כ %1$s</string>
+    <string name="tl_sup_to_measure">ספירה לפי כמות (%1$s כל אחד)</string>
+    <string name="tl_sup_restock_n">%1$d לחידוש</string>
+    <string name="tl_sup_pack_vol">בקבוק %1$s</string>
+    <string name="tl_sup_pack_mass">שקית %1$s</string>
+</resources>

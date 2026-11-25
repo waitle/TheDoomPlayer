@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_sec_saver">صرفه‌جویی انرژی</string>
+    <string name="set_saver_auto_now">به‌دلیل کم بودن باتری، صرفه‌جویی انرژی روشن است.</string>
+    <string name="set_black_theme">صفحهٔ کاملاً سیاه</string>
+    <string name="saver_warn_title">صرفه‌جویی انرژی روشن شد</string>
+    <string name="saver_warn_body">برای صرفه‌جویی در باتری، سیگنال‌های بلوتوث به‌جز SOS (چراغ ایمنی، پیام‌رسان، بی‌سیم) اکنون با قدرت متوسط ارسال می‌شوند و گوشی‌های دیگر فقط از فاصلهٔ کوتاه‌تری شما را پیدا می‌کنند. سیگنال‌های SOS همچنان با حداکثر قدرت ارسال می‌شوند. دستگاه‌های اطراف نیز دسته‌ای دریافت می‌شوند، پس دستگاه‌های جدید ممکن است تا ۱۵ ثانیه دیرتر نمایش داده شوند.</string>
+    <string name="saver_warn_short">تا وقتی روشن است، برد بلوتوث کوتاه‌تر است (به‌جز SOS).</string>
+</resources>

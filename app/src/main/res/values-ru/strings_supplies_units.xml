@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tl_sup_pack_label">Объём одной бутылки или пакета</string>
+    <string name="tl_sup_pack_none">Нет</string>
+    <string name="tl_sup_pack_custom">Другой объём</string>
+    <string name="tl_sup_pack_count">Бутылок или пакетов (по %1$s)</string>
+    <string name="tl_sup_pack_total">Всего %1$s</string>
+    <string name="tl_sup_to_measure">Считать по объёму (по %1$s)</string>
+    <string name="tl_sup_restock_n">Пополнить: %1$d</string>
+    <string name="tl_sup_pack_vol">бутылка %1$s</string>
+    <string name="tl_sup_pack_mass">пакет %1$s</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mt_title">Meshtastic (LoRa)</string>
+    <string name="mt_beta">베타</string>
+    <string name="mt_intro">Meshtastic LoRa 노드를 블루투스로 연결해 몇 km 떨어진 사람에게도 닿게 합니다. 폰끼리 쓰는 블루투스 메신저를 대신하지 않고 함께 씁니다. LoRa로는 짧은 문자, 위치, SOS만 보냅니다. 이번 베타에서는 노드를 찾고 페어링하고 연결을 확인하는 데까지만 되고, LoRa로 메시지를 보내는 기능은 아직 없습니다.</string>
+    <string name="mt_enable">Meshtastic 사용</string>
+    <string name="mt_sec_node">노드</string>
+    <string name="mt_pair_hint">노드 전원을 켜고, 공식 Meshtastic 앱과의 연결을 먼저 끊어 주세요. 노드는 블루투스 연결을 한 번에 하나만 받습니다.</string>
+    <string name="mt_scan">노드 찾기</string>
+    <string name="mt_scanning">찾는 중…</string>
+    <string name="mt_scan_empty">아직 찾은 노드가 없습니다. 노드가 켜져 있고 가까이 있는지 확인하세요.</string>
+    <string name="mt_rssi">%1$d dBm</string>
+    <string name="mt_pair">페어링</string>
+    <string name="mt_bonded">페어링됨</string>
+    <string name="mt_bonding">페어링 중…</string>
+    <string name="mt_not_bonded">페어링 안 됨</string>
+    <string name="mt_bond_hint">블루투스 페어링이 끝나지 않았습니다. 연결 확인이나 노드 바꾸기를 눌러 다시 시도하고, 노드에 표시된 PIN을 입력하세요(화면이 없는 노드는 보통 123456).</string>
+    <string name="mt_check">연결 확인</string>
+    <string name="mt_checking">노드에 연결하는 중…</string>
+    <string name="mt_check_ok">연결됨. Meshtastic 서비스를 찾았습니다(MTU %1$d).</string>
+    <string name="mt_change">노드 바꾸기</string>
+    <string name="mt_forget">이 노드 잊기</string>
+    <string name="mt_sec_node_setup">노드에서 맞춰 둘 설정</string>
+    <string name="mt_guide_region">지역: 한국에서는 KR(920–923MHz). 다른 나라에서는 그 나라 지역으로 설정하세요.</string>
+    <string name="mt_guide_channel">같이 쓰는 노드는 모두 채널 이름, 키, 모뎀 프리셋이 같아야 합니다(기본은 LongFast).</string>
+    <string name="mt_guide_single">이 값들은 공식 Meshtastic 앱에서 바꾼 다음, 그 앱의 연결을 끊어야 이 앱이 연결할 수 있습니다.</string>
+    <string name="mt_guide_pin">노드의 블루투스 PIN을 따로 적어 두세요. 새 폰을 페어링할 때 필요합니다.</string>
+    <string name="mt_sec_app">이 앱에서</string>
+    <string name="mt_channel">사용할 노드 채널</string>
+    <string name="mt_send_kinds">LoRa로도 보낼 메시지</string>
+    <string name="mt_kind_dm">1:1 대화</string>
+    <string name="mt_kind_group">그룹</string>
+    <string name="mt_kind_public">공개 채널</string>
+    <string name="mt_kind_public_hint">전파 사용을 아끼려고 기본은 꺼 둡니다</string>
+    <string name="mt_kind_sos">SOS</string>
+    <string name="mt_pending_note">이 선택은 지금 저장되고, 이후 업데이트에서 LoRa 메시지 기능이 들어오면 적용됩니다.</string>
+    <string name="mt_err_no_bt">이 폰에는 블루투스가 없습니다.</string>
+    <string name="mt_err_bt_off">블루투스를 먼저 켜 주세요.</string>
+    <string name="mt_err_permission">노드를 찾으려면 블루투스 권한이 필요합니다.</string>
+    <string name="mt_err_scan_busy">블루투스가 바쁩니다. 몇 초 뒤 다시 시도하세요.</string>
+    <string name="mt_err_timeout">노드가 응답하지 않습니다. 켜져 있는지, 가까이 있는지, 다른 앱에 연결돼 있지 않은지 확인하세요.</string>
+    <string name="mt_err_connect">연결하지 못했습니다. 노드가 다른 폰이나 앱에 연결돼 있을 수 있습니다.</string>
+    <string name="mt_err_not_node">연결은 됐지만 이 기기에서 Meshtastic 서비스를 찾지 못했습니다.</string>
+</resources>

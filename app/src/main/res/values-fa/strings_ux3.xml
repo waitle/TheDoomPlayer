@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux3_my_places">مکان‌های من</string>
+    <string name="ux3_drawings">نقاشی‌ها</string>
+    <string name="ux3_no_drawings">هنوز نقاشی‌ای نیست.</string>
+    <string name="ux3_drawing_untitled">نقاشی بی‌نام</string>
+    <string name="ux3_pen">قلم</string>
+    <string name="ux3_route">مسیر</string>
+    <string name="ux3_save_current">ذخیرهٔ مکان فعلی</string>
+    <string name="ux3_count_places">%1$d مکان</string>
+    <string name="ux3_not_installed">دانلود نشده</string>
+    <string name="ux3_places_hint">داده‌های عمومی پناهگاه‌ها و AED (کره). همراه نقشهٔ کره هم دانلود می‌شود. پس از نصب، با بزرگ‌نمایی نقشه پناهگاه‌های نزدیک و با بزرگ‌نمایی بیشتر AEDها نمایش داده می‌شوند.</string>
+    <string name="ux3_hills_data">دادهٔ سایه‌روشن ناهمواری</string>
+    <string name="ux3_hills_hint">دادهٔ ارتفاع برای سایه‌روشن ناهمواری. همراه هر منطقهٔ نقشه دانلود می‌شود؛ اینجا می‌توانید آن را برای هر منطقه دانلود یا حذف کنید.</string>
+    <string name="ux3_hills_regions">بر اساس منطقه</string>
+    <string name="ux3_hills_no_maps">ابتدا یک نقشهٔ آفلاین دانلود کنید.</string>
+    <string name="ux3_hills_of">سایه‌روشن %1$s</string>
+</resources>

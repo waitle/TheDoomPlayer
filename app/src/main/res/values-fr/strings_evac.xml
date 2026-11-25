@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lg_evac">Abri d’évacuation</string>
+    <string name="sh_displaced">Hébergement des sinistrés</string>
+    <string name="sh_quake">Abri séisme</string>
+    <string name="sh_tsunami">Abri tsunami</string>
+</resources>

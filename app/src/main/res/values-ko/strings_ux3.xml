@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux3_my_places">내 장소</string>
+    <string name="ux3_drawings">그림</string>
+    <string name="ux3_no_drawings">그린 그림이 없습니다.</string>
+    <string name="ux3_drawing_untitled">이름 없는 그림</string>
+    <string name="ux3_pen">펜</string>
+    <string name="ux3_route">경로</string>
+    <string name="ux3_save_current">현재 위치 저장</string>
+    <string name="ux3_count_places">%1$d곳</string>
+    <string name="ux3_not_installed">받지 않음</string>
+    <string name="ux3_places_hint">대피소·AED 위치 공공 데이터(한국)입니다. 한국 지도를 받을 때도 함께 받습니다. 받아 두면 지도를 확대할 때 가까운 대피소가, 더 확대하면 AED가 지도에 보입니다.</string>
+    <string name="ux3_hills_data">지도 음영 데이터</string>
+    <string name="ux3_hills_hint">지형에 음영을 넣는 고도 데이터입니다. 지도를 받을 때 그 지역 것을 함께 받으며, 여기서 지역별로 따로 받거나 지울 수 있습니다.</string>
+    <string name="ux3_hills_regions">지역별</string>
+    <string name="ux3_hills_no_maps">먼저 오프라인 지도를 받으세요.</string>
+    <string name="ux3_hills_of">%1$s 음영 데이터</string>
+</resources>

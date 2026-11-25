@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_quick_tools_name">Herramientas rápidas</string>
+    <string name="widget_quick_tools_desc">Abre la señal SOS, tu ubicación, la brújula y la RCP con un toque</string>
+</resources>

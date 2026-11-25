@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vt_title">Висота від рівня землі</string>
+    <string name="vt_above">Приблизно %1$d м над землею</string>
+    <string name="vt_below">Приблизно %1$d м під землею</string>
+    <string name="vt_ground">На рівні землі</string>
+    <string name="vt_start_up">На %1$d м вище від старту</string>
+    <string name="vt_start_down">На %1$d м нижче від старту</string>
+    <string name="vt_start_same">На висоті старту</string>
+    <string name="vt_move_up">Підйом (%1$.1f м/с)</string>
+    <string name="vt_move_down">Спуск (%1$.1f м/с)</string>
+    <string name="vt_move_level">Висота не змінюється</string>
+    <string name="vt_set_ground">Тут рівень землі</string>
+    <string name="vt_ground_set">Поточну висоту взято за рівень землі (0 м)</string>
+    <string name="vt_start">Почати запис маршруту</string>
+    <string name="vt_hint">Оцінка за тиском, який вимірюється під час кожного оновлення GPS, поки записується маршрут. Під час ходьби надворі скидається до рівня землі. Погода, вентиляція та двері можуть змістити її на кілька метрів.</string>
+    <string name="vt_off_hint">Запишіть маршрут, щоб дізнатися, піднімаєтеся ви чи спускаєтеся і на скільки метрів ви вище або нижче рівня землі.</string>
+    <string name="vt_route_updown">Підйом %1$d м · спуск %2$d м</string>
+    <string name="vt_route_range">Найнижча точка: %1$s · найвища: %2$s</string>
+    <string name="vt_rescue">Оцінка висоти: %1$s.</string>
+</resources>

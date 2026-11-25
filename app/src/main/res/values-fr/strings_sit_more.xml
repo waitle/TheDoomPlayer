@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sx_places">Abri · DAE · point d\'eau le plus proche</string>
+    <string name="sx_medical">Fiche médicale à montrer à un secouriste</string>
+    <string name="sx_sec_long">Si cela dure plusieurs jours</string>
+    <string name="sx_outage">Sans électricité ni eau : toilettes, hygiène, nourriture</string>
+    <string name="sx_vulnerable">Bébés, personnes âgées, malades, grossesse, handicap, animaux</string>
+    <string name="sx_psych">Panique, choc, se calmer et calmer les autres</string>
+    <string name="sx_sec_where">Où êtes-vous bloqué ?</string>
+    <string name="sx_car_winter">Dans une voiture, dans la neige ou le froid</string>
+    <string name="sx_sea">En mer ou sur le rivage (marée, courant d\'arrachement, à la dérive)</string>
+    <string name="sx_avalanche">En montagne enneigée</string>
+</resources>

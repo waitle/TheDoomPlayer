@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dm_alert_listener">اكتشاف تنبيهات الطوارئ</string>
+    <string name="dm_alert_channel">مطالبات تنبيهات الطوارئ</string>
+    <string name="dm_alert_title">تم استلام تنبيه طوارئ. هل تريد تشغيل وضع الكوارث؟</string>
+    <string name="dm_alert_on">تشغيل</string>
+    <string name="dm_alert_on_as">تشغيل: %1$s</string>
+    <string name="dm_alert_pick">اختيار الحالة</string>
+    <string name="dm_alert_ignore">تجاهل</string>
+    <string name="dm_alert_done">تم تشغيل وضع الكوارث</string>
+    <string name="dm_alert_pick_hint">اضغط على اختيار الحالة لتحديد ما يحدث.</string>
+    <string name="dm_alert_change">تغيير الحالة</string>
+    <string name="dm_alert_set_title">السؤال عند تنبيهات الطوارئ</string>
+    <string name="dm_alert_set_desc">عند وصول تنبيه طوارئ، يسألك إشعار عمّا إذا كنت تريد تشغيل وضع الكوارث</string>
+    <string name="dm_alert_set_need_access">اسمح بالوصول إلى الإشعارات لرؤية تنبيهات الطوارئ</string>
+    <string name="dm_alert_set_need_notif">اسمح بالإشعارات ليتمكن التطبيق من سؤالك</string>
+    <string name="dm_alert_set_ready">مفعّل · في انتظار تنبيهات الطوارئ</string>
+    <string name="dm_alert_set_grant">السماح بالوصول إلى الإشعارات</string>
+    <string name="dm_alert_set_grant_notif">السماح بالإشعارات</string>
+</resources>

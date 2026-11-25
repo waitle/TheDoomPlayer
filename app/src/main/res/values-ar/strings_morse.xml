@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_morse">مستقبل مورس</string>
+    <string name="tool_morse_sub">قراءة الأضواء الوامضة</string>
+    <string name="mr_permission">الكاميرا مطلوبة لقراءة الأضواء الوامضة. يُحلَّل الفيديو على هذا الهاتف فقط ولا يُحفظ أو يُرسل.</string>
+    <string name="mr_permission_btn">السماح بالكاميرا</string>
+    <string name="mr_lens_ultra">واسعة جدًا %1$s</string>
+    <string name="mr_lens_main">رئيسية %1$s</string>
+    <string name="mr_lens_tele">مقرّبة %1$s</string>
+    <string name="mr_zoom">تكبير %1$s</string>
+    <string name="mr_received">النص المستلم</string>
+    <string name="mr_received_empty">لم يُستلم شيء بعد</string>
+    <string name="mr_clear">مسح</string>
+    <string name="mr_copy">نسخ</string>
+    <string name="mr_live">جارٍ القراءة · نحو %1$d كلمة/دقيقة</string>
+    <string name="mr_error">تعذّر فتح الكاميرا. تأكد من أن تطبيقًا آخر لا يستخدمها.</string>
+    <string name="mr_retry">إعادة المحاولة</string>
+    <string name="mr_lens_failed">تعذّر فتح هذه العدسة، فتمت العودة إلى الرئيسية.</string>
+    <string name="mr_no_camera">لا توجد كاميرا خلفية متاحة في هذا الجهاز.</string>
+    <string name="mr_send_speed">سرعة مورس %1$d كلمة/دقيقة (النقطة %2$d مللي ثانية)</string>
+    <string name="camera_permission_denied">يتطلب التقاط الصور إذن الكاميرا.</string>
+    <string name="mr_open_settings">فتح الإعدادات</string>
+    <string name="mr_start">بدء الاستقبال</string>
+    <string name="mr_stop">إيقاف</string>
+    <string name="mr_paused">متوقف مؤقتًا. وجّه الكاميرا إلى الضوء واضغط «بدء الاستقبال».</string>
+    <string name="mr_calibrating">جارٍ ضبط التعريض…</string>
+    <string name="mr_moving">الهاتف يتحرك. تُستأنف القراءة عندما يثبت.</string>
+    <string name="mr_banner_moving">لا تحرّك الهاتف!</string>
+    <string name="mr_banner_shaky">اهتزاز: أمسكه بثبات أكثر</string>
+    <string name="mr_aim">جارٍ البحث عن ضوء وامض في المربع</string>
+    <string name="mr_light_found">تم العثور على الضوء، جارٍ القراءة…</string>
+    <string name="mr_recalibrate">إعادة ضبط التعريض</string>
+    <string name="mr_expected_speed">السرعة المتوقعة %1$d كلمة/دقيقة (النقطة %2$d مللي ثانية)</string>
+    <string name="mr_credit">طريقة الاستقبال مقتبسة من MorseLightCrypt (© 2026 javimentallab، رخصة MIT). اضغط لعرض الرخصة.</string>
+    <string name="mr_speed_short">السرعة %1$d WPM</string>
+    <string name="mr_mirror">وضع المكرر</string>
+</resources>

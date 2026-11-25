@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gt_translated">English translation of the Korean original, made by AI and not reviewed by a medical professional. Phone numbers in the text are Korean; use the number shown at the top.</string>
+    <string name="gt_untranslated">This guide is available in Korean only.</string>
+</resources>

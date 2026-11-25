@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bk_backup">Сохранить мои записи</string>
+    <string name="bk_backup_sub">Дневник, точки, треки, запасы, медкарта</string>
+    <string name="bk_restore">Восстановить записи</string>
+    <string name="bk_done">Сохранено файлов записей: %1$d. Файл не зашифрован, в нём ваша медкарта и дневник.</string>
+    <string name="bk_failed">Не удалось записать резервную копию.</string>
+    <string name="bk_restore_confirm">Записи из копии заменят записи на этом телефоне (дневник, точки, треки, заметки на карте, запасы, медкарта, чек-листы, избранное). Это нельзя отменить. Карты, ИИ-модели, пакеты и друзья по mesh в копию не входят. После этого приложение перезапустится.</string>
+    <string name="bk_restore_go">Восстановить</string>
+    <string name="bk_cancel">Отмена</string>
+    <string name="bk_restore_failed">Этот файл не является копией из этого приложения или повреждён. Ничего не изменено.</string>
+    <string name="bk_busy_checkin">Идёт контроль возвращения. Завершите его перед восстановлением: приложение перезапустится.</string>
+</resources>

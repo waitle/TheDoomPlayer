@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ngx_party_blocked">Blocked. Waiting for the others</string>
+    <string name="ngx_party_out_wait">You are out. Waiting for the others</string>
+    <string name="ngx_party_round_of">Round %1$d / %2$d</string>
+    <string name="ngx_party_bomb_hint">Round %1$d. Call a number in range. Hit the bomb and you are out</string>
+    <string name="ngx_party_bomb_boom">💥 %1$s hit the bomb: %2$d</string>
+    <string name="ngx_party_24_hint">Pick two numbers and combine them. Use all four to reach 24</string>
+    <string name="ngx_party_24_ab">a = %1$s   b = %2$s</string>
+    <string name="ngx_party_mine_board">%1$d of %2$d safe cells open, %3$d mines left</string>
+    <string name="ngx_party_sudoku_wrong">Wrong number. Wait 2 seconds</string>
+    <string name="ngx_party_sudoku_cell">Row %1$d, column %2$d, value %3$d</string>
+    <string name="ngx_party_sudoku_board">Sudoku board, %1$d percent filled</string>
+    <string name="ngx_party_2048_max">max %1$d</string>
+    <string name="ngx_party_2048_board">2048 board, highest tile %1$d</string>
+    <string name="ngx_party_dir_left">Move left</string>
+    <string name="ngx_party_dir_right">Move right</string>
+    <string name="ngx_party_dir_up">Move up</string>
+    <string name="ngx_party_dir_down">Move down</string>
+    <string name="ngx_party_snake_board">Snake board, your length %1$d</string>
+    <string name="ngx_party_fruit_rule">Two or more matching fruits that touch merge into the next one</string>
+    <string name="ngx_party_fruit_board">Fruit board, next fruit %1$s</string>
+    <string name="ngx_party_dg_last_right">Answer was %1$s. %2$s got it</string>
+    <string name="ngx_party_dg_last_none">Answer was %1$s. Nobody got it</string>
+    <string name="ngx_party_dg_guessing">Others are guessing…</string>
+    <string name="ngx_party_dg_cells">Cells %1$d/%2$d</string>
+    <string name="ngx_party_dg_board">Drawing, %1$d cells on</string>
+    <string name="ngx_party_flight_board">Flight board, dice shows %1$d</string>
+    <string name="ngx_party_ww_out">You are out. Spectating</string>
+    <string name="ngx_party_ww_quiet">The night was quiet. No one died</string>
+    <string name="ngx_party_ww_wolf_lead">At night the lowest-numbered wolf chooses</string>
+    <string name="ngx_party_ww_dead">out</string>
+    <string name="ngx_party_ww_alive">alive</string>
+    <string name="ngx_party_hd_dodged">%1$s dodged!</string>
+    <string name="ngx_party_hd_hit">%1$s took a hit!</string>
+    <string name="ngx_party_hd_pick_target">Tap an opponent to attack</string>
+    <string name="ngx_party_hd_panel">%1$s, health %2$d, %3$d cards</string>
+    <string name="ngx_party_tf_solution">One solution: %1$s</string>
+    <string name="ngx_party_tf_undo">Undo</string>
+    <string name="ngx_party_sudoku_mode_cell">Input: cell first</string>
+    <string name="ngx_party_sudoku_mode_digit">Input: number first</string>
+    <string name="ngx_party_td_skip">Skip (once)</string>
+    <string name="ngx_party_flight_stuck">No plane can move. Tap Pass</string>
+    <string name="ngx_party_flight_stuck_again">No plane can move. Tap Pass to roll again</string>
+    <string name="ngx_party_flight_third">A third 6 in a row ends the turn</string>
+    <string name="ngx_party_hd_fatigue_hit">Fatigue! Everyone lost 1 health</string>
+    <string name="ngx_party_hd_fatigue_from">From round %1$d, everyone loses 1 health each round</string>
+    <string name="ngx_party_ww_rules_title">Werewolf rules</string>
+    <string name="ngx_party_ww_rules_body">Night: the lowest-numbered living wolf picks a target, the seer checks one player, and the doctor (6+ players) protects one player.\n\nDay: everyone votes or abstains. The player with the most votes is exiled. A tie exiles no one.\n\nVillagers win when all wolves are gone. Wolves win when they equal or outnumber the others. After 12 days the game is a draw.</string>
+</resources>

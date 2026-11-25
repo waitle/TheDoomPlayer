@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tr_title">サバイバルデータパック</string>
+    <string name="tr_level">レベル %1$d</string>
+    <string name="tr_desc">ストレージに合うレベルを選ぶと、そのレベルのデータパックをまとめてダウンロードします。上のレベルは下のレベルの内容をすべて含みます。</string>
+    <string name="tr_stats">パック %1$d 個 · %2$s</string>
+    <string name="tr_soon">準備中</string>
+    <string name="tr_installed">インストール済み</string>
+    <string name="tr_get">ダウンロード</string>
+    <string name="tr_confirm">パック %1$d 個（%2$s）をダウンロードしますか？空き容量: %3$s。</string>
+</resources>

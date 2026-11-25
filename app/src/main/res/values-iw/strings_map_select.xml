@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mp_pending_title">המקום שנבחר</string>
+    <string name="mp_drawing_title">✏️ ציור</string>
+    <string name="mp_drawing_meta">אורך כ־%1$s · %2$s</string>
+    <string name="mp_del_drawing_title">מחיקת ציור</string>
+    <string name="mp_del_drawing_confirm">הציור הזה יימחק.</string>
+    <string name="mp_route_visible">המסלול במפה</string>
+    <string name="mp_fit">הצג הכול</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dm_alert_listener">Виявлення екстрених сповіщень</string>
+    <string name="dm_alert_channel">Запити при екстрених сповіщеннях</string>
+    <string name="dm_alert_title">Отримано екстрене сповіщення. Увімкнути режим лиха?</string>
+    <string name="dm_alert_on">Увімкнути</string>
+    <string name="dm_alert_on_as">Увімкнути: %1$s</string>
+    <string name="dm_alert_pick">Вибрати ситуацію</string>
+    <string name="dm_alert_ignore">Ігнорувати</string>
+    <string name="dm_alert_done">Режим лиха увімкнено</string>
+    <string name="dm_alert_pick_hint">Натисніть «Вибрати ситуацію», щоб указати, що відбувається.</string>
+    <string name="dm_alert_change">Змінити ситуацію</string>
+    <string name="dm_alert_set_title">Питати при екстрених сповіщеннях</string>
+    <string name="dm_alert_set_desc">Коли надійде екстрене сповіщення, сповіщення запитає, чи увімкнути режим лиха</string>
+    <string name="dm_alert_set_need_access">Дозвольте доступ до сповіщень, щоб бачити екстрені сповіщення</string>
+    <string name="dm_alert_set_need_notif">Дозвольте сповіщення, щоб застосунок міг запитати</string>
+    <string name="dm_alert_set_ready">Увімк. · очікування екстрених сповіщень</string>
+    <string name="dm_alert_set_grant">Дозволити доступ до сповіщень</string>
+    <string name="dm_alert_set_grant_notif">Дозволити сповіщення</string>
+</resources>

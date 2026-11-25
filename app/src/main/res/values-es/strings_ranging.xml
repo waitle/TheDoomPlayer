@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_radar">Radar de grupo</string>
+    <string name="tool_radar_sub">Encuentra a amigos que acepten</string>
+    <string name="rg_find_btn">Buscar este dispositivo</string>
+    <string name="rg_find_title">Buscar dispositivo</string>
+    <string name="rg_bad_target">No se pudo leer este dispositivo.</string>
+    <string name="rg_not_seen">Aún no hay señal de este dispositivo.</string>
+    <string name="rg_mode_uwb">Medición UWB</string>
+    <string name="rg_mode_signal">Intensidad de señal Bluetooth</string>
+    <string name="rg_mode_gps">Según posiciones GPS</string>
+    <string name="rg_mode_none">Esperando señal</string>
+    <string name="rg_uwb_connecting">Intentando conectar por UWB…</string>
+    <string name="rg_uwb_no_direction">Este teléfono no puede medir la dirección. Muévete hacia donde disminuya la distancia.</string>
+    <string name="rg_gps_error">Error de GPS de unos ±%1$s</string>
+    <string name="rg_gps_bearing">Dirección: %1$s</string>
+    <string name="rg_gps_inside">Estás dentro del error del GPS. Al recibir señal, se guiará por su intensidad.</string>
+    <string name="rg_level_very_near">Muy fuerte</string>
+    <string name="rg_level_near">Fuerte</string>
+    <string name="rg_level_medium">Media</string>
+    <string name="rg_level_far">Débil</string>
+    <string name="rg_trend_closer">Te acercas</string>
+    <string name="rg_trend_farther">Te alejas</string>
+    <string name="rg_trend_steady">Sin cambios</string>
+    <string name="rg_trend_unknown">Muévete para comparar</string>
+    <string name="rg_cue_vibrate">Vibrar al acercarse</string>
+    <string name="rg_cue_sound">Pitar al acercarse</string>
+    <string name="rg_radar_title">Radar de grupo</string>
+    <string name="rg_mesh_off">Activa la mensajería para enviar una solicitud.</string>
+    <string name="rg_open_mesh">Abrir mensajería</string>
+    <string name="rg_no_friends">Aún no tienes amigos. Añade uno primero en la mensajería.</string>
+    <string name="rg_pick_friends">A quién buscar</string>
+    <string name="rg_start_btn">Enviar solicitud</string>
+    <string name="rg_stop_btn">Terminar radar</string>
+    <string name="rg_perm_needed">Se necesita permiso de Bluetooth.</string>
+    <string name="rg_status_invited">Esperando que acepte</string>
+    <string name="rg_status_ended">Ha terminado</string>
+    <string name="rg_channel_invite">Solicitudes de radar de grupo</string>
+    <string name="rg_channel_active">Radar de grupo activo</string>
+    <string name="rg_invite_title">%1$s quiere encontrarte con el radar de grupo</string>
+    <string name="rg_invite_note">Si aceptas, compartiréis vuestra posición hasta 30 minutos.</string>
+    <string name="rg_accept">Aceptar</string>
+    <string name="rg_decline">Rechazar</string>
+    <string name="rg_active_title">El radar de grupo está activo</string>
+    <string name="rg_active_note">Compartiendo tu posición con tu grupo. Toca para terminar.</string>
+    <plurals name="rg_time_left">
+        <item quantity="one">Termina automáticamente en %1$d minuto</item>
+        <item quantity="many">Termina automáticamente en %1$d minutos</item>
+        <item quantity="other">Termina automáticamente en %1$d minutos</item>
+    </plurals>
+    <string name="rg_relayed_warning">Recibido a través del dispositivo auxiliar de esta persona, no de su propio equipo. La intensidad apunta al dispositivo auxiliar: sigue las coordenadas.</string>
+</resources>

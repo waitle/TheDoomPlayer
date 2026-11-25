@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ngx_party_blocked">Bloqué. En attente des autres</string>
+    <string name="ngx_party_out_wait">Vous êtes éliminé. En attente des autres</string>
+    <string name="ngx_party_round_of">Manche %1$d / %2$d</string>
+    <string name="ngx_party_bomb_hint">Manche %1$d. Annoncez un nombre dans l\'intervalle. Tombez sur la bombe et vous êtes éliminé</string>
+    <string name="ngx_party_bomb_boom">💥 %1$s est tombé sur la bombe : %2$d</string>
+    <string name="ngx_party_24_hint">Choisissez deux nombres et combinez-les. Utilisez les quatre pour obtenir 24</string>
+    <string name="ngx_party_24_ab">a = %1$s   b = %2$s</string>
+    <string name="ngx_party_mine_board">%1$d cases sûres ouvertes sur %2$d, %3$d mines restantes</string>
+    <string name="ngx_party_sudoku_wrong">Mauvais chiffre. Attendez 2 secondes</string>
+    <string name="ngx_party_sudoku_cell">Ligne %1$d, colonne %2$d, valeur %3$d</string>
+    <string name="ngx_party_sudoku_board">Grille de sudoku, remplie à %1$d pour cent</string>
+    <string name="ngx_party_2048_max">max %1$d</string>
+    <string name="ngx_party_2048_board">Grille 2048, tuile la plus haute %1$d</string>
+    <string name="ngx_party_dir_left">Aller à gauche</string>
+    <string name="ngx_party_dir_right">Aller à droite</string>
+    <string name="ngx_party_dir_up">Aller en haut</string>
+    <string name="ngx_party_dir_down">Aller en bas</string>
+    <string name="ngx_party_snake_board">Plateau du serpent, votre longueur %1$d</string>
+    <string name="ngx_party_fruit_rule">Deux fruits identiques ou plus qui se touchent fusionnent en le fruit suivant</string>
+    <string name="ngx_party_fruit_board">Plateau de fruits, prochain fruit %1$s</string>
+    <string name="ngx_party_dg_last_right">La réponse était %1$s. %2$s a trouvé</string>
+    <string name="ngx_party_dg_last_none">La réponse était %1$s. Personne n\'a trouvé</string>
+    <string name="ngx_party_dg_guessing">Les autres devinent…</string>
+    <string name="ngx_party_dg_cells">Cases %1$d/%2$d</string>
+    <string name="ngx_party_dg_board">Dessin en cours, %1$d cases allumées</string>
+    <string name="ngx_party_flight_board">Plateau de course, le dé affiche %1$d</string>
+    <string name="ngx_party_ww_out">Vous êtes éliminé. Vous observez</string>
+    <string name="ngx_party_ww_quiet">La nuit a été calme. Personne n\'est mort</string>
+    <string name="ngx_party_ww_wolf_lead">La nuit, le loup au plus petit numéro choisit</string>
+    <string name="ngx_party_ww_dead">éliminé</string>
+    <string name="ngx_party_ww_alive">en vie</string>
+    <string name="ngx_party_hd_dodged">%1$s a esquivé !</string>
+    <string name="ngx_party_hd_hit">%1$s a encaissé un coup !</string>
+    <string name="ngx_party_hd_pick_target">Touchez un adversaire pour l\'attaquer</string>
+    <string name="ngx_party_hd_panel">%1$s, vie %2$d, %3$d cartes</string>
+    <string name="ngx_party_tf_solution">Une solution : %1$s</string>
+    <string name="ngx_party_tf_undo">Annuler</string>
+    <string name="ngx_party_sudoku_mode_cell">Saisie : d\'abord la case</string>
+    <string name="ngx_party_sudoku_mode_digit">Saisie : d\'abord le chiffre</string>
+    <string name="ngx_party_td_skip">Passer (une fois)</string>
+    <string name="ngx_party_flight_stuck">Aucun avion ne peut bouger. Touchez Passer</string>
+    <string name="ngx_party_flight_stuck_again">Aucun avion ne peut bouger. Touchez Passer pour relancer</string>
+    <string name="ngx_party_flight_third">Un troisième 6 d\'affilée met fin au tour</string>
+    <string name="ngx_party_hd_fatigue_hit">Fatigue ! Tout le monde a perdu 1 point de vie</string>
+    <string name="ngx_party_hd_fatigue_from">À partir du tour %1$d, tout le monde perd 1 point de vie à chaque tour</string>
+    <string name="ngx_party_ww_rules_title">Règles du loup-garou</string>
+    <string name="ngx_party_ww_rules_body">Nuit : le loup vivant au plus petit numéro choisit une cible, la voyante observe un joueur, et le docteur (6 joueurs ou plus) protège un joueur.\n\nJour : chacun vote ou s\'abstient. Le joueur qui a le plus de voix est exilé. En cas d\'égalité, personne n\'est exilé.\n\nLes villageois gagnent quand tous les loups ont disparu. Les loups gagnent quand ils sont aussi nombreux que les autres ou plus nombreux. Après 12 jours, la partie est nulle.</string>
+</resources>

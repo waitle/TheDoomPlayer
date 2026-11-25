@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tr_title">Packs de données de survie</string>
+    <string name="tr_level">Niveau %1$d</string>
+    <string name="tr_desc">Choisissez le niveau adapté à votre stockage pour télécharger tous ses packs en une fois. Chaque niveau comprend tout le contenu des niveaux inférieurs.</string>
+    <string name="tr_stats">%1$d packs · %2$s</string>
+    <string name="tr_soon">Bientôt disponible</string>
+    <string name="tr_installed">Installé</string>
+    <string name="tr_get">Télécharger</string>
+    <string name="tr_confirm">Télécharger %1$d packs (%2$s) ? Espace libre : %3$s.</string>
+</resources>

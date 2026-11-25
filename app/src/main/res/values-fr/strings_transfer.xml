@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tf_title">Transfert entre appareils</string>
+    <string name="tf_send">Envoyer</string>
+    <string name="tf_send_note">Partage les %1$d modèles d\'IA et cartes installés (%2$s). L\'autre téléphone choisit ce qu\'il reçoit.</string>
+    <string name="tf_nothing">Aucun modèle d\'IA ni carte n\'est encore installé sur ce téléphone.</string>
+    <string name="tf_fast">Utiliser le 5 GHz (plus rapide)</string>
+    <string name="tf_receive">Recevoir</string>
+    <string name="tf_code_label">Code de l\'autre téléphone</string>
+    <string name="tf_delete_partial">Supprimer les transferts inachevés (%1$s)</string>
+    <string name="tf_perm_needed">L\'autorisation Appareils Wi-Fi à proximité est nécessaire pour connecter les téléphones.</string>
+    <string name="tf_starting">Démarrage de Wi-Fi Direct…</string>
+    <string name="tf_show_code">Saisissez ce code sur l\'autre téléphone</string>
+    <string name="tf_clients">Connectés : %1$d · Envoyé : %2$s</string>
+    <string name="tf_sharing">Partagé</string>
+    <string name="tf_joining">Recherche de l\'autre téléphone…</string>
+    <string name="tf_choose">Choisissez quoi recevoir</string>
+    <string name="tf_none_offered">L\'autre téléphone n\'a rien que cette version de l\'application puisse utiliser.</string>
+    <string name="tf_have">" · déjà installé"</string>
+    <string name="tf_other_version">" · une autre version est installée et sera remplacée"</string>
+    <string name="tf_busy">" · en téléchargement ou en cours d\'utilisation"</string>
+    <string name="tf_resume">" · %1$s déjà reçus, reprise à partir de là"</string>
+    <string name="tf_low_ram">Ce modèle est peut-être trop volumineux pour la mémoire de ce téléphone.</string>
+    <string name="tf_with_hills">Recevoir aussi les données d’altitude (%1$s)</string>
+    <string name="tf_selected">Sélection : %1$s · Espace libre : %2$s</string>
+    <string name="tf_start">Démarrer</string>
+    <string name="tf_stop">Arrêter</string>
+    <string name="tf_receiving">Réception %1$d sur %2$d : %3$s</string>
+    <string name="tf_progress">%1$s / %2$s · %3$s/s</string>
+    <string name="tf_done">Transfert terminé</string>
+    <string name="tf_fail_wifi_off">Le Wi-Fi est désactivé. Activez-le et réessayez.</string>
+    <string name="tf_fail_unsupported">Ce téléphone ne prend pas en charge Wi-Fi Direct.</string>
+    <string name="tf_fail_group">Impossible de démarrer Wi-Fi Direct. Désactivez puis réactivez le Wi-Fi et réessayez. Si le talkie-walkie est utilisé, quittez-le d\'abord.</string>
+    <string name="tf_fail_not_found">Autre téléphone introuvable. Vérifiez le code et rapprochez-vous. En cas d\'échec, désactivez le 5 GHz sur le téléphone qui envoie.</string>
+    <string name="tf_fail_lost">Connexion perdue. Ce qui a été reçu est conservé : recommencez pour continuer.</string>
+    <string name="tf_fail_data">Les données reçues n\'ont pas passé la vérification et n\'ont pas été enregistrées. Réessayez.</string>
+    <string name="tf_fail_no_space">Espace libre insuffisant pour la sélection.</string>
+    <string name="tf_fail_install">Impossible d\'installer le fichier reçu. Vérifiez qu\'il n\'est pas en cours de téléchargement et, s\'il s\'agit du même modèle d\'IA, déchargez-le dans les paramètres, puis recommencez.</string>
+    <string name="tf_fail_source">L\'autre téléphone n\'a plus ce fichier. Recommencez avec un nouveau code.</string>
+    <string name="tf_service_channel">Transfert entre appareils</string>
+    <string name="tf_service_title">Transfert de modèles et de cartes</string>
+    <string name="tf_service_text">Envoi ou réception via Wi-Fi Direct</string>
+    <string name="tf_fail_location">La localisation est désactivée. Sur cette version d\'Android, Wi-Fi Direct en a besoin. Activez-la dans les paramètres de l\'appareil, puis réessayez.</string>
+</resources>

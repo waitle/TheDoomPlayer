@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sp_read">🔊 خواندن با صدای بلند</string>
+    <string name="sp_stop">■ توقف خواندن</string>
+    <string name="sp_no_voice">برای این زبان صدایی روی این گوشی نیست. تا اتصال دارید، داده صوتی را در تنظیمات تبدیل متن به گفتار گوشی نصب کنید.</string>
+    <string name="sp_cpr_voice">راهنمای صوتی (30 انجام شد، تعویض)</string>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_medical">医疗卡</string>
+    <string name="tool_medical_sub">血型、过敏、药物、联系人</string>
+    <string name="md_fill">填写医疗卡</string>
+    <string name="md_for_rescuer">供救援人员和医护人员查看</string>
+    <string name="md_name">姓名</string>
+    <string name="md_birth">出生日期</string>
+    <string name="md_blood">血型</string>
+    <string name="md_allergies">过敏（药物、食物、昆虫）</string>
+    <string name="md_conditions">疾病史</string>
+    <string name="md_meds">我正在服用的药物</string>
+    <string name="md_notes">其他备注（植入物、怀孕、保险、语言）</string>
+    <string name="md_contacts">紧急联系人</string>
+    <string name="md_open_dialer">打开拨号盘</string>
+    <string name="md_edit">编辑</string>
+    <string name="md_share">以文字分享</string>
+    <string name="md_edit_title">编辑医疗卡</string>
+    <string name="md_med_hint">药名和剂量</string>
+    <string name="md_add">添加</string>
+    <string name="md_from_drugs">保存并从药片识别中选择</string>
+    <string name="md_c_name">联系人姓名</string>
+    <string name="md_c_phone">电话</string>
+    <string name="md_c_relation">关系</string>
+    <string name="md_c_add">添加联系人</string>
+    <string name="md_save">保存</string>
+    <string name="md_add_my_med">添加到我的药物</string>
+    <string name="md_med_added">已添加到医疗卡</string>
+    <string name="md_med_exists">医疗卡中已有</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tf_title">Передача между устройствами</string>
+    <string name="tf_send">Отправить</string>
+    <string name="tf_send_note">Будут доступны все установленные ИИ-модели и карты: %1$d (%2$s). Другой телефон сам выберет, что получить.</string>
+    <string name="tf_nothing">На этом телефоне пока нет ИИ-моделей и карт.</string>
+    <string name="tf_fast">Использовать 5 ГГц (быстрее)</string>
+    <string name="tf_receive">Получить</string>
+    <string name="tf_code_label">Код с другого телефона</string>
+    <string name="tf_delete_partial">Удалить незавершённые передачи (%1$s)</string>
+    <string name="tf_perm_needed">Для соединения нужно разрешение на устройства Wi-Fi поблизости.</string>
+    <string name="tf_starting">Запуск Wi-Fi Direct…</string>
+    <string name="tf_show_code">Введите этот код на другом телефоне</string>
+    <string name="tf_clients">Подключено: %1$d · Отправлено: %2$s</string>
+    <string name="tf_sharing">Доступно</string>
+    <string name="tf_joining">Поиск другого телефона…</string>
+    <string name="tf_choose">Выберите, что получить</string>
+    <string name="tf_none_offered">На другом телефоне нет ничего, что может использовать эта версия приложения.</string>
+    <string name="tf_have">" · уже установлено"</string>
+    <string name="tf_other_version">" · установлена другая версия, она будет заменена"</string>
+    <string name="tf_busy">" · загружается или используется"</string>
+    <string name="tf_resume">" · уже получено %1$s, продолжится с этого места"</string>
+    <string name="tf_low_ram">Эта модель может быть слишком большой для памяти этого телефона.</string>
+    <string name="tf_with_hills">Получить также данные о высотах (%1$s)</string>
+    <string name="tf_selected">Выбрано: %1$s · Свободно: %2$s</string>
+    <string name="tf_start">Начать</string>
+    <string name="tf_stop">Остановить</string>
+    <string name="tf_receiving">Получение %1$d из %2$d: %3$s</string>
+    <string name="tf_progress">%1$s / %2$s · %3$s/с</string>
+    <string name="tf_done">Передача завершена</string>
+    <string name="tf_fail_wifi_off">Wi-Fi выключен. Включите его и повторите попытку.</string>
+    <string name="tf_fail_unsupported">Этот телефон не поддерживает Wi-Fi Direct.</string>
+    <string name="tf_fail_group">Не удалось запустить Wi-Fi Direct. Выключите и включите Wi-Fi и повторите попытку. Если используется рация, сначала выйдите из неё.</string>
+    <string name="tf_fail_not_found">Другой телефон не найден. Проверьте код и подойдите ближе. Если не помогает, отключите 5 ГГц на отправляющем телефоне.</string>
+    <string name="tf_fail_lost">Соединение потеряно. Полученная часть сохранена: начните снова, чтобы продолжить.</string>
+    <string name="tf_fail_data">Полученные данные не прошли проверку и не сохранены. Повторите попытку.</string>
+    <string name="tf_fail_no_space">Недостаточно свободного места для выбранного.</string>
+    <string name="tf_fail_install">Не удалось установить полученный файл. Убедитесь, что он не загружается, а если это та же ИИ-модель, выгрузите её в настройках и начните снова.</string>
+    <string name="tf_fail_source">На другом телефоне больше нет этого файла. Начните заново с новым кодом.</string>
+    <string name="tf_service_channel">Передача между устройствами</string>
+    <string name="tf_service_title">Передача моделей и карт</string>
+    <string name="tf_service_text">Отправка или получение через Wi-Fi Direct</string>
+    <string name="tf_fail_location">Геолокация выключена. В этой версии Android она нужна для Wi-Fi Direct. Включите её в настройках устройства и повторите попытку.</string>
+</resources>

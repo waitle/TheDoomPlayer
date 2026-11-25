@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tl_sup_people_basis">Kişi sayısı (kalan gün için)</string>
+    <string name="tl_sup_people_n">%1$d</string>
+    <string name="tl_sup_people_less">Kişi azalt</string>
+    <string name="tl_sup_people_more">Kişi artır</string>
+    <string name="cmp_coord_target">Koordinat hedefi</string>
+    <string name="cmp_clear_target">Hedefi temizle</string>
+    <string name="cmp_paste_coord">Koordinat yapıştır</string>
+    <string name="cmp_pick_map">Haritada seç</string>
+    <string name="cmp_keep_on">Ekranı açık tut</string>
+    <string name="cmp_coord_label">Koordinatlar</string>
+    <string name="cmp_coord_hint">ör. 37.5665, 126.9780 veya 37°33\'59\"N 126°58\'40\"E</string>
+    <string name="cmp_coord_invalid">Koordinatlar okunamadı</string>
+    <string name="cmp_paste">Yapıştır</string>
+    <string name="cmp_coord_name">Ad (isteğe bağlı)</string>
+    <string name="cmp_set_target">Hedef yap</string>
+    <string name="cmp_pick_banner">Haritaya uzun basın, sonra “Pusula hedefi”ne dokunun</string>
+    <string name="cmp_aim_here">Pusula hedefi</string>
+    <string name="ux_set_dark_detail">Karanlık ekran ayrıntıları</string>
+    <string name="ux_set_dark_green">Azami verim</string>
+    <string name="ux_set_dark_red">Karanlık oda</string>
+    <string name="wk_private_phrase_body">Aynı parolayı giren herkes aynı odaya girer. Kısa sözcük de olur ama nadir olanlar daha güvenlidir.</string>
+    <string name="wk_private_phrase_label">Oda parolası</string>
+    <string name="wk_private_phrase_hint">Grubunuzla belirlediğiniz herhangi bir sözcük</string>
+    <string name="wk_private_phrase_short">En az 2 karakter girin</string>
+    <string name="wk_private_phrase_code">Oda kodu %1$s</string>
+    <string name="wk_private_share_phrase">Telsiz özel oda parolası: %1$s</string>
+    <string name="set_tool_group_up">%1$s yukarı taşı</string>
+    <string name="set_tool_group_down">%1$s aşağı taşı</string>
+</resources>

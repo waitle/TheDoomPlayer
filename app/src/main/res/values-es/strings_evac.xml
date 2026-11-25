@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lg_evac">Refugio de evacuación</string>
+    <string name="sh_displaced">Albergue para damnificados</string>
+    <string name="sh_quake">Refugio sísmico</string>
+    <string name="sh_tsunami">Refugio de tsunami</string>
+</resources>

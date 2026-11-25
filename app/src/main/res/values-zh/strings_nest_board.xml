@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ngx_board_desc">%1$s %2$d，%3$s %4$d。有 %5$d 种走法。</string>
+    <string name="ngx_board_flip_opp_passed">对方无子可下。再次轮到你</string>
+    <string name="ngx_board_flip_you_passed">你无子可下。对方再下一手</string>
+    <string name="ngx_board_flip_black">● 黑 %1$d</string>
+    <string name="ngx_board_flip_white">○ 白 %1$d</string>
+    <string name="ngx_board_ck_continue">轮到你：继续用同一枚棋子连跳</string>
+    <string name="ngx_board_ck_must_jump">轮到你：必须吃子</string>
+    <string name="ngx_board_go_illegal">不能下在那里（打劫或自杀）</string>
+    <string name="ngx_board_go_limit">%1$s · 已达步数上限</string>
+    <string name="ngx_board_go_opp_passed">%1$s · 对方停了一手</string>
+    <string name="ngx_board_go_you_passed">%1$s · 你停了一手</string>
+    <string name="ngx_board_go_pass_end">停一手（结束对局）</string>
+    <string name="ngx_board_go_end_title">结束对局？</string>
+    <string name="ngx_board_go_end_body">再停一手将结束对局并开始数目。请标出死子，然后双方确认。</string>
+    <string name="ngx_board_five_tap_preview">点按一个交叉点预览你的棋子</string>
+    <string name="ngx_board_five_tap_confirm">再次点按同一位置即可落子</string>
+    <string name="ngx_board_bs_tap_confirm">再次点按同一格以确认</string>
+    <string name="ngx_board_bs_misfit">船放不进那里</string>
+    <string name="ngx_board_bs_radar_desc">敌方海域。命中 %1$d/%2$d。还有 %3$d 个格子可以开火。</string>
+    <string name="ngx_board_chess_your_white">轮到你（白方）</string>
+    <string name="ngx_board_chess_your_black">轮到你（黑方）</string>
+    <string name="ngx_board_chess_move_white">白方走棋</string>
+    <string name="ngx_board_chess_move_black">黑方走棋</string>
+    <string name="ngx_board_chess_check_white">将军！白方走棋</string>
+    <string name="ngx_board_chess_check_black">将军！黑方走棋</string>
+    <string name="ngx_board_chess_promote">升变为</string>
+    <string name="ngx_board_go_white_komi">白 · 贴目 %1$.1f</string>
+    <string name="ngx_board_go_score_mark">数目：点按死子，然后确认</string>
+    <string name="ngx_board_go_score_opp_ok">对方已确认。请确认，或点按修改</string>
+    <string name="ngx_board_go_score_wait">等待对方确认</string>
+    <string name="ngx_board_go_score_confirm">确认</string>
+    <string name="ngx_board_go_score_limit">%1$s · 改动过多，所有棋子都计入</string>
+    <string name="ngx_board_ck_draw_rule">连续 %2$d 步王棋移动且无吃子则和棋（%1$d）</string>
+    <string name="ngx_board_five_free_rule">自由规则：五子或以上连成一线即获胜</string>
+</resources>

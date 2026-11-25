@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wk_private_title">Özel oda</string>
+    <string name="wk_private_channel">Özel %1$s</string>
+    <string name="wk_private_code_label">10 karakterli oda kodu</string>
+    <string name="wk_private_join">Katıl</string>
+    <string name="wk_private_invalid">10 karakterli kodu girin</string>
+    <string name="wk_private_create">Özel oda oluştur</string>
+    <string name="wk_private_add">Kanallarıma ekle</string>
+    <string name="wk_private_copy">Kopyala</string>
+    <string name="wk_private_copied">Kod kopyalandı</string>
+    <string name="wk_private_share">Paylaş</string>
+    <string name="wk_private_share_text">Telsiz özel oda kodu: %1$s</string>
+    <string name="wk_room_close">Telsizi kapat</string>
+    <string name="wk_room_full">Telsiz ekranını aç</string>
+    <string name="wk_room_other">Başka bir kanaldasınız (%1$s).</string>
+    <string name="wk_room_switch">Bu odaya geç</string>
+    <string name="wk_room_mesh_paused">Telsiz açıkken sohbet mesajları ve bildirimleri gönderilemez ve alınamaz. Kapattığınızda yeniden başlar.</string>
+    <string name="wk_room_limit">en fazla %1$d kişi</string>
+    <string name="wk_err_room_full">Telsiz dolu (en fazla %1$d kişi). Birazdan yeniden denenecek.</string>
+</resources>

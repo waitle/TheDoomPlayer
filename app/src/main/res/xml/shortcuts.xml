@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 앱 아이콘을 길게 눌러 여는 바로가기. 급할 때 앱 안에서 찾아 들어가는 단계를 줄인다. 받는 쪽은 MainActivity.handleIncoming 이 허용한 경로만 연다. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="sos"
+        android:enabled="true"
+        android:icon="@drawable/ic_widget_sos"
+        android:shortcutShortLabel="@string/hm_sos_action"
+        android:shortcutLongLabel="@string/hm_sos_action">
+        <intent
+            android:action="android.intent.action.MAIN"
+            android:targetPackage="cc.notepads.magicconch"
+            android:targetClass="com.magicconch.survival.MainActivity">
+            <extra android:name="com.magicconch.survival.OPEN_ROUTE" android:value="tool/sos" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="cpr"
+        android:enabled="true"
+        android:icon="@drawable/ic_widget_cpr"
+        android:shortcutShortLabel="@string/tool_cpr"
+        android:shortcutLongLabel="@string/tool_cpr">
+        <intent
+            android:action="android.intent.action.MAIN"
+            android:targetPackage="cc.notepads.magicconch"
+            android:targetClass="com.magicconch.survival.MainActivity">
+            <extra android:name="com.magicconch.survival.OPEN_ROUTE" android:value="tool/cpr" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="locate"
+        android:enabled="true"
+        android:icon="@drawable/ic_widget_locate"
+        android:shortcutShortLabel="@string/hm_locate_action"
+        android:shortcutLongLabel="@string/hm_locate_action">
+        <intent
+            android:action="android.intent.action.MAIN"
+            android:targetPackage="cc.notepads.magicconch"
+            android:targetClass="com.magicconch.survival.MainActivity">
+            <extra android:name="com.magicconch.survival.OPEN_ROUTE" android:value="locate" />
+        </intent>
+    </shortcut>
+</shortcuts>

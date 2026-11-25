@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux_sos_channel">구조 신호</string>
+    <string name="ux_sos_notif_title">구조 신호를 보내는 중</string>
+    <string name="ux_sos_notif_text">화면을 꺼도 손전등과 사이렌이 계속됩니다</string>
+    <string name="ux_sos_notif_stop">모두 끄기</string>
+    <string name="ux_sos_all_on">모두 켜기\n손전등 · 화면 · 사이렌</string>
+    <string name="ux_sos_all_off">■ 모두 끄기</string>
+    <string name="ux_sos_sending">신호를 보내는 중</string>
+    <string name="ux_sos_tap_stop">화면을 누르면 점멸을 멈춥니다</string>
+    <string name="ux_sos_tile">구조 신호</string>
+
+    <string name="ux_timer_channel">타이머</string>
+    <string name="ux_timer_notif_title">타이머가 끝났습니다</string>
+    <string name="ux_timer_exact_hint">정확한 알람 권한이 없어, 휴대폰이 절전 상태이면 몇 분 늦게 울릴 수 있습니다.</string>
+    <string name="ux_timer_exact_allow">정확한 알람 허용</string>
+
+    <string name="ux_tools_recent">최근 사용</string>
+    <string name="ux_tools_all">전체</string>
+    <string name="ux_sit_urgent">지금 급하면</string>
+    <string name="ux_home_sos_active">구조 신호 송출 중</string>
+
+    <string name="ux_set_display">화면</string>
+    <string name="ux_set_theme">화면 모드</string>
+    <string name="ux_set_theme_dark">어두움</string>
+    <string name="ux_set_theme_light">밝음</string>
+    <string name="ux_set_theme_red">적색 야간</string>
+    <string name="ux_set_text_size">글자 크기</string>
+    <string name="ux_set_text_normal">기본</string>
+    <string name="ux_set_text_large">크게</string>
+    <string name="ux_set_text_xlarge">아주 크게</string>
+</resources>

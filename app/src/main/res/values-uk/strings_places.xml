@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_places">Укриття · AED · вода</string>
+    <string name="tool_places_sub">Найближчі місця з імпортованого пакета місць</string>
+    <string name="pl_import_body">Цей інструмент показує найближче укриття, AED, пункт екстреної води чи лікарню без мережі. Потрібен пакет місць (.placepack), який ви створюєте на ПК із публічних даних і копіюєте на телефон.</string>
+    <string name="pl_import_how">Застосунок постачається без даних про місця. Див. docs/PACKAGING.md (packtool places-build), як створити пакет із CSV з координатами.</string>
+    <string name="pl_import">Імпортувати пакет місць</string>
+    <string name="pl_replace">Замінити пакет місць</string>
+    <string name="pl_import_failed">Не вдалося прочитати цей файл як пакет місць.</string>
+    <string name="pl_kind_all">Усі %1$d</string>
+    <string name="pl_kind_shelter">Укриття</string>
+    <string name="pl_kind_aed">AED</string>
+    <string name="pl_kind_water">Екстрена вода</string>
+    <string name="pl_kind_hospital">Лікарня · невідкладна допомога</string>
+    <string name="pl_kind_other">Інше</string>
+    <string name="pl_data_basis">Дані станом на %1$s · джерело: %2$s</string>
+    <string name="pl_warning">Місця могли закритися, переїхати або бути замкненими. Відстань вказано по прямій, а не пішим маршрутом. Якщо хтось упав без тями, спершу викличте допомогу й почніть СЛР; іншу людину пошліть по AED.</string>
+    <string name="pl_need_location">Для пошуку найближчих місць потрібен дозвіл на геолокацію.</string>
+    <string name="pl_allow_location">Дозволити геолокацію</string>
+    <string name="pl_waiting_fix">Очікуємо позицію GPS… Вийдіть надвір або станьте біля вікна.</string>
+    <string name="pl_none">У пакеті немає нічого такого в радіусі 300 км.</string>
+    <string name="pl_distance">%1$s · %2$s</string>
+    <string name="pl_save_waypoint">Зберегти як точку й відкрити мапу</string>
+    <string name="pl_copy">Копіювати</string>
+    <string name="pl_saved">Збережено як точку</string>
+    <string name="pl_copied">Скопійовано</string>
+    <string name="pl_data_title">Укриття · розташування АЗД</string>
+    <string name="pl_installed">%2$d місць · дані станом на %1$s</string>
+    <string name="pl_download">Завантажити дані про місця</string>
+    <string name="pl_update">Оновити дані про місця</string>
+    <string name="pl_delete">Видалити дані про місця</string>
+    <string name="pl_dl_title">Розташування укриттів і АЗД</string>
+    <string name="pl_latest">Дані про місця вже актуальні.</string>
+    <string name="pl_offline">Не вдається зв\'язатися із сервером даних про місця. Перевірте підключення.</string>
+    <string name="pl_failed">Не вдалося завантажити дані про місця.</string>
+    <string name="pl_done">Дані про місця встановлено.</string>
+    <string name="pl_bad">Завантажений файл із даними про місця пошкоджений, його не встановлено.</string>
+    <string name="pl_spot_count">У цьому місці: %d</string>
+</resources>

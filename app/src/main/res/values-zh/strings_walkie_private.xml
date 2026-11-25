@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wk_private_title">私密房间</string>
+    <string name="wk_private_channel">私密 %1$s</string>
+    <string name="wk_private_code_label">10 位房间代码</string>
+    <string name="wk_private_join">加入</string>
+    <string name="wk_private_invalid">请输入 10 位代码</string>
+    <string name="wk_private_create">创建私密房间</string>
+    <string name="wk_private_add">添加到我的频道</string>
+    <string name="wk_private_copy">复制</string>
+    <string name="wk_private_copied">已复制代码</string>
+    <string name="wk_private_share">分享</string>
+    <string name="wk_private_share_text">对讲机私密房间代码：%1$s</string>
+    <string name="wk_room_close">关闭对讲</string>
+    <string name="wk_room_full">打开对讲机界面</string>
+    <string name="wk_room_other">你正在另一个频道（%1$s）中。</string>
+    <string name="wk_room_switch">切换到此房间</string>
+    <string name="wk_room_mesh_paused">对讲机开启期间无法收发聊天消息和通知。关闭后会恢复。</string>
+    <string name="wk_room_limit">最多 %1$d 人</string>
+    <string name="wk_err_room_full">对讲人数已满（最多 %1$d 人）。稍后会再试一次。</string>
+</resources>

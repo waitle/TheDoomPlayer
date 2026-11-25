@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wk_private_title">非公開ルーム</string>
+    <string name="wk_private_channel">非公開 %1$s</string>
+    <string name="wk_private_code_label">10桁のルームコード</string>
+    <string name="wk_private_join">参加</string>
+    <string name="wk_private_invalid">10桁のコードを入力してください</string>
+    <string name="wk_private_create">非公開ルームを作成</string>
+    <string name="wk_private_add">マイチャンネルに追加</string>
+    <string name="wk_private_copy">コピー</string>
+    <string name="wk_private_copied">コードをコピーしました</string>
+    <string name="wk_private_share">共有</string>
+    <string name="wk_private_share_text">トランシーバー非公開ルームのコード: %1$s</string>
+    <string name="wk_room_close">トランシーバーを閉じる</string>
+    <string name="wk_room_full">トランシーバー画面を開く</string>
+    <string name="wk_room_other">別のチャンネル（%1$s）に参加中です。</string>
+    <string name="wk_room_switch">このルームに移動</string>
+    <string name="wk_room_mesh_paused">トランシーバーを開いている間は、チャットのメッセージと通知を送受信できません。閉じると再開します。</string>
+    <string name="wk_room_limit">最大%1$d人</string>
+    <string name="wk_err_room_full">トランシーバーが満員です（最大%1$d人）。しばらくしてからもう一度試します。</string>
+</resources>

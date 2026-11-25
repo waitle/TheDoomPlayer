@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hm_gps_on">Activé</string>
+    <string name="lg_aed">DAE</string>
+    <string name="dm_pick_title">De quel type de catastrophe s\'agit-il ?</string>
+    <string name="dm_pick_body">Choisissez-en une pour que les réponses collent à votre situation. L\'économie d\'énergie est activée.</string>
+    <string name="dm_pick_other">Autre / je ne sais pas</string>
+    <string name="dm_pick_later">Plus tard</string>
+    <string name="dm_current">Catastrophe : %1$s</string>
+    <string name="tl_alt_mon_title">Surveiller en arrière-plan</string>
+    <string name="tl_alt_mon_channel">Surveillance de la pression</string>
+    <string name="tl_alt_mon_notif_title">Enregistrement de la pression</string>
+    <string name="tl_alt_mon_notif_text">Garde le baromètre actif écran éteint</string>
+    <string name="tl_alt_mon_notif_stop">Arrêter</string>
+    <string name="tl_alt_weather_channel">Alerte météo</string>
+    <string name="tl_alt_weather_title">La pression chute rapidement</string>
+    <string name="wk_beacon_med_title">Envoyer ma fiche médicale avec le SOS</string>
+    <string name="wk_beacon_med_note">Groupe sanguin, allergies, maladies et contacts sont envoyés en petits morceaux aux secouristes proches. Toute personne proche avec cette appli peut les lire.</string>
+    <string name="wk_beacon_med_empty">Votre fiche médicale est vide, rien ne sera envoyé. Remplissez-la dans Infos médicales.</string>
+    <string name="wk_beacon_med_received">Fiche médicale reçue</string>
+</resources>

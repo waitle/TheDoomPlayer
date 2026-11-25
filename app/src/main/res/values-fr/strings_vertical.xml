@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vt_title">Hauteur par rapport au sol</string>
+    <string name="vt_above">Environ %1$d m au-dessus du sol</string>
+    <string name="vt_below">Environ %1$d m sous le sol</string>
+    <string name="vt_ground">Au niveau du sol</string>
+    <string name="vt_start_up">%1$d m au-dessus du départ</string>
+    <string name="vt_start_down">%1$d m en dessous du départ</string>
+    <string name="vt_start_same">Même hauteur qu\'au départ</string>
+    <string name="vt_move_up">En montée (%1$.1f m/s)</string>
+    <string name="vt_move_down">En descente (%1$.1f m/s)</string>
+    <string name="vt_move_level">Hauteur stable</string>
+    <string name="vt_set_ground">Ici, c\'est le sol</string>
+    <string name="vt_ground_set">Hauteur actuelle définie comme niveau du sol (0 m)</string>
+    <string name="vt_start">Démarrer l\'enregistrement du trajet</string>
+    <string name="vt_hint">Estimation d\'après la pression mesurée à chaque mise à jour GPS pendant l\'enregistrement d\'un trajet. Marcher dehors la remet au niveau du sol. La météo, la ventilation et les portes peuvent la décaler de quelques mètres.</string>
+    <string name="vt_off_hint">Enregistrez un trajet pour savoir si vous montez ou descendez et à combien de mètres au-dessus ou en dessous du sol vous êtes.</string>
+    <string name="vt_route_updown">Montée %1$d m · descente %2$d m</string>
+    <string name="vt_route_range">Point le plus bas : %1$s · le plus haut : %2$s</string>
+    <string name="vt_rescue">Hauteur estimée : %1$s.</string>
+</resources>

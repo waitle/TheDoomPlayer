@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mt_title">Meshtastic (LoRa)</string>
+    <string name="mt_beta">בטא</string>
+    <string name="mt_intro">חברו צומת Meshtastic LoRa דרך Bluetooth כדי להגיע לאנשים במרחק של כמה קילומטרים. זה פועל לצד מסנג׳ר ה-Bluetooth בין טלפונים ולא במקומו: LoRa מעביר רק הודעות טקסט קצרות, מיקומים ו-SOS. בגרסת הבטא אפשר למצוא צומת, לבצע צימוד ולבדוק אותו; שליחת הודעות ב-LoRa עדיין לא זמינה.</string>
+    <string name="mt_enable">שימוש ב-Meshtastic</string>
+    <string name="mt_sec_node">צומת</string>
+    <string name="mt_pair_hint">הדליקו את הצומת ונתקו אותו תחילה מאפליקציית Meshtastic הרשמית. צומת מקבל רק חיבור Bluetooth אחד בכל פעם.</string>
+    <string name="mt_scan">חיפוש צמתים</string>
+    <string name="mt_scanning">מחפש…</string>
+    <string name="mt_scan_empty">עדיין אין צומת. ודאו שהצומת דלוק וקרוב.</string>
+    <string name="mt_rssi">%1$d dBm</string>
+    <string name="mt_pair">צימוד</string>
+    <string name="mt_bonded">מצומד</string>
+    <string name="mt_bonding">מצמד…</string>
+    <string name="mt_not_bonded">לא מצומד</string>
+    <string name="mt_bond_hint">צימוד ה-Bluetooth לא הושלם. הקישו על בדיקת חיבור או על החלפת צומת כדי לנסות שוב, והזינו את ה-PIN שמוצג בצומת (לרוב 123456 בצמתים ללא מסך).</string>
+    <string name="mt_check">בדיקת חיבור</string>
+    <string name="mt_checking">מתחבר לצומת…</string>
+    <string name="mt_check_ok">מחובר. נמצא שירות Meshtastic (MTU %1$d).</string>
+    <string name="mt_change">החלפת צומת</string>
+    <string name="mt_forget">שכחו צומת זה</string>
+    <string name="mt_sec_node_setup">הגדירו בצומת</string>
+    <string name="mt_guide_region">אזור: KR (920–923 MHz) בקוריאה. במקומות אחרים השתמשו באזור של המדינה שלכם.</string>
+    <string name="mt_guide_channel">כל צומת בקבוצה שלכם צריך את אותו שם ערוץ, מפתח והגדרת מודם (LongFast היא ברירת המחדל).</string>
+    <string name="mt_guide_single">שנו אותם באפליקציית Meshtastic הרשמית, ואז נתקו אותה כדי שהאפליקציה הזו תוכל להתחבר.</string>
+    <string name="mt_guide_pin">שמרו את ה-PIN של ה-Bluetooth של הצומת במקום בטוח; תצטרכו אותו לצימוד טלפון חדש.</string>
+    <string name="mt_sec_app">באפליקציה הזו</string>
+    <string name="mt_channel">ערוץ הצומת לשימוש</string>
+    <string name="mt_send_kinds">שלח גם דרך LoRa</string>
+    <string name="mt_kind_dm">שיחות אחד על אחד</string>
+    <string name="mt_kind_group">קבוצות</string>
+    <string name="mt_kind_public">ערוץ ציבורי</string>
+    <string name="mt_kind_public_hint">כבוי כברירת מחדל כדי לחסוך זמן שידור</string>
+    <string name="mt_kind_sos">SOS</string>
+    <string name="mt_pending_note">הבחירות האלה נשמרות כעת ויחולו כשהודעות LoRa יגיעו בעדכון עתידי.</string>
+    <string name="mt_err_no_bt">לטלפון הזה אין Bluetooth.</string>
+    <string name="mt_err_bt_off">הפעילו קודם את ה-Bluetooth.</string>
+    <string name="mt_err_permission">נדרשת הרשאת Bluetooth כדי לחפש צמתים.</string>
+    <string name="mt_err_scan_busy">ה-Bluetooth עסוק. נסו שוב בעוד כמה שניות.</string>
+    <string name="mt_err_timeout">הצומת לא ענה. ודאו שהוא דלוק, קרוב ואינו מחובר לאפליקציה אחרת.</string>
+    <string name="mt_err_connect">החיבור נכשל. ייתכן שהצומת מחובר לטלפון או לאפליקציה אחרים.</string>
+    <string name="mt_err_not_node">מחובר, אך לא נמצא שירות Meshtastic במכשיר הזה.</string>
+</resources>

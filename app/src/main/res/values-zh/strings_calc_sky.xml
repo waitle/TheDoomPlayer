@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="calc_tab_water">饮水</string>
+    <string name="calc_tab_stock">物资</string>
+    <string name="calc_tab_fallout">放射性沉降</string>
+    <string name="calc_tab_feel">体感温度</string>
+    <string name="calc_invalid">请检查数值。</string>
+    <string name="calc_water_bleach">用漂白剂消毒</string>
+    <string name="calc_water_liters">水量（L）</string>
+    <string name="calc_water_percent" formatted="false">漂白剂浓度（次氯酸钠 %，见标签）</string>
+    <string name="calc_water_cloudy">浑浊或很冷的水</string>
+    <string name="calc_water_drops">%d 滴</string>
+    <string name="calc_water_ml">约 %s mL（1 滴 ≈ 0.05 mL）</string>
+    <string name="calc_water_wait">搅拌后静置 30 分钟。水应带有淡淡的氯味；如果没有，再加入同样的量，再等 15 分钟。</string>
+    <string name="calc_water_wait_cloudy">先静置沉淀并用布过滤，再搅拌并等待 30 分钟。如果没有氯味，重复一次。</string>
+    <string name="calc_water_boil">煮沸</string>
+    <string name="calc_water_boil_min">保持滚沸 %d 分钟</string>
+    <string name="calc_water_boil_alt">GPS 海拔：约 %d m。海拔超过 2,000 m 时请煮沸 3 分钟。</string>
+    <string name="calc_water_boil_noalt">暂无海拔数据。海拔超过 2,000 m 时请煮沸 3 分钟。</string>
+    <string name="calc_stock_people">人数</string>
+    <string name="calc_stock_days">天数</string>
+    <string name="calc_stock_hot">炎热天气或重体力活动（额外增加水量）</string>
+    <string name="calc_stock_water">饮用水</string>
+    <string name="calc_stock_water_v">%1$s L（%2$d 瓶 2 L 装）</string>
+    <string name="calc_stock_food">食物热量</string>
+    <string name="calc_stock_food_v">%1$,d kcal（≈ %2$d 块 250 kcal 的能量棒）</string>
+    <string name="calc_fallout_rate">当前剂量率（任意单位，如 mSv/h）</string>
+    <string name="calc_fallout_hours">爆炸后的小时数</string>
+    <string name="calc_fallout_need">请输入剂量率和爆炸后的小时数。</string>
+    <string name="calc_fallout_at">%s 时的剂量率</string>
+    <string name="calc_fallout_dose24">如果接下来 24 小时留在这里的累积剂量（剂量率单位 × 小时）</string>
+    <string name="calc_fallout_target">可等待的相对安全剂量率（同一单位）</string>
+    <string name="calc_fallout_until">爆炸后 %s 降到该值以下</string>
+    <string name="calc_fallout_until_wait">即从现在起 %s。除非另有通知，在此之前请留在建筑物深处或地下。</string>
+    <string name="calc_hours_fmt">%s 小时</string>
+    <string name="calc_days_fmt">%s 天</string>
+    <string name="calc_feel_temp">气温（°C）</string>
+    <string name="calc_feel_wind">风速（km/h）</string>
+    <string name="calc_feel_rh">湿度（0–100）</string>
+    <string name="calc_feel_need">请输入气温。</string>
+    <string name="calc_feel_need_wind">气温 10 °C 或以下时，请输入风速以计算风寒。</string>
+    <string name="calc_feel_need_rh">气温 20 °C 或以上时，请输入湿度以计算热指数。</string>
+    <string name="calc_feel_mild">在 10 到 20 °C 之间，风寒和热指数都不适用。</string>
+    <string name="calc_feel_chill">风寒</string>
+    <string name="calc_feel_heat">热指数</string>
+    <string name="calc_cold_low">冻伤风险低。但衣服湿了仍会导致体温过低。</string>
+    <string name="calc_cold_30">裸露的皮肤 10–30 分钟内可能冻伤。请遮住脸和手。</string>
+    <string name="calc_cold_10">裸露的皮肤 5–10 分钟内可能冻伤。</string>
+    <string name="calc_cold_5">裸露的皮肤 2–5 分钟内可能冻伤。请留在避难处。</string>
+    <string name="calc_cold_2">裸露的皮肤不到 2 分钟就会冻伤。请勿外出。</string>
+    <string name="calc_heat_low">无高温警示级别。</string>
+    <string name="calc_heat_caution">注意：长时间暴露或劳动可能导致疲劳。</string>
+    <string name="calc_heat_xcaution">高度注意：可能出现热痉挛和热衰竭。请在阴凉处休息并勤喝水。</string>
+    <string name="calc_heat_danger">危险：很可能发生热衰竭，也可能中暑。请避免在阳光下劳动。</string>
+    <string name="calc_heat_xdanger">极度危险：很可能中暑。请前往凉爽的地方。</string>
+
+    <string name="sky_need_location">计算日出日落时间需要位置信息。月相无需位置即可查看。</string>
+    <string name="sky_allow_location">允许定位</string>
+    <string name="sky_today">今天</string>
+    <string name="sky_sun">太阳与晨昏蒙影</string>
+    <string name="sky_astro_dawn">天文晨光</string>
+    <string name="sky_nautical_dawn">航海晨光</string>
+    <string name="sky_civil_dawn">民用晨光（光线足够行走）</string>
+    <string name="sky_sunrise">日出</string>
+    <string name="sky_sunset">日落</string>
+    <string name="sky_civil_dusk">民用昏影（光线耗尽）</string>
+    <string name="sky_nautical_dusk">航海昏影</string>
+    <string name="sky_astro_dusk">天文昏影</string>
+    <string name="sky_moon">月亮</string>
+    <string name="sky_moonrise">月出</string>
+    <string name="sky_moonset">月落</string>
+    <string name="sky_moon_now">月亮现在位置</string>
+    <string name="sky_sun_now">太阳现在位置</string>
+    <string name="sky_pos_fmt">%1$s %2$d°，高度 %3$d°</string>
+    <string name="sky_below">在地平线以下</string>
+    <string name="sky_always_up">全天在地平线以上</string>
+    <string name="sky_always_down">今天不升起</string>
+    <string name="sky_none_today">今天没有</string>
+    <string name="sky_moon_illum">%1$d%% 被照亮 · 月龄 %2$s 天</string>
+    <string name="sky_moon_next">%1$d 天后满月 · %2$d 天后新月</string>
+    <string name="sky_night_bright">月光明亮：月亮升起时夜里可以看清地面，但你也更容易被看到。</string>
+    <string name="sky_night_some">月亮升起时有部分月光。</string>
+    <string name="sky_night_dark">夜晚很暗：月光很少。适合看信号灯，但不便行动。</string>
+    <string name="sky_direction">没有指南针时辨别北方</string>
+    <string name="sky_shadow_rule">竖直拿一根棍子，影子指向远离太阳的方向。正北在影子顺时针 %d° 处（红线）。</string>
+    <string name="sky_polaris">太阳已落。在北方天空找到北斗七星，把斗口末端两颗星的连线向外延长约 5 倍，就是北极星。北极星约在地平线上方 %d°，指示正北。</string>
+    <string name="sky_southern_cross">太阳已落。把南十字座的长轴延长约 4.5 倍，其下方在地平线上的点接近正南。天球南极约在 %d° 高处。</string>
+    <string name="sky_open_guide">打开辨向指南</string>
+    <string name="sky_location_used">位置：%s</string>
+    <string-array name="sky_dirs">
+        <item>北</item><item>东北</item><item>东</item><item>东南</item><item>南</item><item>西南</item><item>西</item><item>西北</item>
+    </string-array>
+    <string-array name="sky_phases">
+        <item>新月</item><item>蛾眉月</item><item>上弦月</item><item>盈凸月</item>
+        <item>满月</item><item>亏凸月</item><item>下弦月</item><item>残月</item>
+    </string-array>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vt_title">지면 기준 높이</string>
+    <string name="vt_above">지상 약 %1$d m</string>
+    <string name="vt_below">지하 약 %1$d m</string>
+    <string name="vt_ground">지면 높이</string>
+    <string name="vt_start_up">시작점보다 %1$d m 위</string>
+    <string name="vt_start_down">시작점보다 %1$d m 아래</string>
+    <string name="vt_start_same">시작점과 같은 높이</string>
+    <string name="vt_move_up">올라가는 중 (%1$.1f m/s)</string>
+    <string name="vt_move_down">내려가는 중 (%1$.1f m/s)</string>
+    <string name="vt_move_level">같은 높이에 머무는 중</string>
+    <string name="vt_set_ground">여기를 지면으로</string>
+    <string name="vt_ground_set">지금 높이를 지면(0 m)으로 맞췄습니다</string>
+    <string name="vt_start">경로 기록 시작</string>
+    <string name="vt_hint">경로를 기록하는 동안 GPS가 갱신될 때마다 기압을 함께 재서 추정합니다. 밖에서 걸으면 지면 높이로 다시 맞춥니다. 날씨·환기·문 여닫힘 때문에 몇 m 틀릴 수 있습니다.</string>
+    <string name="vt_off_hint">경로 기록을 켜면 올라가는지 내려가는지와 지면 기준으로 지상·지하 몇 m인지 추정합니다.</string>
+    <string name="vt_route_updown">오르막 %1$d m · 내리막 %2$d m</string>
+    <string name="vt_route_range">가장 낮은 곳: %1$s · 가장 높은 곳: %2$s</string>
+    <string name="vt_rescue">추정 높이는 %1$s입니다.</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mt_title">Meshtastic (LoRa)</string>
+    <string name="mt_beta">آزمایشی</string>
+    <string name="mt_intro">یک گره Meshtastic LoRa را از طریق بلوتوث وصل کنید تا به افراد در فاصله چند کیلومتری دسترسی پیدا کنید. این قابلیت در کنار پیام‌رسان بلوتوثی گوشی‌به‌گوشی کار می‌کند و جایگزین آن نیست: LoRa فقط پیام‌های کوتاه، موقعیت‌ها و SOS را منتقل می‌کند. در این نسخه آزمایشی می‌توانید گره را پیدا، جفت و بررسی کنید؛ ارسال پیام از طریق LoRa هنوز در دسترس نیست.</string>
+    <string name="mt_enable">استفاده از Meshtastic</string>
+    <string name="mt_sec_node">گره</string>
+    <string name="mt_pair_hint">ابتدا گره را روشن کنید و اتصال آن را از برنامه رسمی Meshtastic قطع کنید. هر گره در هر لحظه فقط یک اتصال بلوتوث می‌پذیرد.</string>
+    <string name="mt_scan">یافتن گره‌ها</string>
+    <string name="mt_scanning">در حال جست‌وجو…</string>
+    <string name="mt_scan_empty">هنوز گره‌ای پیدا نشده است. مطمئن شوید گره روشن و نزدیک است.</string>
+    <string name="mt_rssi">%1$d dBm</string>
+    <string name="mt_pair">جفت‌سازی</string>
+    <string name="mt_bonded">جفت شد</string>
+    <string name="mt_bonding">در حال جفت‌سازی…</string>
+    <string name="mt_not_bonded">جفت نشده</string>
+    <string name="mt_bond_hint">جفت‌سازی بلوتوث کامل نشد. برای تلاش دوباره، «بررسی اتصال» یا «تغییر گره» را بزنید و PIN نمایش‌داده‌شده روی گره را وارد کنید (در گره‌های بدون صفحه‌نمایش اغلب 123456).</string>
+    <string name="mt_check">بررسی اتصال</string>
+    <string name="mt_checking">در حال اتصال به گره…</string>
+    <string name="mt_check_ok">متصل شد. سرویس Meshtastic پیدا شد (MTU %1$d).</string>
+    <string name="mt_change">تغییر گره</string>
+    <string name="mt_forget">فراموش کردن این گره</string>
+    <string name="mt_sec_node_setup">این موارد را روی گره تنظیم کنید</string>
+    <string name="mt_guide_region">منطقه: در کره KR (920–923 MHz). در جاهای دیگر، منطقه کشور خود را انتخاب کنید.</string>
+    <string name="mt_guide_channel">همه گره‌های گروه شما باید نام کانال، کلید و پیش‌تنظیم مودم یکسان داشته باشند (LongFast پیش‌فرض است).</string>
+    <string name="mt_guide_single">این‌ها را در برنامه رسمی Meshtastic تغییر دهید، سپس اتصال آن را قطع کنید تا این برنامه بتواند وصل شود.</string>
+    <string name="mt_guide_pin">PIN بلوتوث گره را در جای امنی نگه دارید؛ برای جفت کردن گوشی جدید به آن نیاز دارید.</string>
+    <string name="mt_sec_app">در این برنامه</string>
+    <string name="mt_channel">کانال گره برای استفاده</string>
+    <string name="mt_send_kinds">ارسال از طریق LoRa نیز</string>
+    <string name="mt_kind_dm">گفتگوهای ۱ به ۱</string>
+    <string name="mt_kind_group">گروه‌ها</string>
+    <string name="mt_kind_public">کانال عمومی</string>
+    <string name="mt_kind_public_hint">برای صرفه‌جویی در زمان پخش، به‌طور پیش‌فرض خاموش است</string>
+    <string name="mt_kind_sos">SOS</string>
+    <string name="mt_pending_note">این انتخاب‌ها اکنون ذخیره می‌شوند و پس از افزودن پیام‌رسانی LoRa در به‌روزرسانی بعدی اعمال می‌شوند.</string>
+    <string name="mt_err_no_bt">این گوشی بلوتوث ندارد.</string>
+    <string name="mt_err_bt_off">ابتدا بلوتوث را روشن کنید.</string>
+    <string name="mt_err_permission">برای یافتن گره‌ها، مجوز بلوتوث لازم است.</string>
+    <string name="mt_err_scan_busy">بلوتوث مشغول است. چند ثانیه بعد دوباره امتحان کنید.</string>
+    <string name="mt_err_timeout">گره پاسخ نداد. مطمئن شوید روشن، نزدیک و به برنامه دیگری متصل نیست.</string>
+    <string name="mt_err_connect">اتصال برقرار نشد. ممکن است گره به گوشی یا برنامه دیگری متصل باشد.</string>
+    <string name="mt_err_not_node">متصل شد، اما سرویس Meshtastic روی این دستگاه پیدا نشد.</string>
+</resources>

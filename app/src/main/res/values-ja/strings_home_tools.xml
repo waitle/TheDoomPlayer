@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hm_slot_pick_title">このスロットのツールを選択</string>
+    <string name="hm_slot_reset">既定に戻す</string>
+    <string name="tg_signal">信号・救助</string>
+    <string name="tg_comms">通信</string>
+    <string name="tg_nav">ナビゲーション</string>
+    <string name="tg_aid">応急処置</string>
+    <string name="tg_prep">備え</string>
+    <string name="tg_more">その他</string>
+    <string name="ch_load">AIモデルを読み込む</string>
+    <string name="lg_none_all">地図全体で見つかりませんでした。別の言葉や凡例をお試しください。</string>
+</resources>

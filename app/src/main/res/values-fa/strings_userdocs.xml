@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ud_title">پوشهٔ اسناد من</string>
+    <string name="ud_desc">پوشه‌ای را انتخاب کنید که اسناد شخصی شما در آن است: راهنمای تجهیزات، خانه و محیط اطراف، یادداشت‌های پزشکی یا شخصی. برنامه آن‌ها را روی گوشی نمایه می‌کند و هوش مصنوعی هنگام پاسخ از آن‌ها استفاده می‌کند. فایل‌ها از گوشی خارج نمی‌شوند.</string>
+    <string name="ud_formats">فایل‌های متنی را می‌خواند: .md .txt .csv .json .html. فایل‌های PDF یا Word را ابتدا به متن تبدیل کنید.</string>
+    <string name="ud_pick">انتخاب پوشه</string>
+    <string name="ud_change">تغییر پوشه</string>
+    <string name="ud_rebuild">خواندن دوبارهٔ پوشه</string>
+    <string name="ud_clear">قطع اتصال</string>
+    <string name="ud_clear_text">استفاده از این پوشه متوقف و نمایهٔ آن حذف می‌شود. فایل‌های داخل پوشه تغییری نمی‌کنند.</string>
+    <string name="ud_scanning">در حال یافتن فایل‌ها…</string>
+    <string name="ud_reading">در حال خواندن فایل‌ها %1$d / %2$d</string>
+    <string name="ud_stats">%1$d سند · %2$d فایل رد شد</string>
+    <string name="ud_empty">در این پوشه سند قابل خواندنی نیست.</string>
+    <string name="ud_read_failed">پوشه خوانده نشد. دوباره انتخاب کنید.</string>
+    <string name="ud_pack_title">اسناد من · %1$s</string>
+    <string name="ud_pack_desc">اسناد پوشهٔ انتخاب‌شده در این گوشی</string>
+</resources>

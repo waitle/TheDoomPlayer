@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 생존 계산기 -->
+    <string name="calc_tab_water">Eau</string>
+    <string name="calc_tab_stock">Provisions</string>
+    <string name="calc_tab_fallout">Retombées</string>
+    <string name="calc_tab_feel">Ressenti</string>
+    <string name="calc_invalid">Vérifiez les nombres.</string>
+    <string name="calc_water_bleach">Désinfecter à l\'eau de Javel</string>
+    <string name="calc_water_liters">Eau (L)</string>
+    <string name="calc_water_percent" formatted="false">Concentration de l\'eau de Javel (% d\'hypochlorite de sodium, indiquée sur l\'étiquette)</string>
+    <string name="calc_water_cloudy">Eau trouble ou très froide</string>
+    <string name="calc_water_drops">%d gouttes</string>
+    <string name="calc_water_ml">Environ %s mL (1 goutte ≈ 0,05 mL)</string>
+    <string name="calc_water_wait">Remuez et attendez 30 minutes. L\'eau doit sentir légèrement le chlore ; sinon, ajoutez la même quantité et attendez encore 15 minutes.</string>
+    <string name="calc_water_wait_cloudy">Laissez décanter et filtrez d\'abord à travers un tissu, puis remuez et attendez 30 minutes. S\'il n\'y a pas d\'odeur de chlore, recommencez une fois.</string>
+    <string name="calc_water_boil">Ébullition</string>
+    <string name="calc_water_boil_min">Maintenez une ébullition vive pendant %d min</string>
+    <string name="calc_water_boil_alt">Altitude GPS : environ %d m. Au-dessus de 2 000 m, faites bouillir 3 minutes.</string>
+    <string name="calc_water_boil_noalt">Pas encore d\'altitude. Au-dessus de 2 000 m, faites bouillir 3 minutes.</string>
+    <string name="calc_stock_people">Personnes</string>
+    <string name="calc_stock_days">Jours</string>
+    <string name="calc_stock_hot">Temps chaud ou travail intense (eau en plus)</string>
+    <string name="calc_stock_water">Eau potable</string>
+    <string name="calc_stock_water_v">%1$s L (%2$d bouteilles de 2 L)</string>
+    <string name="calc_stock_food">Énergie alimentaire</string>
+    <string name="calc_stock_food_v">%1$,d kcal (≈ %2$d barres énergétiques de 250 kcal)</string>
+    <string name="calc_fallout_rate">Débit de dose actuel (n\'importe quelle unité, p. ex. mSv/h)</string>
+    <string name="calc_fallout_hours">Heures depuis l\'explosion</string>
+    <string name="calc_fallout_need">Saisissez le débit de dose et les heures écoulées depuis l\'explosion.</string>
+    <string name="calc_fallout_at">Débit à %s</string>
+    <string name="calc_fallout_dose24">Dose si vous restez ici les 24 prochaines heures (unité de débit × h)</string>
+    <string name="calc_fallout_target">Débit assez sûr pour attendre (même unité)</string>
+    <string name="calc_fallout_until">En dessous à %s après l\'explosion</string>
+    <string name="calc_fallout_until_wait">C\'est dans %s. Restez à l\'intérieur d\'un bâtiment ou sous terre jusque-là, sauf consigne contraire.</string>
+    <string name="calc_hours_fmt">%s h</string>
+    <string name="calc_days_fmt">%s jours</string>
+    <string name="calc_feel_temp">Température de l\'air (°C)</string>
+    <string name="calc_feel_wind">Vent (km/h)</string>
+    <string name="calc_feel_rh">Humidité (0–100)</string>
+    <string name="calc_feel_need">Saisissez la température de l\'air.</string>
+    <string name="calc_feel_need_wind">À 10 °C ou moins, saisissez la vitesse du vent pour le refroidissement éolien.</string>
+    <string name="calc_feel_need_rh">À 20 °C ou plus, saisissez l\'humidité pour l\'indice de chaleur.</string>
+    <string name="calc_feel_mild">Entre 10 et 20 °C, ni le refroidissement éolien ni l\'indice de chaleur ne s\'appliquent.</string>
+    <string name="calc_feel_chill">Refroidissement éolien</string>
+    <string name="calc_feel_heat">Indice de chaleur</string>
+    <string name="calc_cold_low">Faible risque d\'engelures. Des vêtements mouillés causent tout de même une hypothermie.</string>
+    <string name="calc_cold_30">La peau exposée peut geler en 10 à 30 minutes. Couvrez le visage et les mains.</string>
+    <string name="calc_cold_10">La peau exposée peut geler en 5 à 10 minutes.</string>
+    <string name="calc_cold_5">La peau exposée peut geler en 2 à 5 minutes. Restez à l\'abri.</string>
+    <string name="calc_cold_2">La peau exposée gèle en moins de 2 minutes. Ne sortez pas.</string>
+    <string name="calc_heat_low">Pas de niveau d\'alerte chaleur.</string>
+    <string name="calc_heat_caution">Prudence : une fatigue est possible en cas d\'exposition ou d\'effort prolongés.</string>
+    <string name="calc_heat_xcaution">Grande prudence : crampes de chaleur et épuisement possibles. Reposez-vous à l\'ombre et buvez souvent.</string>
+    <string name="calc_heat_danger">Danger : épuisement par la chaleur probable et coup de chaleur possible. Évitez de travailler au soleil.</string>
+    <string name="calc_heat_xdanger">Danger extrême : coup de chaleur probable. Allez dans un endroit frais.</string>
+
+    <!-- 하늘 -->
+    <string name="sky_need_location">La position est nécessaire pour les heures de lever et de coucher. La phase de la Lune fonctionne sans elle.</string>
+    <string name="sky_allow_location">Autoriser la position</string>
+    <string name="sky_today">Aujourd\'hui</string>
+    <string name="sky_sun">Soleil et crépuscule</string>
+    <string name="sky_astro_dawn">Aube astronomique</string>
+    <string name="sky_nautical_dawn">Aube nautique</string>
+    <string name="sky_civil_dawn">Aube civile (assez de lumière pour marcher)</string>
+    <string name="sky_sunrise">Lever du soleil</string>
+    <string name="sky_sunset">Coucher du soleil</string>
+    <string name="sky_civil_dusk">Crépuscule civil (la lumière disparaît)</string>
+    <string name="sky_nautical_dusk">Crépuscule nautique</string>
+    <string name="sky_astro_dusk">Crépuscule astronomique</string>
+    <string name="sky_moon">Lune</string>
+    <string name="sky_moonrise">Lever de la Lune</string>
+    <string name="sky_moonset">Coucher de la Lune</string>
+    <string name="sky_moon_now">Lune maintenant</string>
+    <string name="sky_sun_now">Soleil maintenant</string>
+    <string name="sky_pos_fmt">%1$s %2$d°, %3$d° de hauteur</string>
+    <string name="sky_below">Sous l\'horizon</string>
+    <string name="sky_always_up">Visible toute la journée</string>
+    <string name="sky_always_down">Non visible aujourd\'hui</string>
+    <string name="sky_none_today">Aucun aujourd\'hui</string>
+    <string name="sky_moon_illum">%1$d%% éclairée · %2$s jours</string>
+    <string name="sky_moon_next">Pleine dans %1$d j · nouvelle dans %2$d j</string>
+    <string name="sky_night_bright">Lune brillante : vous pouvez voir le sol la nuit tant qu\'elle est levée, mais vous êtes aussi plus facile à repérer.</string>
+    <string name="sky_night_some">Clair de lune partiel tant que la Lune est levée.</string>
+    <string name="sky_night_dark">Nuits sombres : peu de clair de lune. Idéal pour voir des signaux lumineux, difficile pour se déplacer.</string>
+    <string name="sky_direction">Trouver le nord sans boussole</string>
+    <string name="sky_shadow_rule">Tenez un bâton à la verticale. Son ombre pointe à l\'opposé du soleil. Le nord vrai se trouve à %d° dans le sens horaire à partir de l\'ombre (ligne rouge).</string>
+    <string name="sky_polaris">Le soleil est couché. Dans le ciel nord, repérez la Grande Ourse ; prolongez environ 5 fois la distance entre les deux étoiles du bord de la casserole pour arriver à l\'étoile Polaire. Elle se trouve à environ %d° au-dessus de l\'horizon et indique le nord vrai.</string>
+    <string name="sky_southern_cross">Le soleil est couché. Prolongez l\'axe long de la Croix du Sud d\'environ 4,5 fois sa longueur ; le point de l\'horizon situé en dessous est proche du sud vrai. Le pôle sud céleste se trouve à environ %d° de hauteur.</string>
+    <string name="sky_open_guide">Ouvrir le guide d\'orientation</string>
+    <string name="sky_location_used">Position : %s</string>
+    <string-array name="sky_dirs">
+        <item>N</item><item>NE</item><item>E</item><item>SE</item><item>S</item><item>SO</item><item>O</item><item>NO</item>
+    </string-array>
+    <string-array name="sky_phases">
+        <item>Nouvelle lune</item><item>Premier croissant</item><item>Premier quartier</item><item>Lune gibbeuse croissante</item>
+        <item>Pleine lune</item><item>Lune gibbeuse décroissante</item><item>Dernier quartier</item><item>Dernier croissant</item>
+    </string-array>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tf_title">Cihazlar arası aktarım</string>
+    <string name="tf_send">Gönder</string>
+    <string name="tf_send_note">Yüklü %1$d yapay zekâ modeli ve haritayı (%2$s) paylaşır. Ne alınacağını diğer telefon seçer.</string>
+    <string name="tf_nothing">Bu telefonda henüz yüklü yapay zekâ modeli veya harita yok.</string>
+    <string name="tf_fast">5 GHz kullan (daha hızlı)</string>
+    <string name="tf_receive">Al</string>
+    <string name="tf_code_label">Diğer telefondaki kod</string>
+    <string name="tf_delete_partial">Bitmemiş aktarımları sil (%1$s)</string>
+    <string name="tf_perm_needed">Telefonları bağlamak için Yakındaki Wi-Fi cihazları izni gerekir.</string>
+    <string name="tf_starting">Wi-Fi Direct başlatılıyor…</string>
+    <string name="tf_show_code">Bu kodu diğer telefona girin</string>
+    <string name="tf_clients">Bağlı: %1$d · Gönderilen: %2$s</string>
+    <string name="tf_sharing">Paylaşılanlar</string>
+    <string name="tf_joining">Diğer telefon aranıyor…</string>
+    <string name="tf_choose">Ne alınacağını seçin</string>
+    <string name="tf_none_offered">Diğer telefonda uygulamanın bu sürümünün kullanabileceği bir şey yok.</string>
+    <string name="tf_have">" · zaten yüklü"</string>
+    <string name="tf_other_version">" · başka bir sürüm yüklü ve değiştirilecek"</string>
+    <string name="tf_busy">" · indiriliyor veya kullanımda"</string>
+    <string name="tf_resume">" · %1$s alındı, oradan devam eder"</string>
+    <string name="tf_low_ram">Bu model, bu telefonun belleği için fazla büyük olabilir.</string>
+    <string name="tf_with_hills">Yükseklik verilerini de al (%1$s)</string>
+    <string name="tf_selected">Seçilen: %1$s · Boş alan: %2$s</string>
+    <string name="tf_start">Başlat</string>
+    <string name="tf_stop">Durdur</string>
+    <string name="tf_receiving">%1$d/%2$d alınıyor: %3$s</string>
+    <string name="tf_progress">%1$s / %2$s · %3$s/sn</string>
+    <string name="tf_done">Aktarım tamamlandı</string>
+    <string name="tf_fail_wifi_off">Wi-Fi kapalı. Açıp yeniden deneyin.</string>
+    <string name="tf_fail_unsupported">Bu telefon Wi-Fi Direct\'i desteklemiyor.</string>
+    <string name="tf_fail_group">Wi-Fi Direct başlatılamadı. Wi-Fi\'yi kapatıp açın ve yeniden deneyin. Telsiz kullanılıyorsa önce çıkın.</string>
+    <string name="tf_fail_not_found">Diğer telefon bulunamadı. Kodu kontrol edip yaklaşın. Yine olmazsa gönderen telefonda 5 GHz\'i kapatın.</string>
+    <string name="tf_fail_lost">Bağlantı koptu. Alınan kısım saklandı; devam etmek için yeniden başlatın.</string>
+    <string name="tf_fail_data">Alınan veriler doğrulanamadı ve kaydedilmedi. Yeniden deneyin.</string>
+    <string name="tf_fail_no_space">Seçilenler için yeterli boş alan yok.</string>
+    <string name="tf_fail_install">Alınan dosya yüklenemedi. İndirilmediğinden emin olun; aynı yapay zekâ modeliyse Ayarlar\'dan bellekten kaldırıp yeniden başlatın.</string>
+    <string name="tf_fail_source">Diğer telefonda artık bu dosya yok. Yeni bir kodla yeniden başlatın.</string>
+    <string name="tf_service_channel">Cihazlar arası aktarım</string>
+    <string name="tf_service_title">Modeller ve haritalar aktarılıyor</string>
+    <string name="tf_service_text">Wi-Fi Direct ile gönderiliyor veya alınıyor</string>
+    <string name="tf_fail_location">Konum kapalı. Bu Android sürümünde Wi-Fi Direct için konum gerekir. Cihaz ayarlarından konumu açıp yeniden deneyin.</string>
+</resources>

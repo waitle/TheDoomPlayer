@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nest_public_rooms">غرف عامة قريبة</string>
+    <string name="nest_public_none">لا توجد غرف عامة قريبة بعد.</string>
+    <string name="nest_friend_rooms">غرف فتحها الأصدقاء</string>
+    <string name="nest_invite">دعوة</string>
+    <string name="nest_invite_title">دعوة الأصدقاء</string>
+    <string name="nest_invite_again">إرسال مرة أخرى</string>
+    <string name="nest_invited">تمت دعوة: %1$s</string>
+    <string name="nest_public">عامة</string>
+    <string name="nest_public_on">يمكن لأي شخص قريب رؤية هذه الغرفة والانضمام إليها.</string>
+    <string name="nest_public_off">يمكن فقط لمن تدعوهم الانضمام.</string>
+    <string name="nest_public_channel">غرفة عامة</string>
+    <string name="nest_close">إغلاق</string>
+</resources>

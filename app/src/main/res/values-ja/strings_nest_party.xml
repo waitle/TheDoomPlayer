@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ngx_party_blocked">ブロックされました。他のプレイヤーを待っています</string>
+    <string name="ngx_party_out_wait">脱落しました。他のプレイヤーを待っています</string>
+    <string name="ngx_party_round_of">ラウンド %1$d / %2$d</string>
+    <string name="ngx_party_bomb_hint">ラウンド%1$d。範囲内の数字を宣言してください。爆弾に当たると脱落です</string>
+    <string name="ngx_party_bomb_boom">💥 %1$sが爆弾に当たりました: %2$d</string>
+    <string name="ngx_party_24_hint">2つの数字を選んで組み合わせます。4つすべて使って24を作ってください</string>
+    <string name="ngx_party_24_ab">a = %1$s   b = %2$s</string>
+    <string name="ngx_party_mine_board">安全なマス%2$d個中%1$d個を開封、残りの地雷は%3$d個</string>
+    <string name="ngx_party_sudoku_wrong">間違った数字です。2秒お待ちください</string>
+    <string name="ngx_party_sudoku_cell">%1$d行%2$d列、値は%3$d</string>
+    <string name="ngx_party_sudoku_board">数独の盤面、%1$dパーセント入力済み</string>
+    <string name="ngx_party_2048_max">最大 %1$d</string>
+    <string name="ngx_party_2048_board">2048の盤面、最大のタイルは%1$d</string>
+    <string name="ngx_party_dir_left">左へ移動</string>
+    <string name="ngx_party_dir_right">右へ移動</string>
+    <string name="ngx_party_dir_up">上へ移動</string>
+    <string name="ngx_party_dir_down">下へ移動</string>
+    <string name="ngx_party_snake_board">スネークの盤面、あなたの長さは%1$d</string>
+    <string name="ngx_party_fruit_rule">同じフルーツが2つ以上接すると、次のフルーツに合体します</string>
+    <string name="ngx_party_fruit_board">フルーツの盤面、次のフルーツは%1$s</string>
+    <string name="ngx_party_dg_last_right">正解は%1$s。%2$sが当てました</string>
+    <string name="ngx_party_dg_last_none">正解は%1$s。当てた人はいません</string>
+    <string name="ngx_party_dg_guessing">他の人が答えを考えています…</string>
+    <string name="ngx_party_dg_cells">マス %1$d/%2$d</string>
+    <string name="ngx_party_dg_board">お絵かき中、%1$dマスが点灯</string>
+    <string name="ngx_party_flight_board">ボード、サイコロの目は%1$d</string>
+    <string name="ngx_party_ww_out">脱落しました。観戦中</string>
+    <string name="ngx_party_ww_quiet">静かな夜でした。誰も死にませんでした</string>
+    <string name="ngx_party_ww_wolf_lead">夜は番号が最も小さい人狼が選びます</string>
+    <string name="ngx_party_ww_dead">脱落</string>
+    <string name="ngx_party_ww_alive">生存</string>
+    <string name="ngx_party_hd_dodged">%1$sが回避！</string>
+    <string name="ngx_party_hd_hit">%1$sが攻撃を受けた！</string>
+    <string name="ngx_party_hd_pick_target">攻撃する相手をタップ</string>
+    <string name="ngx_party_hd_panel">%1$s、体力%2$d、手札%3$d枚</string>
+    <string name="ngx_party_tf_solution">解答例: %1$s</string>
+    <string name="ngx_party_tf_undo">元に戻す</string>
+    <string name="ngx_party_sudoku_mode_cell">入力：マス先</string>
+    <string name="ngx_party_sudoku_mode_digit">入力：数字先</string>
+    <string name="ngx_party_td_skip">スキップ(1回のみ)</string>
+    <string name="ngx_party_flight_stuck">動かせる飛行機がありません。「パス」をタップしてください</string>
+    <string name="ngx_party_flight_stuck_again">動かせる飛行機がありません。「パス」をタップして、もう一度振ってください</string>
+    <string name="ngx_party_flight_third">6が3回連続で出るとターン終了です</string>
+    <string name="ngx_party_hd_fatigue_hit">疲労！ 全員の体力が1減りました</string>
+    <string name="ngx_party_hd_fatigue_from">%1$dラウンド目から、毎ラウンド全員の体力が1ずつ減ります</string>
+    <string name="ngx_party_ww_rules_title">人狼のルール</string>
+    <string name="ngx_party_ww_rules_body">夜：生き残っている人狼のうち番号が最も小さい人が標的を選び、占い師が1人を調べ、医者(6人以上)が1人を守ります。\n\n昼：全員が投票するか棄権します。最多得票の人が追放されます。同票の場合は誰も追放されません。\n\n村人はすべての人狼を追放すれば勝ち。人狼は他の人数と同数以上になれば勝ちです。12日経つと引き分けです。</string>
+</resources>

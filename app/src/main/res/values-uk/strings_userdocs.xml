@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ud_title">Тека моїх документів</string>
+    <string name="ud_desc">Виберіть теку з власними документами: інструкції до спорядження, відомості про дім і околиці, медичні чи особисті нотатки. Застосунок індексує їх на телефоні, а ШІ використовує як джерела. Файли не залишають телефон.</string>
+    <string name="ud_formats">Читає текстові файли: .md .txt .csv .json .html. PDF і Word спершу перетворіть на текст.</string>
+    <string name="ud_pick">Вибрати теку</string>
+    <string name="ud_change">Змінити теку</string>
+    <string name="ud_rebuild">Перечитати теку</string>
+    <string name="ud_clear">Від\'єднати</string>
+    <string name="ud_clear_text">Тека більше не використовується, її індекс видаляється. Файли в теці не змінюються.</string>
+    <string name="ud_scanning">Пошук файлів…</string>
+    <string name="ud_reading">Читання файлів %1$d / %2$d</string>
+    <string name="ud_stats">Документів: %1$d · пропущено файлів: %2$d</string>
+    <string name="ud_empty">У цій теці немає документів, які можна прочитати.</string>
+    <string name="ud_read_failed">Не вдалося прочитати теку. Виберіть її знову.</string>
+    <string name="ud_pack_title">Мої документи · %1$s</string>
+    <string name="ud_pack_desc">Документи з теки, вибраної на цьому телефоні</string>
+</resources>

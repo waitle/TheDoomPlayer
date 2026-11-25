@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_radar">仲間レーダー</string>
+    <string name="tool_radar_sub">承諾した友だちを近くで探す</string>
+    <string name="rg_find_btn">この端末を探す</string>
+    <string name="rg_find_title">端末を探す</string>
+    <string name="rg_bad_target">この端末の情報を読み取れませんでした。</string>
+    <string name="rg_not_seen">この端末の信号をまだ受信していません。</string>
+    <string name="rg_mode_uwb">UWB測定</string>
+    <string name="rg_mode_signal">Bluetooth信号強度</string>
+    <string name="rg_mode_gps">GPS位置に基づく</string>
+    <string name="rg_mode_none">信号を待っています</string>
+    <string name="rg_uwb_connecting">UWBで接続しています…</string>
+    <string name="rg_uwb_no_direction">このスマホは方向を測れません。距離が縮む方へ移動してください。</string>
+    <string name="rg_gps_error">GPS誤差 約±%1$s</string>
+    <string name="rg_gps_bearing">方向: %1$s</string>
+    <string name="rg_gps_inside">GPS誤差の範囲内です。信号を受信すると信号強度で案内します。</string>
+    <string name="rg_level_very_near">とても強い</string>
+    <string name="rg_level_near">強い</string>
+    <string name="rg_level_medium">中程度</string>
+    <string name="rg_level_far">弱い</string>
+    <string name="rg_trend_closer">近づいています</string>
+    <string name="rg_trend_farther">遠ざかっています</string>
+    <string name="rg_trend_steady">変化なし</string>
+    <string name="rg_trend_unknown">動きながら比べてください</string>
+    <string name="rg_cue_vibrate">近づくと振動</string>
+    <string name="rg_cue_sound">近づくと音</string>
+    <string name="rg_radar_title">仲間レーダー</string>
+    <string name="rg_mesh_off">リクエストを送るにはメッセンジャーをオンにしてください。</string>
+    <string name="rg_open_mesh">メッセンジャーを開く</string>
+    <string name="rg_no_friends">友だちがまだいません。先にメッセンジャーで追加してください。</string>
+    <string name="rg_pick_friends">探す相手</string>
+    <string name="rg_start_btn">リクエストを送る</string>
+    <string name="rg_stop_btn">レーダーを終了</string>
+    <string name="rg_perm_needed">Bluetoothの権限が必要です。</string>
+    <string name="rg_status_invited">承諾を待っています</string>
+    <string name="rg_status_ended">相手が終了しました</string>
+    <string name="rg_channel_invite">仲間レーダーのリクエスト</string>
+    <string name="rg_channel_active">仲間レーダー実行中</string>
+    <string name="rg_invite_title">%1$sさんが仲間レーダーをリクエストしました</string>
+    <string name="rg_invite_note">承諾すると最大30分、互いの位置を共有します。</string>
+    <string name="rg_accept">承諾</string>
+    <string name="rg_decline">拒否</string>
+    <string name="rg_active_title">仲間レーダーがオンです</string>
+    <string name="rg_active_note">仲間と位置を共有しています。タップして終了できます。</string>
+    <plurals name="rg_time_left">
+        <item quantity="other">あと%1$d分で自動終了</item>
+    </plurals>
+    <string name="rg_relayed_warning">本人の端末ではなく、この人の補助デバイス経由で受信しました。電波の強さは補助デバイスの方向を指すので、座標をたどってください。</string>
+</resources>

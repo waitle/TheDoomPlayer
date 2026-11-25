@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hm_gps_on">Açık</string>
+    <string name="lg_aed">AED</string>
+    <string name="dm_pick_title">Nasıl bir afet?</string>
+    <string name="dm_pick_body">Yanıtlar durumunuza uysun diye birini seçin. Güç tasarrufu açıldı.</string>
+    <string name="dm_pick_other">Diğer / emin değilim</string>
+    <string name="dm_pick_later">Sonra</string>
+    <string name="dm_current">Afet: %1$s</string>
+    <string name="tl_alt_mon_title">Arka planda izle</string>
+    <string name="tl_alt_mon_channel">Basınç izleme</string>
+    <string name="tl_alt_mon_notif_title">Basınç kaydediliyor</string>
+    <string name="tl_alt_mon_notif_text">Ekran kapalıyken barometreyi çalışır tutar</string>
+    <string name="tl_alt_mon_notif_stop">Durdur</string>
+    <string name="tl_alt_weather_channel">Hava uyarısı</string>
+    <string name="tl_alt_weather_title">Basınç hızla düşüyor</string>
+    <string name="wk_beacon_med_title">SOS ile tıbbi kartımı gönder</string>
+    <string name="wk_beacon_med_note">Kan grubu, alerjiler, hastalıklar ve kişiler küçük parçalar halinde yakındaki kurtarıcılara gönderilir. Bu uygulamaya sahip yakındaki herkes okuyabilir.</string>
+    <string name="wk_beacon_med_empty">Tıbbi kartınız boş, gönderilecek bir şey yok. Önce Tıbbi bilgiler bölümünde doldurun.</string>
+    <string name="wk_beacon_med_received">Tıbbi kart alındı</string>
+</resources>

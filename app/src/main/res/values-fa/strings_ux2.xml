@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tl_sup_people_basis">تعداد افراد (برای روزهای باقی‌مانده)</string>
+    <string name="tl_sup_people_n">%1$d</string>
+    <string name="tl_sup_people_less">کم کردن افراد</string>
+    <string name="tl_sup_people_more">افزودن افراد</string>
+    <string name="cmp_coord_target">هدف مختصاتی</string>
+    <string name="cmp_clear_target">پاک کردن هدف</string>
+    <string name="cmp_paste_coord">چسباندن مختصات</string>
+    <string name="cmp_pick_map">انتخاب روی نقشه</string>
+    <string name="cmp_keep_on">روشن ماندن صفحه</string>
+    <string name="cmp_coord_label">مختصات</string>
+    <string name="cmp_coord_hint">مثلاً 37.5665, 126.9780 یا 37°33\'59\"N 126°58\'40\"E</string>
+    <string name="cmp_coord_invalid">مختصات خوانده نشد</string>
+    <string name="cmp_paste">چسباندن</string>
+    <string name="cmp_coord_name">نام (اختیاری)</string>
+    <string name="cmp_set_target">تنظیم به‌عنوان هدف</string>
+    <string name="cmp_pick_banner">نقشه را لمس طولانی کنید و سپس «هدف قطب‌نما» را بزنید</string>
+    <string name="cmp_aim_here">هدف قطب‌نما</string>
+    <string name="ux_set_dark_detail">جزئیات حالت تیره</string>
+    <string name="ux_set_dark_green">بیشینه بهره‌وری</string>
+    <string name="ux_set_dark_red">تاریکخانه</string>
+    <string name="wk_private_phrase_body">هر کس همان رمز را وارد کند وارد همان اتاق می‌شود. واژه کوتاه هم کافی است، اما واژه‌های کمیاب امن‌ترند.</string>
+    <string name="wk_private_phrase_label">رمز اتاق</string>
+    <string name="wk_private_phrase_hint">هر واژه‌ای که با گروه توافق کرده‌اید</string>
+    <string name="wk_private_phrase_short">دست‌کم ۲ نویسه وارد کنید</string>
+    <string name="wk_private_phrase_code">کد اتاق %1$s</string>
+    <string name="wk_private_share_phrase">رمز اتاق خصوصی بی‌سیم: %1$s</string>
+    <string name="set_tool_group_up">جابه‌جایی %1$s به بالا</string>
+    <string name="set_tool_group_down">جابه‌جایی %1$s به پایین</string>
+</resources>

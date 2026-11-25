@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ngx_party_blocked">Bloqueado. Esperando a los demás</string>
+    <string name="ngx_party_out_wait">Estás fuera. Esperando a los demás</string>
+    <string name="ngx_party_round_of">Ronda %1$d / %2$d</string>
+    <string name="ngx_party_bomb_hint">Ronda %1$d. Di un número dentro del rango. Si das con la bomba, quedas fuera</string>
+    <string name="ngx_party_bomb_boom">💥 %1$s dio con la bomba: %2$d</string>
+    <string name="ngx_party_24_hint">Elige dos números y combínalos. Usa los cuatro para llegar a 24</string>
+    <string name="ngx_party_24_ab">a = %1$s   b = %2$s</string>
+    <string name="ngx_party_mine_board">%1$d de %2$d casillas seguras abiertas, quedan %3$d minas</string>
+    <string name="ngx_party_sudoku_wrong">Número incorrecto. Espera 2 segundos</string>
+    <string name="ngx_party_sudoku_cell">Fila %1$d, columna %2$d, valor %3$d</string>
+    <string name="ngx_party_sudoku_board">Tablero de sudoku, %1$d por ciento completado</string>
+    <string name="ngx_party_2048_max">máx. %1$d</string>
+    <string name="ngx_party_2048_board">Tablero 2048, ficha más alta %1$d</string>
+    <string name="ngx_party_dir_left">Mover a la izquierda</string>
+    <string name="ngx_party_dir_right">Mover a la derecha</string>
+    <string name="ngx_party_dir_up">Mover hacia arriba</string>
+    <string name="ngx_party_dir_down">Mover hacia abajo</string>
+    <string name="ngx_party_snake_board">Tablero de serpientes, tu longitud %1$d</string>
+    <string name="ngx_party_fruit_rule">Dos o más frutas iguales que se tocan se fusionan en la siguiente</string>
+    <string name="ngx_party_fruit_board">Tablero de frutas, próxima fruta %1$s</string>
+    <string name="ngx_party_dg_last_right">La respuesta era %1$s. Lo acertó %2$s</string>
+    <string name="ngx_party_dg_last_none">La respuesta era %1$s. Nadie acertó</string>
+    <string name="ngx_party_dg_guessing">Los demás están adivinando…</string>
+    <string name="ngx_party_dg_cells">Casillas %1$d/%2$d</string>
+    <string name="ngx_party_dg_board">Dibujando, %1$d casillas activas</string>
+    <string name="ngx_party_flight_board">Tablero de carrera, el dado muestra %1$d</string>
+    <string name="ngx_party_ww_out">Estás fuera. Mirando</string>
+    <string name="ngx_party_ww_quiet">La noche fue tranquila. Nadie murió</string>
+    <string name="ngx_party_ww_wolf_lead">De noche elige el lobo con el número más bajo</string>
+    <string name="ngx_party_ww_dead">fuera</string>
+    <string name="ngx_party_ww_alive">vivo</string>
+    <string name="ngx_party_hd_dodged">¡%1$s esquivó!</string>
+    <string name="ngx_party_hd_hit">¡%1$s recibió un golpe!</string>
+    <string name="ngx_party_hd_pick_target">Toca a un rival para atacar</string>
+    <string name="ngx_party_hd_panel">%1$s, vida %2$d, %3$d cartas</string>
+    <string name="ngx_party_tf_solution">Una solución: %1$s</string>
+    <string name="ngx_party_tf_undo">Deshacer</string>
+    <string name="ngx_party_sudoku_mode_cell">Entrada: primero la casilla</string>
+    <string name="ngx_party_sudoku_mode_digit">Entrada: primero el número</string>
+    <string name="ngx_party_td_skip">Saltar (una vez)</string>
+    <string name="ngx_party_flight_stuck">Ningún avión puede moverse. Toca Pasar</string>
+    <string name="ngx_party_flight_stuck_again">Ningún avión puede moverse. Toca Pasar para tirar de nuevo</string>
+    <string name="ngx_party_flight_third">Un tercer 6 seguido termina el turno</string>
+    <string name="ngx_party_hd_fatigue_hit">¡Fatiga! Todos perdieron 1 de vida</string>
+    <string name="ngx_party_hd_fatigue_from">Desde la ronda %1$d, todos pierden 1 de vida cada ronda</string>
+    <string name="ngx_party_ww_rules_title">Reglas de Hombres lobo</string>
+    <string name="ngx_party_ww_rules_body">Noche: el lobo vivo con el número más bajo elige una víctima, la vidente investiga a un jugador y el médico (6+ jugadores) protege a un jugador.\n\nDía: todos votan o se abstienen. El jugador con más votos es expulsado. Un empate no expulsa a nadie.\n\nLos aldeanos ganan cuando no quedan lobos. Los lobos ganan cuando igualan o superan en número a los demás. Tras 12 días la partida termina en empate.</string>
+</resources>

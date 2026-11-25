@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vt_title">Height from ground</string>
+    <string name="vt_above">About %1$d m above ground</string>
+    <string name="vt_below">About %1$d m below ground</string>
+    <string name="vt_ground">At ground level</string>
+    <string name="vt_start_up">%1$d m above the start</string>
+    <string name="vt_start_down">%1$d m below the start</string>
+    <string name="vt_start_same">Same height as the start</string>
+    <string name="vt_move_up">Going up (%1$.1f m/s)</string>
+    <string name="vt_move_down">Going down (%1$.1f m/s)</string>
+    <string name="vt_move_level">Staying at the same height</string>
+    <string name="vt_set_ground">This is ground level</string>
+    <string name="vt_ground_set">Current height set as ground level (0 m)</string>
+    <string name="vt_start">Start route recording</string>
+    <string name="vt_hint">Estimated from air pressure measured with each GPS update while a route is recorded. Walking outdoors resets it to ground level. Weather, ventilation and doors can shift it by a few metres.</string>
+    <string name="vt_off_hint">Record a route to see whether you are going up or down and how many metres above or below ground you are.</string>
+    <string name="vt_route_updown">Climbed %1$d m · descended %2$d m</string>
+    <string name="vt_route_range">Lowest: %1$s · highest: %2$s</string>
+    <string name="vt_rescue">Estimated height: %1$s.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xd_title">داده‌های بیرونی</string>
+    <string name="xd_ai_title">تنظیمات هوش مصنوعی</string>
+    <string name="xd_grp_kb">منابع پاسخ</string>
+    <string name="xd_grp_guide">راهنمای میدانی</string>
+    <string name="xd_grp_map">نقشه‌ها</string>
+    <string name="xd_chat_model">مدل گفتگو</string>
+    <string name="xd_get">دریافت</string>
+    <string name="xd_update">به‌روزرسانی</string>
+    <string name="xd_go">دریافت در داده‌های بیرونی</string>
+    <string name="xd_drugs_desc">عکس قرص‌ها و بروشورهای رسمی که جستجوی دارو به کار می‌برد.</string>
+    <string name="xd_no_folder">پوشه‌ای انتخاب نشده</string>
+</resources>

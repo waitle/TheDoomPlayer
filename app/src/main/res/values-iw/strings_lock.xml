@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_title">האפליקציה נעולה</string>
+    <string name="lock_enter">הזן את קוד הגישה</string>
+    <string name="lock_wrong">קוד הגישה שגוי</string>
+    <string name="lock_wait">יותר מדי ניסיונות. נסה שוב בעוד %1$d שנ׳</string>
+    <string name="lock_emergency">שימוש ללא ביטול הנעילה</string>
+    <string name="lock_group">אבטחה</string>
+    <string name="lock_setting">נעילת אפליקציה</string>
+    <string name="lock_change">שינוי קוד גישה</string>
+    <string name="lock_set_title">הגדרת קוד גישה</string>
+    <string name="lock_off_title">כיבוי נעילת האפליקציה</string>
+    <string name="lock_current">קוד הגישה הנוכחי</string>
+    <string name="lock_new">קוד גישה חדש (4–8 ספרות)</string>
+    <string name="lock_again">הזן שוב</string>
+    <string name="lock_mismatch">קודי הגישה אינם זהים</string>
+    <string name="lock_too_short">הזן לפחות 4 ספרות</string>
+    <string name="lock_satellite_required">חובה כל עוד הטלפון הזה הוא מכשיר עזר</string>
+    <string name="lock_satellite_note">מכשיר עזר של %1$s</string>
+</resources>

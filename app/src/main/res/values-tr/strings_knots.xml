@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="knot_how">Nasıl bağlanır</string>
+    <string name="knot_all">Tamamı</string>
+    <string name="knot_picture">%1$s şeması</string>
+
+    <string name="knot_overhand_name">Tek düğüm</string>
+    <string name="knot_overhand_use">İp ucunun çözülmesini veya kaymasını önler; birçok düğümün temeli</string>
+    <string-array name="knot_overhand_steps">
+        <item>Ucu ana ipin üzerinden geçirerek bir halka yapın.</item>
+        <item>Ucu halkanın arkasından geçirin.</item>
+        <item>İki ucu çekerek sıkın.</item>
+    </string-array>
+
+    <string name="knot_figure_eight_name">Sekiz düğümü</string>
+    <string name="knot_figure_eight_use">İp ucunda durdurucu düğüm</string>
+    <string-array name="knot_figure_eight_steps">
+        <item>Uca yakın bir halka yapın.</item>
+        <item>Ucu ana ipin arkasından dolaştırın.</item>
+        <item>Ucu önden halkanın içinden aşağı geçirin.</item>
+        <item>Sıkın. 8 rakamına benzemeli.</item>
+    </string-array>
+
+    <string name="knot_figure_eight_loop_name">Sekiz ilmik düğümü</string>
+    <string name="knot_figure_eight_loop_use">Direğe veya emniyet kemerine bağlanan sağlam sabit ilmik; tırmanış</string>
+    <string-array name="knot_figure_eight_loop_steps">
+        <item>Uçtan bir kol boyu kadar uzakta gevşek bir sekiz düğümü atın.</item>
+        <item>Ucu direğin etrafından dolaştırın veya emniyet kemerinden geçirin.</item>
+        <item>İlk düğümü her ipin yanında kalarak geri takip edin.</item>
+        <item>Her ipin çift olduğunu kontrol edin, en az 10 cm uç bırakın ve sıkın.</item>
+    </string-array>
+
+    <string name="knot_bowline_name">Alamana düğümü</string>
+    <string name="knot_bowline_use">Yük altında sıkışmayan sabit ilmik; kurtarma ipi</string>
+    <string-array name="knot_bowline_steps">
+        <item>Uç tarafı üstte kalacak şekilde küçük bir halka yapın.</item>
+        <item>Ucu halkanın arkasından yukarı çıkarın.</item>
+        <item>Ana ipin arkasından dolaştırın.</item>
+        <item>Tekrar küçük halkadan aşağı geçirin.</item>
+        <item>Ucu ve büyük ilmiği birlikte tutup ana ipi çekerek sıkın.</item>
+    </string-array>
+
+    <string name="knot_alpine_butterfly_name">Kelebek düğümü</string>
+    <string name="knot_alpine_butterfly_use">İpin ortasında ilmik; her yönden çekmeye dayanır</string>
+    <string-array name="knot_alpine_butterfly_steps">
+        <item>İpin ortasını iki kez bükerek iki halka yapın.</item>
+        <item>Üstteki halkayı öne doğru katlayın.</item>
+        <item>Arkadan alttaki halkanın içinden itin.</item>
+        <item>İlmiği tutun ve iki ucu çekerek sıkın.</item>
+    </string-array>
+
+    <string name="knot_reef_name">Camadan düğümü</string>
+    <string name="knot_reef_use">Sargı ve askı bağlamak için. Yük altındaki iplerin eklenmesinde kullanmayın</string>
+    <string-array name="knot_reef_steps">
+        <item>Sağ ucu sol ucun üzerinden geçirip altından sokun.</item>
+        <item>Sol ucu sağ ucun üzerinden geçirip altından sokun.</item>
+        <item>Sıkın. Her ipin iki parçası aynı tarafa çıkmalı.</item>
+    </string-array>
+
+    <string name="knot_sheet_bend_name">Ek düğümü</string>
+    <string name="knot_sheet_bend_use">Kalınlığı farklı iki ipi birleştirir</string>
+    <string-array name="knot_sheet_bend_steps">
+        <item>Kalın ipi katlayarak bir bükük yapın.</item>
+        <item>İnce ipi bükütün arkasından yukarı çıkarın.</item>
+        <item>Bükütün iki kolunun arkasından dolaştırın.</item>
+        <item>Bükütten değil, kendi altından geçirin.</item>
+        <item>Dört ucu da çekerek sıkın.</item>
+    </string-array>
+
+    <string name="knot_double_fisherman_name">Çift balıkçı düğümü</string>
+    <string name="knot_double_fisherman_use">İki ipi sağlam birleştirir; çözmesi zor</string>
+    <string-array name="knot_double_fisherman_steps">
+        <item>İki ucu yan yana, zıt yönlere bakacak şekilde yerleştirin.</item>
+        <item>Bir uçla iki ipin etrafına iki kez sarın, kendi ana ipine doğru dönün.</item>
+        <item>Ucu sargıların içinden geri geçirip sıkın.</item>
+        <item>Diğer uçla da aynısını yapın, sonra ana ipleri çekerek iki düğümü birbirine yaklaştırın.</item>
+    </string-array>
+
+    <string name="knot_clove_hitch_name">Camadan bağı (çuval bağı)</string>
+    <string name="knot_clove_hitch_use">Direğe hızlı bağlama; bağlamaların başı ve sonu</string>
+    <string-array name="knot_clove_hitch_steps">
+        <item>Ucu direğin üzerinden aşırıp bir tur dolaştırın.</item>
+        <item>Ana ipin üzerinden çaprazlayıp direğin etrafında bir tur daha dolaşın.</item>
+        <item>Ucu son çaprazın altına sokun.</item>
+        <item>İki ucu çekerek sıkın.</item>
+    </string-array>
+
+    <string name="knot_two_half_hitches_name">Bir tur ve iki yarım bağ</string>
+    <string name="knot_two_half_hitches_use">İpi ağaca veya direğe sağlam bağlar</string>
+    <string-array name="knot_two_half_hitches_steps">
+        <item>İpi direğin etrafında iki kez dolaştırın.</item>
+        <item>Ucu ana ipin etrafından dolaştırıp kendi halkasından geçirin (ilk yarım bağ).</item>
+        <item>Aynı yönde bir kez daha yapın (ikinci yarım bağ).</item>
+        <item>Bağları direğe doğru kaydırıp sıkın.</item>
+    </string-array>
+
+    <string name="knot_taut_line_name">Gergi düğümü</string>
+    <string name="knot_taut_line_use">Çadır ve tente iplerinde ayarlanabilir ilmik</string>
+    <string-array name="knot_taut_line_steps">
+        <item>Ucu çadır kazığının etrafından dolaştırın.</item>
+        <item>Halkanın içinde, kazığa doğru giderek ana ipin etrafına iki kez sarın.</item>
+        <item>Halkanın dışında, kazıktan uzağa doğru bir tur daha yapın.</item>
+        <item>Ucu o son turun altına sokup sıkın.</item>
+        <item>Gerginliği ayarlamak için düğümü kaydırın.</item>
+    </string-array>
+
+    <string name="knot_truckers_hitch_name">Kamyoncu düğümü</string>
+    <string name="knot_truckers_hitch_use">Yükü veya tenteyi bağlamak için ipi çok sıkı çeker</string>
+    <string-array name="knot_truckers_hitch_steps">
+        <item>Ana ipte sabit bir ilmik yapın (kelebek düğümü olur).</item>
+        <item>Ucu aşağıdaki bağlantı noktasının etrafından dolaştırın.</item>
+        <item>Ucu geri yukarı getirip ilmikten geçirin.</item>
+        <item>Ucu aşağı çekerek sıkın (kuvvet yaklaşık iki katına çıkar).</item>
+        <item>Tutarak ilmiğin altında iki yarım bağ ile bitirin.</item>
+    </string-array>
+
+    <string name="knot_timber_hitch_name">Kereste bağı</string>
+    <string name="knot_timber_hitch_use">Kütük kaldırma veya sürükleme</string>
+    <string-array name="knot_timber_hitch_steps">
+        <item>Ucu kütüğün etrafından dolaştırın.</item>
+        <item>Ana ipin etrafından geçirin.</item>
+        <item>Ucu kendi ipinin etrafına üç kez sarın.</item>
+        <item>Sıkın. Sürüklerken kütüğün ilerisine bir yarım bağ ekleyin.</item>
+    </string-array>
+
+    <string name="knot_prusik_name">Prusik düğümü</string>
+    <string name="knot_prusik_use">Tırmanış veya emniyet freni olarak ipi kavrar</string>
+    <string-array name="knot_prusik_steps">
+        <item>Ana ipin yaklaşık yarı kalınlığında bir kordonla halka yapın.</item>
+        <item>Ana ipin etrafına üç kez sarın, her seferinde kendi halkasından geçirin.</item>
+        <item>Sargıları düzgün ve yan yana tutun, sonra halkayı aşağı çekin.</item>
+        <item>Gevşekken kayar, yük altında kavrar. Güvenmeden önce deneyin.</item>
+    </string-array>
+
+    <string name="knot_square_lashing_name">Kare bağlama</string>
+    <string name="knot_square_lashing_use">İki sırığı dik açıyla bağlar</string>
+    <string-array name="knot_square_lashing_steps">
+        <item>Dikey sırığa, çapraz sırığın hemen altına bir çuval bağı atın.</item>
+        <item>Çapraz sırığın önünden ve dikey sırığın arkasından 3-4 kez sarın.</item>
+        <item>Sargıları yan yana tutun, asla çaprazlamayın, her birini sıkın.</item>
+        <item>Sargıları sıkıştırmak için sırıkların arasına 2-3 sıkma turu atın.</item>
+        <item>Çapraz sırıkta bir çuval bağı ile bitirin.</item>
+    </string-array>
+
+    <string name="knot_tripod_lashing_name">Üç ayak bağlama</string>
+    <string name="knot_tripod_lashing_use">Tencere altlığı veya barınak için üç ayak yapar</string>
+    <string-array name="knot_tripod_lashing_steps">
+        <item>Üç sırığı yan yana koyun ve dıştaki bir sırığa çuval bağı atın.</item>
+        <item>Sırıkların üstünden ve altından, gevşek bir sekiz şeklinde 5-6 kez geçirin.</item>
+        <item>Sırıkların arasına sıkma turları atın.</item>
+        <item>Diğer dış sırıkta çuval bağı ile bitirin.</item>
+        <item>Dış bacakları çaprazlayın ve sırıkları açarak üç ayağı dikin.</item>
+    </string-array>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mt_title">Meshtastic (LoRa)</string>
+    <string name="mt_beta">BETA</string>
+    <string name="mt_intro">Conecta un nodo Meshtastic LoRa por Bluetooth para llegar a personas a varios kilómetros. Funciona junto con el mensajero Bluetooth de teléfono a teléfono, no en su lugar: LoRa solo transporta textos cortos, ubicaciones y SOS. En esta beta puedes buscar, emparejar y comprobar un nodo; aún no es posible enviar mensajes por LoRa.</string>
+    <string name="mt_enable">Usar Meshtastic</string>
+    <string name="mt_sec_node">Nodo</string>
+    <string name="mt_pair_hint">Enciende el nodo y desconéctalo antes de la app oficial de Meshtastic. Un nodo solo acepta una conexión Bluetooth a la vez.</string>
+    <string name="mt_scan">Buscar nodos</string>
+    <string name="mt_scanning">Buscando…</string>
+    <string name="mt_scan_empty">Aún no hay ningún nodo. Comprueba que el nodo esté encendido y cerca.</string>
+    <string name="mt_rssi">%1$d dBm</string>
+    <string name="mt_pair">Emparejar</string>
+    <string name="mt_bonded">Emparejado</string>
+    <string name="mt_bonding">Emparejando…</string>
+    <string name="mt_not_bonded">No emparejado</string>
+    <string name="mt_bond_hint">El emparejamiento Bluetooth no ha terminado. Toca Comprobar conexión o Cambiar nodo para intentarlo de nuevo e introduce el PIN que muestra el nodo (suele ser 123456 en nodos sin pantalla).</string>
+    <string name="mt_check">Comprobar conexión</string>
+    <string name="mt_checking">Conectando con el nodo…</string>
+    <string name="mt_check_ok">Conectado. Servicio Meshtastic encontrado (MTU %1$d).</string>
+    <string name="mt_change">Cambiar nodo</string>
+    <string name="mt_forget">Olvidar este nodo</string>
+    <string name="mt_sec_node_setup">Configura esto en el nodo</string>
+    <string name="mt_guide_region">Región: KR (920–923 MHz) en Corea. En otros lugares usa la región de tu país.</string>
+    <string name="mt_guide_channel">Todos los nodos de tu grupo necesitan el mismo nombre de canal, la misma clave y el mismo preajuste de módem (LongFast es el predeterminado).</string>
+    <string name="mt_guide_single">Cámbialos en la app oficial de Meshtastic y luego desconéctala para que esta app pueda conectarse.</string>
+    <string name="mt_guide_pin">Guarda el PIN Bluetooth del nodo en un lugar seguro; lo necesitas para emparejar un teléfono nuevo.</string>
+    <string name="mt_sec_app">En esta app</string>
+    <string name="mt_channel">Canal del nodo que se usará</string>
+    <string name="mt_send_kinds">Enviar también por LoRa</string>
+    <string name="mt_kind_dm">Chats 1:1</string>
+    <string name="mt_kind_group">Grupos</string>
+    <string name="mt_kind_public">Canal público</string>
+    <string name="mt_kind_public_hint">Desactivado por defecto para ahorrar tiempo de aire</string>
+    <string name="mt_kind_sos">SOS</string>
+    <string name="mt_pending_note">Estas opciones se guardan ahora y se aplicarán cuando la mensajería LoRa llegue en una actualización posterior.</string>
+    <string name="mt_err_no_bt">Este teléfono no tiene Bluetooth.</string>
+    <string name="mt_err_bt_off">Activa primero el Bluetooth.</string>
+    <string name="mt_err_permission">Se necesita el permiso de Bluetooth para buscar nodos.</string>
+    <string name="mt_err_scan_busy">El Bluetooth está ocupado. Inténtalo de nuevo en unos segundos.</string>
+    <string name="mt_err_timeout">El nodo no respondió. Comprueba que esté encendido, cerca y sin conexión con otra app.</string>
+    <string name="mt_err_connect">No se pudo conectar. Puede que el nodo esté conectado a otro teléfono o app.</string>
+    <string name="mt_err_not_node">Conectado, pero no se encontró ningún servicio Meshtastic en este dispositivo.</string>
+</resources>

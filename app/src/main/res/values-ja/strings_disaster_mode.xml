@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dm_title">災害モード</string>
+    <string name="dm_failed">アプリアイコンを変更できませんでした。もう一度お試しください。</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_pulse">Пульс</string>
+    <string name="tool_pulse_sub">Камера и вспышка</string>
+    <string name="hr_permission">Для измерения пульса нужна камера. Кадры используются только на этом телефоне для измерения яркости, не сохраняются и не отправляются.</string>
+    <string name="hr_no_flash">На этом устройстве нет задней камеры со вспышкой.</string>
+    <string name="hr_start">Начать измерение</string>
+    <string name="hr_again">Измерить снова</string>
+    <string name="hr_no_finger">Закройте объектив и вспышку кончиком пальца</string>
+    <string name="hr_settling">Палец обнаружен. Не двигайтесь…</string>
+    <string name="hr_measuring">Измерение — не двигайтесь</string>
+    <string name="hr_weak">Слабый сигнал. Немного измените нажим и не двигайтесь.</string>
+    <string name="hr_done">Готово · %1$d ударов в минуту</string>
+    <string name="hr_timeout">Не удалось измерить. Если руки холодные, согрейте их и попробуйте снова.</string>
+    <string name="hr_sos_busy">Включён фонарик SOS. Выключите его, чтобы измерить.</string>
+    <string name="hr_disclaimer">Это не медицинский прибор, значение может быть неверным. При слабом или неровном пульсе (холодные руки, шок, аритмия) измеряет плохо. Если человек не реагирует и не дышит нормально, не измеряйте — вызывайте помощь и начинайте непрямой массаж сердца.</string>
+</resources>

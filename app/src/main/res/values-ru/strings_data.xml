@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xd_title">Внешние данные</string>
+    <string name="xd_ai_title">Настройки ИИ</string>
+    <string name="xd_grp_kb">Источники ответов</string>
+    <string name="xd_grp_guide">Справочник</string>
+    <string name="xd_grp_map">Карты</string>
+    <string name="xd_chat_model">Модель чата</string>
+    <string name="xd_get">Скачать</string>
+    <string name="xd_update">Обновить</string>
+    <string name="xd_go">Скачать во «Внешних данных»</string>
+    <string name="xd_drugs_desc">Фото таблеток и официальные инструкции для поиска лекарств.</string>
+    <string name="xd_no_folder">Папка не выбрана</string>
+</resources>

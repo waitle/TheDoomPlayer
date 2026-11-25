@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ngx_board_desc">%1$s %2$d، %3$s %4$d. %5$d نقلة متاحة.</string>
+    <string name="ngx_board_flip_opp_passed">لا يملك الخصم نقلة. دورك مرة أخرى</string>
+    <string name="ngx_board_flip_you_passed">لا تملك نقلة. يلعب الخصم مجددًا</string>
+    <string name="ngx_board_flip_black">● الأسود %1$d</string>
+    <string name="ngx_board_flip_white">○ الأبيض %1$d</string>
+    <string name="ngx_board_ck_continue">دورك: تابع القفز بالقطعة نفسها</string>
+    <string name="ngx_board_ck_must_jump">دورك: يجب أن تأسر</string>
+    <string name="ngx_board_go_illegal">لا يمكن اللعب هناك (كو أو انتحار)</string>
+    <string name="ngx_board_go_limit">%1$s · تم بلوغ حد النقلات</string>
+    <string name="ngx_board_go_opp_passed">%1$s · مرّر الخصم</string>
+    <string name="ngx_board_go_you_passed">%1$s · مررت</string>
+    <string name="ngx_board_go_pass_end">تمرير (إنهاء اللعبة)</string>
+    <string name="ngx_board_go_end_title">إنهاء اللعبة؟</string>
+    <string name="ngx_board_go_end_body">التمرير الثاني ينهي اللعب ويبدأ احتساب النقاط. حدّد المجموعات الميتة ثم يؤكد اللاعبان.</string>
+    <string name="ngx_board_five_tap_preview">اضغط على نقطة لمعاينة حجرك</string>
+    <string name="ngx_board_five_tap_confirm">اضغط على النقطة نفسها مرة أخرى لوضعه</string>
+    <string name="ngx_board_bs_tap_confirm">اضغط على الخانة نفسها مرة أخرى للتأكيد</string>
+    <string name="ngx_board_bs_misfit">لا تتسع السفينة هناك</string>
+    <string name="ngx_board_bs_radar_desc">مياه الخصم. %1$d من %2$d إصابة. تبقى %3$d خانة لإطلاق النار عليها.</string>
+    <string name="ngx_board_chess_your_white">دورك (الأبيض)</string>
+    <string name="ngx_board_chess_your_black">دورك (الأسود)</string>
+    <string name="ngx_board_chess_move_white">دور الأبيض</string>
+    <string name="ngx_board_chess_move_black">دور الأسود</string>
+    <string name="ngx_board_chess_check_white">كش! دور الأبيض</string>
+    <string name="ngx_board_chess_check_black">كش! دور الأسود</string>
+    <string name="ngx_board_chess_promote">الترقية إلى</string>
+    <string name="ngx_board_go_white_komi">الأبيض · كومي %1$.1f</string>
+    <string name="ngx_board_go_score_mark">احتساب النقاط: اضغط على المجموعات الميتة ثم أكّد</string>
+    <string name="ngx_board_go_score_opp_ok">أكّد الخصم. أكّد، أو اضغط للتغيير</string>
+    <string name="ngx_board_go_score_wait">في انتظار تأكيد الخصم</string>
+    <string name="ngx_board_go_score_confirm">تأكيد</string>
+    <string name="ngx_board_go_score_limit">%1$s · تغييرات كثيرة جدًا، تم احتساب كل الأحجار</string>
+    <string name="ngx_board_ck_draw_rule">تعادل بعد %2$d نقلة ملك متتالية دون أسر (%1$d)</string>
+    <string name="ngx_board_five_free_rule">القاعدة الحرة: يفوز من يصف خمسة أحجار أو أكثر في صف</string>
+</resources>

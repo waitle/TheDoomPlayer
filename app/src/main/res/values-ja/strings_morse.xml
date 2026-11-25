@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_morse">モールス受信</string>
+    <string name="tool_morse_sub">点滅する光を読む</string>
+    <string name="mr_permission">点滅する光を読むにはカメラが必要です。映像はこの端末内で解析するだけで、保存も送信もしません。</string>
+    <string name="mr_permission_btn">カメラを許可</string>
+    <string name="mr_lens_ultra">超広角 %1$s</string>
+    <string name="mr_lens_main">標準 %1$s</string>
+    <string name="mr_lens_tele">望遠 %1$s</string>
+    <string name="mr_zoom">ズーム %1$s</string>
+    <string name="mr_received">受信した文</string>
+    <string name="mr_received_empty">まだ受信していません</string>
+    <string name="mr_clear">消去</string>
+    <string name="mr_copy">コピー</string>
+    <string name="mr_live">読み取り中 · 約 %1$d WPM</string>
+    <string name="mr_error">カメラを開けません。他のアプリが使用していないか確認してください。</string>
+    <string name="mr_retry">再試行</string>
+    <string name="mr_lens_failed">このレンズは開けないため、標準レンズに戻します。</string>
+    <string name="mr_no_camera">この端末には使用できる背面カメラがありません。</string>
+    <string name="mr_send_speed">モールス速度 %1$d WPM（短点 %2$d ms）</string>
+    <string name="camera_permission_denied">写真を撮るにはカメラの権限が必要です。</string>
+    <string name="mr_open_settings">設定を開く</string>
+    <string name="mr_start">受信開始</string>
+    <string name="mr_stop">停止</string>
+    <string name="mr_paused">一時停止中。光に向けて「受信開始」を押してください。</string>
+    <string name="mr_calibrating">露出を調整中…</string>
+    <string name="mr_moving">スマホが動いています。止まると読み取りを再開します。</string>
+    <string name="mr_banner_moving">スマホを動かさないで！</string>
+    <string name="mr_banner_shaky">手ぶれ：もっとしっかり持ってください</string>
+    <string name="mr_aim">四角の中で点滅する光を探しています</string>
+    <string name="mr_light_found">光を見つけました。読み取り中…</string>
+    <string name="mr_recalibrate">露出を再調整</string>
+    <string name="mr_expected_speed">予想速度 %1$d WPM（短点 %2$d ms）</string>
+    <string name="mr_credit">受信方式は MorseLightCrypt(© 2026 javimentallab、MIT ライセンス)を基にしています。タップでライセンスを表示します。</string>
+    <string name="mr_speed_short">速度 %1$d WPM</string>
+    <string name="mr_mirror">リピーターモード</string>
+</resources>

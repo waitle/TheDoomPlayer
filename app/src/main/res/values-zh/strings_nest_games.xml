@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ng_ttt">井字棋</string>
+    <string name="ng_ttt_sub">三子连线</string>
+    <string name="ng_drop4">四子连珠</string>
+    <string name="ng_drop4_sub">投下棋子，四子连线</string>
+    <string name="ng_flip">翻转棋</string>
+    <string name="ng_flip_sub">夹住并翻转对方的棋子</string>
+    <string name="ng_checkers">跳棋</string>
+    <string name="ng_checkers_sub">强制吃子，升王</string>
+    <string name="ng_go9">九路围棋</string>
+    <string name="ng_go9_sub">在小棋盘上围地</string>
+    <string name="ng_xiangqi">中国象棋</string>
+    <string name="ng_xiangqi_sub">象棋：将、炮与车</string>
+    <string name="ng_five">五子棋 · 对弈</string>
+    <string name="ng_five_sub">与朋友比拼五子连线</string>
+    <string name="ng_chess">国际象棋 · 对弈</string>
+    <string name="ng_chess_sub">完整规则，与朋友对弈</string>
+    <string name="ng_battleship">海战棋</string>
+    <string name="ng_battleship_sub">藏好你的舰队，击沉对方的</string>
+    <string name="ng_numberbomb">数字炸弹</string>
+    <string name="ng_numberbomb_sub">避开隐藏的数字，坚持到最后</string>
+    <string name="ng_twentyfour">24 点</string>
+    <string name="ng_twentyfour_sub">比赛用四个数字算出 24</string>
+    <string name="ng_tilesheep">三消配对</string>
+    <string name="ng_tilesheep_sub">在牌槽装满前消除相同的三张</string>
+    <string name="ng_minerace">扫雷竞速</string>
+    <string name="ng_minerace_sub">同一片雷区，先清完者获胜</string>
+    <string name="ng_sudokurace">数独竞速</string>
+    <string name="ng_sudokurace_sub">同一道题，先填完者获胜</string>
+    <string name="ng_race2048">2048 竞速</string>
+    <string name="ng_race2048_sub">方块相同，先合成 512 者获胜</string>
+    <string name="ng_oldmaid">抽乌龟</string>
+    <string name="ng_oldmaid_sub">凑对弃牌，别被小丑牌留在手里</string>
+    <string name="ng_colorcards">颜色牌</string>
+    <string name="ng_colorcards_sub">匹配颜色或符号，出完手牌</string>
+    <string name="ng_bombcards">炸弹牌</string>
+    <string name="ng_bombcards_sub">小心摸牌，拆除炸弹否则出局</string>
+    <string name="ng_liardeck">说谎牌</string>
+    <string name="ng_liardeck_sub">虚张声势，揭穿谎言</string>
+    <string name="ng_numbertiles">数字牌</string>
+    <string name="ng_numbertiles_sub">猜出对手隐藏的数字</string>
+    <string name="ng_hearts">红心大战</string>
+    <string name="ng_hearts_sub">避开红心和黑桃皇后</string>
+    <string name="ng_bigtwo">锄大地</string>
+    <string name="ng_bigtwo_sub">压过桌面的牌，出完手牌</string>
+    <string name="ng_landlord">斗地主</string>
+    <string name="ng_landlord_sub">三人对战，叫分并出完手牌</string>
+    <string name="ng_holdem">德州扑克</string>
+    <string name="ng_holdem_sub">德州规则，边池，最多 8 手</string>
+    <string name="ng_snakebattle">贪吃蛇对决</string>
+    <string name="ng_snakebattle_sub">回合制贪吃蛇，坚持到最后</string>
+    <string name="ng_fruitmerge">合成水果</string>
+    <string name="ng_fruitmerge_sub">投下并合成水果，先合成大果者获胜</string>
+    <string name="ng_drawguess">你画我猜</string>
+    <string name="ng_drawguess_sub">用像素画出表情符号，其他人来选</string>
+    <string name="ng_truthdare">真心话大冒险</string>
+    <string name="ng_truthdare_sub">聚会题目，轮流进行</string>
+    <string name="ng_flightchess">飞行棋</string>
+    <string name="ng_flightchess_sub">掷出 6 起飞，把对手送回基地</string>
+    <string name="ng_werewolf">狼人杀</string>
+    <string name="ng_werewolf_sub">村民对狼人，夜晚与白天</string>
+    <string name="ng_mahjong">麻将</string>
+    <string name="ng_mahjong_sub">4 人，在里面选择规则</string>
+    <string name="ng_rule_guang">广东麻将</string>
+    <string name="ng_rule_guang_sub">4 人，吃、碰、杠。第一个胡牌即结束；没有暗杠</string>
+    <string name="ng_rule_si">四川麻将</string>
+    <string name="ng_rule_si_sub"></string>
+    <string name="ng_mahjongguang">牌块游戏（广东）</string>
+    <string name="ng_mahjongguang_sub">4 人，吃、碰、杠</string>
+    <string name="ng_mahjongsi">牌块游戏（四川）</string>
+    <string name="ng_mahjongsi_sub">4 人，舍弃一门花色</string>
+    <string name="ng_tilerows">拉密</string>
+    <string name="ng_tilerows_sub">摆出顺子和刻子，出完牌架上的牌</string>
+    <string name="ng_propertyrace">地产大亨</string>
+    <string name="ng_propertyrace_sub">掷骰、买地、收租</string>
+    <string name="ng_heroduel">英雄对决</string>
+    <string name="ng_heroduel_sub">攻击、闪避和治疗牌</string>
+    <string name="nm_enemy">敌方海域</string>
+    <string name="nm_fleet">你的舰队</string>
+    <string-array name="nm_truths">
+        <item>今年你做过最尴尬的事是什么？</item>
+        <item>这群人里你最信任谁来保守秘密？</item>
+        <item>你有什么让你有点难为情的习惯？</item>
+        <item>小时候你最害怕什么？</item>
+        <item>你说过的最棒的谎话是什么？</item>
+        <item>你哪个应用用得太多了？</item>
+        <item>你有什么在场没人知道的才艺？</item>
+        <item>你最傻的恐惧是什么？</item>
+        <item>你上一次哭是什么时候，为什么？</item>
+        <item>你最没用的技能是什么？</item>
+        <item>如果能和在场的某人互换一天人生，你选谁，为什么？</item>
+        <item>有哪条规则你偷偷喜欢违反？</item>
+    </string-array>
+    <string-array name="nm_dares">
+        <item>模仿群里的某个人，越像越好。</item>
+        <item>大声唱出任意一首歌的副歌。</item>
+        <item>在下一次轮到你之前，只能用疑问句说话。</item>
+        <item>做十个开合跳。</item>
+        <item>以最快的速度倒背字母表。</item>
+        <item>讲一个笑话，并且保持一脸严肃。</item>
+        <item>像企鹅一样走到房间另一头再走回来。</item>
+        <item>让大家挑一个搞笑的姿势，并保持十秒。</item>
+        <item>在下一次轮到你之前，只能小声说话。</item>
+        <item>五秒内说出房间里的五样东西。</item>
+        <item>用一句话夸奖在场的每一个人。</item>
+        <item>闭上眼睛给群里的某个人画一幅肖像。</item>
+    </string-array>
+</resources>

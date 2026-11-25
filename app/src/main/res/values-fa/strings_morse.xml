@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_morse">گیرنده مورس</string>
+    <string name="tool_morse_sub">خواندن نور چشمک‌زن</string>
+    <string name="mr_permission">برای خواندن نور چشمک‌زن به دوربین نیاز است. ویدیو فقط در همین گوشی تحلیل می‌شود و ذخیره یا ارسال نمی‌شود.</string>
+    <string name="mr_permission_btn">اجازه دوربین</string>
+    <string name="mr_lens_ultra">فوق‌عریض %1$s</string>
+    <string name="mr_lens_main">اصلی %1$s</string>
+    <string name="mr_lens_tele">تله %1$s</string>
+    <string name="mr_zoom">زوم %1$s</string>
+    <string name="mr_received">متن دریافتی</string>
+    <string name="mr_received_empty">هنوز چیزی دریافت نشده</string>
+    <string name="mr_clear">پاک کردن</string>
+    <string name="mr_copy">کپی</string>
+    <string name="mr_live">در حال خواندن · حدود %1$d کلمه در دقیقه</string>
+    <string name="mr_error">دوربین باز نمی‌شود. بررسی کنید برنامه دیگری از آن استفاده نکند.</string>
+    <string name="mr_retry">تلاش دوباره</string>
+    <string name="mr_lens_failed">این لنز باز نمی‌شود و به لنز اصلی برمی‌گردد.</string>
+    <string name="mr_no_camera">این دستگاه دوربین پشتی قابل استفاده ندارد.</string>
+    <string name="mr_send_speed">سرعت مورس %1$d کلمه در دقیقه (نقطه %2$d میلی‌ثانیه)</string>
+    <string name="camera_permission_denied">برای عکس گرفتن به اجازه دوربین نیاز است.</string>
+    <string name="mr_open_settings">باز کردن تنظیمات</string>
+    <string name="mr_start">شروع دریافت</string>
+    <string name="mr_stop">توقف</string>
+    <string name="mr_paused">متوقف شده. گوشی را به سمت نور بگیرید و «شروع دریافت» را بزنید.</string>
+    <string name="mr_calibrating">در حال تنظیم نوردهی…</string>
+    <string name="mr_moving">گوشی در حال حرکت است. وقتی ثابت شود، خواندن ادامه می‌یابد.</string>
+    <string name="mr_banner_moving">گوشی را تکان ندهید!</string>
+    <string name="mr_banner_shaky">لرزش: محکم‌تر نگه دارید</string>
+    <string name="mr_aim">در حال جست‌وجوی نور چشمک‌زن در مربع</string>
+    <string name="mr_light_found">نور پیدا شد، در حال خواندن…</string>
+    <string name="mr_recalibrate">تنظیم دوباره نوردهی</string>
+    <string name="mr_expected_speed">سرعت مورد انتظار %1$d کلمه در دقیقه (نقطه %2$d میلی‌ثانیه)</string>
+    <string name="mr_credit">روش دریافت از MorseLightCrypt (© 2026 javimentallab، مجوز MIT) گرفته شده است. برای دیدن مجوز بزنید.</string>
+    <string name="mr_speed_short">سرعت %1$d WPM</string>
+    <string name="mr_mirror">حالت تکرارکننده</string>
+</resources>

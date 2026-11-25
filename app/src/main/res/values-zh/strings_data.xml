@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xd_title">外部数据</string>
+    <string name="xd_ai_title">AI 设置</string>
+    <string name="xd_grp_kb">回答资料</string>
+    <string name="xd_grp_guide">图鉴</string>
+    <string name="xd_grp_map">地图</string>
+    <string name="xd_chat_model">对话模型</string>
+    <string name="xd_get">获取</string>
+    <string name="xd_update">更新</string>
+    <string name="xd_go">在外部数据中获取</string>
+    <string name="xd_drugs_desc">药品搜索使用的药片照片和官方说明书。</string>
+    <string name="xd_no_folder">未选择文件夹</string>
+</resources>

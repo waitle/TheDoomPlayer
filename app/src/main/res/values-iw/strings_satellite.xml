@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_satellite">מכשירי עזר</string>
+    <string name="tool_satellite_sub">הפכו טלפונים רזרביים לממסרים ולתצפיות</string>
+
+    <string name="sat_tab_owner">מכשירי העזר שלי</string>
+    <string name="sat_tab_self">להשתמש בטלפון הזה כמכשיר עזר</string>
+    <string name="sat_owner_intro">השאירו טלפונים רזרביים בקרבת מקום כמכשירי עזר. הם מעבירים הודעות, משדרים מחדש את משואת הסימון שלכם, עוקבים אחר משואות אחרות, עוזרים זה לזה לקלוט אותות חלשים ויכולים לשמש כתצפיות. הקישו על רישום מכשיר וחברו את הטלפון הרזרבי באמצעות PIN או קוד QR. מכשירי העזר מנוהלים בנפרד מרשימת החברים שלכם.</string>
+    <string name="sat_add">רישום מכשיר</string>
+    <string name="sat_pair_first">צימוד טלפון</string>
+    <string name="sat_close">סגירה</string>
+
+    <string name="sat_edge_title">שידור קצה (קליטה משולבת)</string>
+    <string name="sat_edge_off">כבוי. נדלק כשלמכשיר עזר יש תפקיד שידור קצה.</string>
+    <string name="sat_edge_on">דלוק. הודעות נשלחות גם כחלקי שידור מקודדים, וחלקים שמכשירי העזר שלכם שומעים משולבים כדי לשחזר הודעות חלשות.</string>
+    <string name="sat_edge_rx_only">הטלפון הזה אינו יכול לשלוח פרסום מורחב מקודד, ולכן הוא רק מאזין ומשלב.</string>
+    <string name="sat_edge_stats">שוחזרו %1$d · חלקים %2$d · בתהליך %3$d · בתור %4$d</string>
+
+    <string name="sat_status_unknown">עדיין אין סטטוס. הוא יגיע כשמכשיר העזר יהיה בטווח.</string>
+    <string name="sat_status_line">סוללה %1$s (%2$s) · קישורים %3$d · מעביר %4$d · שוחזרו %5$d · %6$s</string>
+    <string name="sat_charging">בטעינה</string>
+    <string name="sat_on_battery">על סוללה</string>
+    <string name="sat_some_paused">חלק מהתפקידים מושהים (סוללה בלבד, או שמסך מכשיר העזר כבוי).</string>
+    <string name="sat_backup_held">מחזיק גיבוי מוצפן: %1$d KB (%2$s)</string>
+    <string name="sat_fold">כיווץ</string>
+    <string name="sat_unfold">הצגה</string>
+    <string name="sat_roles">תפקידים</string>
+    <string name="sat_roles_hint">על סוללה רק ממסר, משואה, מעקב, עוגן וגיבוי ממשיכים לפעול. בזמן טעינה הכול פועל. מצלמה, צליל ומעקב מורס דורשים שמסך מכשיר העזר יהיה פתוח.</string>
+    <string name="sat_actions">פעולות</string>
+    <string name="sat_cmd_ping">רענון סטטוס</string>
+    <string name="sat_cmd_snapshot">צילום תמונה</string>
+    <string name="sat_cmd_torch">SOS בפנס</string>
+    <string name="sat_cmd_screen">SOS במסך</string>
+    <string name="sat_cmd_stop">עצירת האות</string>
+    <string name="sat_cmd_ring">צלצול</string>
+    <string name="sat_cmd_anchor">הונח כאן</string>
+    <string name="sat_cmd_backup">גיבוי אליו</string>
+    <string name="sat_cmd_restore">שחזור ממנו</string>
+    <string name="sat_no_fix">עדיין אין נעילת מיקום.</string>
+    <string name="sat_remove">מחיקה</string>
+    <string name="sat_remove_confirm">למחוק את %1$s ממכשירי העזר שלכם? כדי להשתמש בו שוב, יש לחבר אותו מחדש.</string>
+
+    <string name="sat_role_relay">ממסר</string>
+    <string name="sat_role_beacon_proxy">שידור המשואה שלי בשמי</string>
+    <string name="sat_role_beacon_watch">מעקב אחר משואות</string>
+    <string name="sat_role_edge">שידור קצה</string>
+    <string name="sat_role_anchor">עוגן מיקום</string>
+    <string name="sat_role_storm">אזהרת סערה</string>
+    <string name="sat_role_vibration">רעידות</string>
+    <string name="sat_role_sound">צליל</string>
+    <string name="sat_role_camera">תנועה במצלמה</string>
+    <string name="sat_role_morse">מעקב מורס</string>
+    <string name="sat_role_ai">תשובות AI</string>
+    <string name="sat_role_backup">אחסון גיבוי</string>
+
+    <string name="sat_ai_title">שאלו את ה-AI של מכשיר העזר</string>
+    <string name="sat_ai_hint">שאלה</string>
+    <string name="sat_ai_ask">שאל</string>
+    <string name="sat_ai_waiting">ממתין לתשובה…</string>
+
+    <string name="sat_located_title">מיקומי משואות (משוערים)</string>
+    <string name="sat_located_hint">מוערך לפי עוצמת האות ששמעתם אתם ומכשירי העזר שלכם. מדויק רק לעשרות מטרים.</string>
+    <string name="sat_located_row">%1$s: %2$s (±%3$d מ׳, %4$d נקודות)</string>
+    <string name="sat_log_title">דיווחי מכשירי עזר</string>
+
+    <string name="sat_backup_sending">שולח גיבוי %1$d/%2$d</string>
+    <string name="sat_backup_receiving">מקבל גיבוי %1$d/%2$d</string>
+    <string name="sat_backup_sent">הגיבוי נשלח. מכשיר העזר ידווח כשהגיבוי יישמר.</string>
+    <string name="sat_backup_failed">לא ניתן ליצור את הגיבוי.</string>
+    <string name="sat_backup_too_big">הגיבוי גדול מכדי להישלח ברשת ה-mesh (512 KB לכל היותר). השתמשו בגיבוי הקובץ בהגדרות.</string>
+    <string name="sat_backup_no_key">המסנג׳ר עדיין לא מוכן.</string>
+    <string name="sat_backup_bad">לא ניתן לפתוח את הגיבוי. ייתכן שהוא שייך לטלפון אחר או שהוא פגום.</string>
+    <string name="sat_restore">שחזור רשומות</string>
+    <string name="sat_restore_confirm">להחליף את הרשומות בטלפון הזה בגיבוי מ-%1$s? האפליקציה תופעל מחדש.</string>
+    <string name="sat_restore_go">שחזור</string>
+    <string name="sat_backup_scope">הגיבוי נעול במפתח המסנג׳ר של הטלפון הזה, ולכן מכשיר העזר אינו יכול לקרוא אותו. הוא ניתן לשחזור רק בטלפון הזה (להחזרת רשומות אחורה); לאחר איפוס או בטלפון חדש, השתמשו בגיבוי הקובץ בהגדרות.</string>
+
+    <string name="sat_self_intro">הפכו את הטלפון הזה למכשיר עזר של טלפון אחר (הבעלים). אין בו אף אחד ממפתחות הבעלים והוא מקבל פקודות רק מהבעלים שאליו הוא מחובר.</string>
+    <string name="sat_self_owner">מכשיר עזר של %1$s</string>
+    <string name="sat_self_power">סוללה %1$s (%2$s)</string>
+    <string name="sat_policy_charging">בטעינה: כל התפקידים פועלים, והממסר פועל בהספק מלא.</string>
+    <string name="sat_policy_battery">על סוללה: רק ממסר, שידור משואה בשם הבעלים, מעקב משואות, עוגן וגיבוי פועלים. חברו לחשמל כדי להפעיל הכול.</string>
+    <string name="sat_mirroring">משדר מחדש את משואת הבעלים</string>
+    <string name="sat_mirroring_sos">משדר מחדש את משואת ה-SOS של הבעלים</string>
+    <string name="sat_anchor_set">הונח ב-%1$s</string>
+    <string name="sat_self_counts">דיווחים %1$d · תשובות %2$d · שוחזרו %3$d</string>
+    <string name="sat_waiting_config">ממתין שהבעלים יבחר תפקידים.</string>
+    <string name="sat_roles_owner_sets">הבעלים בוחר תפקידים מהטלפון שלו.</string>
+    <string name="sat_grant_sensors">אפשר מצלמה ומיקרופון</string>
+    <string name="sat_keep_open">השאירו את המסך הזה פתוח כדי להפעיל מצלמה, צליל ומעקב מורס. שאר התפקידים ממשיכים לפעול ברקע.</string>
+    <string name="sat_leave">הפסקת פעילות כמכשיר עזר</string>
+    <string name="sat_leave_confirm">להפסיק לפעול כמכשיר עזר ולהתנתק מהבעלים? הגיבוי השמור יישאר עד שתמחקו את האפליקציה.</string>
+    <string name="sat_morse_waiting">מחפש אותות אור…</string>
+
+    <string name="sat_channel">דיווחי מכשירי עזר</string>
+    <string name="sat_channel_urgent">התראות מכשירי עזר</string>
+    <string name="sat_notify_title">%1$s: %2$s</string>
+    <string name="sat_snapshot_caption">תמונה ממכשיר העזר</string>
+    <string name="sat_err_snapshot_screen">צילום דורש שמסך מכשיר העזר יהיה פתוח (ושמעקב מורס יהיה כבוי).</string>
+    <string name="sat_err_snapshot">לא ניתן לצלם.</string>
+    <string name="sat_err_snapshot_link">התמונה צולמה, אך אין קישור מהיר לשליחתה.</string>
+    <string name="sat_err_ai_off">תשובות AI כבויות במכשיר העזר הזה (או שהוא אינו בטעינה).</string>
+    <string name="sat_err_ai_model">אין מודל AI מוכן במכשיר העזר הזה.</string>
+    <string name="sat_err_no_backup">אין גיבוי שמור.</string>
+
+    <string name="sat_ev_vibration">רעידות</string>
+    <string name="sat_ev_sound">צליל חזק</string>
+    <string name="sat_ev_camera">זוהתה תנועה</string>
+    <string name="sat_ev_storm">הלחץ יורד במהירות</string>
+    <string name="sat_ev_morse">התקבל מורס</string>
+    <string name="sat_ev_beacon_sos">נשמעה משואת SOS</string>
+    <string name="sat_ev_beacon_new">נשמעה משואה</string>
+    <string name="sat_ev_low_battery">סוללה חלשה</string>
+    <string name="sat_ev_backup">גיבוי נשמר</string>
+    <string name="sat_ev_info">הודעה</string>
+    <string name="sat_clock_ahead">שעון מכשיר העזר מקדים את הטלפון הזה בכ-%1$d דקות; השעות מתוקנות.</string>
+    <string name="sat_clock_behind">שעון מכשיר העזר מאחר ביחס לטלפון הזה בכ-%1$d דקות; השעות מתוקנות.</string>
+    <string name="sat_only_one_owner">הטלפון הזה הוא מכשיר עזר, ולכן לא יכולים להיות לו מכשירי עזר. צא קודם ממצב מכשיר עזר.</string>
+    <string name="sat_only_one_self">לטלפון הזה יש %1$d מכשירי עזר, ולכן הוא לא יכול להיות מכשיר עזר. הסר אותם קודם.</string>
+    <string name="sat_lock_required">למכשיר עזר חייבת להיות נעילת אפליקציה, כי הוא שומר את הגיבוי של הבעלים ומבצע את הפקודות שלו. הגדירו קוד גישה לפני ההתחברות.</string>
+    <string name="sat_lock_missing">נעילת האפליקציה כבויה, ולכן כל תפקידי מכשיר העזר מושהים. הגדר קוד כדי להמשיך.</string>
+    <!-- 보조 디바이스 전용 연결 -->
+    <string name="sat_none">עדיין אין מכשירי עזר. הקישו על רישום מכשיר כדי לחבר טלפון רזרבי.</string>
+    <string name="sat_list_title">מכשירים מחוברים (%1$d)</string>
+    <string name="sat_delegate">פונקציות להעברה</string>
+    <string name="sat_delegate_hint">המכשיר הזה מבצע רק את הפונקציות שתפעילו.</string>
+    <string name="sat_lock_title">נדרשת נעילת אפליקציה</string>
+    <string name="sat_lock_on">נעילת האפליקציה פועלת</string>
+    <string name="sat_connect">התחברות</string>
+    <string name="sat_linked_owner">%1$s הוא עכשיו מכשיר העזר שלכם.</string>
+    <string name="sat_linked_self">הטלפון הזה הוא עכשיו מכשיר עזר של %1$s.</string>
+    <string name="sat_link_failed">החיבור הצליח, אבל לא ניתן היה לרשום אותו כמכשיר עזר. טלפון לא יכול להיות בעלים ומכשיר עזר בו-זמנית, ומכשיר עזר צריך נעילת אפליקציה.</string>
+    <string name="sat_pair_mine">הקוד שלי</string>
+    <string name="sat_pair_theirs">הזנת הקוד של הצד השני</string>
+    <string name="sat_pair_hint_owner">בטלפון שישמש כמכשיר עזר, פתחו את הכרטיסייה \"%1$s\" והקישו \"%2$s\". אחר כך הזינו את הקוד של אחד בשני. הוא לא נוסף לרשימת החברים.</string>
+    <string name="sat_pair_hint_self">בטלפון הראשי, פתחו את הכרטיסייה \"%1$s\" והקישו \"%2$s\". אחר כך הזינו את הקוד של אחד בשני. הוא לא נוסף לרשימת החברים.</string>
+    <string name="sat_link_waiting">ממתין לאישור מהטלפון השני…</string>
+    <string name="sat_conflict_owners">שני הטלפונים בחרו לרשום מכשיר, ושניהם ניסו להיות הראשי. החיבור עם %1$s בוטל. בטלפון שישמש כמכשיר עזר, פתחו את הכרטיסייה \"%2$s\", הקישו \"%3$s\" וצמדו מחדש.</string>
+    <string name="sat_conflict_helpers">שני הטלפונים בחרו להיות מכשיר עזר. החיבור עם %1$s בוטל. בטלפון הראשי, פתחו את הכרטיסייה \"%2$s\", הקישו \"%3$s\" וצמדו מחדש.</string>
+    <string name="sat_photos">תמונות שהתקבלו</string>
+    <string name="sat_motion_caption">תמונת תנועה</string>
+    <string name="sat_live">צפייה חיה</string>
+    <string name="sat_live_close">סגירה</string>
+    <string name="sat_live_connecting">מתחבר למצלמה…</string>
+    <string name="sat_live_stats">%1$.1f פריימים/ש׳ · %2$d KB/s</string>
+    <string name="sat_live_fail_screen">פתחו קודם את מסך מכשיר העזר. אנדרואיד חוסם את המצלמה כשהמסך לא פתוח.</string>
+    <string name="sat_live_fail_camera">המצלמה של מכשיר העזר לא זמינה (אין הרשאה, או שמעקב המורס משתמש בה).</string>
+    <string name="sat_live_fail_bt">מכשיר העזר לא הצליח לפתוח ערוץ וידאו ב-Bluetooth.</string>
+    <string name="sat_live_fail_connect">לא ניתן להתחבר. צפייה חיה פועלת רק כששני המכשירים מחוברים ישירות, לא דרך טלפונים אחרים.</string>
+    <string name="sat_live_timeout">מכשיר העזר לא עונה. בדקו שהמסנג׳ר בו פועל ושמסך מכשיר העזר פתוח.</string>
+    <string name="sat_live_ended">הצפייה החיה הסתיימה.</string>
+    <string name="sat_live_on_helper">%1$s צופה במצלמה הזו בשידור חי.</string>
+</resources>

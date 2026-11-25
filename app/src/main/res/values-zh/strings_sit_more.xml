@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sx_places">最近的避难所 · AED · 水源</string>
+    <string name="sx_medical">给救援人员看的医疗卡</string>
+    <string name="sx_sec_long">如果持续数日</string>
+    <string name="sx_outage">停电停水：厕所、卫生、食物</string>
+    <string name="sx_vulnerable">婴儿、老人、病人、孕妇、残障人士、宠物</string>
+    <string name="sx_psych">恐慌、惊吓，安抚自己和他人</string>
+    <string name="sx_sec_where">你被困在哪里？</string>
+    <string name="sx_car_winter">在雪天或寒冷中的车里</string>
+    <string name="sx_sea">海上或海岸（潮汐、离岸流、漂流）</string>
+    <string name="sx_avalanche">在雪山上</string>
+</resources>

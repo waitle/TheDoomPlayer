@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_pulse">Heart rate</string>
+    <string name="tool_pulse_sub">Camera and flash</string>
+    <string name="hr_permission">Measuring your heart rate needs the camera. Frames are only measured for brightness on this phone and are never saved or sent.</string>
+    <string name="hr_no_flash">This device has no rear camera with a flash.</string>
+    <string name="hr_start">Start measuring</string>
+    <string name="hr_again">Measure again</string>
+    <string name="hr_no_finger">Cover the lens and the flash with a fingertip</string>
+    <string name="hr_settling">Finger found. Hold still…</string>
+    <string name="hr_measuring">Measuring — keep still</string>
+    <string name="hr_weak">Weak signal. Press a little lighter or harder and keep still.</string>
+    <string name="hr_done">Done · %1$d beats per minute</string>
+    <string name="hr_timeout">Couldn\'t get a reading. Warm cold hands first, then try again.</string>
+    <string name="hr_sos_busy">The SOS flashlight is on. Turn it off to measure.</string>
+    <string name="hr_disclaimer">This is not a medical device and the value can be wrong. It reads poorly when the pulse is weak or irregular (cold hands, shock, arrhythmia). If someone is unresponsive and not breathing normally, don\'t measure — call for help and start chest compressions.</string>
+</resources>

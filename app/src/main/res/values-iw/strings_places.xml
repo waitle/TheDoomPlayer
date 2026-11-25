@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_places">מקלטים · AED · מים</string>
+    <string name="tool_places_sub">המקומות הקרובים ביותר מחבילת מיקומים מיובאת</string>
+    <string name="pl_import_body">הכלי הזה מציג את המקלט, ה-AED, נקודת המים לשעת חירום או בית החולים הקרובים בלי רשת. הוא דורש חבילת מיקומים (.placepack) שבונים במחשב מנתונים ציבוריים ומעתיקים לטלפון.</string>
+    <string name="pl_import_how">האפליקציה אינה מגיעה עם נתוני מיקום. ראו docs/PACKAGING.md (packtool places-build) כדי לבנות חבילה מקובץ CSV עם קואורדינטות.</string>
+    <string name="pl_import">ייבוא חבילת מיקומים</string>
+    <string name="pl_replace">החלפת חבילת מיקומים</string>
+    <string name="pl_import_failed">לא ניתן היה לקרוא את הקובץ כחבילת מיקומים.</string>
+    <string name="pl_kind_all">הכול %1$d</string>
+    <string name="pl_kind_shelter">מקלט</string>
+    <string name="pl_kind_aed">AED</string>
+    <string name="pl_kind_water">מים לשעת חירום</string>
+    <string name="pl_kind_hospital">בית חולים · מיון</string>
+    <string name="pl_kind_other">אחר</string>
+    <string name="pl_data_basis">נתונים נכון ל-%1$s · מקור: %2$s</string>
+    <string name="pl_warning">מקומות עשויים להיות סגורים, לעבור או להיות נעולים. המרחק הוא בקו אווירי, לא מסלול ההליכה. אם מישהו התמוטט, קראו לעזרה והתחילו ב-CPR; שלחו אדם אחר להביא את ה-AED.</string>
+    <string name="pl_need_location">נדרשת הרשאת מיקום כדי למצוא את המקומות הקרובים.</string>
+    <string name="pl_allow_location">אישור מיקום</string>
+    <string name="pl_waiting_fix">ממתינים למיקום GPS… צאו החוצה או התקרבו לחלון.</string>
+    <string name="pl_none">אין מהסוג הזה ברדיוס 300 ק\"מ בחבילה.</string>
+    <string name="pl_distance">%1$s · %2$s</string>
+    <string name="pl_save_waypoint">שמירה כנקודת ציון ופתיחת המפה</string>
+    <string name="pl_copy">העתקה</string>
+    <string name="pl_saved">נשמר כנקודת ציון</string>
+    <string name="pl_copied">הועתק</string>
+    <string name="pl_data_title">מקלטים · מיקומי דפיברילטורים</string>
+    <string name="pl_installed">%2$d מקומות · נתונים נכון ל-%1$s</string>
+    <string name="pl_download">הורדת מיקומים</string>
+    <string name="pl_update">עדכון מיקומים</string>
+    <string name="pl_delete">מחיקת מיקומים</string>
+    <string name="pl_dl_title">מיקומי מקלטים ודפיברילטורים</string>
+    <string name="pl_latest">המיקומים כבר מעודכנים.</string>
+    <string name="pl_offline">לא ניתן להגיע לשרת נתוני המיקומים. בדקו את החיבור.</string>
+    <string name="pl_failed">לא ניתן היה להוריד את המיקומים.</string>
+    <string name="pl_done">המיקומים הותקנו.</string>
+    <string name="pl_bad">קובץ המיקומים שהורד לא היה תקין ולא הותקן.</string>
+    <string name="pl_spot_count">%d יחידות במקום הזה</string>
+</resources>

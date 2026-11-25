@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_sec_saver">省电</string>
+    <string name="set_saver_auto_now">电量不足，省电模式已开启。</string>
+    <string name="set_black_theme">纯黑屏幕</string>
+    <string name="saver_warn_title">省电模式已开启</string>
+    <string name="saver_warn_body">为节省电量，除 SOS 外的蓝牙信号（安全信标、通讯、对讲机）将以中等功率发送，其他手机能发现你的距离会变短。SOS 信号仍以最大功率发送。附近设备也会批量接收，新设备可能最多延迟 15 秒才显示。</string>
+    <string name="saver_warn_short">开启期间蓝牙信号覆盖距离变短（SOS 除外）。</string>
+</resources>

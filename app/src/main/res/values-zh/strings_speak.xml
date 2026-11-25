@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sp_read">🔊 朗读</string>
+    <string name="sp_stop">■ 停止朗读</string>
+    <string name="sp_no_voice">这部手机上没有该语言的语音。有网络时，请在手机的文字转语音设置中安装语音数据。</string>
+    <string name="sp_cpr_voice">语音提示（已按压 30 次，切换）</string>
+</resources>

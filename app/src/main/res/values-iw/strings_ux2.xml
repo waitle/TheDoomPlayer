@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tl_sup_people_basis">מספר אנשים (לחישוב הימים)</string>
+    <string name="tl_sup_people_n">%1$d</string>
+    <string name="tl_sup_people_less">פחות אנשים</string>
+    <string name="tl_sup_people_more">יותר אנשים</string>
+    <string name="cmp_coord_target">יעד לפי קואורדינטות</string>
+    <string name="cmp_clear_target">ניקוי היעד</string>
+    <string name="cmp_paste_coord">הדבקת קואורדינטות</string>
+    <string name="cmp_pick_map">בחירה במפה</string>
+    <string name="cmp_keep_on">השארת המסך דלוק</string>
+    <string name="cmp_coord_label">קואורדינטות</string>
+    <string name="cmp_coord_hint">למשל 37.5665, 126.9780 או 37°33\'59\"N 126°58\'40\"E</string>
+    <string name="cmp_coord_invalid">לא ניתן לקרוא את הקואורדינטות</string>
+    <string name="cmp_paste">הדבקה</string>
+    <string name="cmp_coord_name">שם (לא חובה)</string>
+    <string name="cmp_set_target">הגדרה כיעד</string>
+    <string name="cmp_pick_banner">לחצו לחיצה ארוכה על המפה ואז על “יעד מצפן”</string>
+    <string name="cmp_aim_here">יעד מצפן</string>
+    <string name="ux_set_dark_detail">פרטי מצב כהה</string>
+    <string name="ux_set_dark_green">יעילות מרבית</string>
+    <string name="ux_set_dark_red">חדר חושך</string>
+    <string name="wk_private_phrase_body">כל מי שמזין את אותה סיסמה נכנס לאותו חדר. גם מילה קצרה מתאימה, אבל מילה נדירה בטוחה יותר.</string>
+    <string name="wk_private_phrase_label">סיסמת החדר</string>
+    <string name="wk_private_phrase_hint">כל מילה שסיכמתם בקבוצה</string>
+    <string name="wk_private_phrase_short">יש להזין לפחות 2 תווים</string>
+    <string name="wk_private_phrase_code">קוד חדר %1$s</string>
+    <string name="wk_private_share_phrase">סיסמת חדר פרטי בקשר: %1$s</string>
+    <string name="set_tool_group_up">הזזת %1$s למעלה</string>
+    <string name="set_tool_group_down">הזזת %1$s למטה</string>
+</resources>

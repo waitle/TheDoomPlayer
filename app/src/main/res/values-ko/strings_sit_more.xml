@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sx_places">가까운 대피소·AED·급수 시설</string>
+    <string name="sx_medical">구조자에게 보여 줄 의료 정보 카드</string>
+    <string name="sx_sec_long">며칠 이어질 때</string>
+    <string name="sx_outage">정전·단수: 화장실·위생·음식</string>
+    <string name="sx_vulnerable">아기·노인·환자·임산부·장애인·반려동물</string>
+    <string name="sx_psych">불안·충격, 나와 다른 사람 진정시키기</string>
+    <string name="sx_sec_where">어디에 갇혔나요</string>
+    <string name="sx_car_winter">눈·한파 속 차 안</string>
+    <string name="sx_sea">바다·해안(밀물·이안류·표류)</string>
+    <string name="sx_avalanche">눈 덮인 산</string>
+</resources>

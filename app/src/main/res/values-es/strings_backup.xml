@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bk_backup">Copia de seguridad de mis registros</string>
+    <string name="bk_backup_sub">Diario, puntos de ruta, rutas, suministros, ficha médica</string>
+    <string name="bk_restore">Restaurar registros</string>
+    <string name="bk_done">Se guardaron %1$d archivo(s) de registros. El archivo no está cifrado; contiene tu ficha médica y tu diario.</string>
+    <string name="bk_failed">No se pudo escribir la copia de seguridad.</string>
+    <string name="bk_restore_confirm">Los registros de la copia sustituyen a los de este teléfono (diario, puntos de ruta, rutas, notas del mapa, suministros, ficha médica, listas de comprobación, favoritos). Esta acción no se puede deshacer. Los mapas, los modelos de IA, los paquetes y los amigos de malla no forman parte de la copia. La app se reiniciará después.</string>
+    <string name="bk_restore_go">Restaurar</string>
+    <string name="bk_cancel">Cancelar</string>
+    <string name="bk_restore_failed">Ese archivo no es una copia de seguridad de esta app o está dañado. No se cambió nada.</string>
+    <string name="bk_busy_checkin">Hay un aviso de regreso en curso. Termínalo antes de restaurar, porque la app se reinicia.</string>
+</resources>

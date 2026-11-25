@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux_sos_channel">Сигнал спасения</string>
+    <string name="ux_sos_notif_title">Передаётся сигнал спасения</string>
+    <string name="ux_sos_notif_text">Фонарик и сирена продолжают работать при выключенном экране</string>
+    <string name="ux_sos_notif_stop">Остановить всё</string>
+    <string name="ux_sos_all_on">Включить всё\nФонарик · Экран · Сирена</string>
+    <string name="ux_sos_all_off">■ Остановить всё</string>
+    <string name="ux_sos_sending">Передача сигнала</string>
+    <string name="ux_sos_tap_stop">Нажмите на экран, чтобы остановить вспышки</string>
+    <string name="ux_sos_tile">Сигнал спасения</string>
+    <string name="ux_timer_channel">Таймеры</string>
+    <string name="ux_timer_notif_title">Таймер сработал</string>
+    <string name="ux_timer_exact_hint">Точные будильники не разрешены, поэтому таймер может сработать с опозданием на несколько минут, пока телефон простаивает.</string>
+    <string name="ux_timer_exact_allow">Разрешить точные будильники</string>
+    <string name="ux_tools_recent">Недавние</string>
+    <string name="ux_tools_all">Все</string>
+    <string name="ux_sit_urgent">Если срочно</string>
+    <string name="ux_home_sos_active">Сигнал спасения включён</string>
+    <string name="ux_set_display">Экран</string>
+    <string name="ux_set_theme">Режим экрана</string>
+    <string name="ux_set_theme_dark">Тёмный</string>
+    <string name="ux_set_theme_light">Светлый</string>
+    <string name="ux_set_theme_red">Красная ночь</string>
+    <string name="ux_set_text_size">Размер текста</string>
+    <string name="ux_set_text_normal">Обычный</string>
+    <string name="ux_set_text_large">Крупный</string>
+    <string name="ux_set_text_xlarge">Самый крупный</string>
+</resources>

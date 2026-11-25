@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ng_ttt">三目並べ</string>
+    <string name="ng_ttt_sub">3つ並べよう</string>
+    <string name="ng_drop4">四目並べ</string>
+    <string name="ng_drop4_sub">コマを落として4つ並べる</string>
+    <string name="ng_flip">リバーシ</string>
+    <string name="ng_flip_sub">挟んで相手のコマを裏返す</string>
+    <string name="ng_checkers">チェッカー</string>
+    <string name="ng_checkers_sub">強制キャプチャ、キングを目指せ</string>
+    <string name="ng_go9">囲碁 9路盤</string>
+    <string name="ng_go9_sub">小さな盤で陣地を囲む</string>
+    <string name="ng_xiangqi">シャンチー</string>
+    <string name="ng_xiangqi_sub">中国将棋：将、砲、車</string>
+    <string name="ng_five">五目並べ · 対戦</string>
+    <string name="ng_five_sub">友だちと5つ並べる</string>
+    <string name="ng_chess">チェス · 対戦</string>
+    <string name="ng_chess_sub">フルルールで友だちと対戦</string>
+    <string name="ng_battleship">バトルシップ</string>
+    <string name="ng_battleship_sub">艦隊を隠して敵を沈める</string>
+    <string name="ng_numberbomb">ナンバーボム</string>
+    <string name="ng_numberbomb_sub">隠れた数字を避けて最後まで生き残れ</string>
+    <string name="ng_twentyfour">24を作ろう</string>
+    <string name="ng_twentyfour_sub">4つの数字で24を作る早押し勝負</string>
+    <string name="ng_tilesheep">タイルマッチ</string>
+    <string name="ng_tilesheep_sub">トレイが埋まる前に3つそろえて消す</string>
+    <string name="ng_minerace">マインレース</string>
+    <string name="ng_minerace_sub">同じ地雷原で先にクリアした人の勝ち</string>
+    <string name="ng_sudokurace">数独レース</string>
+    <string name="ng_sudokurace_sub">同じ問題を先に埋めた人の勝ち</string>
+    <string name="ng_race2048">2048レース</string>
+    <string name="ng_race2048_sub">同じタイルで先に512を作った人の勝ち</string>
+    <string name="ng_oldmaid">ババ抜き</string>
+    <string name="ng_oldmaid_sub">ペアを作ってジョーカーを残さない</string>
+    <string name="ng_colorcards">カラーカード</string>
+    <string name="ng_colorcards_sub">色か記号を合わせて手札をなくす</string>
+    <string name="ng_bombcards">ボムカード</string>
+    <string name="ng_bombcards_sub">慎重に引いて、解除しないと脱落</string>
+    <string name="ng_liardeck">ライアーズデック</string>
+    <string name="ng_liardeck_sub">カードをはったりで出し、ウソを見破る</string>
+    <string name="ng_numbertiles">ナンバータイル</string>
+    <string name="ng_numbertiles_sub">相手の隠れた数字を当てる</string>
+    <string name="ng_hearts">ハーツ</string>
+    <string name="ng_hearts_sub">ハートとスペードのクイーンを避ける</string>
+    <string name="ng_bigtwo">大老二(ビッグツー)</string>
+    <string name="ng_bigtwo_sub">場より強い手を出して手札をなくす</string>
+    <string name="ng_landlord">闘地主</string>
+    <string name="ng_landlord_sub">3人で入札して手札を出し切る</string>
+    <string name="ng_holdem">ホールデムポーカー</string>
+    <string name="ng_holdem_sub">テキサスルール、サイドポット、最大8ハンド</string>
+    <string name="ng_snakebattle">スネークバトル</string>
+    <string name="ng_snakebattle_sub">ターン制のヘビ、最後まで生き残れ</string>
+    <string name="ng_fruitmerge">フルーツマージ</string>
+    <string name="ng_fruitmerge_sub">フルーツを落として合体、先に大玉を作れ</string>
+    <string name="ng_drawguess">お絵かきクイズ</string>
+    <string name="ng_drawguess_sub">絵文字をドット絵で描いて、みんなが当てる</string>
+    <string name="ng_truthdare">真実か挑戦か</string>
+    <string name="ng_truthdare_sub">パーティーのお題を順番に</string>
+    <string name="ng_flightchess">ダイスレース</string>
+    <string name="ng_flightchess_sub">6で出発、ライバルを基地へ送り返せ</string>
+    <string name="ng_werewolf">人狼</string>
+    <string name="ng_werewolf_sub">村人対人狼、夜と昼</string>
+    <string name="ng_mahjong">麻雀</string>
+    <string name="ng_mahjong_sub">4人対戦、ルールは中で選択</string>
+    <string name="ng_rule_guang">広東ルール</string>
+    <string name="ng_rule_guang_sub">4人対戦、チー・ポン・カン。最初の和了でゲーム終了。暗カンなし</string>
+    <string name="ng_rule_si">四川ルール</string>
+    <string name="ng_rule_si_sub"></string>
+    <string name="ng_mahjongguang">麻雀(広東)</string>
+    <string name="ng_mahjongguang_sub">4人対戦、チー・ポン・カン</string>
+    <string name="ng_mahjongsi">麻雀(四川)</string>
+    <string name="ng_mahjongsi_sub">4人対戦、1種を捨てる</string>
+    <string name="ng_tilerows">タイルロウズ</string>
+    <string name="ng_tilerows_sub">ランとグループを作ってラックを空にする</string>
+    <string name="ng_propertyrace">プロパティレース</string>
+    <string name="ng_propertyrace_sub">サイコロを振って土地を買い、賃料を集める</string>
+    <string name="ng_heroduel">ヒーローデュエル</string>
+    <string name="ng_heroduel_sub">攻撃・回避・回復のカード</string>
+    <string name="nm_enemy">敵の海域</string>
+    <string name="nm_fleet">自分の艦隊</string>
+    <string-array name="nm_truths">
+        <item>あなたが今年やった中で一番恥ずかしかったことは？</item>
+        <item>このグループの中で、秘密を打ち明けられる人は誰？</item>
+        <item>自分のちょっと恥ずかしい癖は？</item>
+        <item>子どもの頃に一番怖かったものは？</item>
+        <item>これまでについた最高のウソは？</item>
+        <item>使いすぎているアプリは？</item>
+        <item>ここにいる誰も知らない、あなたの特技は？</item>
+        <item>一番くだらない怖いものは？</item>
+        <item>最後に泣いたのはいつ？ なぜ？</item>
+        <item>あなたの一番役に立たないスキルは？</item>
+        <item>ここにいる誰かと1日だけ入れ替われるなら、誰と？ なぜ？</item>
+        <item>こっそり破るのが好きなルールは？</item>
+    </string-array>
+    <string-array name="nm_dares">
+        <item>グループの誰かのものまねを全力でやる。</item>
+        <item>好きな曲のサビを大声で歌う。</item>
+        <item>次の自分の番まで質問だけで話す。</item>
+        <item>ジャンピングジャックを10回やる。</item>
+        <item>アルファベットを逆から、できるだけ速く言う。</item>
+        <item>真顔でジョークを言う。</item>
+        <item>ペンギンの歩き方で部屋の反対側まで行って戻る。</item>
+        <item>みんなに面白いポーズを決めてもらい、10秒キープする。</item>
+        <item>次の自分の番までささやき声で話す。</item>
+        <item>5秒で部屋にあるものを5つ挙げる。</item>
+        <item>ここにいる全員を、一言ずつほめる。</item>
+        <item>目を閉じて、グループの誰かの似顔絵を描く。</item>
+    </string-array>
+</resources>

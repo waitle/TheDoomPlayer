@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hm_gps_on">已开启</string>
+    <string name="lg_aed">AED</string>
+    <string name="dm_pick_title">是哪种灾害？</string>
+    <string name="dm_pick_body">请选择一项，以便回答贴合您的情况。已开启省电模式。</string>
+    <string name="dm_pick_other">其他 / 不确定</string>
+    <string name="dm_pick_later">稍后</string>
+    <string name="dm_current">灾害：%1$s</string>
+    <string name="tl_alt_mon_title">后台监测</string>
+    <string name="tl_alt_mon_channel">气压监测</string>
+    <string name="tl_alt_mon_notif_title">正在记录气压</string>
+    <string name="tl_alt_mon_notif_text">屏幕关闭时保持气压计运行</string>
+    <string name="tl_alt_mon_notif_stop">停止</string>
+    <string name="tl_alt_weather_channel">天气警告</string>
+    <string name="tl_alt_weather_title">气压正在快速下降</string>
+    <string name="wk_beacon_med_title">发送SOS时附带我的医疗卡</string>
+    <string name="wk_beacon_med_note">血型、过敏、疾病和联系人会分成小片发给附近的救援者。附近安装此应用的人都能读取。</string>
+    <string name="wk_beacon_med_empty">您的医疗卡是空的，没有内容可发送。请先在医疗信息中填写。</string>
+    <string name="wk_beacon_med_received">收到医疗卡</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux_sos_channel">Signal de secours</string>
+    <string name="ux_sos_notif_title">Envoi du signal de secours</string>
+    <string name="ux_sos_notif_text">La lampe de poche et la sirène continuent écran éteint</string>
+    <string name="ux_sos_notif_stop">Tout arrêter</string>
+    <string name="ux_sos_all_on">Tout démarrer\nLampe de poche · Écran · Sirène</string>
+    <string name="ux_sos_all_off">■ Tout arrêter</string>
+    <string name="ux_sos_sending">Envoi du signal</string>
+    <string name="ux_sos_tap_stop">Touchez l\'écran pour arrêter le clignotement</string>
+    <string name="ux_sos_tile">Signal de secours</string>
+    <string name="ux_timer_channel">Minuteurs</string>
+    <string name="ux_timer_notif_title">Minuteur terminé</string>
+    <string name="ux_timer_exact_hint">Les alarmes exactes ne sont pas autorisées : un minuteur peut donc sonner avec quelques minutes de retard quand le téléphone est inactif.</string>
+    <string name="ux_timer_exact_allow">Autoriser les alarmes exactes</string>
+    <string name="ux_tools_recent">Récents</string>
+    <string name="ux_tools_all">Tous</string>
+    <string name="ux_sit_urgent">Si c\'est urgent</string>
+    <string name="ux_home_sos_active">Le signal de secours est actif</string>
+    <string name="ux_set_display">Affichage</string>
+    <string name="ux_set_theme">Mode d\'écran</string>
+    <string name="ux_set_theme_dark">Sombre</string>
+    <string name="ux_set_theme_light">Clair</string>
+    <string name="ux_set_theme_red">Nuit rouge</string>
+    <string name="ux_set_text_size">Taille du texte</string>
+    <string name="ux_set_text_normal">Normale</string>
+    <string name="ux_set_text_large">Grande</string>
+    <string name="ux_set_text_xlarge">Très grande</string>
+</resources>

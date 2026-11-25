@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 생존 계산기 -->
+    <string name="calc_tab_water">Su</string>
+    <string name="calc_tab_stock">Erzak</string>
+    <string name="calc_tab_fallout">Serpinti</string>
+    <string name="calc_tab_feel">Hissedilen</string>
+    <string name="calc_invalid">Sayıları kontrol edin.</string>
+    <string name="calc_water_bleach">Çamaşır suyuyla dezenfekte et</string>
+    <string name="calc_water_liters">Su (L)</string>
+    <string name="calc_water_percent" formatted="false">Çamaşır suyu oranı (% sodyum hipoklorit, etikette yazar)</string>
+    <string name="calc_water_cloudy">Bulanık veya çok soğuk su</string>
+    <string name="calc_water_drops">%d damla</string>
+    <string name="calc_water_ml">Yaklaşık %s mL (1 damla ≈ 0,05 mL)</string>
+    <string name="calc_water_wait">Karıştırın ve 30 dakika bekleyin. Hafif klor kokmalı; kokmuyorsa aynı miktarı tekrar ekleyip 15 dakika daha bekleyin.</string>
+    <string name="calc_water_wait_cloudy">Önce çökmesini bekleyin ve bezden süzün, sonra karıştırıp 30 dakika bekleyin. Klor kokusu yoksa bir kez tekrarlayın.</string>
+    <string name="calc_water_boil">Kaynatma</string>
+    <string name="calc_water_boil_min">%d dk kaynayan halde tutun</string>
+    <string name="calc_water_boil_alt">GPS rakımı: yaklaşık %d m. 2.000 m üzerinde 3 dakika kaynatın.</string>
+    <string name="calc_water_boil_noalt">Henüz rakım yok. 2.000 m üzerinde 3 dakika kaynatın.</string>
+    <string name="calc_stock_people">Kişi</string>
+    <string name="calc_stock_days">Gün</string>
+    <string name="calc_stock_hot">Sıcak hava veya ağır iş (ekstra su)</string>
+    <string name="calc_stock_water">İçme suyu</string>
+    <string name="calc_stock_water_v">%1$s L (%2$d × 2 L şişe)</string>
+    <string name="calc_stock_food">Gıda enerjisi</string>
+    <string name="calc_stock_food_v">%1$,d kcal (≈ %2$d adet 250 kcal enerji bar)</string>
+    <string name="calc_fallout_rate">Şimdiki doz hızı (herhangi bir birim, örn. mSv/sa)</string>
+    <string name="calc_fallout_hours">Patlamadan beri geçen saat</string>
+    <string name="calc_fallout_need">Doz hızını ve patlamadan beri geçen saati girin.</string>
+    <string name="calc_fallout_at">%s sonraki hız</string>
+    <string name="calc_fallout_dose24">Önümüzdeki 24 saat burada kalırsanız doz (hız birimi × sa)</string>
+    <string name="calc_fallout_target">Beklenecek yeterince güvenli hız (aynı birim)</string>
+    <string name="calc_fallout_until">Patlamadan %s sonra bunun altına iner</string>
+    <string name="calc_fallout_until_wait">Bu, şimdiden %s sonrası demek. Aksi söylenmedikçe o zamana kadar binanın içinde derinde veya yer altında kalın.</string>
+    <string name="calc_hours_fmt">%s sa</string>
+    <string name="calc_days_fmt">%s gün</string>
+    <string name="calc_feel_temp">Hava sıcaklığı (°C)</string>
+    <string name="calc_feel_wind">Rüzgâr (km/sa)</string>
+    <string name="calc_feel_rh">Nem (0–100)</string>
+    <string name="calc_feel_need">Hava sıcaklığını girin.</string>
+    <string name="calc_feel_need_wind">10 °C ve altında, rüzgâr soğuğunu hesaplamak için rüzgâr hızını girin.</string>
+    <string name="calc_feel_need_rh">20 °C ve üzerinde, sıcaklık indeksi için nemi girin.</string>
+    <string name="calc_feel_mild">10 ile 20 °C arasında ne rüzgâr soğuğu ne de sıcaklık indeksi geçerlidir.</string>
+    <string name="calc_feel_chill">Rüzgâr soğuğu</string>
+    <string name="calc_feel_heat">Sıcaklık indeksi</string>
+    <string name="calc_cold_low">Soğuk ısırığı riski düşük. Islak kıyafetler yine de hipotermiye yol açar.</string>
+    <string name="calc_cold_30">Açıktaki cilt 10–30 dakikada donabilir. Yüzünüzü ve ellerinizi örtün.</string>
+    <string name="calc_cold_10">Açıktaki cilt 5–10 dakikada donabilir.</string>
+    <string name="calc_cold_5">Açıktaki cilt 2–5 dakikada donabilir. Barınakta kalın.</string>
+    <string name="calc_cold_2">Açıktaki cilt 2 dakikadan kısa sürede donar. Dışarı çıkmayın.</string>
+    <string name="calc_heat_low">Sıcaklık uyarı seviyesi yok.</string>
+    <string name="calc_heat_caution">Dikkat: uzun süre maruz kalma veya çalışma halinde yorgunluk olabilir.</string>
+    <string name="calc_heat_xcaution">Büyük dikkat: sıcak krampları ve bitkinlik olabilir. Gölgede dinlenin ve sık sık su için.</string>
+    <string name="calc_heat_danger">Tehlike: sıcak bitkinliği olasıdır, sıcak çarpması mümkündür. Güneşte çalışmaktan kaçının.</string>
+    <string name="calc_heat_xdanger">Aşırı tehlike: sıcak çarpması olasıdır. Serin bir yere gidin.</string>
+
+    <!-- 하늘 -->
+    <string name="sky_need_location">Doğuş ve batış saatleri için konum gerekir. Ay evresi konumsuz da çalışır.</string>
+    <string name="sky_allow_location">Konuma izin ver</string>
+    <string name="sky_today">Bugün</string>
+    <string name="sky_sun">Güneş ve alacakaranlık</string>
+    <string name="sky_astro_dawn">Astronomik şafak</string>
+    <string name="sky_nautical_dawn">Denizcilik şafağı</string>
+    <string name="sky_civil_dawn">Sivil şafak (yürümeye yetecek ışık)</string>
+    <string name="sky_sunrise">Gün doğumu</string>
+    <string name="sky_sunset">Gün batımı</string>
+    <string name="sky_civil_dusk">Sivil alacakaranlık (ışık biter)</string>
+    <string name="sky_nautical_dusk">Denizcilik alacakaranlığı</string>
+    <string name="sky_astro_dusk">Astronomik alacakaranlık</string>
+    <string name="sky_moon">Ay</string>
+    <string name="sky_moonrise">Ay doğuşu</string>
+    <string name="sky_moonset">Ay batışı</string>
+    <string name="sky_moon_now">Ay şimdi</string>
+    <string name="sky_sun_now">Güneş şimdi</string>
+    <string name="sky_pos_fmt">%1$s %2$d°, %3$d° yukarıda</string>
+    <string name="sky_below">Ufkun altında</string>
+    <string name="sky_always_up">Gün boyu yukarıda</string>
+    <string name="sky_always_down">Bugün doğmuyor</string>
+    <string name="sky_none_today">Bugün yok</string>
+    <string name="sky_moon_illum">%%%1$d aydınlık · %2$s günlük</string>
+    <string name="sky_moon_next">Dolunay %1$d gün sonra · yeni ay %2$d gün sonra</string>
+    <string name="sky_night_bright">Parlak bir ay: yukarıdayken geceleri zemini görebilirsiniz, ama sizi görmek de kolaylaşır.</string>
+    <string name="sky_night_some">Ay yukarıdayken kısmi ay ışığı.</string>
+    <string name="sky_night_dark">Karanlık geceler: az ay ışığı. İşaret ışıklarını görmek için iyi, hareket etmek için zor.</string>
+    <string name="sky_direction">Pusulasız kuzeyi bulma</string>
+    <string name="sky_shadow_rule">Bir çubuğu dik tutun. Gölgesi güneşin tersini gösterir. Gerçek kuzey, gölgeden saat yönünde %d° uzaktadır (kırmızı çizgi).</string>
+    <string name="sky_polaris">Güneş battı. Kuzey gökyüzünde Büyük Ayı\'yı bulun; kepçesinin ucundaki iki yıldızı yaklaşık 5 kat uzatarak Kutup Yıldızı\'na ulaşın. Kutup Yıldızı ufkun yaklaşık %d° üzerindedir ve gerçek kuzeyi gösterir.</string>
+    <string name="sky_southern_cross">Güneş battı. Güney Haçı\'nın uzun eksenini boyunun yaklaşık 4,5 katı kadar uzatın; ufuktaki altındaki nokta gerçek güneye yakındır. Gök güney kutbu yaklaşık %d° yukarıdadır.</string>
+    <string name="sky_open_guide">Yön bulma rehberini aç</string>
+    <string name="sky_location_used">Konum: %s</string>
+    <string-array name="sky_dirs">
+        <item>K</item><item>KD</item><item>D</item><item>GD</item><item>G</item><item>GB</item><item>B</item><item>KB</item>
+    </string-array>
+    <string-array name="sky_phases">
+        <item>Yeni ay</item><item>Hilal (büyüyen)</item><item>İlk dördün</item><item>Şişkin ay (büyüyen)</item>
+        <item>Dolunay</item><item>Şişkin ay (küçülen)</item><item>Son dördün</item><item>Hilal (küçülen)</item>
+    </string-array>
+</resources>

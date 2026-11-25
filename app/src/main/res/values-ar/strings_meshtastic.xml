@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mt_title">Meshtastic (LoRa)</string>
+    <string name="mt_beta">تجريبي</string>
+    <string name="mt_intro">وصّل عقدة Meshtastic LoRa عبر البلوتوث للوصول إلى أشخاص على بعد عدة كيلومترات. تعمل إلى جانب مراسلة البلوتوث بين الهواتف وليس بدلًا منها: تنقل LoRa نصوصًا قصيرة ومواقع وSOS فقط. في هذه النسخة التجريبية يمكنك البحث عن العقدة وإقرانها وفحصها؛ إرسال الرسائل عبر LoRa غير متاح بعد.</string>
+    <string name="mt_enable">استخدام Meshtastic</string>
+    <string name="mt_sec_node">العقدة</string>
+    <string name="mt_pair_hint">شغّل العقدة وافصلها أولًا عن تطبيق Meshtastic الرسمي. تقبل العقدة اتصال بلوتوث واحدًا فقط في كل مرة.</string>
+    <string name="mt_scan">البحث عن عقد</string>
+    <string name="mt_scanning">جارٍ البحث…</string>
+    <string name="mt_scan_empty">لا توجد عقدة بعد. تأكد من أن العقدة تعمل وقريبة.</string>
+    <string name="mt_rssi">%1$d dBm</string>
+    <string name="mt_pair">إقران</string>
+    <string name="mt_bonded">مقترنة</string>
+    <string name="mt_bonding">جارٍ الإقران…</string>
+    <string name="mt_not_bonded">غير مقترنة</string>
+    <string name="mt_bond_hint">لم يكتمل إقران البلوتوث. اضغط على فحص الاتصال أو تغيير العقدة للمحاولة مجددًا، وأدخل رمز PIN الظاهر على العقدة (غالبًا 123456 للعقد بلا شاشة).</string>
+    <string name="mt_check">فحص الاتصال</string>
+    <string name="mt_checking">جارٍ الاتصال بالعقدة…</string>
+    <string name="mt_check_ok">تم الاتصال. عُثر على خدمة Meshtastic (MTU %1$d).</string>
+    <string name="mt_change">تغيير العقدة</string>
+    <string name="mt_forget">نسيان هذه العقدة</string>
+    <string name="mt_sec_node_setup">اضبط هذه الإعدادات على العقدة</string>
+    <string name="mt_guide_region">المنطقة: KR (920–923 MHz) في كوريا. استخدم منطقة بلدك في أي مكان آخر.</string>
+    <string name="mt_guide_channel">تحتاج كل عقدة في مجموعتك إلى اسم القناة والمفتاح وإعداد المودم المسبق نفسه (LongFast هو الافتراضي).</string>
+    <string name="mt_guide_single">غيّر هذه الإعدادات في تطبيق Meshtastic الرسمي، ثم افصله ليتمكن هذا التطبيق من الاتصال.</string>
+    <string name="mt_guide_pin">احتفظ برمز PIN الخاص ببلوتوث العقدة في مكان آمن؛ ستحتاجه لإقران هاتف جديد.</string>
+    <string name="mt_sec_app">في هذا التطبيق</string>
+    <string name="mt_channel">قناة العقدة المستخدمة</string>
+    <string name="mt_send_kinds">الإرسال عبر LoRa أيضًا</string>
+    <string name="mt_kind_dm">المحادثات الفردية</string>
+    <string name="mt_kind_group">المجموعات</string>
+    <string name="mt_kind_public">القناة العامة</string>
+    <string name="mt_kind_public_hint">متوقفة افتراضيًا لتوفير زمن البث</string>
+    <string name="mt_kind_sos">SOS</string>
+    <string name="mt_pending_note">تُحفظ هذه الخيارات الآن وتُطبَّق عند توفر المراسلة عبر LoRa في تحديث لاحق.</string>
+    <string name="mt_err_no_bt">هذا الهاتف لا يدعم البلوتوث.</string>
+    <string name="mt_err_bt_off">شغّل البلوتوث أولًا.</string>
+    <string name="mt_err_permission">إذن البلوتوث مطلوب للبحث عن العقد.</string>
+    <string name="mt_err_scan_busy">البلوتوث مشغول. حاول مجددًا بعد ثوانٍ.</string>
+    <string name="mt_err_timeout">لم تستجب العقدة. تأكد من أنها تعمل وقريبة وغير متصلة بتطبيق آخر.</string>
+    <string name="mt_err_connect">تعذر الاتصال. قد تكون العقدة متصلة بهاتف أو تطبيق آخر.</string>
+    <string name="mt_err_not_node">تم الاتصال، لكن لم يُعثر على خدمة Meshtastic في هذا الجهاز.</string>
+</resources>

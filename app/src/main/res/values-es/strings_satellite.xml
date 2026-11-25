@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_satellite">Dispositivos auxiliares</string>
+    <string name="tool_satellite_sub">Convierte móviles de sobra en repetidores y vigías</string>
+
+    <string name="sat_tab_owner">Mis dispositivos auxiliares</string>
+    <string name="sat_tab_self">Usar este teléfono como uno</string>
+    <string name="sat_owner_intro">Deja móviles de sobra cerca como dispositivos auxiliares. Retransmiten mensajes, vuelven a emitir tu baliza, vigilan otras balizas, se ayudan entre sí a captar señales débiles y pueden actuar como vigías. Toca Registrar dispositivo y conecta el móvil de sobra con un PIN o un código QR. Los dispositivos auxiliares se gestionan aparte de tu lista de amigos.</string>
+    <string name="sat_add">Registrar dispositivo</string>
+    <string name="sat_pair_first">Emparejar un teléfono</string>
+    <string name="sat_close">Cerrar</string>
+
+    <string name="sat_edge_title">Emisión de borde (recepción combinada)</string>
+    <string name="sat_edge_off">Desactivada. Se activa cuando un dispositivo auxiliar tiene el rol de emisión de borde.</string>
+    <string name="sat_edge_on">Activada. Los mensajes también salen como fragmentos de emisión codificada, y los fragmentos que oyen tus dispositivos auxiliares se combinan para recuperar mensajes débiles.</string>
+    <string name="sat_edge_rx_only">Este teléfono no puede enviar anuncios extendidos codificados, así que solo escucha y combina.</string>
+    <string name="sat_edge_stats">Recuperados %1$d · fragmentos %2$d · en curso %3$d · en cola %4$d</string>
+
+    <string name="sat_status_unknown">Aún no hay estado. Llegará cuando el dispositivo auxiliar esté al alcance.</string>
+    <string name="sat_status_line">Batería %1$s (%2$s) · enlaces %3$d · retransmitiendo %4$d · recuperados %5$d · %6$s</string>
+    <string name="sat_charging">cargando</string>
+    <string name="sat_on_battery">con batería</string>
+    <string name="sat_some_paused">Algunos roles están en pausa (solo con batería, o la pantalla del dispositivo auxiliar está apagada).</string>
+    <string name="sat_backup_held">Guarda una copia de seguridad cifrada: %1$d KB (%2$s)</string>
+    <string name="sat_fold">Plegar</string>
+    <string name="sat_unfold">Mostrar</string>
+    <string name="sat_roles">Roles</string>
+    <string name="sat_roles_hint">Con batería solo siguen funcionando retransmisión, baliza, vigilancia, ancla y copia de seguridad. Todo funciona mientras carga. La cámara, el sonido y la vigilancia Morse necesitan la pantalla del dispositivo auxiliar abierta.</string>
+    <string name="sat_actions">Acciones</string>
+    <string name="sat_cmd_ping">Actualizar estado</string>
+    <string name="sat_cmd_snapshot">Tomar foto</string>
+    <string name="sat_cmd_torch">SOS con linterna</string>
+    <string name="sat_cmd_screen">SOS con pantalla</string>
+    <string name="sat_cmd_stop">Detener señal</string>
+    <string name="sat_cmd_ring">Hacer sonar</string>
+    <string name="sat_cmd_anchor">Colocado aquí</string>
+    <string name="sat_cmd_backup">Copiar en él</string>
+    <string name="sat_cmd_restore">Restaurar desde él</string>
+    <string name="sat_no_fix">Aún no hay ubicación.</string>
+    <string name="sat_remove">Eliminar</string>
+    <string name="sat_remove_confirm">¿Eliminar %1$s de tus dispositivos auxiliares? Para volver a usarlo, tendrás que conectarlo de nuevo.</string>
+
+    <string name="sat_role_relay">Retransmisión</string>
+    <string name="sat_role_beacon_proxy">Retransmitir mi baliza</string>
+    <string name="sat_role_beacon_watch">Vigilar balizas</string>
+    <string name="sat_role_edge">Emisión de borde</string>
+    <string name="sat_role_anchor">Ancla de posición</string>
+    <string name="sat_role_storm">Aviso de tormenta</string>
+    <string name="sat_role_vibration">Vibración</string>
+    <string name="sat_role_sound">Sonido</string>
+    <string name="sat_role_camera">Movimiento en cámara</string>
+    <string name="sat_role_morse">Vigilancia Morse</string>
+    <string name="sat_role_ai">Respuestas de IA</string>
+    <string name="sat_role_backup">Almacenamiento de copias</string>
+
+    <string name="sat_ai_title">Preguntar a la IA del dispositivo auxiliar</string>
+    <string name="sat_ai_hint">Pregunta</string>
+    <string name="sat_ai_ask">Preguntar</string>
+    <string name="sat_ai_waiting">Esperando la respuesta…</string>
+
+    <string name="sat_located_title">Posiciones de balizas (estimadas)</string>
+    <string name="sat_located_hint">Estimadas a partir de la intensidad de señal oída por ti y por tus dispositivos auxiliares. Precisión de solo decenas de metros.</string>
+    <string name="sat_located_row">%1$s: %2$s (±%3$d m, %4$d puntos)</string>
+    <string name="sat_log_title">Informes del dispositivo auxiliar</string>
+
+    <string name="sat_backup_sending">Enviando copia %1$d/%2$d</string>
+    <string name="sat_backup_receiving">Recibiendo copia %1$d/%2$d</string>
+    <string name="sat_backup_sent">Copia enviada. El dispositivo auxiliar avisará cuando esté guardada.</string>
+    <string name="sat_backup_failed">No se pudo hacer la copia de seguridad.</string>
+    <string name="sat_backup_too_big">La copia es demasiado grande para enviarla por la malla (máximo 512 KB). Usa la copia en archivo de los Ajustes.</string>
+    <string name="sat_backup_no_key">El mensajero aún no está listo.</string>
+    <string name="sat_backup_bad">No se pudo abrir la copia de seguridad. Puede pertenecer a otro teléfono o estar dañada.</string>
+    <string name="sat_restore">Restaurar registros</string>
+    <string name="sat_restore_confirm">¿Reemplazar los registros de este teléfono por la copia de %1$s? La app se reiniciará.</string>
+    <string name="sat_restore_go">Restaurar</string>
+    <string name="sat_backup_scope">La copia está bloqueada con la clave del mensajero de este teléfono, así que el dispositivo auxiliar no puede leerla. Solo se restaura en este teléfono (para volver a registros anteriores); tras un restablecimiento o en un teléfono nuevo, usa la copia en archivo de los Ajustes.</string>
+
+    <string name="sat_self_intro">Convierte este teléfono en dispositivo auxiliar de otro teléfono (el propietario). No guarda ninguna clave del propietario y solo acepta órdenes del propietario con el que está conectado.</string>
+    <string name="sat_self_owner">Dispositivo auxiliar de %1$s</string>
+    <string name="sat_self_power">Batería %1$s (%2$s)</string>
+    <string name="sat_policy_charging">Cargando: todos los roles funcionan y la retransmisión va a plena potencia.</string>
+    <string name="sat_policy_battery">Con batería: solo funcionan retransmisión, proxy de baliza, vigilancia de balizas, ancla y copia de seguridad. Conéctalo a la corriente para que funcione todo.</string>
+    <string name="sat_mirroring">Retransmitiendo la baliza del propietario</string>
+    <string name="sat_mirroring_sos">Retransmitiendo la baliza SOS del propietario</string>
+    <string name="sat_anchor_set">Colocado en %1$s</string>
+    <string name="sat_self_counts">Informes %1$d · respuestas %2$d · recuperados %3$d</string>
+    <string name="sat_waiting_config">Esperando a que el propietario elija los roles.</string>
+    <string name="sat_roles_owner_sets">El propietario elige los roles desde su teléfono.</string>
+    <string name="sat_grant_sensors">Permitir cámara y micrófono</string>
+    <string name="sat_keep_open">Mantén esta pantalla abierta para que funcionen la cámara, el sonido y la vigilancia Morse. Los demás roles siguen en segundo plano.</string>
+    <string name="sat_leave">Dejar de ser dispositivo auxiliar</string>
+    <string name="sat_leave_confirm">¿Dejar de actuar como dispositivo auxiliar y desconectarte del propietario? La copia guardada permanece hasta que borres la app.</string>
+    <string name="sat_morse_waiting">Vigilando señales luminosas…</string>
+
+    <string name="sat_channel">Informes del dispositivo auxiliar</string>
+    <string name="sat_channel_urgent">Alertas del dispositivo auxiliar</string>
+    <string name="sat_notify_title">%1$s: %2$s</string>
+    <string name="sat_snapshot_caption">Foto del dispositivo auxiliar</string>
+    <string name="sat_err_snapshot_screen">La foto necesita la pantalla del dispositivo auxiliar abierta (y la vigilancia Morse desactivada).</string>
+    <string name="sat_err_snapshot">No se pudo tomar la foto.</string>
+    <string name="sat_err_snapshot_link">Foto tomada, pero no hay un enlace rápido para enviarla.</string>
+    <string name="sat_err_ai_off">Las respuestas de IA están desactivadas en este dispositivo auxiliar (o no está cargando).</string>
+    <string name="sat_err_ai_model">Este dispositivo auxiliar no tiene ningún modelo de IA listo.</string>
+    <string name="sat_err_no_backup">No hay ninguna copia guardada.</string>
+
+    <string name="sat_ev_vibration">Vibración</string>
+    <string name="sat_ev_sound">Sonido fuerte</string>
+    <string name="sat_ev_camera">Movimiento detectado</string>
+    <string name="sat_ev_storm">Presión bajando rápido</string>
+    <string name="sat_ev_morse">Morse recibido</string>
+    <string name="sat_ev_beacon_sos">Baliza SOS detectada</string>
+    <string name="sat_ev_beacon_new">Baliza detectada</string>
+    <string name="sat_ev_low_battery">Batería baja</string>
+    <string name="sat_ev_backup">Copia guardada</string>
+    <string name="sat_ev_info">Aviso</string>
+    <string name="sat_clock_ahead">El reloj del dispositivo auxiliar va unos %1$d min adelantado respecto a este teléfono; las horas se corrigen.</string>
+    <string name="sat_clock_behind">El reloj del dispositivo auxiliar va unos %1$d min atrasado respecto a este teléfono; las horas se corrigen.</string>
+    <string name="sat_only_one_owner">Este teléfono es un dispositivo auxiliar, así que no puede tener dispositivos auxiliares. Deja de ser dispositivo auxiliar primero.</string>
+    <string name="sat_only_one_self">Este teléfono tiene %1$d dispositivo(s) auxiliar(es), así que no puede ser dispositivo auxiliar. Quítalos primero.</string>
+    <string name="sat_lock_required">Un dispositivo auxiliar debe tener bloqueo de la aplicación, porque guarda la copia de seguridad del propietario y sigue sus órdenes. Establece un código antes de conectar.</string>
+    <string name="sat_lock_missing">El bloqueo de la app está desactivado, así que todas las funciones del dispositivo auxiliar están en pausa. Establece un código para reanudarlas.</string>
+    <!-- 보조 디바이스 전용 연결 -->
+    <string name="sat_none">Aún no hay dispositivos auxiliares. Toca Registrar dispositivo para conectar un móvil de sobra.</string>
+    <string name="sat_list_title">Dispositivos conectados (%1$d)</string>
+    <string name="sat_delegate">Funciones que delegar</string>
+    <string name="sat_delegate_hint">Este dispositivo solo realiza las funciones que actives.</string>
+    <string name="sat_lock_title">Bloqueo de la aplicación obligatorio</string>
+    <string name="sat_lock_on">El bloqueo de la aplicación está activado</string>
+    <string name="sat_connect">Conectar</string>
+    <string name="sat_linked_owner">%1$s ya es tu dispositivo auxiliar.</string>
+    <string name="sat_linked_self">Este teléfono ya es un dispositivo auxiliar de %1$s.</string>
+    <string name="sat_link_failed">Conectado, pero no se pudo registrar como dispositivo auxiliar. Un teléfono no puede ser propietario y dispositivo auxiliar a la vez, y un dispositivo auxiliar necesita bloqueo de la aplicación.</string>
+    <string name="sat_pair_mine">Mi código</string>
+    <string name="sat_pair_theirs">Introduce su código</string>
+    <string name="sat_pair_hint_owner">En el teléfono que usarás como auxiliar, abre la pestaña «%1$s» y toca «%2$s». Después introduce el código de uno en el otro. No se añade a tu lista de amigos.</string>
+    <string name="sat_pair_hint_self">En el teléfono principal, abre la pestaña «%1$s» y toca «%2$s». Después introduce el código de uno en el otro. No se añade a tu lista de amigos.</string>
+    <string name="sat_link_waiting">Esperando la confirmación del otro teléfono…</string>
+    <string name="sat_conflict_owners">Ambos teléfonos eligieron registrar un dispositivo, así que los dos intentaron ser el principal. Se deshizo la conexión con %1$s. En el teléfono que usarás como auxiliar, abre la pestaña «%2$s», toca «%3$s» y vuelve a emparejar.</string>
+    <string name="sat_conflict_helpers">Ambos teléfonos eligieron ser dispositivo auxiliar. Se deshizo la conexión con %1$s. En el teléfono principal, abre la pestaña «%2$s», toca «%3$s» y vuelve a emparejar.</string>
+    <string name="sat_photos">Fotos recibidas</string>
+    <string name="sat_motion_caption">Foto de movimiento</string>
+    <string name="sat_live">Vista en directo</string>
+    <string name="sat_live_close">Cerrar</string>
+    <string name="sat_live_connecting">Conectando con la cámara…</string>
+    <string name="sat_live_stats">%1$.1f fps · %2$d KB/s</string>
+    <string name="sat_live_fail_screen">Abre primero la pantalla del dispositivo auxiliar. Android bloquea la cámara si la pantalla no está abierta.</string>
+    <string name="sat_live_fail_camera">La cámara del dispositivo auxiliar no está disponible (sin permiso o la usa la vigilancia Morse).</string>
+    <string name="sat_live_fail_bt">El dispositivo auxiliar no pudo abrir un canal de vídeo Bluetooth.</string>
+    <string name="sat_live_fail_connect">No se pudo conectar. La vista en directo solo funciona si los dos dispositivos están conectados directamente, sin pasar por otros teléfonos.</string>
+    <string name="sat_live_timeout">El dispositivo auxiliar no responde. Comprueba que su mensajería está activada y que su pantalla de dispositivo auxiliar está abierta.</string>
+    <string name="sat_live_ended">La vista en directo ha terminado.</string>
+    <string name="sat_live_on_helper">%1$s está viendo esta cámara en directo.</string>
+</resources>

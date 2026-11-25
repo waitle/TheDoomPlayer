@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rn_pressure_big">%1$.1f hPa</string>
+    <string name="rn_altitude">高度 %1$.0f m</string>
+    <string name="rn_title">降雨予測</string>
+    <string name="rn_collecting">気圧の記録を集めています — 最初の予測まで1時間必要です(現在 %1$d分)。端末を同じ高さに置いてください。</string>
+    <string name="rn_window_first">%1$d時間以内</string>
+    <string name="rn_window">%1$d–%2$d時間後</string>
+    <string name="rn_row_usual">平年 %1$d%%</string>
+    <string name="rn_level_low">当面、雨の可能性は低い</string>
+    <string name="rn_level_possible">雨の可能性あり</string>
+    <string name="rn_level_likely">雨の可能性が高い</string>
+    <string name="rn_basis_p">根拠: 気圧の%1$d時間変化</string>
+    <string name="rn_basis_ph">根拠: 気圧の%1$d時間変化 + 気温・湿度</string>
+    <string name="rn_weak">気圧だけでは信号が弱く、季節平均より少し良い程度です。気温と湿度を入れると大きく改善します。</string>
+    <string name="rn_more_hist">記録が6時間たまると予測がより正確になります。</string>
+    <string name="rn_moved">高度の変化を検出し、気圧の記録から取り除きました。一か所にとどまると最も正確です。</string>
+    <string name="rn_disclaimer">韓国の気象記録に季節別に合わせた統計的な推定です。公式の予報ではなく、外れることがあります。</string>
+    <string name="rn_ambient_title">気温・湿度</string>
+    <string name="rn_ambient_sensor">センサー: %1$.1f °C · %2$.0f%%</string>
+    <string name="rn_temp">気温(°C)</string>
+    <string name="rn_hum">湿度(%)</string>
+    <string name="rn_apply">適用</string>
+    <string name="rn_ambient_used">使用中: %1$.1f °C · %2$.0f%% (%3$d分前)</string>
+    <string name="rn_ambient_expired">入力値の期限が切れました。気圧のみで予測します。</string>
+    <string name="rn_share_title">友だちに自動送信</string>
+    <string name="rn_share_none">ペアリングした友だちがまだいません。先にメッセンジャーで追加してください。</string>
+    <string name="rn_share_now">今すぐ送る</string>
+    <string name="rn_share_sent">%1$d件のトークに送信しました</string>
+    <string name="rn_share_head">🌧 降雨予測 (%1$s 時点)</string>
+    <string name="rn_notif_running">降雨を予測中</string>
+    <string name="rn_ambient_auto">端末のセンサーから自動入力</string>
+    <string name="rn_ask_title">気温と湿度を更新してください</string>
+    <string name="rn_ask_text">現在の値があると降雨予測の精度が上がります。タップして温湿度計の値を入力してください。</string>
+    <string name="alt_sec_rain">雨・天気</string>
+    <string name="alt_sec_altitude">高度</string>
+    <string name="alt_graph_span">直近%1$.1f時間の記録 · 最新は%2$d分前</string>
+</resources>

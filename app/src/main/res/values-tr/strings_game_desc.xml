@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gd_2048">Tüm taşları o yöne kaydırmak için parmağınızı sürükleyin. Aynı sayılar buluşunca birleşir. Tahta dolup hiçbir taş hareket edemeyince oyun biter. 2048 taşına ulaşmayı hedefleyin.</string>
+    <string name="gd_sudoku">Boş hücreleri, her satır, sütun ve 3×3 kutuda 1\'den 9\'a kadar her rakam tam bir kez olacak şekilde doldurun.</string>
+    <string name="gd_mines">Açık bir hücre, kendisine değen mayın sayısını gösterir. Sayılarla mayınların yerini bulup bayrakla işaretleyin. Mayına basarsanız oyun biter; tüm güvenli hücreleri açarsanız kazanırsınız.</string>
+    <string name="gd_solitaire">Yedi sütunu renkleri değiştirerek aşağı doğru dizin. Her takımı A\'dan K\'ya dört temel desteye taşıyarak kazanın. Kartlar tek tek çekilir.</string>
+    <string name="gd_ttt">Sırayla 3×3 tahtayı işaretleyin. Yan yana, alt alta veya çapraz üç işaret dizen ilk oyuncu kazanır.</string>
+    <string name="gd_drop4">Bir sütun seçin, diskiniz en alttaki boş hücreye düşer. Yan yana, alt alta veya çapraz dördünü dizen ilk oyuncu kazanır.</string>
+    <string name="gd_flip">Rakip diskleri kendi disklerinizin arasına sıkıştıracak şekilde bir disk koyun; hepsi sizin renginize döner. Sonunda daha çok diski olan kazanır.</string>
+    <string name="gd_checkers">Taşlar çapraz ileri gider ve atlayarak yer. Yeme imkânı varsa yemek zorunludur. Son sıraya ulaşan taş dama olur. Rakibin tüm taşlarını yiyerek veya sıkıştırarak kazanın.</string>
+    <string name="gd_go9">Sırayla taş koyarak 9×9 tahtada alan kazanın. Tamamen çevrelenen taşlar alınır. İki pastan sonra ölü taşları işaretleyip sayın; Beyaz 6,5 puan komi alır.</string>
+    <string name="gd_xiangqi">Çin satrancı. Arabalar düz gider, toplar bir taşın üzerinden atlayarak yer, general ve danışmanlar saraydan çıkamaz. Rakip generale şah mat yaparak kazanın.</string>
+    <string name="gd_fiveduel">Siyah ve Beyaz sırayla taş koyar. Yan yana, alt alta veya çapraz beşini dizen ilk oyuncu kazanır.</string>
+    <string name="gd_chessduel">Her taş kendi yöntemiyle hareket eder. Rakip şahı kaçamayacak şekilde mat edin. Yasal hamle kalmaması veya yetersiz taş beraberlik demektir.</string>
+    <string name="gd_battleship">Beş gemiyi (5, 4, 3, 3 ve 2 hücre) 10×10 denize gizleyin, sonra sırayla rakibin bir hücresine ateş edin. Rakibin tüm filosunu ilk batıran kazanır.</string>
+    <string name="gd_flightchess">Dört taşınızı eve getirmek için zar atın. Başlamak için 6 gerekir ve 6 gelince tekrar atılır. Rakibin üstüne inmek o taşı üsse geri gönderir. Eve girmek için tam sayı gerekir.</string>
+    <string name="gd_propertyrace">24 kareli tahtada iki zarla ilerleyin, boş arsaları satın alın ve başkalarının arsalarında kira ödeyin. Her tur 100 kazandırır. Paranız biterse elenirsiniz. 40 tur sonunda son kalan veya en zengin olan kazanır.</string>
+    <string name="gd_oldmaid">Eş sayılı çiftleri atın, sıranız gelince sonraki oyuncudan bir kart çekin. Elinde joker kalan kaybeder.</string>
+    <string name="gd_colorcards">Üstteki kartla aynı renkte veya simgede bir kart oynayın, yoksa kart çekin. Atla, ters yön, +2 ve joker kartlarını kullanın. Elini ilk bitiren kazanır.</string>
+    <string name="gd_bombcards">Turunuzu kart çekerek bitirin. Etkisizleştirme kartı yokken bomba çekerseniz elenirsiniz. Atla, saldır, karıştır ve göz at kartlarıyla son kalana dek hayatta kalın.</string>
+    <string name="gd_liardeck">Masadaki kartla aynı olduklarını iddia ederek 1 ila 3 kartı kapalı oynayın. Sonraki oyuncu devam eder veya yalancı der. Kaybeden altı gözlü tabancanın tetiğini çeker; son hayatta kalan kazanır. Jokerler her şey yerine geçer.</string>
+    <string name="gd_hearts">Açılan takımı izleyin; en yüksek kart eli alır. Kupalar 1, maça kızı 13 puandır; düşük puan iyidir. Biri 50\'ye ulaşınca oyun biter. 26 puanın hepsini toplarsanız diğer herkese 26 yazılır.</string>
+    <string name="gd_bigtwo">♦3 elinde olan başlar. Aynı türden daha güçlü bir kombinasyon (tek, çift, üçlü veya beş kartlı el) oynayın ya da pas geçin. 3 en düşük, 2 en yüksektir. Elini ilk bitiren kazanır.</string>
+    <string name="gd_landlord">Toprak sahibini seçmek için 0 ile 3 arası teklif verin; toprak sahibi üç ekstra kart alır ve iki çiftçiye karşı tek başına oynar. Önceki kombinasyonu geçin; elini ilk bitiren taraf kazanır. Bombalar ve joker çifti her şeyi yener.</string>
+    <string name="gd_holdem">2 kartınız ve masadaki 5 karttan en iyi beş kartlı eli yapın. 1000 fişle başlayın; gör, yükselt veya kart at. Oyun bir oyuncuda fiş kalınca ya da 8 elden sonra biter; en çok fişi olan kazanır.</string>
+    <string name="gd_heroduel">4 canla başlayın ve her tur 2 kart çekin. Turda bir kez saldırabilirsiniz; kaçınma kartı olmayan hedef 1 can kaybeder. İyileştirme kartları can yeniler. Son hayatta kalan kazanır; 20. turdan itibaren herkes her tur can kaybeder.</string>
+    <string name="gd_twentyfour">Her seferinde iki sayı seçip +, −, × veya ÷ ile birleştirin. Herkes aynı sayıları ayrı ayrı çözer; 24\'e ilk ulaşan kazanır.</string>
+    <string name="gd_tilesheep">Sekiz yığından birinin üstteki taşını yedi yuvalı tepsiye taşıyın. Üç eş taş kaybolur. Tepsi dolarsa elenirsiniz; her şeyi ilk temizleyen kazanır.</string>
+    <string name="gd_fruitmerge">Her meyveyi bir sütuna bırakın; aynı meyveler birleşip daha büyüğünü oluşturur. Herkes aynı meyve sırasını ayrı ayrı dizer. İlk karpuzu yapan kazanır, tahta dolarsa elenirsiniz.</string>
+    <string name="gd_minerace">Herkes 10 mayınlı aynı 9×9 alanı ayrı ayrı çözer. Tüm güvenli hücreleri ilk açan kazanır; mayına basan elenir.</string>
+    <string name="gd_sudokurace">Herkes aynı sudokuyu ayrı ayrı çözer; her satır, sütun ve 3×3 kutuda 1\'den 9\'a kadar her rakam bir kez olur. Yanlış sayılar kabul edilmez. İlk bitiren kazanır.</string>
+    <string name="gd_race2048">Herkes aynı taş sırasıyla 2048\'i ayrı ayrı oynar. İlk 512\'yi yapan kazanır; herkes sıkışırsa en yüksek skor kazanır.</string>
+    <string name="gd_mahjongguang">Her seferinde bir taş çekip atarak dört set ve bir çift oluşturun. Atılan taşlara chow, pung veya kong yapabilirsiniz. Eli ilk tamamlayan kazanır; taşlar biterse oyun berabere kalır.</string>
+    <string name="gd_mahjongsi">Yalnızca üç sayı takımı kullanılır. Başta bırakacağınız bir takımı seçin ve önce onu atın. Chow yoktur, yalnızca pung ve kong vardır. Elinizde o takımdan taş kalmadan kazanabilirsiniz; eli ilk tamamlayan kazanır.</string>
+    <string name="gd_tilerows">Seriler (aynı renkte 3 veya daha fazla ardışık sayı) ya da gruplar (farklı renklerde bir sayının 3 veya 4 taşı) açın. İlk setinizin toplamı en az 30 olmalı; sonrasında masadaki setlere taş ekleyebilirsiniz. Oynayamıyorsanız taş çekin. İstakasını ilk boşaltan kazanır.</string>
+    <string name="gd_numbertiles">Sayı taşlarınızı kapalı ve artan sırada tutun. Sıranız gelince bir taş çekin ve rakibin bir taşını tahmin edin. Doğru tahmin o taşı açar; yanlış tahmin çektiğinizi açar. Tüm taşları açılan oyuncu elenir; son hayatta kalan kazanır.</string>
+    <string name="gd_numberbomb">1 ile 100 arasında bir bomba sayısı gizlidir. Her tahmin aralığı daraltır; bomba sayısını söyleyen elenir. Ayakta kalan son oyuncu olun.</string>
+    <string name="gd_snakebattle">12×12 tahtada sırayla bir hücre ilerleyin. Yem sizi uzatır; duvara veya yılana çarpan elenir. Hayatta kalan son oyuncu olun.</string>
+    <string name="gd_drawguess">Sırayla 10×10 ızgarada en fazla 40 noktayla gizli bir resim çizin; diğerleri altı seçenekten seçer. Doğru tahmin tahminciye 2, çizene 1 puan kazandırır. Herkes çizdikten sonra en yüksek puan kazanır.</string>
+    <string name="gd_truthdare">Sırayla doğruluk veya cesaret seçin ve çıkanı yapın. Herkes bir kez atlayabilir. Kazanan yoktur; oyun iki turdan sonra biter.</string>
+    <string name="gd_werewolf">Geceleri kurtlar bir hedef seçer, kâhin birini kontrol eder ve 6 veya daha fazla oyuncuyla doktor bir kişiyi korur. Gündüz herkes birini oylayıp eler. Köy tüm kurtları eleyerek kazanır; kurtlar köylülerle eşitlenince kazanır.</string>
+</resources>

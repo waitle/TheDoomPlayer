@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sx_places">En yakın sığınak · AED · su noktası</string>
+    <string name="sx_medical">Kurtarıcıya gösterilecek tıbbi kart</string>
+    <string name="sx_sec_long">Günlerce sürerse</string>
+    <string name="sx_outage">Elektrik veya su yok: tuvalet, hijyen, yiyecek</string>
+    <string name="sx_vulnerable">Bebekler, yaşlılar, hastalar, hamilelik, engellilik, evcil hayvanlar</string>
+    <string name="sx_psych">Panik, şok, kendinizi ve başkalarını sakinleştirme</string>
+    <string name="sx_sec_where">Nerede mahsur kaldınız?</string>
+    <string name="sx_car_winter">Karlı veya soğuk havada araçta</string>
+    <string name="sx_sea">Denizde veya kıyıda (gelgit, sürüntü akıntısı, sürüklenme)</string>
+    <string name="sx_avalanche">Karlı dağda</string>
+</resources>

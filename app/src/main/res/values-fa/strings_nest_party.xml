@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ngx_party_blocked">مسدود شد. در انتظار بقیه</string>
+    <string name="ngx_party_out_wait">شما حذف شدید. در انتظار بقیه</string>
+    <string name="ngx_party_round_of">دور %1$d / %2$d</string>
+    <string name="ngx_party_bomb_hint">دور %1$d. عددی در بازه بگویید. اگر به بمب بخورید حذف می‌شوید</string>
+    <string name="ngx_party_bomb_boom">💥 %1$s به بمب خورد: %2$d</string>
+    <string name="ngx_party_24_hint">دو عدد انتخاب کنید و ترکیب کنید. با هر چهار عدد به 24 برسید</string>
+    <string name="ngx_party_24_ab">a = %1$s   b = %2$s</string>
+    <string name="ngx_party_mine_board">%1$d از %2$d خانه امن باز است، %3$d مین مانده</string>
+    <string name="ngx_party_sudoku_wrong">عدد غلط. 2 ثانیه صبر کنید</string>
+    <string name="ngx_party_sudoku_cell">سطر %1$d، ستون %2$d، مقدار %3$d</string>
+    <string name="ngx_party_sudoku_board">صفحه سودوکو، %1$d درصد پر شده</string>
+    <string name="ngx_party_2048_max">بیشینه %1$d</string>
+    <string name="ngx_party_2048_board">صفحه 2048، بالاترین کاشی %1$d</string>
+    <string name="ngx_party_dir_left">حرکت به چپ</string>
+    <string name="ngx_party_dir_right">حرکت به راست</string>
+    <string name="ngx_party_dir_up">حرکت به بالا</string>
+    <string name="ngx_party_dir_down">حرکت به پایین</string>
+    <string name="ngx_party_snake_board">صفحه مار، طول شما %1$d</string>
+    <string name="ngx_party_fruit_rule">دو میوه یکسان یا بیشتر که به هم برسند در میوه بعدی ادغام می‌شوند</string>
+    <string name="ngx_party_fruit_board">صفحه میوه، میوه بعدی %1$s</string>
+    <string name="ngx_party_dg_last_right">پاسخ %1$s بود. %2$s درست گفت</string>
+    <string name="ngx_party_dg_last_none">پاسخ %1$s بود. هیچ‌کس درست نگفت</string>
+    <string name="ngx_party_dg_guessing">بقیه در حال حدس زدن‌اند…</string>
+    <string name="ngx_party_dg_cells">خانه‌ها %1$d/%2$d</string>
+    <string name="ngx_party_dg_board">در حال کشیدن، %1$d خانه روشن</string>
+    <string name="ngx_party_flight_board">صفحه پرواز، تاس %1$d را نشان می‌دهد</string>
+    <string name="ngx_party_ww_out">شما حذف شدید. تماشاچی</string>
+    <string name="ngx_party_ww_quiet">شب آرامی بود. کسی نمرد</string>
+    <string name="ngx_party_ww_wolf_lead">شب‌ها گرگی که شماره‌اش کمتر است انتخاب می‌کند</string>
+    <string name="ngx_party_ww_dead">حذف</string>
+    <string name="ngx_party_ww_alive">زنده</string>
+    <string name="ngx_party_hd_dodged">%1$s جاخالی داد!</string>
+    <string name="ngx_party_hd_hit">%1$s ضربه خورد!</string>
+    <string name="ngx_party_hd_pick_target">برای حمله، یک حریف را لمس کنید</string>
+    <string name="ngx_party_hd_panel">%1$s، جان %2$d، %3$d کارت</string>
+    <string name="ngx_party_tf_solution">یک راه‌حل: %1$s</string>
+    <string name="ngx_party_tf_undo">واگرد</string>
+    <string name="ngx_party_sudoku_mode_cell">ورودی: اول خانه</string>
+    <string name="ngx_party_sudoku_mode_digit">ورودی: اول عدد</string>
+    <string name="ngx_party_td_skip">رد شدن (یک بار)</string>
+    <string name="ngx_party_flight_stuck">هیچ هواپیمایی نمی‌تواند حرکت کند. پاس را لمس کنید</string>
+    <string name="ngx_party_flight_stuck_again">هیچ هواپیمایی نمی‌تواند حرکت کند. برای تاس انداختن دوباره پاس را لمس کنید</string>
+    <string name="ngx_party_flight_third">ششِ سوم پیاپی نوبت را تمام می‌کند</string>
+    <string name="ngx_party_hd_fatigue_hit">خستگی! جان همه 1 کم شد</string>
+    <string name="ngx_party_hd_fatigue_from">از دور %1$d، در هر دور جان همه 1 کم می‌شود</string>
+    <string name="ngx_party_ww_rules_title">قوانین گرگینه</string>
+    <string name="ngx_party_ww_rules_body">شب: گرگ زنده‌ای که شماره‌اش کمتر است هدفی انتخاب می‌کند، پیشگو یک بازیکن را بررسی می‌کند و دکتر (با 6 بازیکن یا بیشتر) از یک بازیکن محافظت می‌کند.\n\nروز: همه رأی می‌دهند یا رأی نمی‌دهند. بازیکنی که بیشترین رأی را بیاورد تبعید می‌شود. در صورت تساوی کسی تبعید نمی‌شود.\n\nروستاییان وقتی همه گرگ‌ها رفته باشند برنده‌اند. گرگ‌ها وقتی برابر یا بیشتر از بقیه شوند برنده‌اند. بعد از 12 روز بازی مساوی است.</string>
+</resources>

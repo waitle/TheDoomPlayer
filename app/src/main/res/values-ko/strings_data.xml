@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xd_title">외부 데이터</string>
+    <string name="xd_ai_title">AI 설정</string>
+    <string name="xd_grp_kb">답변 자료</string>
+    <string name="xd_grp_guide">도감</string>
+    <string name="xd_grp_map">지도</string>
+    <string name="xd_chat_model">대화 모델</string>
+    <string name="xd_get">받기</string>
+    <string name="xd_update">갱신</string>
+    <string name="xd_go">외부 데이터에서 받기</string>
+    <string name="xd_drugs_desc">의약품 검색이 쓰는 낱알 사진과 식약처 허가 문서 설명서입니다.</string>
+    <string name="xd_no_folder">폴더를 고르지 않음</string>
+</resources>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 도구 이름 -->
+    <string name="tool_sky">Sky</string>
+    <string name="tool_sky_sub">Sun, moon, twilight, north</string>
+    <string name="tool_calc">Calculators</string>
+    <string name="tool_calc_sub">Water, supplies, fallout, feels-like</string>
+    <string name="tool_phrases">Phrase cards</string>
+    <string name="tool_phrases_sub">Show and speak in 15 languages</string>
+    <string name="tool_training">Training quiz</string>
+    <string name="tool_training_sub">Practice what to do</string>
+    <string name="tool_shareapp">Share this app</string>
+    <string name="tool_shareapp_sub">Install on nearby phones, no internet</string>
+
+    <!-- 훈련 -->
+    <string name="train_missing">Could not load the content.</string>
+    <string name="train_all">All topics (mixed)</string>
+    <string name="train_count">%1$d questions</string>
+    <string name="train_best">Best %1$d%%</string>
+    <string name="train_progress">Question %1$d / %2$d</string>
+    <string name="train_quit">Quit</string>
+    <string name="train_right">Correct</string>
+    <string name="train_wrong">Not quite</string>
+    <string name="train_open_guide">Open the guide</string>
+    <string name="train_next">Next</string>
+    <string name="train_see_result">See result</string>
+    <string name="train_score">%1$d / %2$d</string>
+    <string name="train_new_best">New best score!</string>
+    <string name="train_prev_best">Previous best: %1$d%%</string>
+    <string name="train_review">Review the ones you missed</string>
+    <string name="train_retry">Try again</string>
+    <string name="train_menu">Choose another topic</string>
+
+    <!-- 비상 회화 카드 -->
+    <string name="phr_target">Their language</string>
+    <string name="phr_cat_urgent">Urgent</string>
+    <string name="phr_cat_medical">Medical</string>
+    <string name="phr_cat_needs">Needs and directions</string>
+    <string name="phr_cat_talk">Talking</string>
+    <string name="phr_speak">Play aloud</string>
+    <string name="phr_flip">Flip</string>
+    <string name="phr_close">Close</string>
+
+    <!-- 메시 음성 메모 -->
+    <string name="vm_panel">Voice</string>
+    <string name="vm_title">Voice memo</string>
+    <string name="vm_help">Up to %1$d seconds. It is sent like a photo, so a nearby phone on a fast link is needed.</string>
+    <string name="vm_need_mic">Microphone permission is needed to record.</string>
+    <string name="vm_allow_mic">Allow microphone</string>
+    <string name="vm_record">● Record</string>
+    <string name="vm_rerecord">● Record again</string>
+    <string name="vm_stop">■ Stop</string>
+    <string name="vm_send">Send</string>
+    <string name="vm_failed">Could not record.</string>
+    <string name="vm_send_failed">Not sent. Like photos, voice memos need a nearby phone on a fast link.</string>
+    <string name="vm_play_failed">Could not play.</string>
+    <string name="vm_unreadable">This voice memo could not be read.</string>
+    <string name="vm_preview">🎙 Voice memo %1$s</string>
+    <string name="vm_notify">🎙 Voice memo %1$s</string>
+
+    <!-- AI 대화 음성 입력 -->
+    <string name="vi_start">Voice input</string>
+    <string name="vi_stop">Stop listening</string>
+    <string name="vi_unavailable">Speech recognition is not available. To use it without internet, download the offline speech pack for your language in the phone\'s voice input settings.</string>
+    <string name="vi_nothing">Didn\'t catch that.</string>
+
+    <!-- 앱 나눠 주기 -->
+    <string name="sa_split_warning">This copy was installed as split packages (for example from a store), so the single file shared here may not install. If it fails, the other person needs the app from the original source.</string>
+    <string name="sa_apps_button">Send via Quick Share or Bluetooth</string>
+    <string name="sa_preparing">Preparing…</string>
+    <string name="sa_chooser">Send the app with</string>
+    <string name="sa_copy_failed">Could not prepare the installer.</string>
+    <string name="sa_wifi_title">Download in a browser over Wi-Fi</string>
+    <string name="sa_wifi_start">Start sharing</string>
+    <string name="sa_step1">1. On the other phone, scan this to join this phone\'s Wi-Fi</string>
+    <string name="sa_step2">2. Then scan this to open the download page</string>
+    <string name="sa_same_wifi">On a phone on the same Wi-Fi, scan this to open the download page</string>
+    <string name="sa_wifi_creds">Wi-Fi: %1$s\nPassword: %2$s</string>
+    <string name="sa_no_address">No Wi-Fi address yet. Connect to Wi-Fi or make a hotspot below.</string>
+    <string name="sa_downloads">Downloads so far: %1$d</string>
+    <string name="sa_hotspot_start">Make a hotspot</string>
+    <string name="sa_hotspot_failed">Could not start the hotspot. Turn off the normal hotspot, turn on Wi-Fi and location, and try again.</string>
+    <string name="sa_server_failed">Could not start sharing.</string>
+    <string name="sa_stop">Stop sharing</string>
+    <string name="sa_keep_open">Keep this screen open while others download.</string>
+    <string name="sa_page_title">Offline survival app</string>
+    <string name="sa_page_body">Tap the button to download, then open the file to install.\nIf Android blocks it, allow \"Install unknown apps\" for this browser.</string>
+    <string name="sa_page_button">Download the app</string>
+</resources>

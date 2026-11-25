@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_title">برنامه قفل است</string>
+    <string name="lock_enter">رمز عبور را وارد کنید</string>
+    <string name="lock_wrong">رمز عبور نادرست است</string>
+    <string name="lock_wait">تلاش‌های بیش از حد. %1$d ثانیه دیگر دوباره امتحان کنید</string>
+    <string name="lock_emergency">استفاده بدون باز کردن قفل</string>
+    <string name="lock_group">امنیت</string>
+    <string name="lock_setting">قفل برنامه</string>
+    <string name="lock_change">تغییر رمز عبور</string>
+    <string name="lock_set_title">تنظیم رمز عبور</string>
+    <string name="lock_off_title">خاموش کردن قفل برنامه</string>
+    <string name="lock_current">رمز عبور فعلی</string>
+    <string name="lock_new">رمز عبور جدید (۴ تا ۸ رقم)</string>
+    <string name="lock_again">دوباره وارد کنید</string>
+    <string name="lock_mismatch">رمزهای عبور یکسان نیستند</string>
+    <string name="lock_too_short">حداقل ۴ رقم وارد کنید</string>
+    <string name="lock_satellite_required">تا وقتی این گوشی دستگاه کمکی است الزامی است</string>
+    <string name="lock_satellite_note">دستگاه کمکی %1$s</string>
+</resources>

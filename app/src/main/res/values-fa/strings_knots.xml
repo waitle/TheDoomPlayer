@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="knot_how">روش گره زدن</string>
+    <string name="knot_all">همه</string>
+    <string name="knot_picture">نقشه %1$s</string>
+
+    <string name="knot_overhand_name">گره ساده</string>
+    <string name="knot_overhand_use">از رشته‌رشته شدن یا لغزیدن سر طناب جلوگیری می‌کند؛ پایه‌ی گره‌های بسیار</string>
+    <string-array name="knot_overhand_steps">
+        <item>سر طناب را از روی بخش ثابت رد کنید تا حلقه‌ای بسازد.</item>
+        <item>سر طناب را از پشت داخل حلقه ببرید.</item>
+        <item>هر دو سر را بکشید تا محکم شود.</item>
+    </string-array>
+
+    <string name="knot_figure_eight_name">گره هشت</string>
+    <string name="knot_figure_eight_use">گره توقف در سر طناب</string>
+    <string-array name="knot_figure_eight_steps">
+        <item>نزدیک سر طناب یک حلقه بسازید.</item>
+        <item>سر طناب را از پشت بخش ثابت بگذرانید.</item>
+        <item>سر طناب را از جلو به پایین داخل حلقه ببرید.</item>
+        <item>محکم بکشید. باید شبیه عدد 8 شود.</item>
+    </string-array>
+
+    <string name="knot_figure_eight_loop_name">حلقه‌ی هشت</string>
+    <string name="knot_figure_eight_loop_use">حلقه‌ی ثابت و قوی دور تیرک یا هارنس؛ کوهنوردی</string>
+    <string-array name="knot_figure_eight_loop_steps">
+        <item>حدود یک بازو فاصله از سر طناب یک گره هشت شل بزنید.</item>
+        <item>سر طناب را دور تیرک یا از داخل هارنس بگذرانید.</item>
+        <item>مسیر گره اول را برگردید و کنار هر رشته بمانید.</item>
+        <item>مطمئن شوید هر رشته دو لا شده است، دمی دست‌کم 10 سانتی‌متر بگذارید و محکم کنید.</item>
+    </string-array>
+
+    <string name="knot_bowline_name">گره بولاین</string>
+    <string name="knot_bowline_use">حلقه‌ی ثابتی که زیر بار تنگ نمی‌شود؛ طناب نجات</string>
+    <string-array name="knot_bowline_steps">
+        <item>یک حلقه‌ی کوچک بسازید به طوری که سر طناب روی آن باشد.</item>
+        <item>سر طناب را از پشت از داخل حلقه بالا بیاورید.</item>
+        <item>آن را از پشت بخش ثابت بگذرانید.</item>
+        <item>دوباره از داخل حلقه‌ی کوچک پایین ببرید.</item>
+        <item>سر طناب را همراه حلقه‌ی بزرگ نگه دارید و بخش ثابت را بکشید تا محکم شود.</item>
+    </string-array>
+
+    <string name="knot_alpine_butterfly_name">گره پروانه‌ی کوهستانی</string>
+    <string name="knot_alpine_butterfly_use">حلقه در وسط طناب؛ کشش از هر جهت را تحمل می‌کند</string>
+    <string-array name="knot_alpine_butterfly_steps">
+        <item>وسط طناب را دو بار بپیچانید تا دو حلقه بسازید.</item>
+        <item>حلقه‌ی بالایی را از جلو به پایین تا کنید.</item>
+        <item>آن را از پشت از داخل حلقه‌ی پایینی بالا بدهید.</item>
+        <item>حلقه را نگه دارید و هر دو سر را بکشید تا محکم شود.</item>
+    </string-array>
+
+    <string name="knot_reef_name">گره ریف</string>
+    <string name="knot_reef_use">برای بستن باند و آویز دست. برای اتصال طناب‌ها زیر بار مناسب نیست</string>
+    <string-array name="knot_reef_steps">
+        <item>سر راست را روی چپ بیندازید و از زیر رد کنید.</item>
+        <item>سر چپ را روی راست بیندازید و از زیر رد کنید.</item>
+        <item>محکم بکشید. هر دو بخش هر طناب در یک طرف بیرون می‌آیند.</item>
+    </string-array>
+
+    <string name="knot_sheet_bend_name">گره اتصال (شیت‌بند)</string>
+    <string name="knot_sheet_bend_use">دو طناب با ضخامت متفاوت را به هم وصل می‌کند</string>
+    <string-array name="knot_sheet_bend_steps">
+        <item>در طناب ضخیم یک خم بسازید.</item>
+        <item>طناب نازک را از پشت از داخل خم بالا بیاورید.</item>
+        <item>آن را از پشت هر دو پایه‌ی خم بگذرانید.</item>
+        <item>آن را زیر خودش بگذرانید، نه از داخل خم.</item>
+        <item>هر چهار سر را بکشید تا محکم شود.</item>
+    </string-array>
+
+    <string name="knot_double_fisherman_name">گره دوبل ماهیگیر</string>
+    <string name="knot_double_fisherman_use">دو طناب را محکم به هم وصل می‌کند؛ باز کردنش سخت است</string>
+    <string-array name="knot_double_fisherman_steps">
+        <item>دو سر را کنار هم و در جهت‌های مخالف بگذارید.</item>
+        <item>یک سر را دو بار دور هر دو طناب بپیچید، به سمت بخش ثابت خودش.</item>
+        <item>سر را از داخل پیچ‌ها برگردانید و محکم کنید.</item>
+        <item>همین کار را با سر دیگر بکنید، سپس بخش‌های ثابت را بکشید تا دو گره به هم برسند.</item>
+    </string-array>
+
+    <string name="knot_clove_hitch_name">گره میخی (کلاو هیچ)</string>
+    <string name="knot_clove_hitch_use">بستن سریع به تیرک؛ شروع و پایان گره‌بندی‌ها</string>
+    <string-array name="knot_clove_hitch_steps">
+        <item>سر طناب را از روی تیرک رد کنید و دور آن بپیچید.</item>
+        <item>از روی بخش ثابت بگذرید و دوباره دور تیرک بپیچید.</item>
+        <item>سر طناب را زیر آخرین تقاطع فرو کنید.</item>
+        <item>هر دو سر را محکم بکشید.</item>
+    </string-array>
+
+    <string name="knot_two_half_hitches_name">یک دور کامل و دو نیم‌گره</string>
+    <string name="knot_two_half_hitches_use">طناب را محکم به درخت یا تیرک می‌بندد</string>
+    <string-array name="knot_two_half_hitches_steps">
+        <item>طناب را دو بار دور تیرک بپیچید.</item>
+        <item>سر طناب را دور بخش ثابت و از داخل حلقه‌ی خودش رد کنید (نیم‌گره‌ی اول).</item>
+        <item>در همان جهت تکرار کنید (نیم‌گره‌ی دوم).</item>
+        <item>نیم‌گره‌ها را تا تیرک بلغزانید و محکم کنید.</item>
+    </string-array>
+
+    <string name="knot_taut_line_name">گره کشش‌پذیر (تاوت‌لاین)</string>
+    <string name="knot_taut_line_use">حلقه‌ی قابل تنظیم برای طناب چادر و برزنت</string>
+    <string-array name="knot_taut_line_steps">
+        <item>سر طناب را دور میخ بگذرانید.</item>
+        <item>دو بار دور بخش ثابت، داخل حلقه و به سمت میخ بپیچید.</item>
+        <item>یک دور دیگر بیرون حلقه و دور از میخ بپیچید.</item>
+        <item>سر طناب را زیر آن دور آخر فرو کنید و محکم کنید.</item>
+        <item>برای تنظیم کشش، گره را بلغزانید.</item>
+    </string-array>
+
+    <string name="knot_truckers_hitch_name">گره کامیون‌داران</string>
+    <string name="knot_truckers_hitch_use">طناب را بسیار سفت می‌کشد تا بار یا برزنت را ببندد</string>
+    <string-array name="knot_truckers_hitch_steps">
+        <item>در بخش ثابت یک حلقه‌ی ثابت بسازید (گره پروانه‌ی کوهستانی مناسب است).</item>
+        <item>سر طناب را دور نقطه‌ی اتصال پایین بگذرانید.</item>
+        <item>سر طناب را دوباره از داخل حلقه بالا بیاورید.</item>
+        <item>سر طناب را به پایین بکشید تا محکم شود (حدود دو برابر نیرو).</item>
+        <item>آن را نگه دارید و زیر حلقه با دو نیم‌گره تمام کنید.</item>
+    </string-array>
+
+    <string name="knot_timber_hitch_name">گره چوب</string>
+    <string name="knot_timber_hitch_use">بلند کردن یا کشیدن کنده</string>
+    <string-array name="knot_timber_hitch_steps">
+        <item>سر طناب را دور کنده بگذرانید.</item>
+        <item>آن را دور بخش ثابت بپیچید.</item>
+        <item>سر طناب را سه بار دور بخش خودش بپیچانید.</item>
+        <item>محکم بکشید. برای کشیدن، کمی جلوتر روی کنده یک نیم‌گره اضافه کنید.</item>
+    </string-array>
+
+    <string name="knot_prusik_name">گره پروسیک</string>
+    <string name="knot_prusik_use">طناب را برای کوهنوردی یا به عنوان ترمز ایمنی می‌گیرد</string>
+    <string-array name="knot_prusik_steps">
+        <item>از حلقه‌ای از بند استفاده کنید که ضخامتش حدود نصف طناب اصلی است.</item>
+        <item>آن را سه بار دور طناب اصلی بپیچید و هر بار از داخل خودش رد کنید.</item>
+        <item>پیچ‌ها را مرتب و کنار هم نگه دارید، سپس حلقه را پایین بکشید.</item>
+        <item>وقتی شل است می‌لغزد و زیر بار می‌گیرد. پیش از اعتماد، آن را آزمایش کنید.</item>
+    </string-array>
+
+    <string name="knot_square_lashing_name">بستن چهارگوش</string>
+    <string name="knot_square_lashing_use">دو تیرک را با زاویه‌ی قائمه به هم می‌بندد</string>
+    <string-array name="knot_square_lashing_steps">
+        <item>درست زیر تیرک افقی، روی تیرک عمودی یک گره میخی بزنید.</item>
+        <item>از روی تیرک افقی و پشت تیرک عمودی بپیچید، 3–4 دور.</item>
+        <item>دورها را کنار هم نگه دارید، بدون تقاطع، و هر کدام را محکم بکشید.</item>
+        <item>بین تیرک‌ها 2–3 دور سفت‌کننده بزنید تا دورها جمع شوند.</item>
+        <item>با یک گره میخی روی تیرک افقی تمام کنید.</item>
+    </string-array>
+
+    <string name="knot_tripod_lashing_name">بستن سه‌پایه</string>
+    <string name="knot_tripod_lashing_use">سه‌پایه برای جاقابلمه‌ای یا سرپناه می‌سازد</string>
+    <string-array name="knot_tripod_lashing_steps">
+        <item>سه تیرک را کنار هم بگذارید و روی یکی از تیرک‌های کناری یک گره میخی بزنید.</item>
+        <item>به صورت هشت شل، از روی تیرک‌ها و از زیر آن‌ها ببافید، 5–6 بار.</item>
+        <item>بین تیرک‌ها دورهای سفت‌کننده بزنید.</item>
+        <item>با یک گره میخی روی تیرک کناری دیگر تمام کنید.</item>
+        <item>پایه‌های کناری را ضربدری کنید و تیرک‌ها را باز کنید تا سه‌پایه بایستد.</item>
+    </string-array>
+</resources>

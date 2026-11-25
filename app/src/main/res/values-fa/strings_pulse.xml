@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_pulse">سنجش ضربان قلب</string>
+    <string name="tool_pulse_sub">با دوربین و فلاش</string>
+    <string name="hr_permission">برای سنجش ضربان قلب به دوربین نیاز است. تصاویر فقط در همین گوشی برای سنجش روشنایی استفاده می‌شوند و ذخیره یا ارسال نمی‌شوند.</string>
+    <string name="hr_no_flash">این دستگاه دوربین پشتی فلاش‌دار ندارد.</string>
+    <string name="hr_start">شروع سنجش</string>
+    <string name="hr_again">سنجش دوباره</string>
+    <string name="hr_no_finger">لنز و فلاش را با نوک انگشت بپوشانید</string>
+    <string name="hr_settling">انگشت شناسایی شد. تکان نخورید…</string>
+    <string name="hr_measuring">در حال سنجش — تکان نخورید</string>
+    <string name="hr_weak">سیگنال ضعیف است. فشار را کمی تغییر دهید و بی‌حرکت بمانید.</string>
+    <string name="hr_done">انجام شد · %1$d ضربه در دقیقه</string>
+    <string name="hr_timeout">سنجش ممکن نشد. اگر دست‌هایتان سرد است، گرمشان کنید و دوباره امتحان کنید.</string>
+    <string name="hr_sos_busy">چراغ‌قوهٔ SOS روشن است. برای سنجش آن را خاموش کنید.</string>
+    <string name="hr_disclaimer">این یک وسیلهٔ پزشکی نیست و مقدار ممکن است نادرست باشد. وقتی نبض ضعیف یا نامنظم است (دست سرد، شوک، آریتمی) خوب نمی‌سنجد. اگر کسی پاسخ نمی‌دهد و عادی نفس نمی‌کشد، سنجش نکنید؛ کمک بخواهید و فشردن قفسهٔ سینه را شروع کنید.</string>
+</resources>

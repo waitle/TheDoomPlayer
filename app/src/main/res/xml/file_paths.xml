@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <files-path name="exports" path="exports/" />
+    <cache-path name="chat" path="chat/" />
+    <!-- 도감 사진 검색 -->
+    <cache-path name="guide" path="guide/" />
+    <!-- 앱 설치 파일 나눠 주기 -->
+    <cache-path name="apk" path="apk/" />
+</paths>

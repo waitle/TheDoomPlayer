@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <!-- 디버그 빌드에만 들어가는 기기 측정 도구. adb 로 부른다(docs/AI_DECISION.md 13절). 릴리스에는 없다. -->
+        <receiver
+            android:name="com.magicconch.survival.bench.BenchReceiver"
+            android:exported="true" />
+    </application>
+</manifest>

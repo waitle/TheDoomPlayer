@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nest_public_rooms">근처 공개 방</string>
+    <string name="nest_public_none">근처에 열린 공개 방이 아직 없어요.</string>
+    <string name="nest_friend_rooms">친구가 연 대기방</string>
+    <string name="nest_invite">초대</string>
+    <string name="nest_invite_title">친구 초대</string>
+    <string name="nest_invite_again">다시 보내기</string>
+    <string name="nest_invited">초대함: %1$s</string>
+    <string name="nest_public">공개</string>
+    <string name="nest_public_on">근처 누구나 이 방을 보고 들어올 수 있어요.</string>
+    <string name="nest_public_off">초대한 사람만 들어올 수 있어요.</string>
+    <string name="nest_public_channel">공개 방</string>
+    <string name="nest_close">닫기</string>
+</resources>

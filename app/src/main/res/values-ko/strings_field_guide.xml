@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fg_group_title">내려받는 자료</string>
+    <string name="fg_data_title">도감(사진)</string>
+    <string name="fg_desc">독버섯·식용 식물·독초·뱀·위험 동물·매듭을 사진과 함께 담았습니다. 약 185MB라 Wi-Fi에서 받기를 권합니다.</string>
+    <string name="fg_installed">%2$d종 · %3$s · 자료 기준 %1$s</string>
+    <string name="fg_download">도감 받기</string>
+    <string name="fg_update">도감 갱신</string>
+    <string name="fg_delete">도감 지우기</string>
+    <string name="fg_dl_title">도감 자료 팩</string>
+    <string name="fg_latest">도감이 이미 최신입니다.</string>
+    <string name="fg_offline">도감 서버에 닿지 않습니다. 연결을 확인해 주세요.</string>
+    <string name="fg_failed">도감을 받지 못했습니다.</string>
+    <string name="fg_done">도감을 설치했습니다.</string>
+    <string name="fg_bad">받은 도감 파일이 올바르지 않아 설치하지 않았습니다.</string>
+    <string name="fg_delete_confirm">%1$s(%2$s)을(를) 지울까요? 나중에 다시 받을 수 있습니다.</string>
+    <string name="fg_places_desc">지도의 대피소·AED·급수 검색이 씁니다. 한국 오프라인 지도를 받을 때도 함께 받습니다.</string>
+    <string name="tool_fieldguide">도감</string>
+    <string name="tool_fieldguide_sub">버섯·식물·뱀·매듭</string>
+    <string name="fgs_data">도감 자료</string>
+    <string name="fgs_search_hint">이름이나 학명으로 찾기</string>
+    <string name="fgs_cat_mushroom">버섯</string>
+    <string name="fgs_cat_plant_toxic">독초</string>
+    <string name="fgs_cat_plant_edible">식용 식물</string>
+    <string name="fgs_cat_snake">뱀</string>
+    <string name="fgs_cat_hazard">위험 동물</string>
+    <string name="fgs_cat_knot">매듭</string>
+    <string name="fgs_danger_deadly">치명적</string>
+    <string name="fgs_danger_toxic">독성</string>
+    <string name="fgs_danger_psychoactive">환각</string>
+    <string name="fgs_danger_caution">주의</string>
+    <string name="fgs_danger_review">위험할 수 있음</string>
+    <string name="fgs_danger_edible">식용</string>
+    <string name="fgs_danger_harmless">무해</string>
+    <string name="fgs_danger_unknown">정보 없음</string>
+    <string name="fgs_danger_only">위험한 것만</string>
+    <string name="fgs_none">맞는 항목이 없습니다.</string>
+    <string name="fgs_photo_desc">%s 사진</string>
+    <string name="fgs_credits">사진 출처</string>
+    <string name="fgs_credit">사진 %1$d: %2$s (%3$s)</string>
+    <string name="fgs_toxin">독</string>
+    <string name="fgs_symptoms">증상</string>
+    <string name="fgs_first_aid">조치</string>
+    <string name="about_guide_photos">도감 사진: 저작자·라이선스(CC BY, CC BY-SA, CC0, 퍼블릭 도메인)</string>
+</resources>

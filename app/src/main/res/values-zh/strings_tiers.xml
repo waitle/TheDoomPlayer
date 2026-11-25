@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tr_title">生存数据包</string>
+    <string name="tr_level">级别 %1$d</string>
+    <string name="tr_desc">选择适合存储空间的级别，即可一次下载该级别的全部资料包。较高级别包含较低级别的全部内容。</string>
+    <string name="tr_stats">%1$d 个资料包 · %2$s</string>
+    <string name="tr_soon">准备中</string>
+    <string name="tr_installed">已安装</string>
+    <string name="tr_get">下载</string>
+    <string name="tr_confirm">要下载 %1$d 个资料包（%2$s）吗？可用空间：%3$s。</string>
+</resources>

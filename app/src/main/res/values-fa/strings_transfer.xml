@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tf_title">انتقال بین دستگاه‌ها</string>
+    <string name="tf_send">ارسال</string>
+    <string name="tf_send_note">همهٔ %1$d مدل و نقشهٔ نصب‌شده (%2$s) به اشتراک گذاشته می‌شود. تلفن دیگر انتخاب می‌کند چه چیزی را بگیرد.</string>
+    <string name="tf_nothing">هنوز هیچ مدل هوش مصنوعی یا نقشه‌ای روی این تلفن نصب نشده است.</string>
+    <string name="tf_fast">استفاده از ۵ گیگاهرتز (سریع‌تر)</string>
+    <string name="tf_receive">دریافت</string>
+    <string name="tf_code_label">کد تلفن دیگر</string>
+    <string name="tf_delete_partial">حذف انتقال‌های ناتمام (%1$s)</string>
+    <string name="tf_perm_needed">برای اتصال تلفن‌ها مجوز دستگاه‌های Wi-Fi نزدیک لازم است.</string>
+    <string name="tf_starting">در حال راه‌اندازی Wi-Fi Direct…</string>
+    <string name="tf_show_code">این کد را در تلفن دیگر وارد کنید</string>
+    <string name="tf_clients">متصل: %1$d · ارسال‌شده: %2$s</string>
+    <string name="tf_sharing">موارد اشتراکی</string>
+    <string name="tf_joining">در جست‌وجوی تلفن دیگر…</string>
+    <string name="tf_choose">انتخاب موارد دریافتی</string>
+    <string name="tf_none_offered">تلفن دیگر چیزی ندارد که این نسخهٔ برنامه بتواند استفاده کند.</string>
+    <string name="tf_have">" · قبلاً نصب شده"</string>
+    <string name="tf_other_version">" · نسخهٔ دیگری نصب است و جایگزین می‌شود"</string>
+    <string name="tf_busy">" · در حال دانلود یا استفاده"</string>
+    <string name="tf_resume">" · %1$s دریافت شده و از همان‌جا ادامه می‌یابد"</string>
+    <string name="tf_low_ram">این مدل ممکن است برای حافظهٔ این تلفن زیادی بزرگ باشد.</string>
+    <string name="tf_with_hills">داده‌های ارتفاع هم دریافت شود (%1$s)</string>
+    <string name="tf_selected">انتخاب‌شده: %1$s · فضای آزاد: %2$s</string>
+    <string name="tf_start">شروع</string>
+    <string name="tf_stop">توقف</string>
+    <string name="tf_receiving">دریافت %1$d از %2$d: %3$s</string>
+    <string name="tf_progress">%1$s / %2$s · %3$s/ث</string>
+    <string name="tf_done">انتقال تمام شد</string>
+    <string name="tf_fail_wifi_off">Wi-Fi خاموش است. آن را روشن کنید و دوباره امتحان کنید.</string>
+    <string name="tf_fail_unsupported">این تلفن از Wi-Fi Direct پشتیبانی نمی‌کند.</string>
+    <string name="tf_fail_group">راه‌اندازی Wi-Fi Direct ممکن نشد. Wi-Fi را خاموش و روشن کنید و دوباره امتحان کنید. اگر بی‌سیم در حال استفاده است، اول از آن خارج شوید.</string>
+    <string name="tf_fail_not_found">تلفن دیگر پیدا نشد. کد را بررسی کنید و نزدیک‌تر شوید. اگر باز نشد، ۵ گیگاهرتز را در تلفن فرستنده خاموش کنید.</string>
+    <string name="tf_fail_lost">اتصال قطع شد. بخش دریافت‌شده حفظ شده است؛ برای ادامه دوباره شروع کنید.</string>
+    <string name="tf_fail_data">داده‌های دریافتی تأیید نشد و ذخیره نشد. دوباره امتحان کنید.</string>
+    <string name="tf_fail_no_space">فضای آزاد برای موارد انتخابی کافی نیست.</string>
+    <string name="tf_fail_install">نصب فایل دریافتی ممکن نشد. مطمئن شوید در حال دانلود نیست و اگر همان مدل است، آن را در تنظیمات از حافظه خارج کنید و دوباره شروع کنید.</string>
+    <string name="tf_fail_source">تلفن دیگر دیگر این فایل را ندارد. با کد جدید دوباره شروع کنید.</string>
+    <string name="tf_service_channel">انتقال بین دستگاه‌ها</string>
+    <string name="tf_service_title">در حال انتقال مدل‌ها و نقشه‌ها</string>
+    <string name="tf_service_text">ارسال یا دریافت با Wi-Fi Direct</string>
+    <string name="tf_fail_location">موقعیت مکانی خاموش است. در این نسخه از Android، Wi-Fi Direct به آن نیاز دارد. آن را در تنظیمات دستگاه روشن کنید و دوباره تلاش کنید.</string>
+</resources>

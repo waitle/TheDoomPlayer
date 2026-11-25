@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 도구 이름 -->
+    <string name="tool_sky">Небо</string>
+    <string name="tool_sky_sub">Сонце, Місяць, сутінки, північ</string>
+    <string name="tool_calc">Калькулятори</string>
+    <string name="tool_calc_sub">Вода, запаси, опади, відчуття температури</string>
+    <string name="tool_phrases">Картки з фразами</string>
+    <string name="tool_phrases_sub">Показуйте й озвучуйте 15 мовами</string>
+    <string name="tool_training">Тренувальна вікторина</string>
+    <string name="tool_training_sub">Відпрацюйте, що робити</string>
+    <string name="tool_shareapp">Поділитися застосунком</string>
+    <string name="tool_shareapp_sub">Встановлення на телефони поруч, без інтернету</string>
+
+    <!-- 훈련 -->
+    <string name="train_missing">Не вдалося завантажити вміст.</string>
+    <string name="train_all">Усі теми (вперемішку)</string>
+    <string name="train_count">запитань: %1$d</string>
+    <string name="train_best">Найкращий результат: %1$d%%</string>
+    <string name="train_progress">Запитання %1$d / %2$d</string>
+    <string name="train_quit">Вийти</string>
+    <string name="train_right">Правильно</string>
+    <string name="train_wrong">Не зовсім</string>
+    <string name="train_open_guide">Відкрити посібник</string>
+    <string name="train_next">Далі</string>
+    <string name="train_see_result">Показати результат</string>
+    <string name="train_score">%1$d / %2$d</string>
+    <string name="train_new_best">Новий найкращий результат!</string>
+    <string name="train_prev_best">Попередній найкращий: %1$d%%</string>
+    <string name="train_review">Переглянути помилкові відповіді</string>
+    <string name="train_retry">Спробувати ще раз</string>
+    <string name="train_menu">Обрати іншу тему</string>
+
+    <!-- 비상 회화 카드 -->
+    <string name="phr_target">Їхня мова</string>
+    <string name="phr_cat_urgent">Терміново</string>
+    <string name="phr_cat_medical">Медичні</string>
+    <string name="phr_cat_needs">Потреби й напрямки</string>
+    <string name="phr_cat_talk">Розмова</string>
+    <string name="phr_speak">Озвучити</string>
+    <string name="phr_flip">Перевернути</string>
+    <string name="phr_close">Закрити</string>
+
+    <!-- 메시 음성 메모 -->
+    <string name="vm_panel">Голос</string>
+    <string name="vm_title">Голосова нотатка</string>
+    <string name="vm_help">До %1$d секунд. Надсилається як фото, тому потрібен телефон поруч зі швидким зв\'язком.</string>
+    <string name="vm_need_mic">Для запису потрібен дозвіл на мікрофон.</string>
+    <string name="vm_allow_mic">Дозволити мікрофон</string>
+    <string name="vm_record">● Записати</string>
+    <string name="vm_rerecord">● Записати знову</string>
+    <string name="vm_stop">■ Стоп</string>
+    <string name="vm_send">Надіслати</string>
+    <string name="vm_failed">Не вдалося записати.</string>
+    <string name="vm_send_failed">Не надіслано. Як і фото, голосові нотатки потребують телефона поруч зі швидким зв\'язком.</string>
+    <string name="vm_play_failed">Не вдалося відтворити.</string>
+    <string name="vm_unreadable">Цю голосову нотатку не вдалося прочитати.</string>
+    <string name="vm_preview">🎙 Голосова нотатка %1$s</string>
+    <string name="vm_notify">🎙 Голосова нотатка %1$s</string>
+
+    <!-- AI 대화 음성 입력 -->
+    <string name="vi_start">Голосовий ввід</string>
+    <string name="vi_stop">Зупинити прослуховування</string>
+    <string name="vi_unavailable">Розпізнавання мовлення недоступне. Щоб користуватися ним без інтернету, завантажте офлайн-пакет мовлення для своєї мови в налаштуваннях голосового вводу телефона.</string>
+    <string name="vi_nothing">Не розчув.</string>
+
+    <!-- 앱 나눠 주기 -->
+    <string name="sa_split_warning">Цю копію встановлено як розділені пакети (наприклад, з магазину), тому єдиний файл, яким ви ділитеся, може не встановитися. Якщо не вдасться, іншій людині потрібен застосунок з оригінального джерела.</string>
+    <string name="sa_apps_button">Надіслати через Quick Share або Bluetooth</string>
+    <string name="sa_preparing">Підготовка…</string>
+    <string name="sa_chooser">Надіслати застосунок через</string>
+    <string name="sa_copy_failed">Не вдалося підготувати інсталятор.</string>
+    <string name="sa_wifi_title">Завантаження в браузері через Wi-Fi</string>
+    <string name="sa_wifi_start">Почати роздачу</string>
+    <string name="sa_step1">1. На іншому телефоні скануйте це, щоб приєднатися до Wi-Fi цього телефона</string>
+    <string name="sa_step2">2. Потім скануйте це, щоб відкрити сторінку завантаження</string>
+    <string name="sa_same_wifi">На телефоні в тій самій мережі Wi-Fi скануйте це, щоб відкрити сторінку завантаження</string>
+    <string name="sa_wifi_creds">Wi-Fi: %1$s\nПароль: %2$s</string>
+    <string name="sa_no_address">Адреси Wi-Fi поки немає. Підключіться до Wi-Fi або створіть точку доступу нижче.</string>
+    <string name="sa_downloads">Завантажень поки що: %1$d</string>
+    <string name="sa_hotspot_start">Створити точку доступу</string>
+    <string name="sa_hotspot_failed">Не вдалося запустити точку доступу. Вимкніть звичайну точку доступу, увімкніть Wi-Fi і геолокацію та спробуйте ще раз.</string>
+    <string name="sa_server_failed">Не вдалося почати роздачу.</string>
+    <string name="sa_stop">Зупинити роздачу</string>
+    <string name="sa_keep_open">Тримайте цей екран відкритим, поки інші завантажують.</string>
+    <string name="sa_page_title">Офлайн-застосунок для виживання</string>
+    <string name="sa_page_body">Натисніть кнопку, щоб завантажити, потім відкрийте файл для встановлення.\nЯкщо Android блокує, дозвольте «Встановлення невідомих застосунків» для цього браузера.</string>
+    <string name="sa_page_button">Завантажити застосунок</string>
+</resources>

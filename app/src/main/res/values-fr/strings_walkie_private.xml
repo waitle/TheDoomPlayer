@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wk_private_title">Salon privé</string>
+    <string name="wk_private_channel">Privé %1$s</string>
+    <string name="wk_private_code_label">Code de salon à 10 caractères</string>
+    <string name="wk_private_join">Rejoindre</string>
+    <string name="wk_private_invalid">Saisissez le code à 10 caractères</string>
+    <string name="wk_private_create">Créer un salon privé</string>
+    <string name="wk_private_add">Ajouter à mes canaux</string>
+    <string name="wk_private_copy">Copier</string>
+    <string name="wk_private_copied">Code copié</string>
+    <string name="wk_private_share">Partager</string>
+    <string name="wk_private_share_text">Code du salon privé talkie-walkie : %1$s</string>
+    <string name="wk_room_close">Fermer le talkie-walkie</string>
+    <string name="wk_room_full">Ouvrir l\'écran talkie-walkie</string>
+    <string name="wk_room_other">Vous êtes sur un autre canal (%1$s).</string>
+    <string name="wk_room_switch">Passer à ce salon</string>
+    <string name="wk_room_mesh_paused">Tant que le talkie-walkie est ouvert, les messages du chat et leurs notifications ne passent pas. Ils reprennent à la fermeture.</string>
+    <string name="wk_room_limit">jusqu\'à %1$d personnes</string>
+    <string name="wk_err_room_full">Le talkie-walkie est complet (jusqu\'à %1$d personnes). Nouvel essai dans un instant.</string>
+</resources>

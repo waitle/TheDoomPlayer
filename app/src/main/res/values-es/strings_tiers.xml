@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tr_title">Paquetes de datos de supervivencia</string>
+    <string name="tr_level">Nivel %1$d</string>
+    <string name="tr_desc">Elige el nivel que se ajuste a tu almacenamiento para descargar todos sus paquetes a la vez. Cada nivel incluye todo lo de los niveles menores.</string>
+    <string name="tr_stats">%1$d paquetes · %2$s</string>
+    <string name="tr_soon">Próximamente</string>
+    <string name="tr_installed">Instalado</string>
+    <string name="tr_get">Descargar</string>
+    <string name="tr_confirm">¿Descargar %1$d paquetes (%2$s)? Espacio libre: %3$s.</string>
+</resources>

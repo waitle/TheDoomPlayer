@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xd_title">Datos externos</string>
+    <string name="xd_ai_title">Ajustes de IA</string>
+    <string name="xd_grp_kb">Fuentes de respuesta</string>
+    <string name="xd_grp_guide">Guía de campo</string>
+    <string name="xd_grp_map">Mapas</string>
+    <string name="xd_chat_model">Modelo de chat</string>
+    <string name="xd_get">Obtener</string>
+    <string name="xd_update">Actualizar</string>
+    <string name="xd_go">Obtener en Datos externos</string>
+    <string name="xd_drugs_desc">Fotos de pastillas y prospectos oficiales que usa la búsqueda de medicamentos.</string>
+    <string name="xd_no_folder">Ninguna carpeta elegida</string>
+</resources>

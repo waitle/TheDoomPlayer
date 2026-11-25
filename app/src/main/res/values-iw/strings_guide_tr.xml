@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gt_translated">תרגום לאנגלית של המקור הקוריאני, שנעשה בבינה מלאכותית ולא נבדק על ידי איש מקצוע רפואי. מספרי הטלפון בטקסט הם קוריאניים; השתמשו במספר המוצג בראש המסך.</string>
+    <string name="gt_untranslated">המדריך הזה זמין בקוריאנית בלבד.</string>
+</resources>

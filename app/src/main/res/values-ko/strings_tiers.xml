@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tr_title">생존 데이터 팩</string>
+    <string name="tr_level">레벨 %1$d</string>
+    <string name="tr_desc">저장 공간에 맞는 레벨을 고르면 그 레벨의 자료 팩을 한 번에 받습니다. 높은 레벨은 낮은 레벨의 자료를 모두 포함합니다.</string>
+    <string name="tr_stats">팩 %1$d개 · %2$s</string>
+    <string name="tr_soon">준비 중</string>
+    <string name="tr_installed">설치됨</string>
+    <string name="tr_get">받기</string>
+    <string name="tr_confirm">팩 %1$d개(%2$s)를 내려받을까요? 남은 공간: %3$s.</string>
+</resources>

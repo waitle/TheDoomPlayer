@@ -1,0 +1,83 @@
+diff --git a/ggml/src/ggml-opencl/ggml-opencl.cpp b/ggml/src/ggml-opencl/ggml-opencl.cpp
+index a4f9ae2..0c50601 100644
+--- a/ggml/src/ggml-opencl/ggml-opencl.cpp
++++ b/ggml/src/ggml-opencl/ggml-opencl.cpp
+@@ -1430,6 +1430,7 @@ struct ggml_backend_opencl_context {
+     cl_kernel kernel_gemv_noshuffle_q6_K_f32_tiled;      // tiled-wide layout (opt-in)
+     cl_kernel kernel_gemv_noshuffle_q6_K_f32_tiled_mc3;  // tiled multi-column (N 2..4) verify lm_head
+     cl_kernel kernel_gemm_noshuffle_q6_K_f32_tiled;      // batched (N>1) over the tiled layout
++    int       ntiles_gemm_q6_K_f32_tiled = 4;            // 64-row tiles per work-group the kernel was built for
+     cl_kernel kernel_convert_block_q6_k_tiled_ns;        // tiled-wide convert (opt-in)
+     cl_kernel kernel_gemv_noshuffle_q6_K_f32_mc3;        // multi-column (N=3) verify GEMV
+     cl_kernel kernel_gemm_noshuffle_q6_K_f32;
+@@ -7498,12 +7499,29 @@ static void load_cl_kernels(ggml_backend_opencl_context *backend_ctx) {
+ #else
+         const std::string kernel_src = read_file("gemm_noshuffle_q6_k_f32_tiled.cl");
+ #endif
+-        std::string compile_opts = std::string("-cl-std=") + opencl_c_std + " -cl-mad-enable ";
+-        cl_program prog =
+-            build_program_from_source(backend_ctx, kernel_src.c_str(), compile_opts);
+-        CL_CHECK((backend_ctx->kernel_gemm_noshuffle_q6_K_f32_tiled =
+-            clCreateKernel(prog, "kernel_gemm_noshuffle_q6_K_f32_tiled", &err), err));
+-        CL_CHECK(clReleaseProgram(prog));
++        // The work-group is {64 lanes, NTILES tiles}. The driver caps the work-group size per
++        // kernel (CL_KERNEL_WORK_GROUP_SIZE), and that cap can be below the 256 that NTILES=4
++        // needs: Adreno 830 reports 192, and enqueueing 256 fails with CL_INVALID_WORK_GROUP_SIZE.
++        // Build with the largest tile count the driver accepts for this kernel.
++        for (int ntiles = 4; ntiles >= 1; ntiles /= 2) {
++            std::string compile_opts = std::string("-cl-std=") + opencl_c_std + " -cl-mad-enable -DNTILES=" + std::to_string(ntiles) + " ";
++            cl_program prog =
++                build_program_from_source(backend_ctx, kernel_src.c_str(), compile_opts);
++            cl_kernel k;
++            CL_CHECK((k = clCreateKernel(prog, "kernel_gemm_noshuffle_q6_K_f32_tiled", &err), err));
++            CL_CHECK(clReleaseProgram(prog));
++            const size_t wg = backend_ctx->get_kernel_workgroup_size(k);
++            if (wg < (size_t)ntiles * 64 && ntiles > 1) {
++                CL_CHECK(clReleaseKernel(k));
++                continue;
++            }
++            if (wg < (size_t)ntiles * 64) {
++                GGML_LOG_WARN("ggml_opencl: q6_K tiled gemm needs a work-group of 64, the driver allows %zu\n", wg);
++            }
++            backend_ctx->kernel_gemm_noshuffle_q6_K_f32_tiled = k;
++            backend_ctx->ntiles_gemm_q6_K_f32_tiled = ntiles;
++            break;
++        }
+         GGML_LOG_CONT(".");
+     }
+ 
+@@ -28063,12 +28081,13 @@ static void ggml_cl_mul_mat_q6_K_f32_adreno(ggml_backend_t backend, const ggml_t
+             CL_CHECK(clSetKernelArg(kt, 8, sizeof(int),      &ne01));
+             CL_CHECK(clSetKernelArg(kt, 9, sizeof(int),      &ne1));
+ 
+-            // Must match the kernel: NTILES=4 64-row tiles per work-group (256 rows),
+-            // BN=8 output columns per work-group.
+-            const int BN_T  = 16;
+-            const int WROWS = 4 * 64; // NTILES * TILE_ROWS
+-            size_t local_work_size[3]  = {64, 4, 1};
+-            size_t global_work_size[3] = {(size_t)CEIL_DIV(ne01, WROWS) * 64, 4, (size_t)CEIL_DIV(ne1, BN_T)};
++            // Must match the kernel: NTILES 64-row tiles per work-group (the count it was
++            // built with), BN=16 output columns per work-group.
++            const int BN_T   = 16;
++            const int NTILES = backend_ctx->ntiles_gemm_q6_K_f32_tiled;
++            const int WROWS  = NTILES * 64; // NTILES * TILE_ROWS
++            size_t local_work_size[3]  = {64, (size_t)NTILES, 1};
++            size_t global_work_size[3] = {(size_t)CEIL_DIV(ne01, WROWS) * 64, (size_t)NTILES, (size_t)CEIL_DIV(ne1, BN_T)};
+             backend_ctx->enqueue_ndrange_kernel(kt, 3, global_work_size, local_work_size, dst);
+ 
+             CL_CHECK(clReleaseMemObject(b_img_t));
+diff --git a/ggml/src/ggml-opencl/kernels/gemm_noshuffle_q6_k_f32_tiled.cl b/ggml/src/ggml-opencl/kernels/gemm_noshuffle_q6_k_f32_tiled.cl
+index ffd943a..a33f926 100644
+--- a/ggml/src/ggml-opencl/kernels/gemm_noshuffle_q6_k_f32_tiled.cl
++++ b/ggml/src/ggml-opencl/kernels/gemm_noshuffle_q6_k_f32_tiled.cl
+@@ -31,7 +31,9 @@
+ #define REQD_SUBGROUP_SIZE_64  __attribute__((qcom_reqd_sub_group_size("half")))
+ #endif
+ 
+-#define NTILES     4        // 64-row tiles per work-group (NTILES*64 = 256 rows)
++#ifndef NTILES
++#define NTILES     4        // 64-row tiles per work-group (NTILES*64 = 256 rows); the host passes -DNTILES
++#endif
+ #define TILE_ROWS  64
+ #define BN         16       // output columns handled per work-group (global z step)
+ #define WG_THREADS (NTILES * TILE_ROWS)

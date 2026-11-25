@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xd_title">外部データ</string>
+    <string name="xd_ai_title">AI 設定</string>
+    <string name="xd_grp_kb">回答の資料</string>
+    <string name="xd_grp_guide">図鑑</string>
+    <string name="xd_grp_map">地図</string>
+    <string name="xd_chat_model">会話モデル</string>
+    <string name="xd_get">入手</string>
+    <string name="xd_update">更新</string>
+    <string name="xd_go">外部データで入手</string>
+    <string name="xd_drugs_desc">医薬品検索で使う錠剤の写真と公式の添付文書です。</string>
+    <string name="xd_no_folder">フォルダ未選択</string>
+</resources>

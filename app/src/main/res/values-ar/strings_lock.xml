@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_title">التطبيق مقفل</string>
+    <string name="lock_enter">أدخل رمز المرور</string>
+    <string name="lock_wrong">رمز المرور غير صحيح</string>
+    <string name="lock_wait">محاولات كثيرة جدًا. أعد المحاولة بعد %1$d ث</string>
+    <string name="lock_emergency">الاستخدام دون فتح القفل</string>
+    <string name="lock_group">الأمان</string>
+    <string name="lock_setting">قفل التطبيق</string>
+    <string name="lock_change">تغيير رمز المرور</string>
+    <string name="lock_set_title">تعيين رمز مرور</string>
+    <string name="lock_off_title">إيقاف قفل التطبيق</string>
+    <string name="lock_current">رمز المرور الحالي</string>
+    <string name="lock_new">رمز مرور جديد (4–8 أرقام)</string>
+    <string name="lock_again">أدخله مرة أخرى</string>
+    <string name="lock_mismatch">رمزا المرور غير متطابقين</string>
+    <string name="lock_too_short">استخدم 4 أرقام على الأقل</string>
+    <string name="lock_satellite_required">إلزامي ما دام هذا الهاتف جهازًا مساعدًا</string>
+    <string name="lock_satellite_note">جهاز مساعد لـ %1$s</string>
+</resources>

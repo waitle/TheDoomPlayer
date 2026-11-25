@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tour_welcome_title">환영합니다</string>
+    <string name="tour_welcome_body">인터넷이 끊겨도 쓸 수 있는 생존 도우미입니다. 주요 기능을 짧게 안내합니다.</string>
+    <string name="tour_status_title">상태 줄</string>
+    <string name="tour_status_body">배터리, GPS, 주변 통신, 일몰까지 남은 시간을 한눈에 봅니다. 칸을 누르면 절전·GPS·통신을 켜고 끄며, 길게 누르면 관련 화면이 열립니다.</string>
+    <string name="tour_quick_title">빠른 도구</string>
+    <string name="tour_quick_body">자주 쓰는 도구를 한 번에 엽니다. 칸을 길게 누르면 그 자리에 둘 도구를 직접 고를 수 있습니다.</string>
+    <string name="tour_beacon_body">인터넷 없이 블루투스로, 이 앱을 쓰는 주변 휴대폰에 내 위치·SOS·무사함을 계속 알립니다. 여기서 바로 고르고, ‘%1$s’ 스위치를 켜면 다른 사람의 비콘을 받습니다.</string>
+    <string name="tour_sos_body">손전등·화면 점멸·사이렌으로 신호를 보내는 화면을 엽니다. 급할 때는 길게 눌러 모두 한꺼번에 켜세요.</string>
+    <string name="tour_ai_body">기기 안에서 동작하는 AI에게 응급처치와 생존 방법을 묻습니다. AI 모델은 인터넷이 될 때 %1$s → %2$s에서 미리 받아 두세요. 모델이 없어도 가이드 검색은 됩니다.</string>
+    <string name="tour_guide_body">응급처치, 물·불·대피처, 재난 대처 문서를 인터넷 없이 읽고 검색합니다.</string>
+    <string name="tour_map_body">오프라인 지도에서 내 위치를 보고 장소와 경로를 저장합니다. 지역 지도는 인터넷이 될 때 %1$s → %2$s에서 미리 받아 두세요.</string>
+    <string name="tour_tools_body">%1$s, %2$s, %3$s, %4$s 등 모든 도구가 여기에 모여 있습니다.</string>
+    <string name="tour_replay_hint">이 안내는 %1$s에서 다시 볼 수 있습니다.</string>
+    <string name="tour_replay">사용 안내 다시 보기</string>
+    <string name="tour_next">다음</string>
+    <string name="tour_skip">건너뛰기</string>
+    <string name="tour_done">시작하기</string>
+</resources>

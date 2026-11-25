@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_checkin">귀환 예정 알림</string>
+    <string name="tool_checkin_sub">응답 없으면 SOS 비콘</string>
+    <string name="ci_no_call">전화나 문자는 절대 보내지 않습니다. 경로와 귀환 시각은 반드시 사람에게도 알려 두세요.</string>
+    <string name="ci_back_in">돌아오기까지</string>
+    <string name="ci_hours">%1$d시간</string>
+    <string name="ci_minutes">%1$d분</string>
+    <string name="ci_custom_minutes">직접 입력 (분)</string>
+    <string name="ci_due_preview">%1$s 에 알람</string>
+    <string name="ci_impact">큰 충격 뒤 움직임이 없을 때도 확인</string>
+    <string name="ci_bt_off">블루투스가 꺼져 있습니다. 켜야 SOS 비콘을 보낼 수 있습니다.</string>
+    <string name="ci_start">지켜보기 시작</string>
+    <string name="ci_start_failed">시작하지 못했습니다. 블루투스와 알림 권한을 확인하세요.</string>
+    <string name="ci_armed_title">지켜보는 중 · %1$s 귀환 예정</string>
+    <string name="ci_armed_text">시각을 넘기면 5분 동안 알람이 울리고, 응답이 없으면 SOS 비콘을 켭니다.</string>
+    <string name="ci_armed_text_impact">시각을 넘기거나 큰 충격 뒤 움직임이 없으면 알람이 울리고, 응답이 없으면 SOS 비콘을 켭니다.</string>
+    <string name="ci_im_safe">무사합니다</string>
+    <string name="ci_im_safe_end">무사히 돌아왔습니다 (끝내기)</string>
+    <string name="ci_im_safe_stop_sos">무사합니다 (SOS 끄기)</string>
+    <string name="ci_extend">+%1$d분</string>
+    <string name="ci_alert_text">숫자가 0이 될 때까지 응답이 없으면 SOS 비콘을 켭니다.</string>
+    <string name="ci_escalated_text">응답이 없어 이 휴대폰이 마지막 위치와 함께 SOS 비콘을 보내고 있습니다. 무사하다면 끄세요.</string>
+    <string name="ci_open_beacon">비콘 화면 열기</string>
+    <string name="ci_channel_watch">귀환 예정 알림</string>
+    <string name="ci_channel_alert">귀환 예정 경보</string>
+    <string name="ci_notif_armed">지켜보는 중 · %1$s 귀환 예정</string>
+    <string name="ci_notif_armed_text">알람 뒤에도 응답이 없으면 SOS 비콘을 켭니다</string>
+    <string name="ci_notif_alert_due">귀환 시각이 지났습니다. 무사합니까?</string>
+    <string name="ci_notif_alert_impact">큰 충격을 감지했습니다. 무사합니까?</string>
+    <string name="ci_notif_alert_text">응답이 없으면 %1$s 에 SOS 비콘을 켭니다</string>
+    <string name="ci_notif_escalated">응답이 없어 SOS 비콘을 켰습니다</string>
+    <string name="ci_notif_escalated_text">무사하면 \"무사합니다\"를 눌러 끄세요</string>
+    <string name="ci_start_point">출발 위치: %1$s</string>
+    <string name="ci_now_point">귀환 시각이 지난 뒤 위치: %1$s</string>
+    <string name="ci_point_locating">위치 찾는 중…</string>
+    <string name="ci_point_stale">새 위치를 잡지 못해 마지막으로 알던 위치입니다.</string>
+    <string name="ci_distance_from_start">출발 위치에서 %1$s</string>
+    <string name="ci_notif_position">%1$s · 출발점에서 %2$s</string>
+</resources>

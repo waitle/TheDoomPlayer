@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_checkin">Перевірка повернення</string>
+    <string name="tool_checkin_sub">Маяк SOS, якщо ви не відповісте</string>
+    <string name="ci_no_call">Він нікому не телефонує й не надсилає SMS. Завжди кажіть людині свій маршрут і час повернення.</string>
+    <string name="ci_back_in">Я повернуся через</string>
+    <string name="ci_hours">%1$d год</string>
+    <string name="ci_minutes">%1$d хв</string>
+    <string name="ci_custom_minutes">Або введіть хвилини</string>
+    <string name="ci_due_preview">Сигнал о %1$s</string>
+    <string name="ci_impact">Також стежити за сильним ударом із подальшою нерухомістю</string>
+    <string name="ci_bt_off">Bluetooth вимкнено. Маяк SOS не можна надіслати, доки ви його не ввімкнете.</string>
+    <string name="ci_start">Почати стеження</string>
+    <string name="ci_start_failed">Не вдалося запустити. Перевірте дозволи для Bluetooth і сповіщень.</string>
+    <string name="ci_armed_title">Стеження · повернення до %1$s</string>
+    <string name="ci_armed_text">Коли час мине, сигнал лунатиме 5 хвилин. Якщо відповіді не буде, увімкнеться маяк SOS.</string>
+    <string name="ci_armed_text_impact">Коли час мине або після сильного удару без руху, пролунає сигнал. Якщо відповіді не буде, увімкнеться маяк SOS.</string>
+    <string name="ci_im_safe">Я в безпеці</string>
+    <string name="ci_im_safe_end">Я повернувся(-лась) безпечно (зупинити стеження)</string>
+    <string name="ci_im_safe_stop_sos">Я в безпеці (вимкнути SOS)</string>
+    <string name="ci_extend">+%1$d хв</string>
+    <string name="ci_alert_text">Якщо ви не відповісте до кінця відліку, увімкнеться маяк SOS.</string>
+    <string name="ci_escalated_text">Відповіді не було, тому цей телефон надсилає маяк SOS з вашою останньою позицією. Якщо ви в безпеці, вимкніть його.</string>
+    <string name="ci_open_beacon">Відкрити екран маяка</string>
+    <string name="ci_channel_watch">Перевірка повернення</string>
+    <string name="ci_channel_alert">Сигнал перевірки повернення</string>
+    <string name="ci_notif_armed">Стеження · повернення до %1$s</string>
+    <string name="ci_notif_armed_text">Якщо після сигналу відповіді не буде, увімкнеться маяк SOS</string>
+    <string name="ci_notif_alert_due">Час повернення минув. Ви в безпеці?</string>
+    <string name="ci_notif_alert_impact">Виявлено сильний удар. Ви в безпеці?</string>
+    <string name="ci_notif_alert_text">Маяк SOS увімкнеться о %1$s, якщо ви не відповісте</string>
+    <string name="ci_notif_escalated">Відповіді немає. Маяк SOS увімкнено</string>
+    <string name="ci_notif_escalated_text">Якщо ви в безпеці, торкніться \"Я в безпеці\", щоб вимкнути</string>
+    <string name="ci_start_point">Точка старту: %1$s</string>
+    <string name="ci_now_point">Позиція після часу повернення: %1$s</string>
+    <string name="ci_point_locating">пошук місцезнаходження…</string>
+    <string name="ci_point_stale">Нову позицію отримати не вдалося — це остання відома позиція.</string>
+    <string name="ci_distance_from_start">%1$s від точки старту</string>
+    <string name="ci_notif_position">%1$s · %2$s від старту</string>
+</resources>

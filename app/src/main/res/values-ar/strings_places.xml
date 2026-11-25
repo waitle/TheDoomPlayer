@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_places">الملاجئ · AED · المياه</string>
+    <string name="tool_places_sub">أقرب الأماكن من حزمة مواقع مستوردة</string>
+    <string name="pl_import_body">تعرض هذه الأداة أقرب ملجأ أو جهاز AED أو نقطة مياه طوارئ أو مستشفى دون شبكة. تحتاج إلى حزمة مواقع (.placepack) تبنيها على حاسوب من بيانات عامة وتنسخها إلى الهاتف.</string>
+    <string name="pl_import_how">لا يأتي التطبيق ببيانات مواقع. راجع docs/PACKAGING.md (packtool places-build) لمعرفة كيفية بناء حزمة من ملف CSV يحتوي على إحداثيات.</string>
+    <string name="pl_import">استيراد حزمة المواقع</string>
+    <string name="pl_replace">استبدال حزمة المواقع</string>
+    <string name="pl_import_failed">تعذّرت قراءة هذا الملف كحزمة مواقع.</string>
+    <string name="pl_kind_all">الكل %1$d</string>
+    <string name="pl_kind_shelter">ملجأ</string>
+    <string name="pl_kind_aed">AED</string>
+    <string name="pl_kind_water">مياه طوارئ</string>
+    <string name="pl_kind_hospital">مستشفى · طوارئ</string>
+    <string name="pl_kind_other">أخرى</string>
+    <string name="pl_data_basis">البيانات حتى %1$s · المصدر: %2$s</string>
+    <string name="pl_warning">قد تكون الأماكن مغلقة أو منقولة أو مقفلة. المسافة خط مستقيم وليست مسار المشي. إذا انهار شخص فاطلب المساعدة وابدأ الإنعاش القلبي الرئوي أولًا؛ وأرسل شخصًا آخر لإحضار جهاز AED.</string>
+    <string name="pl_need_location">يلزم إذن الموقع للعثور على أقرب الأماكن.</string>
+    <string name="pl_allow_location">السماح بالموقع</string>
+    <string name="pl_waiting_fix">في انتظار موقع GPS… اخرج إلى الخارج أو اقترب من نافذة.</string>
+    <string name="pl_none">لا يوجد شيء من هذا النوع ضمن 300 كم في الحزمة.</string>
+    <string name="pl_distance">%1$s · %2$s</string>
+    <string name="pl_save_waypoint">حفظ كنقطة طريق وفتح الخريطة</string>
+    <string name="pl_copy">نسخ</string>
+    <string name="pl_saved">تم الحفظ كنقطة طريق</string>
+    <string name="pl_copied">تم النسخ</string>
+    <string name="pl_data_title">الملاجئ · مواقع أجهزة AED</string>
+    <string name="pl_installed">%2$d موقعًا · البيانات حتى %1$s</string>
+    <string name="pl_download">تنزيل المواقع</string>
+    <string name="pl_update">تحديث المواقع</string>
+    <string name="pl_delete">حذف المواقع</string>
+    <string name="pl_dl_title">مواقع الملاجئ وأجهزة AED</string>
+    <string name="pl_latest">المواقع محدّثة بالفعل.</string>
+    <string name="pl_offline">تعذّر الوصول إلى خادم بيانات المواقع. تحقق من الاتصال.</string>
+    <string name="pl_failed">تعذّر تنزيل المواقع.</string>
+    <string name="pl_done">تم تثبيت المواقع.</string>
+    <string name="pl_bad">ملف المواقع الذي تم تنزيله غير صالح ولم يُثبَّت.</string>
+    <string name="pl_spot_count">%d في هذا الموقع</string>
+</resources>

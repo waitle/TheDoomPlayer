@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dm_alert_listener">재난문자 감지</string>
+    <string name="dm_alert_channel">재난문자 알림</string>
+    <string name="dm_alert_title">재난문자를 받았습니다. 재난 모드를 켤까요?</string>
+    <string name="dm_alert_on">켜기</string>
+    <string name="dm_alert_on_as">켜기: %1$s</string>
+    <string name="dm_alert_pick">상황 선택</string>
+    <string name="dm_alert_ignore">무시</string>
+    <string name="dm_alert_done">재난 모드를 켰습니다</string>
+    <string name="dm_alert_pick_hint">‘상황 선택’을 눌러 어떤 재난인지 골라 주세요.</string>
+    <string name="dm_alert_change">상황 바꾸기</string>
+    <string name="dm_alert_set_title">재난문자 오면 재난 모드 묻기</string>
+    <string name="dm_alert_set_desc">재난문자가 오면 재난 모드를 켤지 알림으로 묻습니다</string>
+    <string name="dm_alert_set_need_access">재난문자를 읽으려면 알림 접근을 허용해야 합니다</string>
+    <string name="dm_alert_set_need_notif">물어보려면 알림 권한이 필요합니다</string>
+    <string name="dm_alert_set_ready">켜짐 · 재난문자를 기다리는 중</string>
+    <string name="dm_alert_set_grant">알림 접근 허용하기</string>
+    <string name="dm_alert_set_grant_notif">알림 허용하기</string>
+</resources>

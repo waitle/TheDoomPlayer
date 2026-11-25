@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sp_read">🔊 읽어 주기</string>
+    <string name="sp_stop">■ 읽기 멈춤</string>
+    <string name="sp_no_voice">이 휴대폰에 이 언어의 음성이 없습니다. 연결이 될 때 휴대폰의 텍스트 음성 변환 설정에서 음성 데이터를 받아 두세요.</string>
+    <string name="sp_cpr_voice">음성 안내 (30회 완료·교대)</string>
+</resources>

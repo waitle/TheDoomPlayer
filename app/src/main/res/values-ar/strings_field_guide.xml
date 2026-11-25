@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fg_group_title">بيانات قابلة للتنزيل</string>
+    <string name="fg_data_title">الدليل الميداني (صور)</string>
+    <string name="fg_desc">الفطر السام والنباتات الصالحة للأكل والسامة والثعابين والحيوانات الخطرة والعقد، مع الصور. نحو 185 ميغابايت؛ يُنصح بشبكة Wi-Fi.</string>
+    <string name="fg_installed">%2$d مدخلًا · %3$s · البيانات حتى %1$s</string>
+    <string name="fg_download">تنزيل الدليل</string>
+    <string name="fg_update">تحديث الدليل</string>
+    <string name="fg_delete">حذف الدليل</string>
+    <string name="fg_dl_title">حزمة الدليل الميداني</string>
+    <string name="fg_latest">الدليل محدّث بالفعل.</string>
+    <string name="fg_offline">تعذّر الوصول إلى خادم الدليل. تحقّق من الاتصال.</string>
+    <string name="fg_failed">تعذّر تنزيل الدليل.</string>
+    <string name="fg_done">تم تثبيت الدليل.</string>
+    <string name="fg_bad">ملف الدليل الذي تم تنزيله غير صالح ولم يُثبَّت.</string>
+    <string name="fg_delete_confirm">حذف %1$s (%2$s)؟ يمكنك تنزيله مجددًا لاحقًا.</string>
+    <string name="fg_places_desc">يستخدمه البحث عن الملاجئ وأجهزة AED والمياه في الخريطة. ويُنزَّل أيضًا مع خريطة كوريا دون اتصال.</string>
+    <string name="tool_fieldguide">الدليل الميداني</string>
+    <string name="tool_fieldguide_sub">فطر · نباتات · ثعابين · عقد</string>
+    <string name="fgs_data">بيانات الدليل</string>
+    <string name="fgs_search_hint">ابحث بالاسم أو الاسم العلمي</string>
+    <string name="fgs_cat_mushroom">الفطر</string>
+    <string name="fgs_cat_plant_toxic">نباتات سامة</string>
+    <string name="fgs_cat_plant_edible">نباتات صالحة للأكل</string>
+    <string name="fgs_cat_snake">الثعابين</string>
+    <string name="fgs_cat_hazard">حيوانات خطرة</string>
+    <string name="fgs_cat_knot">العقد</string>
+    <string name="fgs_danger_deadly">قاتل</string>
+    <string name="fgs_danger_toxic">سام</string>
+    <string name="fgs_danger_psychoactive">مُهلوِس</string>
+    <string name="fgs_danger_caution">حذر</string>
+    <string name="fgs_danger_review">قد يكون خطرًا</string>
+    <string name="fgs_danger_edible">صالح للأكل</string>
+    <string name="fgs_danger_harmless">غير ضار</string>
+    <string name="fgs_danger_unknown">لا توجد بيانات</string>
+    <string name="fgs_danger_only">الخطرة فقط</string>
+    <string name="fgs_none">لا توجد نتائج.</string>
+    <string name="fgs_photo_desc">صورة %s</string>
+    <string name="fgs_credits">مصادر الصور</string>
+    <string name="fgs_credit">الصورة %1$d: %2$s (%3$s)</string>
+    <string name="fgs_toxin">السم</string>
+    <string name="fgs_symptoms">الأعراض</string>
+    <string name="fgs_first_aid">ما العمل</string>
+    <string name="about_guide_photos">صور الدليل الميداني: المؤلفون والتراخيص (CC BY، CC BY-SA، CC0، الملكية العامة)</string>
+</resources>

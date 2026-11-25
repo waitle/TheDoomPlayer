@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xd_title">Зовнішні дані</string>
+    <string name="xd_ai_title">Налаштування ШІ</string>
+    <string name="xd_grp_kb">Джерела відповідей</string>
+    <string name="xd_grp_guide">Довідник</string>
+    <string name="xd_grp_map">Мапи</string>
+    <string name="xd_chat_model">Модель чату</string>
+    <string name="xd_get">Завантажити</string>
+    <string name="xd_update">Оновити</string>
+    <string name="xd_go">Завантажити в «Зовнішніх даних»</string>
+    <string name="xd_drugs_desc">Фото таблеток і офіційні інструкції для пошуку ліків.</string>
+    <string name="xd_no_folder">Теку не вибрано</string>
+</resources>

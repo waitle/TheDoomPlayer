@@ -1,0 +1,63 @@
+{
+  "langs": [
+    {"code": "en", "name": "English"},
+    {"code": "ko", "name": "한국어"},
+    {"code": "zh", "name": "中文"},
+    {"code": "ja", "name": "日本語"},
+    {"code": "es", "name": "Español"},
+    {"code": "fr", "name": "Français"},
+    {"code": "ru", "name": "Русский"},
+    {"code": "uk", "name": "Українська"},
+    {"code": "ar", "name": "العربية"},
+    {"code": "fa", "name": "فارسی"},
+    {"code": "he", "name": "עברית"},
+    {"code": "tr", "name": "Türkçe"},
+    {"code": "vi", "name": "Tiếng Việt"},
+    {"code": "th", "name": "ไทย"},
+    {"code": "id", "name": "Bahasa Indonesia"}
+  ],
+  "phrases": [
+    {"id": "help", "cat": "urgent", "t": {
+      "en": "I need help!", "ko": "도와주세요!", "zh": "请帮帮我！", "ja": "助けてください！", "es": "¡Necesito ayuda!", "fr": "J'ai besoin d'aide !", "ru": "Мне нужна помощь!", "uk": "Мені потрібна допомога!", "ar": "أحتاج إلى مساعدة!", "fa": "به کمک نیاز دارم!", "he": "עזרו לי, בבקשה!", "tr": "Yardıma ihtiyacım var!", "vi": "Tôi cần giúp đỡ!", "th": "ช่วยด้วย!", "id": "Saya butuh bantuan!"}},
+    {"id": "ambulance", "cat": "urgent", "t": {
+      "en": "Please call an ambulance.", "ko": "구급차를 불러 주세요.", "zh": "请叫救护车。", "ja": "救急車を呼んでください。", "es": "Por favor, llame a una ambulancia.", "fr": "Appelez une ambulance, s'il vous plaît.", "ru": "Пожалуйста, вызовите скорую помощь.", "uk": "Будь ласка, викличте швидку допомогу.", "ar": "من فضلك اتصل بالإسعاف.", "fa": "لطفاً با آمبولانس تماس بگیرید.", "he": "בבקשה תזמינו אמבולנס.", "tr": "Lütfen ambulans çağırın.", "vi": "Xin hãy gọi xe cấp cứu.", "th": "กรุณาเรียกรถพยาบาล", "id": "Tolong panggil ambulans."}},
+    {"id": "police", "cat": "urgent", "t": {
+      "en": "Please call the police.", "ko": "경찰을 불러 주세요.", "zh": "请报警。", "ja": "警察を呼んでください。", "es": "Por favor, llame a la policía.", "fr": "Appelez la police, s'il vous plaît.", "ru": "Пожалуйста, вызовите полицию.", "uk": "Будь ласка, викличте поліцію.", "ar": "من فضلك اتصل بالشرطة.", "fa": "لطفاً با پلیس تماس بگیرید.", "he": "בבקשה תזמינו משטרה.", "tr": "Lütfen polisi arayın.", "vi": "Xin hãy gọi cảnh sát.", "th": "กรุณาเรียกตำรวจ", "id": "Tolong panggil polisi."}},
+    {"id": "injured", "cat": "urgent", "t": {
+      "en": "Someone is injured.", "ko": "다친 사람이 있어요.", "zh": "有人受伤了。", "ja": "けが人がいます。", "es": "Hay una persona herida.", "fr": "Il y a un blessé.", "ru": "Здесь есть раненый.", "uk": "Тут є поранений.", "ar": "يوجد شخص مصاب.", "fa": "یک نفر زخمی شده است.", "he": "יש כאן פצוע.", "tr": "Yaralı biri var.", "vi": "Có người bị thương.", "th": "มีคนบาดเจ็บ", "id": "Ada orang yang terluka."}},
+    {"id": "not-breathing", "cat": "urgent", "t": {
+      "en": "This person is not breathing.", "ko": "이 사람이 숨을 쉬지 않아요.", "zh": "这个人没有呼吸。", "ja": "この人が息をしていません。", "es": "Esta persona no respira.", "fr": "Cette personne ne respire pas.", "ru": "Этот человек не дышит.", "uk": "Ця людина не дихає.", "ar": "هذا الشخص لا يتنفس.", "fa": "این شخص نفس نمی‌کشد.", "he": "האדם הזה לא נושם.", "tr": "Bu kişi nefes almıyor.", "vi": "Người này không thở.", "th": "คนนี้ไม่หายใจ", "id": "Orang ini tidak bernapas."}},
+    {"id": "bleeding", "cat": "urgent", "t": {
+      "en": "This person is bleeding heavily.", "ko": "피를 많이 흘리고 있어요.", "zh": "这个人大量出血。", "ja": "ひどく出血しています。", "es": "Esta persona sangra mucho.", "fr": "Cette personne saigne beaucoup.", "ru": "У этого человека сильное кровотечение.", "uk": "У цієї людини сильна кровотеча.", "ar": "هذا الشخص ينزف بشدة.", "fa": "این شخص خونریزی شدید دارد.", "he": "האדם הזה מדמם הרבה.", "tr": "Bu kişi çok kan kaybediyor.", "vi": "Người này đang chảy máu nhiều.", "th": "คนนี้เลือดออกมาก", "id": "Orang ini berdarah banyak."}},
+    {"id": "trapped", "cat": "urgent", "t": {
+      "en": "People are trapped inside.", "ko": "안에 사람이 갇혀 있어요.", "zh": "里面有人被困。", "ja": "中に人が閉じ込められています。", "es": "Hay personas atrapadas dentro.", "fr": "Des personnes sont coincées à l'intérieur.", "ru": "Внутри остались люди.", "uk": "Усередині залишилися люди.", "ar": "هناك أشخاص محاصرون في الداخل.", "fa": "چند نفر داخل گیر افتاده‌اند.", "he": "יש אנשים לכודים בפנים.", "tr": "İçeride mahsur kalan insanlar var.", "vi": "Có người bị mắc kẹt bên trong.", "th": "มีคนติดอยู่ข้างใน", "id": "Ada orang yang terjebak di dalam."}},
+    {"id": "fire", "cat": "urgent", "t": {
+      "en": "Fire! Get out!", "ko": "불이야! 대피하세요!", "zh": "着火了！快出去！", "ja": "火事だ！逃げて！", "es": "¡Fuego! ¡Salgan!", "fr": "Au feu ! Sortez !", "ru": "Пожар! Уходите!", "uk": "Пожежа! Виходьте!", "ar": "حريق! اخرجوا!", "fa": "آتش‌سوزی! بیرون بروید!", "he": "שריפה! צאו החוצה!", "tr": "Yangın var! Dışarı çıkın!", "vi": "Cháy! Ra ngoài ngay!", "th": "ไฟไหม้! ออกไปเร็ว!", "id": "Kebakaran! Keluar!"}},
+    {"id": "doctor", "cat": "medical", "t": {
+      "en": "I need a doctor.", "ko": "의사가 필요해요.", "zh": "我需要医生。", "ja": "医者が必要です。", "es": "Necesito un médico.", "fr": "J'ai besoin d'un médecin.", "ru": "Мне нужен врач.", "uk": "Мені потрібен лікар.", "ar": "أحتاج إلى طبيب.", "fa": "به پزشک نیاز دارم.", "he": "דרוש רופא, בבקשה.", "tr": "Bir doktora ihtiyacım var.", "vi": "Tôi cần bác sĩ.", "th": "ฉันต้องการพบแพทย์", "id": "Saya butuh dokter."}},
+    {"id": "allergy", "cat": "medical", "t": {
+      "en": "I have a severe allergy.", "ko": "심한 알레르기가 있어요.", "zh": "我有严重过敏。", "ja": "重いアレルギーがあります。", "es": "Tengo una alergia grave.", "fr": "J'ai une allergie grave.", "ru": "У меня сильная аллергия.", "uk": "У мене сильна алергія.", "ar": "لدي حساسية شديدة.", "fa": "من حساسیت شدید دارم.", "he": "יש לי אלרגיה חמורה.", "tr": "Ciddi bir alerjim var.", "vi": "Tôi bị dị ứng nặng.", "th": "ฉันแพ้รุนแรง", "id": "Saya punya alergi berat."}},
+    {"id": "medicine", "cat": "medical", "t": {
+      "en": "I need my medicine.", "ko": "제 약이 필요해요.", "zh": "我需要我的药。", "ja": "薬が必要です。", "es": "Necesito mi medicamento.", "fr": "J'ai besoin de mon médicament.", "ru": "Мне нужно моё лекарство.", "uk": "Мені потрібні мої ліки.", "ar": "أحتاج إلى دوائي.", "fa": "به داروی خودم نیاز دارم.", "he": "יש לי צורך בתרופה שלי.", "tr": "İlacıma ihtiyacım var.", "vi": "Tôi cần thuốc của tôi.", "th": "ฉันต้องใช้ยาของฉัน", "id": "Saya butuh obat saya."}},
+    {"id": "hospital", "cat": "medical", "t": {
+      "en": "Where is the nearest hospital?", "ko": "가장 가까운 병원이 어디예요?", "zh": "最近的医院在哪里？", "ja": "一番近い病院はどこですか？", "es": "¿Dónde está el hospital más cercano?", "fr": "Où est l'hôpital le plus proche ?", "ru": "Где ближайшая больница?", "uk": "Де найближча лікарня?", "ar": "أين أقرب مستشفى؟", "fa": "نزدیک‌ترین بیمارستان کجاست؟", "he": "איפה בית החולים הקרוב?", "tr": "En yakın hastane nerede?", "vi": "Bệnh viện gần nhất ở đâu?", "th": "โรงพยาบาลที่ใกล้ที่สุดอยู่ที่ไหน", "id": "Di mana rumah sakit terdekat?"}},
+    {"id": "shelter", "cat": "needs", "t": {
+      "en": "Where is the evacuation shelter?", "ko": "대피소가 어디예요?", "zh": "避难所在哪里？", "ja": "避難所はどこですか？", "es": "¿Dónde está el refugio?", "fr": "Où se trouve l'abri d'urgence ?", "ru": "Где убежище?", "uk": "Де укриття?", "ar": "أين مركز الإيواء؟", "fa": "پناهگاه کجاست؟", "he": "איפה המקלט?", "tr": "Toplanma alanı nerede?", "vi": "Nơi sơ tán ở đâu?", "th": "ศูนย์อพยพอยู่ที่ไหน", "id": "Di mana tempat pengungsian?"}},
+    {"id": "water", "cat": "needs", "t": {
+      "en": "I need drinking water.", "ko": "마실 물이 필요해요.", "zh": "我需要饮用水。", "ja": "飲み水が必要です。", "es": "Necesito agua potable.", "fr": "J'ai besoin d'eau potable.", "ru": "Мне нужна питьевая вода.", "uk": "Мені потрібна питна вода.", "ar": "أحتاج إلى ماء للشرب.", "fa": "به آب آشامیدنی نیاز دارم.", "he": "יש לי צורך במי שתייה.", "tr": "İçme suyuna ihtiyacım var.", "vi": "Tôi cần nước uống.", "th": "ฉันต้องการน้ำดื่ม", "id": "Saya butuh air minum."}},
+    {"id": "food", "cat": "needs", "t": {
+      "en": "I need food.", "ko": "먹을 것이 필요해요.", "zh": "我需要食物。", "ja": "食べ物が必要です。", "es": "Necesito comida.", "fr": "J'ai besoin de nourriture.", "ru": "Мне нужна еда.", "uk": "Мені потрібна їжа.", "ar": "أحتاج إلى طعام.", "fa": "به غذا نیاز دارم.", "he": "יש לי צורך באוכל.", "tr": "Yiyeceğe ihtiyacım var.", "vi": "Tôi cần thức ăn.", "th": "ฉันต้องการอาหาร", "id": "Saya butuh makanan."}},
+    {"id": "lost", "cat": "needs", "t": {
+      "en": "I am lost.", "ko": "길을 잃었어요.", "zh": "我迷路了。", "ja": "道に迷いました。", "es": "Me he perdido.", "fr": "J'ai perdu mon chemin.", "ru": "Я не знаю, где нахожусь.", "uk": "Я не знаю, де я.", "ar": "لقد ضللت الطريق.", "fa": "گم شده‌ام.", "he": "הלכתי לאיבוד.", "tr": "Kayboldum.", "vi": "Tôi bị lạc.", "th": "ฉันหลงทาง", "id": "Saya tersesat."}},
+    {"id": "map", "cat": "needs", "t": {
+      "en": "Please show me on the map.", "ko": "지도에서 보여 주세요.", "zh": "请在地图上指给我看。", "ja": "地図で教えてください。", "es": "Por favor, muéstremelo en el mapa.", "fr": "Montrez-moi sur la carte, s'il vous plaît.", "ru": "Покажите, пожалуйста, на карте.", "uk": "Покажіть, будь ласка, на карті.", "ar": "من فضلك أرني على الخريطة.", "fa": "لطفاً روی نقشه به من نشان دهید.", "he": "בבקשה תראו לי על המפה.", "tr": "Lütfen haritada gösterin.", "vi": "Xin chỉ cho tôi trên bản đồ.", "th": "กรุณาชี้ให้ดูบนแผนที่", "id": "Tolong tunjukkan di peta."}},
+    {"id": "phone", "cat": "needs", "t": {
+      "en": "May I use your phone?", "ko": "전화 좀 쓸 수 있을까요?", "zh": "我可以用一下您的电话吗？", "ja": "電話を貸していただけますか？", "es": "¿Puedo usar su teléfono?", "fr": "Puis-je utiliser votre téléphone ?", "ru": "Можно воспользоваться вашим телефоном?", "uk": "Можна скористатися вашим телефоном?", "ar": "هل يمكنني استخدام هاتفك؟", "fa": "می‌توانم از تلفن شما استفاده کنم؟", "he": "אפשר להשתמש בטלפון שלך?", "tr": "Telefonunuzu kullanabilir miyim?", "vi": "Tôi có thể mượn điện thoại của bạn không?", "th": "ขอยืมโทรศัพท์หน่อยได้ไหม", "id": "Boleh saya pakai telepon Anda?"}},
+    {"id": "language", "cat": "talk", "t": {
+      "en": "I don't speak your language. Please speak slowly or point.", "ko": "이 나라 말을 못 해요. 천천히 말하거나 손으로 가리켜 주세요.", "zh": "我不会说您的语言。请慢慢说或用手指给我看。", "ja": "あなたの言葉が話せません。ゆっくり話すか、指で示してください。", "es": "No hablo su idioma. Por favor, hable despacio o señale.", "fr": "Je ne parle pas votre langue. Parlez lentement ou montrez du doigt, s'il vous plaît.", "ru": "Я не говорю на вашем языке. Пожалуйста, говорите медленно или покажите рукой.", "uk": "Я не розмовляю вашою мовою. Будь ласка, говоріть повільно або покажіть рукою.", "ar": "لا أتكلم لغتك. من فضلك تكلم ببطء أو أشر بيدك.", "fa": "زبان شما را بلد نیستم. لطفاً آهسته صحبت کنید یا با دست نشان دهید.", "he": "השפה שלך לא מוכרת לי. בבקשה לדבר לאט או להצביע.", "tr": "Dilinizi konuşamıyorum. Lütfen yavaş konuşun ya da parmağınızla gösterin.", "vi": "Tôi không nói được tiếng của bạn. Xin hãy nói chậm hoặc chỉ tay.", "th": "ฉันพูดภาษาของคุณไม่ได้ กรุณาพูดช้าๆ หรือชี้ให้ดู", "id": "Saya tidak bisa bahasa Anda. Tolong bicara pelan atau tunjuk saja."}},
+    {"id": "embassy", "cat": "talk", "t": {
+      "en": "Please contact my embassy.", "ko": "제 나라 대사관에 연락해 주세요.", "zh": "请联系我国大使馆。", "ja": "私の国の大使館に連絡してください。", "es": "Por favor, contacte con la embajada de mi país.", "fr": "Contactez l'ambassade de mon pays, s'il vous plaît.", "ru": "Пожалуйста, свяжитесь с посольством моей страны.", "uk": "Будь ласка, зв'яжіться з посольством моєї країни.", "ar": "من فضلك اتصل بسفارة بلدي.", "fa": "لطفاً با سفارت کشورم تماس بگیرید.", "he": "בבקשה ליצור קשר עם השגרירות של המדינה שלי.", "tr": "Lütfen ülkemin büyükelçiliğiyle iletişime geçin.", "vi": "Xin hãy liên hệ đại sứ quán nước tôi.", "th": "กรุณาติดต่อสถานทูตของประเทศฉัน", "id": "Tolong hubungi kedutaan negara saya."}},
+    {"id": "thanks", "cat": "talk", "t": {
+      "en": "Thank you.", "ko": "고맙습니다.", "zh": "谢谢您。", "ja": "ありがとうございます。", "es": "Gracias.", "fr": "Merci.", "ru": "Спасибо.", "uk": "Дякую.", "ar": "شكراً لك.", "fa": "متشکرم.", "he": "תודה רבה.", "tr": "Teşekkür ederim.", "vi": "Cảm ơn bạn.", "th": "ขอบคุณ", "id": "Terima kasih."}}
+  ]
+}

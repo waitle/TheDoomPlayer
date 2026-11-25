@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_checkin">Контроль возвращения</string>
+    <string name="tool_checkin_sub">Сигнал SOS, если вы не ответите</string>
+    <string name="ci_no_call">Приложение никому не звонит и не пишет. Всегда сообщайте кому-нибудь маршрут и время возвращения.</string>
+    <string name="ci_back_in">Вернусь через</string>
+    <string name="ci_hours">%1$d ч</string>
+    <string name="ci_minutes">%1$d мин</string>
+    <string name="ci_custom_minutes">Или введите минуты</string>
+    <string name="ci_due_preview">Сигнал в %1$s</string>
+    <string name="ci_impact">Также следить за сильным ударом без последующего движения</string>
+    <string name="ci_bt_off">Bluetooth выключен. Сигнал SOS не отправится, пока вы его не включите.</string>
+    <string name="ci_start">Начать контроль</string>
+    <string name="ci_start_failed">Не удалось запустить. Проверьте разрешения для Bluetooth и уведомлений.</string>
+    <string name="ci_armed_title">Контроль · вернуться до %1$s</string>
+    <string name="ci_armed_text">По истечении времени на 5 минут включится сигнал тревоги. Если вы не ответите, включится сигнал SOS.</string>
+    <string name="ci_armed_text_impact">По истечении времени или после сильного удара без движения включится сигнал тревоги. Если вы не ответите, включится сигнал SOS.</string>
+    <string name="ci_im_safe">Я в безопасности</string>
+    <string name="ci_im_safe_end">Я вернулся(лась) (остановить контроль)</string>
+    <string name="ci_im_safe_stop_sos">Я в безопасности (выключить SOS)</string>
+    <string name="ci_extend">+%1$d мин</string>
+    <string name="ci_alert_text">Если вы не ответите до конца отсчёта, включится сигнал SOS.</string>
+    <string name="ci_escalated_text">Ответа не было, поэтому телефон передаёт сигнал SOS с вашим последним местоположением. Если вы в безопасности, выключите его.</string>
+    <string name="ci_open_beacon">Открыть экран сигнала</string>
+    <string name="ci_channel_watch">Контроль возвращения</string>
+    <string name="ci_channel_alert">Тревога контроля возвращения</string>
+    <string name="ci_notif_armed">Контроль · вернуться до %1$s</string>
+    <string name="ci_notif_armed_text">Если не ответить на тревогу, включится сигнал SOS</string>
+    <string name="ci_notif_alert_due">Время возвращения прошло. Вы в безопасности?</string>
+    <string name="ci_notif_alert_impact">Обнаружен сильный удар. Вы в безопасности?</string>
+    <string name="ci_notif_alert_text">Сигнал SOS включится в %1$s, если вы не ответите</string>
+    <string name="ci_notif_escalated">Ответа нет. Сигнал SOS включён</string>
+    <string name="ci_notif_escalated_text">Если вы в безопасности, нажмите \"Я в безопасности\", чтобы выключить</string>
+    <string name="ci_start_point">Точка старта: %1$s</string>
+    <string name="ci_now_point">Позиция после времени возвращения: %1$s</string>
+    <string name="ci_point_locating">поиск местоположения…</string>
+    <string name="ci_point_stale">Новую позицию получить не удалось — это последняя известная позиция.</string>
+    <string name="ci_distance_from_start">%1$s от точки старта</string>
+    <string name="ci_notif_position">%1$s · %2$s от старта</string>
+</resources>

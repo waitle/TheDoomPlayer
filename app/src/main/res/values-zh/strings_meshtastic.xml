@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mt_title">Meshtastic (LoRa)</string>
+    <string name="mt_beta">测试版</string>
+    <string name="mt_intro">通过蓝牙连接 Meshtastic LoRa 节点，可联系几公里外的人。它与手机之间的蓝牙通讯配合使用，而不是取代它：LoRa 只传输简短文字、位置和 SOS。在此测试版中，你可以查找、配对和检查节点；暂时还不能通过 LoRa 发送消息。</string>
+    <string name="mt_enable">使用 Meshtastic</string>
+    <string name="mt_sec_node">节点</string>
+    <string name="mt_pair_hint">请先打开节点，并在官方 Meshtastic 应用中断开它。节点同一时间只接受一个蓝牙连接。</string>
+    <string name="mt_scan">查找节点</string>
+    <string name="mt_scanning">正在搜索…</string>
+    <string name="mt_scan_empty">暂未找到节点。请确认节点已开机且距离较近。</string>
+    <string name="mt_rssi">%1$d dBm</string>
+    <string name="mt_pair">配对</string>
+    <string name="mt_bonded">已配对</string>
+    <string name="mt_bonding">正在配对…</string>
+    <string name="mt_not_bonded">未配对</string>
+    <string name="mt_bond_hint">蓝牙配对未完成。请点按“检查连接”或“更换节点”重试，并输入节点上显示的 PIN（没有屏幕的节点通常是 123456）。</string>
+    <string name="mt_check">检查连接</string>
+    <string name="mt_checking">正在连接节点…</string>
+    <string name="mt_check_ok">已连接。找到 Meshtastic 服务（MTU %1$d）。</string>
+    <string name="mt_change">更换节点</string>
+    <string name="mt_forget">忽略此节点</string>
+    <string name="mt_sec_node_setup">请在节点上设置</string>
+    <string name="mt_guide_region">区域：在韩国使用 KR（920–923 MHz）。在其他地方请使用所在国家或地区的区域设置。</string>
+    <string name="mt_guide_channel">同组的每个节点都需要相同的频道名称、密钥和调制预设（默认为 LongFast）。</string>
+    <string name="mt_guide_single">请在官方 Meshtastic 应用中更改这些设置，然后断开它，以便本应用连接。</string>
+    <string name="mt_guide_pin">请妥善保管节点的蓝牙 PIN；配对新手机时需要用到。</string>
+    <string name="mt_sec_app">在本应用中</string>
+    <string name="mt_channel">要使用的节点频道</string>
+    <string name="mt_send_kinds">同时通过 LoRa 发送</string>
+    <string name="mt_kind_dm">一对一聊天</string>
+    <string name="mt_kind_group">群组</string>
+    <string name="mt_kind_public">公共频道</string>
+    <string name="mt_kind_public_hint">默认关闭，以节省空中传输时间</string>
+    <string name="mt_kind_sos">SOS</string>
+    <string name="mt_pending_note">这些选择现已保存，待后续更新支持 LoRa 消息后生效。</string>
+    <string name="mt_err_no_bt">此手机没有蓝牙。</string>
+    <string name="mt_err_bt_off">请先打开蓝牙。</string>
+    <string name="mt_err_permission">查找节点需要蓝牙权限。</string>
+    <string name="mt_err_scan_busy">蓝牙正忙。请几秒后重试。</string>
+    <string name="mt_err_timeout">节点没有响应。请确认它已开机、距离较近且未连接到其他应用。</string>
+    <string name="mt_err_connect">无法连接。该节点可能已连接到其他手机或应用。</string>
+    <string name="mt_err_not_node">已连接，但在此设备上未找到 Meshtastic 服务。</string>
+</resources>

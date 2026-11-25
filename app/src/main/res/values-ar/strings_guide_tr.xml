@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gt_translated">ترجمة إنجليزية للأصل الكوري أُنجزت بالذكاء الاصطناعي ولم يراجعها مختص طبي. أرقام الهواتف في النص كورية؛ استخدم الرقم المعروض في الأعلى.</string>
+    <string name="gt_untranslated">هذا الدليل متوفر بالكورية فقط.</string>
+</resources>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_optimize">App optimization</string>
+    <string name="tool_optimize_sub">Sensors · modes · power by feature</string>
+
+    <string name="opt_col_feature">Feature</string>
+    <string name="opt_col_sensor">Sensor · mode</string>
+    <string name="opt_col_power">Power</string>
+    <string name="opt_level_low">Low</string>
+    <string name="opt_level_mid">Medium</string>
+    <string name="opt_level_high">High</string>
+    <string name="opt_legend_low">under 0.1 W</string>
+    <string name="opt_legend_mid">0.1–0.5 W</string>
+    <string name="opt_legend_high">0.5 W or more</string>
+    <string name="opt_baseline_note">Extra power while a feature is on, as fixed estimates (not measured). %% is relative to normal use with the screen on, about %1$s.</string>
+    <string name="pw_extra_battery">Battery use about +%1$s (+%2$d%% over normal use)</string>
+
+    <string name="opt_f_map">Map</string>
+    <string name="opt_f_locate">Share my location</string>
+    <string name="opt_f_compass">Compass</string>
+    <string name="opt_f_altimeter">Altimeter</string>
+    <string name="opt_f_track">Route recording</string>
+    <string name="opt_f_diary">Diary</string>
+    <string name="opt_f_beacon_tx">Beacon sending</string>
+    <string name="opt_f_beacon_rx">Beacon listening</string>
+    <string name="opt_f_finder">Find a device</string>
+    <string name="opt_f_radar">Group radar</string>
+    <string name="opt_f_mesh">Messenger (mesh)</string>
+    <string name="opt_f_walkie">Walkie-talkie</string>
+    <string name="opt_f_radio">Radio</string>
+    <string name="opt_f_transfer">Device transfer</string>
+    <string name="opt_f_ai">AI answers</string>
+    <string name="opt_f_sos_torch">SOS flashlight</string>
+    <string name="opt_f_sos_screen">SOS screen flash</string>
+    <string name="opt_f_sos_siren">SOS siren</string>
+    <string name="opt_f_morse_rx">Morse receiver</string>
+    <string name="opt_f_cpr">CPR metronome</string>
+
+    <string name="opt_d_map">GPS · every 2 s (saver 10 s)\nGPU · drawing the map, up to 60 fps (saver 30)</string>
+    <string name="opt_d_locate">GPS · every 5 s (saver 10 s)</string>
+    <string name="opt_d_compass">Rotation, magnetic and gravity sensors · UI\nGPS · every 5 s (saver 10 s)</string>
+    <string name="opt_d_altimeter">Barometer · NORMAL; background monitoring samples every 5 s in 1 min batches\nGPS · every 5 s on the screen (saver 10 s)</string>
+    <string name="opt_d_track">GPS · every 5 s, also outside the app (saver 15 s)\nBarometer · NORMAL, 5 s median, if the device has one</string>
+    <string name="opt_d_diary">GPS · every 10 s, while writing with location on</string>
+    <string name="opt_d_beacon_tx">BLE advertising · BALANCED 250 ms (saver LOW_POWER 1 s)\nGPS · up to 1 min every 3 min for SOS, 10 min otherwise (saver twice as long)</string>
+    <string name="opt_d_beacon_rx">BLE scan · BALANCED on Home, map and beacon screens, LOW_POWER elsewhere (saver LOW_POWER)</string>
+    <string name="opt_d_finder">BLE scan · LOW_LATENCY\nRotation sensor · UI\nGPS · every 3 s (saver 10 s)\nUWB · between phones that support it</string>
+    <string name="opt_d_radar">BLE scan and advertising · BALANCED\nGPS · every 5 s\nUWB · with people nearby</string>
+    <string name="opt_d_mesh">BLE scan · LOW_POWER, BALANCED on the messenger screen (saver LOW_POWER)\nBLE advertising · BALANCED, 1M + Coded (saver LOW_POWER)\nBLE connection · GATT\nGPS · every 10 s on the messenger screen</string>
+    <string name="opt_d_walkie">Range mode · BLE scan LOW_LATENCY while searching; the hub scans LOW_POWER 30 s on, 90 s off (saver 20 s, 160 s)\nHub advertising · 400 ms, Coded (saver 1 s)\nGATT voice\nQuality mode · Nearby (Wi-Fi and Bluetooth)\nMicrophone · 8 kHz AMR while talking</string>
+    <string name="opt_d_radio">Wi-Fi or mobile data · internet radio stream\nAudio · playback</string>
+    <string name="opt_d_transfer">Wi-Fi Direct · 5 GHz preferred</string>
+    <string name="opt_d_ai">CPU or GPU · running the on-device model, only while an answer is generated (saver: shorter answers, thinking off)</string>
+    <string name="opt_d_games">CPU · AI opponent search (saver: shallower)\nBLE · multiplayer goes over the messenger</string>
+    <string name="opt_d_sos_torch">Flashlight LED · Morse blinking</string>
+    <string name="opt_d_sos_screen">Screen · full-brightness flashing</string>
+    <string name="opt_d_sos_siren">Speaker · full-volume siren</string>
+    <string name="opt_d_morse_rx">Camera · Camera2 preview near 640×480, 30 fps</string>
+    <string name="opt_d_cpr">Speaker · 110 beats per minute\nVibration · every beat</string>
+    <string name="opt_d_readiness">GPS · every 5 s (saver 10 s)</string>
+    <string name="opt_d_checkin">Alarm · wakes at the due time\nAccelerometer · GAME, when impact detection is on, keeps the CPU awake\nGPS · every 1 s briefly at departure and when due</string>
+    <string name="opt_d_pulse">Camera · Camera2 preview near 320×240\nFlashlight LED · on while measuring</string>
+</resources>

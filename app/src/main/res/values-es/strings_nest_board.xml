@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ngx_board_desc">%1$s %2$d, %3$s %4$d. %5$d jugadas disponibles.</string>
+    <string name="ngx_board_flip_opp_passed">El rival no tiene jugada. Te toca de nuevo</string>
+    <string name="ngx_board_flip_you_passed">No tienes jugada. El rival juega de nuevo</string>
+    <string name="ngx_board_flip_black">● Negras %1$d</string>
+    <string name="ngx_board_flip_white">○ Blancas %1$d</string>
+    <string name="ngx_board_ck_continue">Tu turno: sigue saltando con la misma pieza</string>
+    <string name="ngx_board_ck_must_jump">Tu turno: debes capturar</string>
+    <string name="ngx_board_go_illegal">No se puede jugar ahí (ko o suicidio)</string>
+    <string name="ngx_board_go_limit">%1$s · Límite de jugadas alcanzado</string>
+    <string name="ngx_board_go_opp_passed">%1$s · El rival pasó</string>
+    <string name="ngx_board_go_you_passed">%1$s · Pasaste</string>
+    <string name="ngx_board_go_pass_end">Pasar (terminar partida)</string>
+    <string name="ngx_board_go_end_title">¿Terminar la partida?</string>
+    <string name="ngx_board_go_end_body">Un segundo pase termina el juego y empieza el recuento. Marca los grupos muertos y después ambos jugadores confirman.</string>
+    <string name="ngx_board_five_tap_preview">Toca un punto para ver tu piedra</string>
+    <string name="ngx_board_five_tap_confirm">Toca el mismo punto otra vez para colocarla</string>
+    <string name="ngx_board_bs_tap_confirm">Toca la misma casilla otra vez para confirmar</string>
+    <string name="ngx_board_bs_misfit">El barco no cabe ahí</string>
+    <string name="ngx_board_bs_radar_desc">Mar enemigo. %1$d de %2$d aciertos. Quedan %3$d casillas por disparar.</string>
+    <string name="ngx_board_chess_your_white">Tu jugada (blancas)</string>
+    <string name="ngx_board_chess_your_black">Tu jugada (negras)</string>
+    <string name="ngx_board_chess_move_white">Mueven blancas</string>
+    <string name="ngx_board_chess_move_black">Mueven negras</string>
+    <string name="ngx_board_chess_check_white">¡Jaque! Mueven blancas</string>
+    <string name="ngx_board_chess_check_black">¡Jaque! Mueven negras</string>
+    <string name="ngx_board_chess_promote">Coronar a</string>
+    <string name="ngx_board_go_white_komi">Blancas · Komi %1$.1f</string>
+    <string name="ngx_board_go_score_mark">Recuento: toca los grupos muertos y confirma</string>
+    <string name="ngx_board_go_score_opp_ok">El rival confirmó. Confirma o toca para cambiar</string>
+    <string name="ngx_board_go_score_wait">Esperando a que el rival confirme</string>
+    <string name="ngx_board_go_score_confirm">Confirmar</string>
+    <string name="ngx_board_go_score_limit">%1$s · Demasiados cambios, se contaron todas las piedras</string>
+    <string name="ngx_board_ck_draw_rule">Tablas tras %2$d movimientos seguidos de dama sin captura (%1$d)</string>
+    <string name="ngx_board_five_free_rule">Regla libre: cinco o más en línea ganan</string>
+</resources>

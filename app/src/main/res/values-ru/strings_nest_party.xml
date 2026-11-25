@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ngx_party_blocked">Заблокировано. Ждём остальных</string>
+    <string name="ngx_party_out_wait">Вы выбыли. Ждём остальных</string>
+    <string name="ngx_party_round_of">Раунд %1$d / %2$d</string>
+    <string name="ngx_party_bomb_hint">Раунд %1$d. Назовите число из диапазона. Попали на бомбу — вы выбываете</string>
+    <string name="ngx_party_bomb_boom">💥 %1$s попал(а) на бомбу: %2$d</string>
+    <string name="ngx_party_24_hint">Выберите два числа и объедините их. Используйте все четыре, чтобы получить 24</string>
+    <string name="ngx_party_24_ab">a = %1$s   b = %2$s</string>
+    <string name="ngx_party_mine_board">Открыто безопасных клеток: %1$d из %2$d, мин осталось: %3$d</string>
+    <string name="ngx_party_sudoku_wrong">Неверная цифра. Подождите 2 секунды</string>
+    <string name="ngx_party_sudoku_cell">Строка %1$d, столбец %2$d, значение %3$d</string>
+    <string name="ngx_party_sudoku_board">Поле судоку, заполнено %1$d процентов</string>
+    <string name="ngx_party_2048_max">макс. %1$d</string>
+    <string name="ngx_party_2048_board">Поле 2048, наибольшая плитка %1$d</string>
+    <string name="ngx_party_dir_left">Влево</string>
+    <string name="ngx_party_dir_right">Вправо</string>
+    <string name="ngx_party_dir_up">Вверх</string>
+    <string name="ngx_party_dir_down">Вниз</string>
+    <string name="ngx_party_snake_board">Поле змейки, ваша длина %1$d</string>
+    <string name="ngx_party_fruit_rule">Два и более одинаковых фрукта рядом сливаются в следующий</string>
+    <string name="ngx_party_fruit_board">Поле фруктов, следующий фрукт: %1$s</string>
+    <string name="ngx_party_dg_last_right">Ответ: %1$s. Угадал(а) %2$s</string>
+    <string name="ngx_party_dg_last_none">Ответ: %1$s. Никто не угадал</string>
+    <string name="ngx_party_dg_guessing">Остальные угадывают…</string>
+    <string name="ngx_party_dg_cells">Клеток %1$d/%2$d</string>
+    <string name="ngx_party_dg_board">Рисунок, закрашено клеток: %1$d</string>
+    <string name="ngx_party_flight_board">Поле гонки, на кубике %1$d</string>
+    <string name="ngx_party_ww_out">Вы выбыли. Наблюдаете</string>
+    <string name="ngx_party_ww_quiet">Ночь прошла тихо. Никто не погиб</string>
+    <string name="ngx_party_ww_wolf_lead">Ночью выбирает волк с наименьшим номером</string>
+    <string name="ngx_party_ww_dead">выбыл</string>
+    <string name="ngx_party_ww_alive">жив</string>
+    <string name="ngx_party_hd_dodged">%1$s уклонился(лась)!</string>
+    <string name="ngx_party_hd_hit">%1$s получил(а) удар!</string>
+    <string name="ngx_party_hd_pick_target">Нажмите на соперника, чтобы атаковать</string>
+    <string name="ngx_party_hd_panel">%1$s, здоровье %2$d, карт: %3$d</string>
+    <string name="ngx_party_tf_solution">Одно из решений: %1$s</string>
+    <string name="ngx_party_tf_undo">Отменить</string>
+    <string name="ngx_party_sudoku_mode_cell">Ввод: сначала клетка</string>
+    <string name="ngx_party_sudoku_mode_digit">Ввод: сначала цифра</string>
+    <string name="ngx_party_td_skip">Пропустить (один раз)</string>
+    <string name="ngx_party_flight_stuck">Ни один самолёт не может пойти. Нажмите «Пас»</string>
+    <string name="ngx_party_flight_stuck_again">Ни один самолёт не может пойти. Нажмите «Пас», чтобы бросить снова</string>
+    <string name="ngx_party_flight_third">Третья шестёрка подряд заканчивает ход</string>
+    <string name="ngx_party_hd_fatigue_hit">Усталость! Все потеряли 1 здоровье</string>
+    <string name="ngx_party_hd_fatigue_from">С раунда %1$d все теряют 1 здоровье каждый раунд</string>
+    <string name="ngx_party_ww_rules_title">Правила оборотней</string>
+    <string name="ngx_party_ww_rules_body">Ночь: живой волк с наименьшим номером выбирает жертву, провидец проверяет одного игрока, а врач (при 6 и более игроках) защищает одного игрока.\n\nДень: все голосуют или воздерживаются. Игрок с наибольшим числом голосов изгоняется. При ничьей никто не изгоняется.\n\nЖители побеждают, когда волков не осталось. Волки побеждают, когда их столько же или больше, чем остальных. Через 12 дней игра заканчивается ничьей.</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tf_title">Device transfer</string>
+    <string name="tf_send">Send</string>
+    <string name="tf_send_note">Shares all %1$d installed AI models and maps (%2$s). The other phone chooses what to take.</string>
+    <string name="tf_nothing">No AI models or maps are installed on this phone yet.</string>
+    <string name="tf_fast">Use 5 GHz (faster)</string>
+    <string name="tf_receive">Receive</string>
+    <string name="tf_code_label">Code on the other phone</string>
+    <string name="tf_delete_partial">Delete unfinished transfers (%1$s)</string>
+    <string name="tf_perm_needed">Nearby Wi-Fi permission is needed to connect the phones.</string>
+    <string name="tf_starting">Starting Wi-Fi Direct…</string>
+    <string name="tf_show_code">Enter this code on the other phone</string>
+    <string name="tf_clients">Connected: %1$d · Sent: %2$s</string>
+    <string name="tf_sharing">Sharing</string>
+    <string name="tf_joining">Looking for the other phone…</string>
+    <string name="tf_choose">Choose what to receive</string>
+    <string name="tf_none_offered">The other phone has nothing this version of the app can use.</string>
+    <string name="tf_have">" · already installed"</string>
+    <string name="tf_other_version">" · a different version is installed and will be replaced"</string>
+    <string name="tf_busy">" · downloading or in use now"</string>
+    <string name="tf_resume">" · %1$s already received, continues from there"</string>
+    <string name="tf_low_ram">This model may be too large for this phone\'s memory.</string>
+    <string name="tf_with_hills">Also receive elevation data (%1$s)</string>
+    <string name="tf_selected">Selected: %1$s · Free space: %2$s</string>
+    <string name="tf_start">Start</string>
+    <string name="tf_stop">Stop</string>
+    <string name="tf_receiving">Receiving %1$d of %2$d: %3$s</string>
+    <string name="tf_progress">%1$s / %2$s · %3$s/s</string>
+    <string name="tf_done">Transfer finished</string>
+    <string name="tf_fail_wifi_off">Wi-Fi is off. Turn it on and try again.</string>
+    <string name="tf_fail_unsupported">This phone does not support Wi-Fi Direct.</string>
+    <string name="tf_fail_group">Could not start Wi-Fi Direct. Turn Wi-Fi off and on, then try again. If the walkie-talkie is in use, leave it first.</string>
+    <string name="tf_fail_not_found">Could not find the other phone. Check the code and move closer. If it still fails, turn off 5 GHz on the sending phone.</string>
+    <string name="tf_fail_lost">The connection was lost. What you received is kept, so start again to continue.</string>
+    <string name="tf_fail_data">The received data failed verification and was not saved. Try again.</string>
+    <string name="tf_fail_no_space">Not enough free space for the selected items.</string>
+    <string name="tf_fail_install">Could not install the received file. Make sure it is not downloading, and unload the AI model in Settings if it is the same one, then start again to finish.</string>
+    <string name="tf_fail_source">The other phone no longer has this file. Start again with a new code.</string>
+    <string name="tf_service_channel">Device transfer</string>
+    <string name="tf_service_title">Transferring models and maps</string>
+    <string name="tf_service_text">Sending or receiving over Wi-Fi Direct</string>
+    <string name="tf_fail_location">Location is off. On this Android version, Wi-Fi Direct needs it. Turn on Location in the device settings and try again.</string>
+</resources>

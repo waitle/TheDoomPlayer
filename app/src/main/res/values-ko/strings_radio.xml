@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Walkie-talkie screen -->
+    <string name="wk_perm_needed">마이크와 주변 기기 권한이 있어야 무전기를 쓸 수 있습니다</string>
+    <string name="wk_title">무전기</string>
+    <string name="wk_nick_label">내 이름</string>
+    <string name="wk_room_open">이 채팅방의 무전 채널 열기</string>
+    <string name="wk_channel_label">채널 코드</string>
+    <string name="wk_public_channel">공개 %1$s</string>
+    <string name="wk_mode_label">통신 모드</string>
+    <string name="wk_mode_ble">거리 우선 모드</string>
+    <string name="wk_mode_nearby">품질 우선 모드</string>
+    <string name="wk_ble_unsupported">이 기기는 BLE 광고를 지원하지 않아 품질 우선 모드만 쓸 수 있습니다</string>
+    <string name="wk_no_play_services">이 기기에는 Google Play 서비스가 없어 품질 우선 모드를 쓸 수 없습니다</string>
+    <string name="wk_enter">채널 입장</string>
+    <string name="wk_output_label">출력 장치</string>
+    <string name="wk_output_speaker">스피커</string>
+    <string name="wk_output_earpiece">수화기</string>
+    <string name="wk_channel_name">채널: %1$s</string>
+    <string name="wk_status_searching">주변 기기를 찾는 중…</string>
+    <string name="wk_status_alone">연결 대기 중 (나 혼자)</string>
+    <string name="wk_status_members">%1$d명 연결됨</string>
+    <string name="wk_talk_talking">말하는 중</string>
+    <string name="wk_talk_requesting">발언권 요청 중…</string>
+    <string name="wk_talk_speaker">%1$s 님이 말하는 중</string>
+    <string name="wk_talk_idle">대기 중</string>
+    <string name="wk_press_to_talk">누르고 말하기</string>
+    <string name="wk_mesh_paused">근거리 오프라인 메신저는 거리 우선 모드와 함께 쓸 수 없어 꺼 두었습니다. 채널에서 나가면 다시 켜집니다.</string>
+    <string name="wk_leave">채널 나가기</string>
+    <string name="wk_default_nick">이름없음</string>
+
+    <!-- Walkie-talkie link and error messages -->
+    <string name="wk_link_coded">장거리 BLE(Coded PHY) 연결</string>
+    <string name="wk_link_mixed">장거리·일반 BLE 혼합 연결</string>
+    <string name="wk_link_normal">일반 BLE 연결 (상대 또는 이 폰이 장거리 모드 미지원)</string>
+    <string name="wk_err_bt_off">블루투스가 꺼져 있습니다. 켠 뒤 다시 들어오세요.</string>
+    <string name="wk_err_server_open">블루투스 서버를 열지 못했습니다.</string>
+    <string name="wk_err_server_open_code">블루투스 서버를 열지 못했습니다(코드 %1$d).</string>
+    <string name="wk_err_no_adv_connect_only">이 기기는 BLE 광고를 지원하지 않아 먼저 들어온 기기에 연결만 할 수 있습니다.</string>
+    <string name="wk_err_adv">BLE 광고를 시작하지 못했습니다.</string>
+    <string name="wk_err_adv_code">BLE 광고를 시작하지 못했습니다(코드 %1$d).</string>
+    <string name="wk_err_scan_start">주변 검색을 시작하지 못했습니다.</string>
+    <string name="wk_err_scan_code">주변 검색 실패(코드 %1$d).</string>
+    <string name="wk_err_nearby_open">채널 열기 실패(%1$s). 블루투스·Wi-Fi·위치가 켜져 있는지 확인하세요.</string>
+    <string name="wk_err_nearby_scan">주변 검색 실패(%1$s). 블루투스·Wi-Fi·위치가 켜져 있는지 확인하세요.</string>
+    <string name="wk_err_nearby_connect">연결 실패(%1$s). 블루투스·Wi-Fi·위치가 켜져 있는지 확인하세요.</string>
+    <string name="wk_err_mesh_resume">근거리 오프라인 메신저를 다시 켜지 못했습니다. 그 화면에서 켜 주세요.</string>
+    <string name="wk_err_mic">마이크를 열지 못했습니다. 다른 앱이 쓰고 있는지 확인하세요.</string>
+    <string name="wk_err_playback">음성을 재생하지 못했습니다.</string>
+
+    <!-- Walkie-talkie notification -->
+    <string name="wk_notif_channel">무전기</string>
+    <string name="wk_notif_title">무전기 채널 연결 중</string>
+    <string name="wk_notif_text">채널: %1$s · 쓰지 않을 때는 나가면 배터리를 아낍니다</string>
+    <string name="wk_notif_leave">나가기</string>
+
+    <!-- Beacon screen -->
+    <string name="wk_beacon_perm_needed">블루투스 권한이 있어야 비콘을 쓸 수 있습니다</string>
+    <string name="wk_beacon_title">비콘 모드</string>
+    <string name="wk_beacon_safe_title">✅ 나 무사해요</string>
+    <string name="wk_beacon_sos_title">🆘 SOS 구조 요청</string>
+    <string name="wk_beacon_location_title">📡 단순 위치</string>
+    <string name="wk_beacon_off_hint">%1$s — 끄려면 누르세요</string>
+    <string name="wk_beacon_sending_sos">SOS 비콘을 보내는 중</string>
+    <string name="wk_beacon_sending_safe">\"나 무사해요\" 비콘을 보내는 중</string>
+    <string name="wk_beacon_sending_location">위치 비콘을 보내는 중</string>
+    <string name="wk_beacon_no_loc_perm">위치 권한이 없어 위치 없이 보냅니다.</string>
+    <string name="wk_beacon_allow_loc">위치 권한 허용</string>
+    <string name="wk_beacon_gps_wait">GPS를 찾는 중입니다. 잡히면 위치가 신호에 담깁니다.</string>
+    <string name="wk_beacon_sent_pos">보내는 위치 %1$s</string>
+    <string name="wk_beacon_battery_pct">배터리 %1$d%%</string>
+    <string name="wk_beacon_battery_unknown">배터리 -</string>
+    <string name="wk_beacon_received_title">주변에서 받은 비콘</string>
+    <string name="wk_beacon_listen_on">받기 켜짐</string>
+    <string name="wk_beacon_listen_off">받기 꺼짐</string>
+    <string name="wk_beacon_listen_off_note">받기가 꺼져 있어 다른 사람의 비콘을 표시하지 않습니다.</string>
+    <string name="wk_beacon_no_bt_perm">블루투스 권한이 없어 받지 못합니다.</string>
+    <string name="wk_beacon_allow_perm">권한 허용</string>
+    <string name="wk_beacon_none">아직 받은 비콘이 없습니다. 이 앱을 쓰는 사람이 비콘을 켜면 여기와 지도에 나타납니다.</string>
+
+    <!-- Beacon sightings -->
+    <string name="wk_beacon_type_safe">무사</string>
+    <string name="wk_beacon_type_sos">SOS</string>
+    <string name="wk_beacon_type_location">위치</string>
+    <string name="wk_age_now">방금</string>
+    <string name="wk_age_min">%1$d분 전</string>
+    <string name="wk_age_hour_min">%1$d시간 %2$d분 전</string>
+    <string name="wk_device_name">기기 %1$s</string>
+    <string name="wk_sighting_sos">🆘 SOS %1$s</string>
+    <string name="wk_sighting_safe">✅ 무사 %1$s</string>
+    <string name="wk_sighting_location">📡 위치 %1$s</string>
+    <string name="wk_sighting_received">받은 시각 %1$s</string>
+    <string name="wk_sighting_direction">%1$s %2$s쪽</string>
+    <string name="wk_sighting_fix">위치 %1$s</string>
+    <string name="wk_sighting_no_pos">위치 정보 없음</string>
+    <string name="wk_sighting_battery">배터리 %1$d%%</string>
+    <string name="wk_sighting_battery_est">배터리 %1$d%% (약 %2$d시간 %3$d분)</string>
+
+    <!-- Beacon errors and notification -->
+    <string name="wk_beacon_err_bt_off">블루투스가 꺼져 있습니다</string>
+    <string name="wk_beacon_err_unsupported">이 기기는 블루투스 광고를 지원하지 않습니다</string>
+    <string name="wk_beacon_err_too_many">다른 블루투스 기능이 광고 자리를 모두 쓰고 있습니다. 메신저·무전기를 끄고 다시 시도하세요</string>
+    <string name="wk_beacon_err_fail_code">비콘을 보내지 못했습니다 (오류 %1$d)</string>
+    <string name="wk_beacon_err_perm">블루투스 권한이 필요합니다</string>
+    <string name="wk_beacon_err_fail">비콘을 보내지 못했습니다</string>
+    <string name="wk_beacon_notif_channel">비콘 송신</string>
+    <string name="wk_beacon_notif_title_sos">SOS 비콘 송신 중</string>
+    <string name="wk_beacon_notif_title_safe">\"나 무사해요\" 비콘 송신 중</string>
+    <string name="wk_beacon_notif_title_location">위치 비콘 송신 중</string>
+    <string name="wk_beacon_notif_text">내 위치와 배터리를 주변 기기에 알립니다. %1$s</string>
+    <string name="wk_beacon_notif_off">끄기</string>
+    <string name="wk_channel_add">채널 코드 추가</string>
+    <string name="wk_channel_delete_q">채널 코드 \"%1$s\"을(를) 삭제할까요?</string>
+    <string name="wk_channels_title">채널</string>
+    <string name="wk_presence_scanning">자동 탐색 중</string>
+    <string name="wk_presence_allow">탐색 허용</string>
+    <string name="wk_presence_none">주변에 아무도 없음</string>
+    <string name="wk_me">나</string>
+    <string name="wk_status_idle">채널에 들어가지 않음</string>
+    <string name="wk_joined_badge">입장 중</string>
+    <string name="wk_pick_channel">아래에서 채널을 고르세요</string>
+    <string name="wk_presence_count">이 채널에 %1$d명</string>
+    <string name="wk_talk_toggle_a11y">말하기 시작 또는 끝내기</string>
+    <string name="wk_list_sep">", "</string>
+    <string name="wk_presence_location">위치 켜기</string>
+    <string name="wk_settings">무전 설정</string>
+</resources>

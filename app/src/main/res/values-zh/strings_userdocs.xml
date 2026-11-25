@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ud_title">我的资料文件夹</string>
+    <string name="ud_desc">选择存放您个人资料的文件夹——设备说明书、住所及周边环境、健康或个人笔记。应用会在手机上建立索引，AI 回答时会一并参考。文件不会离开手机。</string>
+    <string name="ud_formats">读取文本文件：.md .txt .csv .json .html。PDF 或 Word 文件请先转换为文本。</string>
+    <string name="ud_pick">选择文件夹</string>
+    <string name="ud_change">更换文件夹</string>
+    <string name="ud_rebuild">重新读取文件夹</string>
+    <string name="ud_clear">断开</string>
+    <string name="ud_clear_text">停止使用此文件夹并删除其索引。文件夹中的原始文件不受影响。</string>
+    <string name="ud_scanning">正在查找文件…</string>
+    <string name="ud_reading">正在读取文件 %1$d / %2$d</string>
+    <string name="ud_stats">%1$d 篇文档 · 跳过 %2$d 个文件</string>
+    <string name="ud_empty">此文件夹中没有可读取的文档。</string>
+    <string name="ud_read_failed">无法读取该文件夹，请重新选择。</string>
+    <string name="ud_pack_title">我的资料 · %1$s</string>
+    <string name="ud_pack_desc">在本手机上选择的文件夹中的资料</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux3_my_places">أماكني</string>
+    <string name="ux3_drawings">الرسومات</string>
+    <string name="ux3_no_drawings">لا توجد رسومات بعد.</string>
+    <string name="ux3_drawing_untitled">رسم بلا اسم</string>
+    <string name="ux3_pen">قلم</string>
+    <string name="ux3_route">مسار</string>
+    <string name="ux3_save_current">حفظ الموقع الحالي</string>
+    <string name="ux3_count_places">%1$d مكان</string>
+    <string name="ux3_not_installed">غير منزَّل</string>
+    <string name="ux3_places_hint">بيانات عامة للملاجئ وأجهزة AED (كوريا). تُنزَّل أيضًا مع خريطة كوريا. بعد تثبيتها تظهر الملاجئ القريبة عند تكبير الخريطة، وتظهر أجهزة AED عند التكبير أكثر.</string>
+    <string name="ux3_hills_data">بيانات تظليل التضاريس</string>
+    <string name="ux3_hills_hint">بيانات الارتفاع المستخدمة لتظليل التضاريس. تُنزَّل مع كل منطقة خريطة، ويمكنك هنا تنزيلها أو حذفها لكل منطقة.</string>
+    <string name="ux3_hills_regions">حسب المنطقة</string>
+    <string name="ux3_hills_no_maps">نزّل خريطة دون اتصال أولًا.</string>
+    <string name="ux3_hills_of">تظليل %1$s</string>
+</resources>

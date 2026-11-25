@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_places">Refugios · DEA · agua</string>
+    <string name="tool_places_sub">Lugares más cercanos de un paquete de ubicaciones importado</string>
+    <string name="pl_import_body">Esta herramienta muestra el refugio, el DEA, el punto de agua de emergencia o el hospital más cercanos sin red. Necesita un paquete de ubicaciones (.placepack) que se crea en un PC a partir de datos públicos y se copia al teléfono.</string>
+    <string name="pl_import_how">La app no incluye datos de ubicación. Consulta docs/PACKAGING.md (packtool places-build) para saber cómo crear un paquete a partir de un CSV con coordenadas.</string>
+    <string name="pl_import">Importar paquete de ubicaciones</string>
+    <string name="pl_replace">Reemplazar paquete de ubicaciones</string>
+    <string name="pl_import_failed">No se pudo leer ese archivo como paquete de ubicaciones.</string>
+    <string name="pl_kind_all">Todos %1$d</string>
+    <string name="pl_kind_shelter">Refugio</string>
+    <string name="pl_kind_aed">DEA</string>
+    <string name="pl_kind_water">Agua de emergencia</string>
+    <string name="pl_kind_hospital">Hospital · Urgencias</string>
+    <string name="pl_kind_other">Otros</string>
+    <string name="pl_data_basis">Datos a %1$s · fuente: %2$s</string>
+    <string name="pl_warning">Los lugares pueden haber cerrado, haberse trasladado o estar bloqueados. La distancia es en línea recta, no la ruta a pie. Si alguien se ha desplomado, pide ayuda y empieza primero la RCP; envía a otra persona a por el DEA.</string>
+    <string name="pl_need_location">Se necesita permiso de ubicación para encontrar los lugares más cercanos.</string>
+    <string name="pl_allow_location">Permitir ubicación</string>
+    <string name="pl_waiting_fix">Esperando una posición GPS… Sal al exterior o acércate a una ventana.</string>
+    <string name="pl_none">No hay nada de este tipo a menos de 300 km en el paquete.</string>
+    <string name="pl_distance">%1$s · %2$s</string>
+    <string name="pl_save_waypoint">Guardar como punto de ruta y abrir el mapa</string>
+    <string name="pl_copy">Copiar</string>
+    <string name="pl_saved">Guardado como punto de ruta</string>
+    <string name="pl_copied">Copiado</string>
+    <string name="pl_data_title">Refugios · ubicaciones de DEA</string>
+    <string name="pl_installed">%2$d lugares · datos del %1$s</string>
+    <string name="pl_download">Descargar ubicaciones</string>
+    <string name="pl_update">Actualizar ubicaciones</string>
+    <string name="pl_delete">Eliminar ubicaciones</string>
+    <string name="pl_dl_title">Ubicaciones de refugios y DEA</string>
+    <string name="pl_latest">Las ubicaciones ya están actualizadas.</string>
+    <string name="pl_offline">No se puede conectar con el servidor de ubicaciones. Comprueba la conexión.</string>
+    <string name="pl_failed">No se pudieron descargar las ubicaciones.</string>
+    <string name="pl_done">Ubicaciones instaladas.</string>
+    <string name="pl_bad">El archivo de ubicaciones descargado no era válido y no se instaló.</string>
+    <string name="pl_spot_count">%d unidades en este lugar</string>
+</resources>

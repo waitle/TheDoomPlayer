@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_pulse">Pulso</string>
+    <string name="tool_pulse_sub">Con cámara y flash</string>
+    <string name="hr_permission">Para medir el pulso se necesita la cámara. Las imágenes solo se usan en este teléfono para medir el brillo; no se guardan ni se envían.</string>
+    <string name="hr_no_flash">Este dispositivo no tiene cámara trasera con flash.</string>
+    <string name="hr_start">Empezar a medir</string>
+    <string name="hr_again">Medir otra vez</string>
+    <string name="hr_no_finger">Cubre la lente y el flash con la yema del dedo</string>
+    <string name="hr_settling">Dedo detectado. No te muevas…</string>
+    <string name="hr_measuring">Midiendo — no te muevas</string>
+    <string name="hr_weak">Señal débil. Cambia un poco la presión y quédate quieto.</string>
+    <string name="hr_done">Listo · %1$d latidos por minuto</string>
+    <string name="hr_timeout">No se pudo medir. Si tienes las manos frías, caliéntalas y vuelve a intentarlo.</string>
+    <string name="hr_sos_busy">La linterna SOS está encendida. Apágala para medir.</string>
+    <string name="hr_disclaimer">No es un dispositivo médico y el valor puede ser incorrecto. Mide mal con pulso débil o irregular (manos frías, shock, arritmia). Si alguien no responde y no respira con normalidad, no midas: pide ayuda y empieza las compresiones torácicas.</string>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_places">پناهگاه · AED · آب</string>
+    <string name="tool_places_sub">نزدیک‌ترین مکان‌ها از بسته موقعیت واردشده</string>
+    <string name="pl_import_body">این ابزار نزدیک‌ترین پناهگاه، AED، نقطه آب اضطراری یا بیمارستان را بدون شبکه نشان می‌دهد. به یک بسته موقعیت (.placepack) نیاز دارد که روی رایانه از داده‌های عمومی می‌سازید و به گوشی کپی می‌کنید.</string>
+    <string name="pl_import_how">برنامه بدون هیچ داده موقعیتی ارائه می‌شود. برای ساخت بسته از یک CSV دارای مختصات، به docs/PACKAGING.md (packtool places-build) مراجعه کنید.</string>
+    <string name="pl_import">وارد کردن بسته موقعیت</string>
+    <string name="pl_replace">جایگزینی بسته موقعیت</string>
+    <string name="pl_import_failed">این فایل به‌عنوان بسته موقعیت قابل خواندن نبود.</string>
+    <string name="pl_kind_all">همه %1$d</string>
+    <string name="pl_kind_shelter">پناهگاه</string>
+    <string name="pl_kind_aed">AED</string>
+    <string name="pl_kind_water">آب اضطراری</string>
+    <string name="pl_kind_hospital">بیمارستان · اورژانس</string>
+    <string name="pl_kind_other">سایر</string>
+    <string name="pl_data_basis">داده‌ها تا %1$s · منبع: %2$s</string>
+    <string name="pl_warning">ممکن است مکان‌ها بسته یا جابه‌جا شده باشند یا قفل باشند. فاصله به‌صورت خط مستقیم است، نه مسیر پیاده‌روی. اگر کسی بیهوش افتاده، ابتدا کمک بخواهید و CPR را شروع کنید؛ فرد دیگری را برای آوردن AED بفرستید.</string>
+    <string name="pl_need_location">برای یافتن نزدیک‌ترین مکان‌ها مجوز موقعیت لازم است.</string>
+    <string name="pl_allow_location">اجازه موقعیت</string>
+    <string name="pl_waiting_fix">در انتظار موقعیت GPS… بیرون بروید یا کنار پنجره بایستید.</string>
+    <string name="pl_none">در بسته، هیچ موردی از این نوع در شعاع 300 کیلومتر نیست.</string>
+    <string name="pl_distance">%1$s · %2$s</string>
+    <string name="pl_save_waypoint">ذخیره به‌عنوان نقطه مسیر و باز کردن نقشه</string>
+    <string name="pl_copy">کپی</string>
+    <string name="pl_saved">به‌عنوان نقطه مسیر ذخیره شد</string>
+    <string name="pl_copied">کپی شد</string>
+    <string name="pl_data_title">پناهگاه‌ها · محل دستگاه‌های AED</string>
+    <string name="pl_installed">%2$d مکان · داده‌ها تا %1$s</string>
+    <string name="pl_download">دانلود مکان‌ها</string>
+    <string name="pl_update">به‌روزرسانی مکان‌ها</string>
+    <string name="pl_delete">حذف مکان‌ها</string>
+    <string name="pl_dl_title">محل پناهگاه‌ها و دستگاه‌های AED</string>
+    <string name="pl_latest">مکان‌ها از قبل به‌روز هستند.</string>
+    <string name="pl_offline">اتصال به سرور داده‌های مکان ممکن نیست. اتصال را بررسی کنید.</string>
+    <string name="pl_failed">دانلود مکان‌ها ممکن نشد.</string>
+    <string name="pl_done">مکان‌ها نصب شدند.</string>
+    <string name="pl_bad">فایل مکان‌های دانلودشده معتبر نبود و نصب نشد.</string>
+    <string name="pl_spot_count">%d دستگاه در این مکان</string>
+</resources>

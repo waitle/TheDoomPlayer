@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="em_medical">Швидка допомога</string>
+    <string name="em_fire">Пожежна служба</string>
+    <string name="em_police">Поліція</string>
+    <string name="em_coast">Берегова охорона</string>
+    <string name="em_country_title">Номери екстрених служб</string>
+    <string name="em_country_auto">Автоматично: %1$s (%2$s)</string>
+    <string name="em_unknown_country">Країни немає в списку</string>
+    <string name="em_unknown_note">Цієї країни немає в списку застосунку, тому показано загальний номер GSM 112. Він може працювати не всюди. Уточніть місцевий номер.</string>
+</resources>

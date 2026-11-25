@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ng_ttt">Tic-tac-toe</string>
+    <string name="ng_ttt_sub">Three in a row</string>
+    <string name="ng_drop4">Drop Four</string>
+    <string name="ng_drop4_sub">Drop discs, line up four</string>
+    <string name="ng_flip">Flip Discs</string>
+    <string name="ng_flip_sub">Sandwich and flip the other side</string>
+    <string name="ng_checkers">Checkers</string>
+    <string name="ng_checkers_sub">Forced captures, crown your men</string>
+    <string name="ng_go9">Go 9×9</string>
+    <string name="ng_go9_sub">Surround territory on a small board</string>
+    <string name="ng_xiangqi">Chinese Chess</string>
+    <string name="ng_xiangqi_sub">Xiangqi: generals, cannons and chariots</string>
+    <string name="ng_five">Five in a Row · Duel</string>
+    <string name="ng_five_sub">Line up five with a friend</string>
+    <string name="ng_chess">Chess · Duel</string>
+    <string name="ng_chess_sub">Full rules, with a friend</string>
+    <string name="ng_battleship">Battleship</string>
+    <string name="ng_battleship_sub">Hide your fleet, sink theirs</string>
+    <string name="ng_numberbomb">Number Bomb</string>
+    <string name="ng_numberbomb_sub">Dodge the hidden number, last one standing</string>
+    <string name="ng_twentyfour">Make 24</string>
+    <string name="ng_twentyfour_sub">Race to build 24 from four numbers</string>
+    <string name="ng_tilesheep">Tile Match</string>
+    <string name="ng_tilesheep_sub">Clear matching triples before the tray fills</string>
+    <string name="ng_minerace">Mine Race</string>
+    <string name="ng_minerace_sub">Same minefield, first to clear wins</string>
+    <string name="ng_sudokurace">Sudoku Race</string>
+    <string name="ng_sudokurace_sub">Same puzzle, first to fill it wins</string>
+    <string name="ng_race2048">2048 Race</string>
+    <string name="ng_race2048_sub">Same tiles, first to 512</string>
+    <string name="ng_oldmaid">Old Maid</string>
+    <string name="ng_oldmaid_sub">Pair up, don\'t be left with the joker</string>
+    <string name="ng_colorcards">Color Cards</string>
+    <string name="ng_colorcards_sub">Match color or symbol, empty your hand</string>
+    <string name="ng_bombcards">Bomb Cards</string>
+    <string name="ng_bombcards_sub">Draw carefully, defuse or be out</string>
+    <string name="ng_liardeck">Liar\'s Deck</string>
+    <string name="ng_liardeck_sub">Bluff the card, call the lie</string>
+    <string name="ng_numbertiles">Number Tiles</string>
+    <string name="ng_numbertiles_sub">Guess your opponents\' hidden numbers</string>
+    <string name="ng_hearts">Hearts</string>
+    <string name="ng_hearts_sub">Avoid hearts and the dark queen</string>
+    <string name="ng_bigtwo">Big Two</string>
+    <string name="ng_bigtwo_sub">Beat the table, empty your hand</string>
+    <string name="ng_landlord">Landlord</string>
+    <string name="ng_landlord_sub">Three players, bid and shed your cards</string>
+    <string name="ng_holdem">Hold\'em Poker</string>
+    <string name="ng_holdem_sub">Texas rules, side pots, up to 8 hands</string>
+    <string name="ng_snakebattle">Snake Duel</string>
+    <string name="ng_snakebattle_sub">Turn-based snakes, last one alive</string>
+    <string name="ng_fruitmerge">Fruit Merge</string>
+    <string name="ng_fruitmerge_sub">Drop and merge fruit, first to the big one</string>
+    <string name="ng_drawguess">Draw &amp; Guess</string>
+    <string name="ng_drawguess_sub">Pixel-draw an emoji, others pick it</string>
+    <string name="ng_truthdare">Truth or Dare</string>
+    <string name="ng_truthdare_sub">Party prompts, take turns</string>
+    <string name="ng_flightchess">Dice Race</string>
+    <string name="ng_flightchess_sub">Launch with a six, send rivals home</string>
+    <string name="ng_werewolf">Werewolf</string>
+    <string name="ng_werewolf_sub">Village vs wolves, night and day</string>
+    <string name="ng_mahjong">Mahjong</string>
+    <string name="ng_mahjong_sub">4 players, choose the rules inside</string>
+    <string name="ng_rule_guang">Guangdong</string>
+    <string name="ng_rule_guang_sub">4 players, chow, pong, kong. First win ends the game; no concealed kong</string>
+    <string name="ng_rule_si">Sichuan</string>
+    <string name="ng_rule_si_sub"></string>
+    <string name="ng_mahjongguang">Tile Game (Guang)</string>
+    <string name="ng_mahjongguang_sub">4 players, chow, pong, kong</string>
+    <string name="ng_mahjongsi">Tile Game (Sichuan)</string>
+    <string name="ng_mahjongsi_sub">4 players, drop one suit</string>
+    <string name="ng_tilerows">Tile Rows</string>
+    <string name="ng_tilerows_sub">Make runs and groups, empty your rack</string>
+    <string name="ng_propertyrace">Property Race</string>
+    <string name="ng_propertyrace_sub">Roll, buy land, collect rent</string>
+    <string name="ng_heroduel">Hero Duel</string>
+    <string name="ng_heroduel_sub">Strike, dodge and heal cards</string>
+    <string name="nm_enemy">Enemy waters</string>
+    <string name="nm_fleet">Your fleet</string>
+    <string-array name="nm_truths">
+        <item>What is the most embarrassing thing you have done this year?</item>
+        <item>Who in this group would you trust with a secret?</item>
+        <item>What is a habit of yours that you are a little ashamed of?</item>
+        <item>What was your biggest fear as a child?</item>
+        <item>What is the best lie you ever told?</item>
+        <item>Which app do you use too much?</item>
+        <item>What is a talent nobody here knows you have?</item>
+        <item>What is the silliest thing you are afraid of?</item>
+        <item>When did you last cry, and why?</item>
+        <item>What is your most useless skill?</item>
+        <item>If you could swap lives with someone here for a day, who and why?</item>
+        <item>What is a rule you secretly like to break?</item>
+    </string-array>
+    <string-array name="nm_dares">
+        <item>Do your best impression of someone in the group.</item>
+        <item>Sing the chorus of any song out loud.</item>
+        <item>Speak only in questions until your next turn.</item>
+        <item>Do ten jumping jacks.</item>
+        <item>Say the alphabet backwards as fast as you can.</item>
+        <item>Tell a joke and keep a straight face.</item>
+        <item>Walk like a penguin to the other side of the room and back.</item>
+        <item>Let the group pick a funny pose and hold it for ten seconds.</item>
+        <item>Speak in a whisper until your next turn.</item>
+        <item>Name five things in the room in five seconds.</item>
+        <item>Compliment everyone here in one sentence each.</item>
+        <item>Draw a portrait of someone in the group with your eyes closed.</item>
+    </string-array>
+</resources>

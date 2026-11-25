@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tl_sup_pack_label">한 병·봉지 용량</string>
+    <string name="tl_sup_pack_none">없음</string>
+    <string name="tl_sup_pack_custom">다른 용량</string>
+    <string name="tl_sup_pack_count">병·봉지 수 (%1$s짜리)</string>
+    <string name="tl_sup_pack_total">총 %1$s</string>
+    <string name="tl_sup_to_measure">용량으로 세기 (%1$s짜리)</string>
+    <string name="tl_sup_restock_n">다시 채울 것 %1$d개</string>
+    <string name="tl_sup_pack_vol">%1$s 병</string>
+    <string name="tl_sup_pack_mass">%1$s 봉지</string>
+</resources>

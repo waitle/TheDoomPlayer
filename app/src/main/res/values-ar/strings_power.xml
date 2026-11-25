@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_sec_saver">توفير الطاقة</string>
+    <string name="set_saver_auto_now">وضع توفير الطاقة مفعّل لأن البطارية منخفضة.</string>
+    <string name="set_black_theme">شاشة سوداء بالكامل</string>
+    <string name="saver_warn_title">تم تشغيل وضع توفير الطاقة</string>
+    <string name="saver_warn_body">لتوفير البطارية، تُرسل إشارات البلوتوث غير SOS (منارة الأمان، المراسلة، جهاز اللاسلكي) الآن بقوة متوسطة، لذا لن تتمكن الهواتف الأخرى من رصدك إلا من مسافة أقصر. تظل إشارات SOS تُرسل بأقصى قوة. كما تُستقبل الأجهزة القريبة على دفعات، لذا قد تظهر الأجهزة الجديدة متأخرة حتى 15 ثانية.</string>
+    <string name="saver_warn_short">أثناء التشغيل يقصر مدى البلوتوث (باستثناء SOS).</string>
+</resources>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ngx_board_desc">%1$s %2$d، %3$s %4$d. %5$d حرکت ممکن است.</string>
+    <string name="ngx_board_flip_opp_passed">حریف حرکتی ندارد. دوباره نوبت شماست</string>
+    <string name="ngx_board_flip_you_passed">شما حرکتی ندارید. حریف دوباره بازی می‌کند</string>
+    <string name="ngx_board_flip_black">● سیاه %1$d</string>
+    <string name="ngx_board_flip_white">○ سفید %1$d</string>
+    <string name="ngx_board_ck_continue">نوبت شما: با همان مهره به پریدن ادامه دهید</string>
+    <string name="ngx_board_ck_must_jump">نوبت شما: باید بگیرید</string>
+    <string name="ngx_board_go_illegal">نمی‌توان آنجا بازی کرد (کو یا خودکشی)</string>
+    <string name="ngx_board_go_limit">%1$s · به سقف حرکت رسید</string>
+    <string name="ngx_board_go_opp_passed">%1$s · حریف پاس داد</string>
+    <string name="ngx_board_go_you_passed">%1$s · شما پاس دادید</string>
+    <string name="ngx_board_go_pass_end">پاس (پایان بازی)</string>
+    <string name="ngx_board_go_end_title">بازی تمام شود؟</string>
+    <string name="ngx_board_go_end_body">پاس دوم بازی را تمام می‌کند و امتیازشماری شروع می‌شود. گروه‌های مرده را مشخص کنید، سپس هر دو بازیکن تأیید کنند.</string>
+    <string name="ngx_board_five_tap_preview">برای پیش‌نمایش سنگ، یک نقطه را لمس کنید</string>
+    <string name="ngx_board_five_tap_confirm">برای گذاشتن، دوباره همان نقطه را لمس کنید</string>
+    <string name="ngx_board_bs_tap_confirm">برای تأیید، دوباره همان خانه را لمس کنید</string>
+    <string name="ngx_board_bs_misfit">کشتی آنجا جا نمی‌شود</string>
+    <string name="ngx_board_bs_radar_desc">آب‌های حریف. %1$d از %2$d اصابت. %3$d خانه برای شلیک مانده است.</string>
+    <string name="ngx_board_chess_your_white">نوبت شما (سفید)</string>
+    <string name="ngx_board_chess_your_black">نوبت شما (سیاه)</string>
+    <string name="ngx_board_chess_move_white">نوبت سفید</string>
+    <string name="ngx_board_chess_move_black">نوبت سیاه</string>
+    <string name="ngx_board_chess_check_white">کیش! نوبت سفید</string>
+    <string name="ngx_board_chess_check_black">کیش! نوبت سیاه</string>
+    <string name="ngx_board_chess_promote">ارتقا به</string>
+    <string name="ngx_board_go_white_komi">سفید · کومی %1$.1f</string>
+    <string name="ngx_board_go_score_mark">امتیازشماری: گروه‌های مرده را لمس کنید، سپس تأیید کنید</string>
+    <string name="ngx_board_go_score_opp_ok">حریف تأیید کرد. تأیید کنید یا برای تغییر لمس کنید</string>
+    <string name="ngx_board_go_score_wait">در انتظار تأیید حریف</string>
+    <string name="ngx_board_go_score_confirm">تأیید</string>
+    <string name="ngx_board_go_score_limit">%1$s · تغییرات زیاد بود، همه سنگ‌ها شمرده شدند</string>
+    <string name="ngx_board_ck_draw_rule">مساوی پس از %2$d حرکت پیاپی شاه بدون گرفتن مهره (%1$d)</string>
+    <string name="ngx_board_five_free_rule">قانون آزاد: پنج یا بیشتر در یک ردیف برنده است</string>
+</resources>

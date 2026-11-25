@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_checkin">Aviso de regreso</string>
+    <string name="tool_checkin_sub">Baliza SOS si no respondes</string>
+    <string name="ci_no_call">Nunca llama ni envía mensajes a nadie. Dile siempre también a alguien tu ruta y tu hora de regreso.</string>
+    <string name="ci_back_in">Volveré en</string>
+    <string name="ci_hours">%1$d h</string>
+    <string name="ci_minutes">%1$d min</string>
+    <string name="ci_custom_minutes">O introduce los minutos</string>
+    <string name="ci_due_preview">Alarma a las %1$s</string>
+    <string name="ci_impact">Vigilar también un impacto fuerte seguido de ausencia de movimiento</string>
+    <string name="ci_bt_off">El Bluetooth está desactivado. La baliza SOS no se puede enviar hasta que lo actives.</string>
+    <string name="ci_start">Empezar a vigilar</string>
+    <string name="ci_start_failed">No se pudo iniciar. Revisa los permisos de Bluetooth y notificaciones.</string>
+    <string name="ci_armed_title">Vigilando · de vuelta a las %1$s</string>
+    <string name="ci_armed_text">Al pasar la hora suena una alarma durante 5 minutos. Si no respondes, se activa la baliza SOS.</string>
+    <string name="ci_armed_text_impact">Al pasar la hora, o tras un impacto fuerte sin movimiento, suena una alarma. Si no respondes, se activa la baliza SOS.</string>
+    <string name="ci_im_safe">Estoy a salvo</string>
+    <string name="ci_im_safe_end">He vuelto a salvo (dejar de vigilar)</string>
+    <string name="ci_im_safe_stop_sos">Estoy a salvo (desactivar SOS)</string>
+    <string name="ci_extend">+%1$d min</string>
+    <string name="ci_alert_text">Si no respondes antes de que termine la cuenta atrás, se activa la baliza SOS.</string>
+    <string name="ci_escalated_text">No hubo respuesta, así que este teléfono está enviando la baliza SOS con tu última posición. Si estás a salvo, desactívala.</string>
+    <string name="ci_open_beacon">Abrir la pantalla de la baliza</string>
+    <string name="ci_channel_watch">Aviso de regreso</string>
+    <string name="ci_channel_alert">Alarma de aviso de regreso</string>
+    <string name="ci_notif_armed">Vigilando · de vuelta a las %1$s</string>
+    <string name="ci_notif_armed_text">Si no respondes tras la alarma, se activa la baliza SOS</string>
+    <string name="ci_notif_alert_due">Pasó la hora de regreso. ¿Estás a salvo?</string>
+    <string name="ci_notif_alert_impact">Se detectó un impacto fuerte. ¿Estás a salvo?</string>
+    <string name="ci_notif_alert_text">La baliza SOS se activa a las %1$s si no respondes</string>
+    <string name="ci_notif_escalated">Sin respuesta. La baliza SOS está activa</string>
+    <string name="ci_notif_escalated_text">Si estás a salvo, toca \"Estoy a salvo\" para desactivarla</string>
+    <string name="ci_start_point">Punto de partida: %1$s</string>
+    <string name="ci_now_point">Posición tras la hora de regreso: %1$s</string>
+    <string name="ci_point_locating">buscando ubicación…</string>
+    <string name="ci_point_stale">No se obtuvo una ubicación nueva; es la última posición conocida.</string>
+    <string name="ci_distance_from_start">A %1$s del punto de partida</string>
+    <string name="ci_notif_position">%1$s · a %2$s del inicio</string>
+</resources>

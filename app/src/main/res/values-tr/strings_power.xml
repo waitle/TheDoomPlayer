@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_sec_saver">Güç tasarrufu</string>
+    <string name="set_saver_auto_now">Pil azaldığı için güç tasarrufu açık.</string>
+    <string name="set_black_theme">Tam siyah ekran</string>
+    <string name="saver_warn_title">Güç tasarrufu açık</string>
+    <string name="saver_warn_body">Pilden tasarruf etmek için SOS dışındaki Bluetooth sinyalleri (güvenlik işareti, mesajlaşma, telsiz) artık orta güçte yayınlanıyor; diğer telefonlar sizi yalnızca daha kısa mesafeden algılayabilir. SOS sinyalleri tam güçte yayınlanmaya devam eder. Yakındaki cihazlar da toplu alındığından yeni cihazlar 15 saniyeye kadar geç görünebilir.</string>
+    <string name="saver_warn_short">Açıkken Bluetooth menzili kısalır (SOS hariç).</string>
+</resources>

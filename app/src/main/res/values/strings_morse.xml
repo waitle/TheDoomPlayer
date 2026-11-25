@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_morse">Morse receiver</string>
+    <string name="tool_morse_sub">Read blinking lights</string>
+    <string name="mr_permission">The camera is needed to read blinking lights. Video is only analyzed on this phone and is not saved or sent.</string>
+    <string name="mr_permission_btn">Allow camera</string>
+    <string name="mr_lens_ultra">Ultra-wide %1$s</string>
+    <string name="mr_lens_main">Main %1$s</string>
+    <string name="mr_lens_tele">Telephoto %1$s</string>
+    <string name="mr_zoom">Zoom %1$s</string>
+    <string name="mr_received">Received text</string>
+    <string name="mr_received_empty">Nothing received yet</string>
+    <string name="mr_clear">Clear</string>
+    <string name="mr_copy">Copy</string>
+    <string name="mr_live">Reading now · about %1$d WPM</string>
+    <string name="mr_error">Can\'t open the camera. Check that no other app is using it.</string>
+    <string name="mr_retry">Try again</string>
+    <string name="mr_lens_failed">This lens can\'t be opened, so the main lens is used instead.</string>
+    <string name="mr_no_camera">This device has no rear camera to use.</string>
+    <string name="mr_send_speed">Morse speed %1$d WPM (dot %2$d ms)</string>
+    <string name="camera_permission_denied">Taking photos requires camera permission.</string>
+    <string name="mr_open_settings">Open settings</string>
+    <string name="mr_start">Start receiving</string>
+    <string name="mr_stop">Stop</string>
+    <string name="mr_paused">Paused. Aim at the light and press Start receiving.</string>
+    <string name="mr_calibrating">Adjusting exposure…</string>
+    <string name="mr_moving">The phone is moving. Reading resumes when it is still.</string>
+    <string name="mr_banner_moving">Hold the phone still!</string>
+    <string name="mr_banner_shaky">Shaky: hold it steadier</string>
+    <string name="mr_aim">Looking for a blinking light in the square</string>
+    <string name="mr_light_found">Light found, reading…</string>
+    <string name="mr_recalibrate">Readjust exposure</string>
+    <string name="mr_expected_speed">Expected speed %1$d WPM (dot %2$d ms)</string>
+    <string name="mr_credit">Receiving method adapted from MorseLightCrypt (© 2026 javimentallab, MIT License). Tap to show the license.</string>
+    <string name="mr_license_text" translatable="false">MorseLightCrypt: https://github.com/javimentallab/MorseLightCrypt\n\nMIT License\n\nCopyright (c) 2026 javimentallab\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</string>
+    <string name="mr_speed_short">Speed %1$d WPM</string>
+    <string name="mr_mirror">Repeater mode</string>
+</resources>

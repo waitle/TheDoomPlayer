@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux_sos_channel">Сигнал порятунку</string>
+    <string name="ux_sos_notif_title">Надсилання сигналу порятунку</string>
+    <string name="ux_sos_notif_text">Ліхтарик і сирена працюють і при вимкненому екрані</string>
+    <string name="ux_sos_notif_stop">Зупинити все</string>
+    <string name="ux_sos_all_on">Запустити все\nЛіхтарик · Екран · Сирена</string>
+    <string name="ux_sos_all_off">■ Зупинити все</string>
+    <string name="ux_sos_sending">Надсилання сигналу</string>
+    <string name="ux_sos_tap_stop">Торкніться екрана, щоб зупинити спалахи</string>
+    <string name="ux_sos_tile">Сигнал порятунку</string>
+    <string name="ux_timer_channel">Таймери</string>
+    <string name="ux_timer_notif_title">Таймер завершився</string>
+    <string name="ux_timer_exact_hint">Точні будильники не дозволені, тож таймер може спрацювати на кілька хвилин пізніше, поки телефон простоює.</string>
+    <string name="ux_timer_exact_allow">Дозволити точні будильники</string>
+    <string name="ux_tools_recent">Недавні</string>
+    <string name="ux_tools_all">Усі</string>
+    <string name="ux_sit_urgent">Якщо це терміново</string>
+    <string name="ux_home_sos_active">Сигнал порятунку ввімкнено</string>
+    <string name="ux_set_display">Екран</string>
+    <string name="ux_set_theme">Режим екрана</string>
+    <string name="ux_set_theme_dark">Темний</string>
+    <string name="ux_set_theme_light">Світлий</string>
+    <string name="ux_set_theme_red">Червона ніч</string>
+    <string name="ux_set_text_size">Розмір тексту</string>
+    <string name="ux_set_text_normal">Звичайний</string>
+    <string name="ux_set_text_large">Великий</string>
+    <string name="ux_set_text_xlarge">Найбільший</string>
+</resources>

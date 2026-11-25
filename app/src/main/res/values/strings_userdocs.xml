@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ud_title">My documents folder</string>
+    <string name="ud_desc">Pick a folder with your own documents — equipment manuals, your home and surroundings, medical or personal notes. The app indexes them on this phone and the AI uses them as sources when answering. Files never leave the phone.</string>
+    <string name="ud_formats">Reads text files: .md .txt .csv .json .html. Convert PDF or Word files to text first.</string>
+    <string name="ud_pick">Choose folder</string>
+    <string name="ud_change">Change folder</string>
+    <string name="ud_rebuild">Re-read folder</string>
+    <string name="ud_clear">Disconnect</string>
+    <string name="ud_clear_text">Stops using this folder and deletes its index. Your files in the folder are not touched.</string>
+    <string name="ud_scanning">Looking for files…</string>
+    <string name="ud_reading">Reading files %1$d / %2$d</string>
+    <string name="ud_stats">%1$d documents · %2$d files skipped</string>
+    <string name="ud_empty">No readable documents in this folder.</string>
+    <string name="ud_read_failed">Could not read the folder. Choose it again.</string>
+    <string name="ud_pack_title">My documents · %1$s</string>
+    <string name="ud_pack_desc">Documents from the folder you chose on this phone</string>
+</resources>

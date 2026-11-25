@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nest_public_rooms">חדרים ציבוריים בקרבת מקום</string>
+    <string name="nest_public_none">עדיין אין חדרים ציבוריים בקרבת מקום.</string>
+    <string name="nest_friend_rooms">חדרים שחברים פתחו</string>
+    <string name="nest_invite">הזמנה</string>
+    <string name="nest_invite_title">הזמנת חברים</string>
+    <string name="nest_invite_again">שליחה מחדש</string>
+    <string name="nest_invited">הוזמנו: %1$s</string>
+    <string name="nest_public">ציבורי</string>
+    <string name="nest_public_on">כל מי שבקרבת מקום יכול לראות את החדר ולהצטרף.</string>
+    <string name="nest_public_off">רק מי שהזמנתם יכול להצטרף.</string>
+    <string name="nest_public_channel">חדר ציבורי</string>
+    <string name="nest_close">סגירה</string>
+</resources>

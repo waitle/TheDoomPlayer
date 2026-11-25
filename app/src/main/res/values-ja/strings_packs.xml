@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pk_title">資料パック</string>
+    <string name="pk_import">ファイルから取り込む</string>
+    <string name="pk_download">URLからダウンロード</string>
+    <string name="pk_url_hint">.kbpack ファイルまたは .json マニフェストのアドレス</string>
+    <string name="pk_tasks">進行中</string>
+    <string name="pk_installed">インストール済みパック</string>
+    <string name="pk_none">資料パックがありません。packtool で作成した .kbpack ファイルを取り込んでください。</string>
+    <string name="pk_downloading">%1$s をダウンロード中 · %2$s / %3$s</string>
+    <string name="pk_importing">%1$s を取り込み中 · %2$s / %3$s</string>
+    <string name="pk_failed">失敗: %1$s</string>
+    <string name="pk_invalid">資料パックではないか、対応していない形式です</string>
+    <string name="pk_no_space">保存容量が足りません</string>
+    <string name="pk_manifest_failed">マニフェストを読み込めません</string>
+    <string name="pk_stats">文書 %1$d · 断片 %2$d · %3$s</string>
+    <string name="pk_shards">%1$d ファイル</string>
+    <string name="pk_delete_title">資料パックを削除</string>
+    <string name="pk_delete_text">%1$s(%2$s)を削除します。再び使うには取り込み直す必要があります。</string>
+    <plurals name="pk_count">
+        <item quantity="other">パック %1$d 個 · %2$s</item>
+    </plurals>
+</resources>

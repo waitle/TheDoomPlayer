@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ng_ttt">إكس أو</string>
+    <string name="ng_ttt_sub">ثلاثة في صف</string>
+    <string name="ng_drop4">أربعة في صف</string>
+    <string name="ng_drop4_sub">أسقط الأقراص وصُفّ أربعة</string>
+    <string name="ng_flip">قلب الأقراص</string>
+    <string name="ng_flip_sub">حاصر الأقراص واقلب جانب الخصم</string>
+    <string name="ng_checkers">الداما</string>
+    <string name="ng_checkers_sub">أسر إجباري وتتويج قطعك</string>
+    <string name="ng_go9">غو 9×9</string>
+    <string name="ng_go9_sub">حاصر الأراضي على لوحة صغيرة</string>
+    <string name="ng_xiangqi">الشطرنج الصيني</string>
+    <string name="ng_xiangqi_sub">شيانغتشي: القادة والمدافع والعربات</string>
+    <string name="ng_five">خمسة في صف · مبارزة</string>
+    <string name="ng_five_sub">صُفّ خمسة مع صديق</string>
+    <string name="ng_chess">الشطرنج · مبارزة</string>
+    <string name="ng_chess_sub">القواعد الكاملة، مع صديق</string>
+    <string name="ng_battleship">المعركة البحرية</string>
+    <string name="ng_battleship_sub">أخفِ أسطولك وأغرق أسطولهم</string>
+    <string name="ng_numberbomb">قنبلة الأرقام</string>
+    <string name="ng_numberbomb_sub">تجنّب الرقم المخفي، وكن آخر من يبقى</string>
+    <string name="ng_twentyfour">ألعب 24</string>
+    <string name="ng_twentyfour_sub">سباق لتكوين 24 من أربعة أرقام</string>
+    <string name="ng_tilesheep">مطابقة البلاطات</string>
+    <string name="ng_tilesheep_sub">أزل ثلاثيات متطابقة قبل أن تمتلئ الصينية</string>
+    <string name="ng_minerace">سباق الألغام</string>
+    <string name="ng_minerace_sub">حقل الألغام نفسه، يفوز أول من يُخليه</string>
+    <string name="ng_sudokurace">سباق السودوكو</string>
+    <string name="ng_sudokurace_sub">اللغز نفسه، يفوز أول من يملؤه</string>
+    <string name="ng_race2048">سباق 2048</string>
+    <string name="ng_race2048_sub">البلاطات نفسها، أول من يصل إلى 512</string>
+    <string name="ng_oldmaid">الخادمة العجوز</string>
+    <string name="ng_oldmaid_sub">كوّن الأزواج ولا تبقَ مع الجوكر</string>
+    <string name="ng_colorcards">أوراق الألوان</string>
+    <string name="ng_colorcards_sub">طابق اللون أو الرمز وأفرغ يدك</string>
+    <string name="ng_bombcards">أوراق القنابل</string>
+    <string name="ng_bombcards_sub">اسحب بحذر، انزع الفتيل أو اخرج</string>
+    <string name="ng_liardeck">أوراق الكذّاب</string>
+    <string name="ng_liardeck_sub">خادع بالورقة وانكشف الكذب</string>
+    <string name="ng_numbertiles">بلاطات الأرقام</string>
+    <string name="ng_numbertiles_sub">خمّن أرقام خصومك المخفية</string>
+    <string name="ng_hearts">القلوب</string>
+    <string name="ng_hearts_sub">تجنّب القلوب وملكة البستوني</string>
+    <string name="ng_bigtwo">الاثنان الكبير</string>
+    <string name="ng_bigtwo_sub">تغلّب على الطاولة وأفرغ يدك</string>
+    <string name="ng_landlord">المالك</string>
+    <string name="ng_landlord_sub">ثلاثة لاعبين، زايد وتخلّص من أوراقك</string>
+    <string name="ng_holdem">بوكر هولدم</string>
+    <string name="ng_holdem_sub">قواعد تكساس، ووعاء جانبي، حتى 8 أيدٍ</string>
+    <string name="ng_snakebattle">مبارزة الثعابين</string>
+    <string name="ng_snakebattle_sub">ثعابين بالأدوار، آخر من يبقى حيًا</string>
+    <string name="ng_fruitmerge">دمج الفواكه</string>
+    <string name="ng_fruitmerge_sub">أسقط الفواكه وادمجها، أول من يصل إلى الكبرى</string>
+    <string name="ng_drawguess">ارسم وخمّن</string>
+    <string name="ng_drawguess_sub">ارسم إيموجي بالبكسل ويخمّنه الآخرون</string>
+    <string name="ng_truthdare">صراحة أم تحدٍّ</string>
+    <string name="ng_truthdare_sub">أسئلة للحفلات بالتناوب</string>
+    <string name="ng_flightchess">سباق النرد</string>
+    <string name="ng_flightchess_sub">أقلع بالستة وأعد المنافسين إلى القاعدة</string>
+    <string name="ng_werewolf">الذئب المتخفي</string>
+    <string name="ng_werewolf_sub">القرية ضد الذئاب، ليلًا ونهارًا</string>
+    <string name="ng_mahjong">ماجونغ</string>
+    <string name="ng_mahjong_sub">4 لاعبين، اختر القواعد بالداخل</string>
+    <string name="ng_rule_guang">قوانغدونغ</string>
+    <string name="ng_rule_guang_sub">4 لاعبين، تشي وبونغ وكونغ. ينهي أول فوز اللعبة؛ بلا كونغ مخفي</string>
+    <string name="ng_rule_si">سيتشوان</string>
+    <string name="ng_rule_si_sub"></string>
+    <string name="ng_mahjongguang">لعبة البلاطات (قوانغدونغ)</string>
+    <string name="ng_mahjongguang_sub">4 لاعبين، تشي وبونغ وكونغ</string>
+    <string name="ng_mahjongsi">لعبة البلاطات (سيتشوان)</string>
+    <string name="ng_mahjongsi_sub">4 لاعبين، تخلَّ عن نوع واحد</string>
+    <string name="ng_tilerows">صفوف البلاطات</string>
+    <string name="ng_tilerows_sub">كوّن تسلسلات ومجموعات وأفرغ رفّك</string>
+    <string name="ng_propertyrace">سباق العقارات</string>
+    <string name="ng_propertyrace_sub">ارمِ النرد واشترِ الأراضي وحصّل الإيجار</string>
+    <string name="ng_heroduel">مبارزة الأبطال</string>
+    <string name="ng_heroduel_sub">أوراق الضرب والمراوغة والعلاج</string>
+    <string name="nm_enemy">مياه الخصم</string>
+    <string name="nm_fleet">أسطولك</string>
+    <string-array name="nm_truths">
+        <item>ما أكثر شيء محرج فعلته هذا العام؟</item>
+        <item>من في هذه المجموعة تأتمنه على سر؟</item>
+        <item>ما عادة لديك تخجل منها قليلًا؟</item>
+        <item>ما أكبر خوف كان لديك في طفولتك؟</item>
+        <item>ما أفضل كذبة قلتها في حياتك؟</item>
+        <item>أي تطبيق تستخدمه أكثر من اللازم؟</item>
+        <item>ما موهبة لديك لا يعرفها أحد هنا؟</item>
+        <item>ما أسخف شيء تخاف منه؟</item>
+        <item>متى بكيت آخر مرة، ولماذا؟</item>
+        <item>ما أقل مهاراتك فائدة؟</item>
+        <item>لو استطعت تبديل حياتك مع أحد الحاضرين ليوم واحد، فمن ولماذا؟</item>
+        <item>ما قاعدة تحب خرقها سرًّا؟</item>
+    </string-array>
+    <string-array name="nm_dares">
+        <item>قلّد أحد أفراد المجموعة بأفضل ما تستطيع.</item>
+        <item>غنِّ مقطع اللازمة من أي أغنية بصوت عالٍ.</item>
+        <item>لا تتكلم إلا بصيغة أسئلة حتى دورك القادم.</item>
+        <item>أدِّ عشر قفزات.</item>
+        <item>قل الأبجدية بالعكس بأسرع ما تستطيع.</item>
+        <item>احكِ نكتة وحافظ على جديّتك.</item>
+        <item>امشِ كالبطريق إلى الجهة الأخرى من الغرفة ثم عُد.</item>
+        <item>دع المجموعة تختار وضعية مضحكة وثبّتها عشر ثوانٍ.</item>
+        <item>تكلّم همسًا حتى دورك القادم.</item>
+        <item>اذكر خمسة أشياء في الغرفة خلال خمس ثوانٍ.</item>
+        <item>امدح كل شخص هنا بجملة واحدة.</item>
+        <item>ارسم صورة لأحد أفراد المجموعة وعيناك مغمضتان.</item>
+    </string-array>
+</resources>

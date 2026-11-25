@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_satellite">دستگاه‌های کمکی</string>
+    <string name="tool_satellite_sub">گوشی‌های اضافه را رله و دیده‌بان کنید</string>
+
+    <string name="sat_tab_owner">دستگاه‌های کمکی من</string>
+    <string name="sat_tab_self">استفاده از این گوشی به‌عنوان دستگاه کمکی</string>
+    <string name="sat_owner_intro">گوشی‌های اضافه را به‌عنوان دستگاه کمکی در نزدیکی بگذارید. آن‌ها پیام‌ها را رله می‌کنند، بیکن شما را دوباره پخش می‌کنند، مراقب بیکن‌های دیگر هستند، به هم کمک می‌کنند سیگنال‌های ضعیف را بگیرند و می‌توانند نقش دیده‌بان را داشته باشند. روی «ثبت دستگاه» بزنید و گوشی اضافه را با PIN یا کد QR وصل کنید. دستگاه‌های کمکی جدا از فهرست دوستان نگهداری می‌شوند.</string>
+    <string name="sat_add">ثبت دستگاه</string>
+    <string name="sat_pair_first">جفت کردن یک گوشی</string>
+    <string name="sat_close">بستن</string>
+
+    <string name="sat_edge_title">پخش لبه‌ای (دریافت ترکیبی)</string>
+    <string name="sat_edge_off">خاموش. وقتی یک دستگاه کمکی نقش پخش لبه‌ای داشته باشد روشن می‌شود.</string>
+    <string name="sat_edge_on">روشن. پیام‌ها به‌صورت قطعه‌های پخش کدشده هم ارسال می‌شوند و قطعه‌هایی که دستگاه‌های کمکی شما می‌شنوند برای بازیابی پیام‌های ضعیف ترکیب می‌شوند.</string>
+    <string name="sat_edge_rx_only">این گوشی نمی‌تواند تبلیغ گسترده کدشده ارسال کند، پس فقط گوش می‌دهد و ترکیب می‌کند.</string>
+    <string name="sat_edge_stats">بازیابی‌شده %1$d · قطعه‌ها %2$d · در حال انجام %3$d · در صف %4$d</string>
+
+    <string name="sat_status_unknown">هنوز وضعیتی نیست. وقتی دستگاه کمکی در برد باشد می‌رسد.</string>
+    <string name="sat_status_line">باتری %1$s (%2$s) · پیوندها %3$d · در حال رله %4$d · بازیابی‌شده %5$d · %6$s</string>
+    <string name="sat_charging">در حال شارژ</string>
+    <string name="sat_on_battery">روی باتری</string>
+    <string name="sat_some_paused">برخی نقش‌ها متوقف شده‌اند (فقط باتری، یا صفحه دستگاه کمکی خاموش است).</string>
+    <string name="sat_backup_held">نگهداری پشتیبان رمزگذاری‌شده: %1$d KB (%2$s)</string>
+    <string name="sat_fold">جمع کردن</string>
+    <string name="sat_unfold">نمایش</string>
+    <string name="sat_roles">نقش‌ها</string>
+    <string name="sat_roles_hint">روی باتری فقط رله، بیکن، دیده‌بانی، لنگر و پشتیبان کار می‌کنند. هنگام شارژ همه کار می‌کنند. دوربین، صدا و دیده‌بانی مورس به صفحه باز دستگاه کمکی نیاز دارند.</string>
+    <string name="sat_actions">اقدامات</string>
+    <string name="sat_cmd_ping">تازه‌سازی وضعیت</string>
+    <string name="sat_cmd_snapshot">گرفتن عکس</string>
+    <string name="sat_cmd_torch">SOS با چراغ قوه</string>
+    <string name="sat_cmd_screen">SOS با صفحه</string>
+    <string name="sat_cmd_stop">توقف سیگنال</string>
+    <string name="sat_cmd_ring">زنگ زدن</string>
+    <string name="sat_cmd_anchor">اینجا گذاشته شد</string>
+    <string name="sat_cmd_backup">پشتیبان‌گیری روی آن</string>
+    <string name="sat_cmd_restore">بازیابی از آن</string>
+    <string name="sat_no_fix">هنوز موقعیت مکانی مشخص نشده است.</string>
+    <string name="sat_remove">حذف</string>
+    <string name="sat_remove_confirm">%1$s از دستگاه‌های کمکی شما حذف شود؟ برای استفادهٔ دوباره باید دوباره وصلش کنید.</string>
+
+    <string name="sat_role_relay">رله</string>
+    <string name="sat_role_beacon_proxy">نماینده بیکن من</string>
+    <string name="sat_role_beacon_watch">دیده‌بانی بیکن‌ها</string>
+    <string name="sat_role_edge">پخش لبه‌ای</string>
+    <string name="sat_role_anchor">لنگر موقعیت</string>
+    <string name="sat_role_storm">هشدار طوفان</string>
+    <string name="sat_role_vibration">لرزش</string>
+    <string name="sat_role_sound">صدا</string>
+    <string name="sat_role_camera">حرکت در دوربین</string>
+    <string name="sat_role_morse">دیده‌بانی مورس</string>
+    <string name="sat_role_ai">پاسخ‌های هوش مصنوعی</string>
+    <string name="sat_role_backup">ذخیره پشتیبان</string>
+
+    <string name="sat_ai_title">پرسش از هوش مصنوعی دستگاه کمکی</string>
+    <string name="sat_ai_hint">پرسش</string>
+    <string name="sat_ai_ask">پرسیدن</string>
+    <string name="sat_ai_waiting">در انتظار پاسخ…</string>
+
+    <string name="sat_located_title">موقعیت بیکن‌ها (تخمینی)</string>
+    <string name="sat_located_hint">بر اساس قدرت سیگنالی که شما و دستگاه‌های کمکی‌تان شنیده‌اید تخمین زده شده است. دقت فقط در حد ده‌ها متر است.</string>
+    <string name="sat_located_row">%1$s: %2$s (±%3$d m، %4$d نقطه)</string>
+    <string name="sat_log_title">گزارش‌های دستگاه کمکی</string>
+
+    <string name="sat_backup_sending">در حال ارسال پشتیبان %1$d/%2$d</string>
+    <string name="sat_backup_receiving">در حال دریافت پشتیبان %1$d/%2$d</string>
+    <string name="sat_backup_sent">پشتیبان ارسال شد. دستگاه کمکی پس از ذخیره‌سازی گزارش می‌دهد.</string>
+    <string name="sat_backup_failed">پشتیبان ساخته نشد.</string>
+    <string name="sat_backup_too_big">پشتیبان برای ارسال از طریق مش بیش از حد بزرگ است (حداکثر 512 KB). از پشتیبان‌گیری فایلی در تنظیمات استفاده کنید.</string>
+    <string name="sat_backup_no_key">پیام‌رسان هنوز آماده نیست.</string>
+    <string name="sat_backup_bad">پشتیبان باز نشد. شاید متعلق به گوشی دیگری باشد یا خراب شده باشد.</string>
+    <string name="sat_restore">بازیابی سوابق</string>
+    <string name="sat_restore_confirm">سوابق این گوشی با پشتیبان %1$s جایگزین شود؟ برنامه دوباره راه‌اندازی می‌شود.</string>
+    <string name="sat_restore_go">بازیابی</string>
+    <string name="sat_backup_scope">پشتیبان با کلید پیام‌رسان این گوشی قفل شده است، بنابراین دستگاه کمکی نمی‌تواند آن را بخواند. فقط روی همین گوشی بازیابی می‌شود (برای بازگرداندن سوابق به حالت قبل)؛ پس از بازنشانی یا روی گوشی جدید، از پشتیبان فایلی در تنظیمات استفاده کنید.</string>
+
+    <string name="sat_self_intro">این گوشی را به دستگاه کمکی برای گوشی دیگر (مالک) تبدیل کنید. هیچ‌یک از کلیدهای مالک را ندارد و فقط از مالکی که به آن وصل است فرمان می‌پذیرد.</string>
+    <string name="sat_self_owner">دستگاه کمکی %1$s</string>
+    <string name="sat_self_power">باتری %1$s (%2$s)</string>
+    <string name="sat_policy_charging">در حال شارژ: همه نقش‌ها اجرا می‌شوند و رله با توان کامل کار می‌کند.</string>
+    <string name="sat_policy_battery">روی باتری: فقط رله، نماینده بیکن، دیده‌بانی بیکن، لنگر و پشتیبان اجرا می‌شوند. برای اجرای همه، به برق بزنید.</string>
+    <string name="sat_mirroring">در حال پخش دوباره بیکن مالک</string>
+    <string name="sat_mirroring_sos">در حال پخش دوباره بیکن SOS مالک</string>
+    <string name="sat_anchor_set">گذاشته شد در %1$s</string>
+    <string name="sat_self_counts">گزارش‌ها %1$d · پاسخ‌ها %2$d · بازیابی‌شده %3$d</string>
+    <string name="sat_waiting_config">در انتظار انتخاب نقش‌ها توسط مالک.</string>
+    <string name="sat_roles_owner_sets">مالک نقش‌ها را از گوشی خود انتخاب می‌کند.</string>
+    <string name="sat_grant_sensors">اجازه دسترسی به دوربین و میکروفون</string>
+    <string name="sat_keep_open">برای اجرای دیده‌بانی دوربین، صدا و مورس، این صفحه را باز نگه دارید. نقش‌های دیگر در پس‌زمینه ادامه می‌یابند.</string>
+    <string name="sat_leave">پایان نقش دستگاه کمکی</string>
+    <string name="sat_leave_confirm">نقش دستگاه کمکی پایان یابد و اتصال با مالک قطع شود؟ پشتیبان ذخیره‌شده تا زمان حذف برنامه باقی می‌ماند.</string>
+    <string name="sat_morse_waiting">در انتظار سیگنال‌های نوری…</string>
+
+    <string name="sat_channel">گزارش‌های دستگاه کمکی</string>
+    <string name="sat_channel_urgent">هشدارهای دستگاه کمکی</string>
+    <string name="sat_notify_title">%1$s: %2$s</string>
+    <string name="sat_snapshot_caption">عکس دستگاه کمکی</string>
+    <string name="sat_err_snapshot_screen">عکس گرفتن به صفحه باز دستگاه کمکی نیاز دارد (و دیده‌بانی مورس باید خاموش باشد).</string>
+    <string name="sat_err_snapshot">عکس گرفته نشد.</string>
+    <string name="sat_err_snapshot_link">عکس گرفته شد، اما پیوند سریعی برای ارسال آن نیست.</string>
+    <string name="sat_err_ai_off">پاسخ‌های هوش مصنوعی روی این دستگاه کمکی خاموش است (یا در حال شارژ نیست).</string>
+    <string name="sat_err_ai_model">هیچ مدل هوش مصنوعی روی این دستگاه کمکی آماده نیست.</string>
+    <string name="sat_err_no_backup">هیچ پشتیبانی ذخیره نشده است.</string>
+
+    <string name="sat_ev_vibration">لرزش</string>
+    <string name="sat_ev_sound">صدای بلند</string>
+    <string name="sat_ev_camera">حرکت دیده شد</string>
+    <string name="sat_ev_storm">افت سریع فشار</string>
+    <string name="sat_ev_morse">مورس دریافت شد</string>
+    <string name="sat_ev_beacon_sos">بیکن SOS شنیده شد</string>
+    <string name="sat_ev_beacon_new">بیکن شنیده شد</string>
+    <string name="sat_ev_low_battery">باتری کم است</string>
+    <string name="sat_ev_backup">پشتیبان ذخیره شد</string>
+    <string name="sat_ev_info">اطلاعیه</string>
+    <string name="sat_clock_ahead">ساعت دستگاه کمکی حدود %1$d دقیقه از این گوشی جلوتر است؛ زمان‌ها اصلاح می‌شوند.</string>
+    <string name="sat_clock_behind">ساعت دستگاه کمکی حدود %1$d دقیقه از این گوشی عقب‌تر است؛ زمان‌ها اصلاح می‌شوند.</string>
+    <string name="sat_only_one_owner">این گوشی دستگاه کمکی است و نمی‌تواند دستگاه کمکی داشته باشد. اول از حالت دستگاه کمکی خارج شوید.</string>
+    <string name="sat_only_one_self">این گوشی %1$d دستگاه کمکی دارد و نمی‌تواند دستگاه کمکی شود. اول آن‌ها را حذف کنید.</string>
+    <string name="sat_lock_required">دستگاه کمکی باید قفل برنامه داشته باشد، چون پشتیبان مالک را نگه می‌دارد و از فرمان‌های مالک پیروی می‌کند. پیش از اتصال یک رمز عبور تعیین کنید.</string>
+    <string name="sat_lock_missing">قفل برنامه خاموش است و همهٔ نقش‌های دستگاه کمکی متوقف شده‌اند. برای ادامه رمز تعیین کنید.</string>
+    <!-- 보조 디바이스 전용 연결 -->
+    <string name="sat_none">هنوز دستگاه کمکی ندارید. برای وصل کردن یک گوشی اضافه روی «ثبت دستگاه» بزنید.</string>
+    <string name="sat_list_title">دستگاه‌های متصل (%1$d)</string>
+    <string name="sat_delegate">قابلیت‌های واگذارشده</string>
+    <string name="sat_delegate_hint">این دستگاه فقط قابلیت‌هایی را انجام می‌دهد که روشن کنید.</string>
+    <string name="sat_lock_title">قفل برنامه الزامی است</string>
+    <string name="sat_lock_on">قفل برنامه روشن است</string>
+    <string name="sat_connect">اتصال</string>
+    <string name="sat_linked_owner">%1$s اکنون دستگاه کمکی شماست.</string>
+    <string name="sat_linked_self">این گوشی اکنون دستگاه کمکی %1$s است.</string>
+    <string name="sat_link_failed">اتصال برقرار شد، اما ثبت آن به‌عنوان دستگاه کمکی ممکن نشد. یک گوشی نمی‌تواند هم‌زمان مالک و دستگاه کمکی باشد و دستگاه کمکی به قفل برنامه نیاز دارد.</string>
+    <string name="sat_pair_mine">کد من</string>
+    <string name="sat_pair_theirs">وارد کردن کد طرف مقابل</string>
+    <string name="sat_pair_hint_owner">در گوشی‌ای که دستگاه کمکی می‌شود، زبانهٔ «%1$s» را باز کنید و «%2$s» را بزنید. سپس کد یکی را در دیگری وارد کنید. به فهرست دوستان اضافه نمی‌شود.</string>
+    <string name="sat_pair_hint_self">در گوشی اصلی، زبانهٔ «%1$s» را باز کنید و «%2$s» را بزنید. سپس کد یکی را در دیگری وارد کنید. به فهرست دوستان اضافه نمی‌شود.</string>
+    <string name="sat_link_waiting">در انتظار تأیید گوشی دیگر…</string>
+    <string name="sat_conflict_owners">هر دو گوشی ثبت دستگاه را انتخاب کردند و هر دو خواستند گوشی اصلی باشند. اتصال با %1$s لغو شد. در گوشی‌ای که دستگاه کمکی می‌شود، زبانهٔ «%2$s» را باز کنید، «%3$s» را بزنید و دوباره جفت کنید.</string>
+    <string name="sat_conflict_helpers">هر دو گوشی دستگاه کمکی شدن را انتخاب کردند. اتصال با %1$s لغو شد. در گوشی اصلی، زبانهٔ «%2$s» را باز کنید، «%3$s» را بزنید و دوباره جفت کنید.</string>
+    <string name="sat_photos">عکس‌های دریافتی</string>
+    <string name="sat_motion_caption">عکس حرکت</string>
+    <string name="sat_live">نمایش زنده</string>
+    <string name="sat_live_close">بستن</string>
+    <string name="sat_live_connecting">در حال اتصال به دوربین…</string>
+    <string name="sat_live_stats">%1$.1f فریم/ث · %2$d کیلوبایت/ث</string>
+    <string name="sat_live_fail_screen">اول صفحه دستگاه کمکی را باز کنید. وقتی صفحه باز نیست، اندروید دوربین را مسدود می‌کند.</string>
+    <string name="sat_live_fail_camera">دوربین دستگاه کمکی در دسترس نیست (اجازه ندارد یا پایش مورس از آن استفاده می‌کند).</string>
+    <string name="sat_live_fail_bt">دستگاه کمکی نتوانست کانال تصویر بلوتوث را باز کند.</string>
+    <string name="sat_live_fail_connect">اتصال برقرار نشد. نمایش زنده فقط وقتی کار می‌کند که دو دستگاه مستقیم به هم وصل باشند، نه از طریق گوشی‌های دیگر.</string>
+    <string name="sat_live_timeout">دستگاه کمکی پاسخ نمی‌دهد. بررسی کنید پیام‌رسان آن روشن و صفحه دستگاه کمکی آن باز باشد.</string>
+    <string name="sat_live_ended">نمایش زنده تمام شد.</string>
+    <string name="sat_live_on_helper">%1$s در حال تماشای زنده این دوربین است.</string>
+</resources>

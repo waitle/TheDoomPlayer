@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="knot_how">طريقة الربط</string>
+    <string name="knot_all">الكل</string>
+    <string name="knot_picture">رسم %1$s</string>
+
+    <string name="knot_overhand_name">العقدة البسيطة</string>
+    <string name="knot_overhand_use">تمنع طرف الحبل من التفتل أو الانزلاق؛ أساس عقد كثيرة</string>
+    <string-array name="knot_overhand_steps">
+        <item>اصنع عروة بتمرير الطرف فوق الجزء الثابت.</item>
+        <item>مرّر الطرف داخل العروة من الخلف.</item>
+        <item>اسحب الطرفين لإحكام العقدة.</item>
+    </string-array>
+
+    <string name="knot_figure_eight_name">عقدة الثمانية</string>
+    <string name="knot_figure_eight_use">عقدة إيقاف في طرف الحبل</string>
+    <string-array name="knot_figure_eight_steps">
+        <item>اصنع عروة قرب الطرف.</item>
+        <item>مرّر الطرف خلف الجزء الثابت.</item>
+        <item>مرّر الطرف إلى الأسفل داخل العروة من الأمام.</item>
+        <item>اسحب بإحكام. يجب أن تشبه الرقم 8.</item>
+    </string-array>
+
+    <string name="knot_figure_eight_loop_name">عروة الثمانية</string>
+    <string name="knot_figure_eight_loop_use">عروة ثابتة قوية حول عمود أو حزام أمان؛ للتسلق</string>
+    <string-array name="knot_figure_eight_loop_steps">
+        <item>اعقد ثمانية مرتخية على بعد طول ذراع تقريبًا من الطرف.</item>
+        <item>مرّر الطرف حول العمود أو عبر الحزام.</item>
+        <item>اتبع العقدة الأولى عائدًا، وابقَ بجانب كل خيط.</item>
+        <item>تأكد أن كل خيط مزدوج، واترك ذيلًا لا يقل عن 10 سم، ثم أحكم الشد.</item>
+    </string-array>
+
+    <string name="knot_bowline_name">عقدة بولين</string>
+    <string name="knot_bowline_use">عروة ثابتة لا تضيق تحت الحمل؛ حبل إنقاذ</string>
+    <string-array name="knot_bowline_steps">
+        <item>اصنع عروة صغيرة بحيث يكون الطرف في الأعلى.</item>
+        <item>اصعد بالطرف داخل العروة من الخلف.</item>
+        <item>مرّره خلف الجزء الثابت.</item>
+        <item>أعده إلى الأسفل داخل العروة الصغيرة.</item>
+        <item>أمسك الطرف مع العروة الكبيرة واسحب الجزء الثابت للإحكام.</item>
+    </string-array>
+
+    <string name="knot_alpine_butterfly_name">عقدة الفراشة الجبلية</string>
+    <string name="knot_alpine_butterfly_use">عروة في منتصف الحبل؛ تتحمل الشد من أي اتجاه</string>
+    <string-array name="knot_alpine_butterfly_steps">
+        <item>لُفّ منتصف الحبل لفتين لتصنع عروتين.</item>
+        <item>اطوِ العروة العليا إلى الأسفل فوق الأمام.</item>
+        <item>ادفعها إلى الأعلى عبر العروة السفلى من الخلف.</item>
+        <item>أمسك العروة واسحب الطرفين للإحكام.</item>
+    </string-array>
+
+    <string name="knot_reef_name">العقدة المربعة</string>
+    <string name="knot_reef_use">لربط الضمادات والحمالات. لا تصلح لوصل الحبال تحت الحمل</string>
+    <string-array name="knot_reef_steps">
+        <item>الطرف الأيمن فوق الأيسر ثم مرّره من تحته.</item>
+        <item>الطرف الأيسر فوق الأيمن ثم مرّره من تحته.</item>
+        <item>اسحب بإحكام. يخرج جزءا كل حبل في الجهة نفسها.</item>
+    </string-array>
+
+    <string name="knot_sheet_bend_name">عقدة الوصل (شيت بند)</string>
+    <string name="knot_sheet_bend_use">تصل حبلين مختلفي السمك</string>
+    <string-array name="knot_sheet_bend_steps">
+        <item>اطوِ ثنية في الحبل السميك.</item>
+        <item>اصعد بالحبل الرفيع داخل الثنية من الخلف.</item>
+        <item>مرّره خلف ساقَي الثنية معًا.</item>
+        <item>أدخله تحت نفسه، وليس عبر الثنية.</item>
+        <item>اسحب الأطراف الأربعة للإحكام.</item>
+    </string-array>
+
+    <string name="knot_double_fisherman_name">عقدة الصياد المزدوجة</string>
+    <string name="knot_double_fisherman_use">تصل حبلين بقوة؛ يصعب حلّها</string>
+    <string-array name="knot_double_fisherman_steps">
+        <item>ضع الطرفين جنبًا إلى جنب في اتجاهين متعاكسين.</item>
+        <item>لُفّ أحد الطرفين لفتين حول الحبلين، عائدًا نحو جزئه الثابت.</item>
+        <item>مرّر الطرف عائدًا عبر داخل اللفات وأحكمه.</item>
+        <item>افعل الشيء نفسه بالطرف الآخر، ثم اسحب الجزأين الثابتين حتى تلتقي العقدتان.</item>
+    </string-array>
+
+    <string name="knot_clove_hitch_name">عقدة المسمار (كلوف هيتش)</string>
+    <string name="knot_clove_hitch_use">ربط سريع بعمود؛ تبدأ بها الربطات وتنتهي بها</string>
+    <string-array name="knot_clove_hitch_steps">
+        <item>مرّر الطرف فوق العمود وحوله.</item>
+        <item>اعبر فوق الجزء الثابت ولُفّ حول العمود مرة أخرى.</item>
+        <item>أدخل الطرف تحت آخر تقاطع.</item>
+        <item>اسحب الطرفين بإحكام.</item>
+    </string-array>
+
+    <string name="knot_two_half_hitches_name">لفة كاملة ونصفا ربطة</string>
+    <string name="knot_two_half_hitches_use">تربط الحبل بإحكام بشجرة أو عمود</string>
+    <string-array name="knot_two_half_hitches_steps">
+        <item>لُفّ الحبل حول العمود مرتين.</item>
+        <item>مرّر الطرف حول الجزء الثابت وعبر عروته (نصف الربطة الأولى).</item>
+        <item>كرر في الاتجاه نفسه (نصف الربطة الثانية).</item>
+        <item>ادفع الربطتين إلى العمود وأحكمهما.</item>
+    </string-array>
+
+    <string name="knot_taut_line_name">ربطة الشد القابلة للضبط</string>
+    <string name="knot_taut_line_use">عروة قابلة للضبط لحبال الخيمة والشادر</string>
+    <string-array name="knot_taut_line_steps">
+        <item>مرّر الطرف حول الوتد.</item>
+        <item>لُفّ مرتين حول الجزء الثابت داخل العروة، باتجاه الوتد.</item>
+        <item>اصنع لفة واحدة أخرى خارج العروة، بعيدًا عن الوتد.</item>
+        <item>أدخل الطرف تحت تلك اللفة الأخيرة وأحكمه.</item>
+        <item>حرّك العقدة لضبط الشد.</item>
+    </string-array>
+
+    <string name="knot_truckers_hitch_name">ربطة الشاحنات</string>
+    <string name="knot_truckers_hitch_use">تشد الحبل بقوة لتثبيت حمولة أو شادر</string>
+    <string-array name="knot_truckers_hitch_steps">
+        <item>اصنع عروة ثابتة في الجزء الثابت (تصلح عقدة الفراشة الجبلية).</item>
+        <item>مرّر الطرف حول نقطة التثبيت في الأسفل.</item>
+        <item>أعد الطرف إلى الأعلى عبر العروة.</item>
+        <item>اسحب الطرف إلى الأسفل للإحكام (قوة تقارب الضعف).</item>
+        <item>أمسكه وأنهِ بنصفَي ربطة تحت العروة.</item>
+    </string-array>
+
+    <string name="knot_timber_hitch_name">ربطة الأخشاب</string>
+    <string name="knot_timber_hitch_use">لرفع الجذوع أو جرّها</string>
+    <string-array name="knot_timber_hitch_steps">
+        <item>مرّر الطرف حول الجذع.</item>
+        <item>لُفّه حول الجزء الثابت.</item>
+        <item>لُفّ الطرف حول جزئه ثلاث مرات.</item>
+        <item>اسحب بإحكام. للجرّ، أضف نصف ربطة أبعد على الجذع.</item>
+    </string-array>
+
+    <string name="knot_prusik_name">عقدة بروسيك</string>
+    <string name="knot_prusik_use">تمسك الحبل للتسلق أو كفرملة أمان</string>
+    <string-array name="knot_prusik_steps">
+        <item>استخدم حلقة من خيط سمكه نحو نصف سمك الحبل الرئيسي.</item>
+        <item>لُفّها حول الحبل الرئيسي ثلاث مرات، مع تمريرها عبر نفسها في كل مرة.</item>
+        <item>أبقِ اللفات مرتبة وملتصقة، ثم اسحب الحلقة إلى الأسفل.</item>
+        <item>تنزلق وهي مرتخية وتمسك تحت الحمل. اختبرها قبل الاعتماد عليها.</item>
+    </string-array>
+
+    <string name="knot_square_lashing_name">الربط المربع</string>
+    <string name="knot_square_lashing_use">يربط عمودين بزاوية قائمة</string>
+    <string-array name="knot_square_lashing_steps">
+        <item>اعقد عقدة مسمار على العمود القائم أسفل العارضة مباشرة.</item>
+        <item>لُفّ فوق العارضة وخلف العمود القائم، بواقع 3–4 لفات.</item>
+        <item>أبقِ اللفات متجاورة دون تقاطع، واشدّ كل واحدة بإحكام.</item>
+        <item>اصنع 2–3 لفات تشديد بين العمودين لإحكام اللفات.</item>
+        <item>أنهِ بعقدة مسمار على العارضة.</item>
+    </string-array>
+
+    <string name="knot_tripod_lashing_name">ربط الحامل الثلاثي</string>
+    <string name="knot_tripod_lashing_use">يصنع حاملًا ثلاثيًا لحامل قدر أو مأوى</string>
+    <string-array name="knot_tripod_lashing_steps">
+        <item>ضع ثلاثة أعمدة جنبًا إلى جنب واعقد عقدة مسمار على عمود خارجي.</item>
+        <item>انسج فوق الأعمدة وتحتها على هيئة ثمانية مرتخية، 5–6 مرات.</item>
+        <item>اصنع لفات تشديد بين الأعمدة.</item>
+        <item>أنهِ بعقدة مسمار على العمود الخارجي الآخر.</item>
+        <item>اعبر الساقين الخارجيتين وباعد بين الأعمدة ليقف الحامل.</item>
+    </string-array>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="em_medical">Ambulance</string>
+    <string name="em_fire">Fire</string>
+    <string name="em_police">Police</string>
+    <string name="em_coast">Coast guard</string>
+    <string name="em_country_title">Emergency numbers</string>
+    <string name="em_country_auto">Automatic: %1$s (%2$s)</string>
+    <string name="em_unknown_country">Country not in the list</string>
+    <string name="em_unknown_note">This country is not in the app\'s list, so the common GSM number 112 is shown. It may not work everywhere. Check the local number.</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_pulse">心率测量</string>
+    <string name="tool_pulse_sub">用摄像头和闪光灯测量</string>
+    <string name="hr_permission">测量心率需要使用摄像头。画面只在本机上测量亮度，不会保存或发送。</string>
+    <string name="hr_no_flash">此设备没有带闪光灯的后置摄像头。</string>
+    <string name="hr_start">开始测量</string>
+    <string name="hr_again">重新测量</string>
+    <string name="hr_no_finger">用指尖盖住镜头和闪光灯</string>
+    <string name="hr_settling">已检测到手指，请保持不动…</string>
+    <string name="hr_measuring">测量中 — 请不要动</string>
+    <string name="hr_weak">信号较弱。请稍微调整按压力度并保持不动。</string>
+    <string name="hr_done">测量完成 · 每分钟 %1$d 次</string>
+    <string name="hr_timeout">未能测出。手凉的话请先暖手再试。</string>
+    <string name="hr_sos_busy">SOS 手电筒正在使用。请先关闭再测量。</string>
+    <string name="hr_disclaimer">本功能不是医疗器械，数值可能有误。脉搏微弱或不规则时（手凉、休克、心律失常）难以测准。如果有人没有反应且没有正常呼吸，不要测量，请立即呼救并开始胸外按压。</string>
+</resources>

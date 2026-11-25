@@ -1,0 +1,30 @@
+# 릴리스 빌드에서 설치 직후부터 미리 컴파일해 둘 코드. 처음 몇 번은 인터프리터로 돌아 느린 계산 위주의 경로만 적는다.
+# 기기에서 뽑은 프로필이 아니라 손으로 적은 규칙이다. 디버그 빌드에는 들어가지 않는다.
+
+# 게임 규칙과 컴퓨터 상대의 탐색
+HSPLcom/magicconch/survival/game/Chess**;->**(**)**
+HSPLcom/magicconch/survival/game/Piece;->**(**)**
+HSPLcom/magicconch/survival/game/Gomoku**;->**(**)**
+HSPLcom/magicconch/survival/game/Sudoku**;->**(**)**
+HSPLcom/magicconch/survival/game/net/NestBot**;->**(**)**
+HSPLcom/magicconch/survival/game/nest/Xiangqi**;->**(**)**
+HSPLcom/magicconch/survival/game/nest/Xq**;->**(**)**
+HSPLcom/magicconch/survival/game/nest/Checkers**;->**(**)**
+HSPLcom/magicconch/survival/game/nest/Go9**;->**(**)**
+HSPLcom/magicconch/survival/game/nest/Board**;->**(**)**
+HSPLcom/magicconch/survival/game/nest/Five**;->**(**)**
+HSPLcom/magicconch/survival/game/nest/TicTacToe**;->**(**)**
+HSPLcom/magicconch/survival/game/nest/DropFour**;->**(**)**
+HSPLcom/magicconch/survival/game/nest/FlipDisc**;->**(**)**
+HSPLcom/magicconch/survival/game/nest/ChessNest**;->**(**)**
+HSPLcom/magicconch/survival/game/nest/ChessSt;->**(**)**
+
+# 카메라 프레임 분석(모스 수신기, 심박 측정)
+HSPLcom/magicconch/survival/tools/Morse**;->**(**)**
+HSPLcom/magicconch/survival/tools/Light**;->**(**)**
+HSPLcom/magicconch/survival/tools/Receiver**;->**(**)**
+HSPLcom/magicconch/survival/tools/Pulse**;->**(**)**
+
+# 지도 화면
+HSPLcom/magicconch/survival/map/**;->**(**)**
+HSPLcom/magicconch/survival/ui/MapScreen**;->**(**)**

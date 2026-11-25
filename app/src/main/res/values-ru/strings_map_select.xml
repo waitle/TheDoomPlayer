@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mp_pending_title">Выбранное место</string>
+    <string name="mp_drawing_title">✏️ Рисунок</string>
+    <string name="mp_drawing_meta">Длина около %1$s · %2$s</string>
+    <string name="mp_del_drawing_title">Удалить рисунок</string>
+    <string name="mp_del_drawing_confirm">Этот рисунок будет удалён.</string>
+    <string name="mp_route_visible">Маршрут на карте</string>
+    <string name="mp_fit">Показать всё</string>
+</resources>

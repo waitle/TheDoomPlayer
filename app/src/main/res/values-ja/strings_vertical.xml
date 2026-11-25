@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vt_title">地面からの高さ</string>
+    <string name="vt_above">地上 約%1$d m</string>
+    <string name="vt_below">地下 約%1$d m</string>
+    <string name="vt_ground">地面の高さ</string>
+    <string name="vt_start_up">開始地点より%1$d m上</string>
+    <string name="vt_start_down">開始地点より%1$d m下</string>
+    <string name="vt_start_same">開始地点と同じ高さ</string>
+    <string name="vt_move_up">上昇中(%1$.1f m/s)</string>
+    <string name="vt_move_down">下降中(%1$.1f m/s)</string>
+    <string name="vt_move_level">同じ高さにとどまっています</string>
+    <string name="vt_set_ground">ここを地面にする</string>
+    <string name="vt_ground_set">現在の高さを地面(0 m)に設定しました</string>
+    <string name="vt_start">ルート記録を開始</string>
+    <string name="vt_hint">ルート記録中、GPSの更新ごとに気圧も測って推定します。屋外を歩くと地面の高さに合わせ直します。天気・換気・ドアの開閉で数mずれることがあります。</string>
+    <string name="vt_off_hint">ルートを記録すると、上っているか下っているか、地上・地下何mにいるかを推定します。</string>
+    <string name="vt_route_updown">上り %1$d m · 下り %2$d m</string>
+    <string name="vt_route_range">最も低い所: %1$s · 最も高い所: %2$s</string>
+    <string name="vt_rescue">推定の高さ: %1$s。</string>
+</resources>

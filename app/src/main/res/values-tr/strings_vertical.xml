@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vt_title">Zemine göre yükseklik</string>
+    <string name="vt_above">Zeminin yaklaşık %1$d m üstünde</string>
+    <string name="vt_below">Zeminin yaklaşık %1$d m altında</string>
+    <string name="vt_ground">Zemin seviyesinde</string>
+    <string name="vt_start_up">Başlangıçtan %1$d m yukarıda</string>
+    <string name="vt_start_down">Başlangıçtan %1$d m aşağıda</string>
+    <string name="vt_start_same">Başlangıçla aynı yükseklikte</string>
+    <string name="vt_move_up">Yukarı çıkıyor (%1$.1f m/sn)</string>
+    <string name="vt_move_down">Aşağı iniyor (%1$.1f m/sn)</string>
+    <string name="vt_move_level">Aynı yükseklikte</string>
+    <string name="vt_set_ground">Burası zemin seviyesi</string>
+    <string name="vt_ground_set">Şu anki yükseklik zemin seviyesi (0 m) olarak ayarlandı</string>
+    <string name="vt_start">Rota kaydını başlat</string>
+    <string name="vt_hint">Rota kaydedilirken her GPS güncellemesinde ölçülen hava basıncından tahmin edilir. Dışarıda yürüyünce zemin seviyesine yeniden ayarlanır. Hava durumu, havalandırma ve kapılar birkaç metre saptırabilir.</string>
+    <string name="vt_off_hint">Yukarı mı aşağı mı gittiğinizi ve zeminin kaç metre üstünde ya da altında olduğunuzu görmek için rota kaydedin.</string>
+    <string name="vt_route_updown">Çıkış %1$d m · iniş %2$d m</string>
+    <string name="vt_route_range">En alçak: %1$s · en yüksek: %2$s</string>
+    <string name="vt_rescue">Tahmini yükseklik: %1$s.</string>
+</resources>

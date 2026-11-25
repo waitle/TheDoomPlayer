@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux3_my_places">Yerlerim</string>
+    <string name="ux3_drawings">Çizimler</string>
+    <string name="ux3_no_drawings">Henüz çizim yok.</string>
+    <string name="ux3_drawing_untitled">Adsız çizim</string>
+    <string name="ux3_pen">Kalem</string>
+    <string name="ux3_route">Rota</string>
+    <string name="ux3_save_current">Mevcut konumu kaydet</string>
+    <string name="ux3_count_places">%1$d yer</string>
+    <string name="ux3_not_installed">İndirilmedi</string>
+    <string name="ux3_places_hint">Sığınak ve AED kamu verileri (Kore). Kore haritası indirilirken de birlikte indirilir. Yüklendikten sonra haritayı yakınlaştırınca yakındaki sığınaklar, daha da yakınlaştırınca AED’ler görünür.</string>
+    <string name="ux3_hills_data">Arazi gölgeleme verisi</string>
+    <string name="ux3_hills_hint">Araziyi gölgelemek için kullanılan yükseklik verisi. Her harita bölgesiyle birlikte indirilir; burada her bölge için ayrı ayrı indirip silebilirsiniz.</string>
+    <string name="ux3_hills_regions">Bölgeye göre</string>
+    <string name="ux3_hills_no_maps">Önce bir çevrimdışı harita indirin.</string>
+    <string name="ux3_hills_of">%1$s gölgeleme verisi</string>
+</resources>

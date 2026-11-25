@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux_sos_channel">求救信号</string>
+    <string name="ux_sos_notif_title">正在发送求救信号</string>
+    <string name="ux_sos_notif_text">关闭屏幕后手电筒和警报声仍会继续</string>
+    <string name="ux_sos_notif_stop">全部停止</string>
+    <string name="ux_sos_all_on">全部开启\n手电筒 · 屏幕 · 警报声</string>
+    <string name="ux_sos_all_off">■ 全部停止</string>
+    <string name="ux_sos_sending">正在发送信号</string>
+    <string name="ux_sos_tap_stop">点按屏幕停止闪烁</string>
+    <string name="ux_sos_tile">求救信号</string>
+    <string name="ux_timer_channel">计时器</string>
+    <string name="ux_timer_notif_title">计时结束</string>
+    <string name="ux_timer_exact_hint">未允许精确闹钟，因此手机闲置时计时器可能晚响几分钟。</string>
+    <string name="ux_timer_exact_allow">允许精确闹钟</string>
+    <string name="ux_tools_recent">最近使用</string>
+    <string name="ux_tools_all">全部</string>
+    <string name="ux_sit_urgent">如果情况紧急</string>
+    <string name="ux_home_sos_active">求救信号已开启</string>
+    <string name="ux_set_display">显示</string>
+    <string name="ux_set_theme">屏幕模式</string>
+    <string name="ux_set_theme_dark">深色</string>
+    <string name="ux_set_theme_light">浅色</string>
+    <string name="ux_set_theme_red">红色夜间</string>
+    <string name="ux_set_text_size">文字大小</string>
+    <string name="ux_set_text_normal">标准</string>
+    <string name="ux_set_text_large">大</string>
+    <string name="ux_set_text_xlarge">特大</string>
+</resources>

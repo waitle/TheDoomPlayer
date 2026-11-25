@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_sec_saver">Ahorro de energía</string>
+    <string name="set_saver_auto_now">El ahorro de energía está activo por batería baja.</string>
+    <string name="set_black_theme">Pantalla negra pura</string>
+    <string name="saver_warn_title">Ahorro de energía activado</string>
+    <string name="saver_warn_body">Para ahorrar batería, las señales Bluetooth distintas de SOS (baliza de seguridad, mensajería, walkie-talkie) se emiten ahora con potencia media, así que otros teléfonos solo te detectarán a menor distancia. Las señales SOS siguen emitiéndose a máxima potencia. Los dispositivos cercanos también se reciben por lotes, por lo que los nuevos pueden tardar hasta 15 segundos en aparecer.</string>
+    <string name="saver_warn_short">Mientras está activo, el alcance Bluetooth es menor (excepto SOS).</string>
+</resources>

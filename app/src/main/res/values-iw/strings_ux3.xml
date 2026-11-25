@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux3_my_places">המקומות שלי</string>
+    <string name="ux3_drawings">ציורים</string>
+    <string name="ux3_no_drawings">עדיין אין ציורים.</string>
+    <string name="ux3_drawing_untitled">ציור ללא שם</string>
+    <string name="ux3_pen">עט</string>
+    <string name="ux3_route">מסלול</string>
+    <string name="ux3_save_current">שמירת המיקום הנוכחי</string>
+    <string name="ux3_count_places">%1$d מקומות</string>
+    <string name="ux3_not_installed">לא הורד</string>
+    <string name="ux3_places_hint">נתונים ציבוריים על מקלטים ומכשירי AED (קוריאה). מורדים גם יחד עם מפת קוריאה. לאחר ההתקנה, בהגדלת המפה יוצגו מקלטים קרובים, ובהגדלה נוספת גם מכשירי AED.</string>
+    <string name="ux3_hills_data">נתוני הצללת תבליט</string>
+    <string name="ux3_hills_hint">נתוני גובה להצללת התבליט. מורדים יחד עם כל אזור מפה; כאן אפשר להוריד או למחוק אותם לפי אזור.</string>
+    <string name="ux3_hills_regions">לפי אזור</string>
+    <string name="ux3_hills_no_maps">יש להוריד קודם מפה לא מקוונת.</string>
+    <string name="ux3_hills_of">הצללה של %1$s</string>
+</resources>

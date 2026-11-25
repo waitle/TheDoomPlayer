@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xd_title">Harici veriler</string>
+    <string name="xd_ai_title">Yapay zekâ ayarları</string>
+    <string name="xd_grp_kb">Yanıt kaynakları</string>
+    <string name="xd_grp_guide">Saha rehberi</string>
+    <string name="xd_grp_map">Haritalar</string>
+    <string name="xd_chat_model">Sohbet modeli</string>
+    <string name="xd_get">İndir</string>
+    <string name="xd_update">Güncelle</string>
+    <string name="xd_go">Harici verilerden indir</string>
+    <string name="xd_drugs_desc">İlaç aramasının kullandığı hap fotoğrafları ve resmî prospektüsler.</string>
+    <string name="xd_no_folder">Klasör seçilmedi</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xd_title">Données externes</string>
+    <string name="xd_ai_title">Réglages IA</string>
+    <string name="xd_grp_kb">Sources des réponses</string>
+    <string name="xd_grp_guide">Guide de terrain</string>
+    <string name="xd_grp_map">Cartes</string>
+    <string name="xd_chat_model">Modèle de discussion</string>
+    <string name="xd_get">Obtenir</string>
+    <string name="xd_update">Mettre à jour</string>
+    <string name="xd_go">Obtenir dans Données externes</string>
+    <string name="xd_drugs_desc">Photos de comprimés et notices officielles utilisées par la recherche de médicaments.</string>
+    <string name="xd_no_folder">Aucun dossier choisi</string>
+</resources>

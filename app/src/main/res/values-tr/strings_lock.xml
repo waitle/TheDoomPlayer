@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_title">Uygulama kilitli</string>
+    <string name="lock_enter">Parolanızı girin</string>
+    <string name="lock_wrong">Yanlış parola</string>
+    <string name="lock_wait">Çok fazla deneme. %1$d sn sonra tekrar deneyin</string>
+    <string name="lock_emergency">Kilidi açmadan kullan</string>
+    <string name="lock_group">Güvenlik</string>
+    <string name="lock_setting">Uygulama kilidi</string>
+    <string name="lock_change">Parolayı değiştir</string>
+    <string name="lock_set_title">Parola belirle</string>
+    <string name="lock_off_title">Uygulama kilidini kapat</string>
+    <string name="lock_current">Geçerli parola</string>
+    <string name="lock_new">Yeni parola (4–8 rakam)</string>
+    <string name="lock_again">Tekrar girin</string>
+    <string name="lock_mismatch">Parolalar eşleşmiyor</string>
+    <string name="lock_too_short">En az 4 rakam girin</string>
+    <string name="lock_satellite_required">Bu telefon yardımcı cihaz olduğu sürece zorunlu</string>
+    <string name="lock_satellite_note">%1$s için yardımcı cihaz</string>
+</resources>

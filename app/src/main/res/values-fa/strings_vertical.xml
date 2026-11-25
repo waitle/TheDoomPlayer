@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vt_title">ارتفاع نسبت به سطح زمین</string>
+    <string name="vt_above">حدود %1$d متر بالای سطح زمین</string>
+    <string name="vt_below">حدود %1$d متر زیر سطح زمین</string>
+    <string name="vt_ground">هم‌سطح زمین</string>
+    <string name="vt_start_up">%1$d متر بالاتر از نقطهٔ شروع</string>
+    <string name="vt_start_down">%1$d متر پایین‌تر از نقطهٔ شروع</string>
+    <string name="vt_start_same">هم‌ارتفاع با نقطهٔ شروع</string>
+    <string name="vt_move_up">در حال بالا رفتن (%1$.1f m/s)</string>
+    <string name="vt_move_down">در حال پایین رفتن (%1$.1f m/s)</string>
+    <string name="vt_move_level">ارتفاع ثابت است</string>
+    <string name="vt_set_ground">اینجا سطح زمین است</string>
+    <string name="vt_ground_set">ارتفاع فعلی به‌عنوان سطح زمین (0 متر) تنظیم شد</string>
+    <string name="vt_start">شروع ثبت مسیر</string>
+    <string name="vt_hint">هنگام ثبت مسیر، با هر به‌روزرسانی GPS فشار هوا هم اندازه‌گیری و ارتفاع برآورد می‌شود. با راه رفتن در فضای باز دوباره روی سطح زمین تنظیم می‌شود. هوا، تهویه و باز و بسته شدن درها ممکن است چند متر خطا ایجاد کند.</string>
+    <string name="vt_off_hint">برای اینکه بدانید بالا می‌روید یا پایین و چند متر بالاتر یا پایین‌تر از سطح زمین هستید، مسیر را ثبت کنید.</string>
+    <string name="vt_route_updown">صعود %1$d متر · فرود %2$d متر</string>
+    <string name="vt_route_range">پایین‌ترین: %1$s · بالاترین: %2$s</string>
+    <string name="vt_rescue">ارتفاع برآوردی: %1$s.</string>
+</resources>

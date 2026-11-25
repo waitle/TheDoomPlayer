@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tour_welcome_title">مرحبًا بك</string>
+    <string name="tour_welcome_body">مساعد للنجاة يعمل حتى بدون إنترنت. إليك جولة قصيرة على أهم الميزات.</string>
+    <string name="tour_status_title">شريط الحالة</string>
+    <string name="tour_status_body">البطارية وGPS والاتصال القريب والوقت المتبقي حتى الغروب في لمحة واحدة. اضغط على خانة لتشغيل أو إيقاف توفير الطاقة أو GPS أو الاتصال، واضغط مطولًا لفتح الشاشة الخاصة بها.</string>
+    <string name="tour_quick_title">أدوات سريعة</string>
+    <string name="tour_quick_body">افتح الأدوات التي تستخدمها كثيرًا بضغطة واحدة. اضغط مطولًا على خانة لاختيار الأداة التي توضع فيها.</string>
+    <string name="tour_beacon_body">يُعلِم الهواتف القريبة التي تستخدم هذا التطبيق بموقعك أو بنداء SOS أو بأنك بخير باستمرار، عبر البلوتوث ودون إنترنت. اختر من هنا، وشغّل مفتاح «%1$s» لالتقاط منارات الآخرين.</string>
+    <string name="tour_sos_body">يفتح شاشة الإشارات: المصباح ووميض الشاشة وصفارة الإنذار. عند الاستعجال اضغط مطولًا لتشغيلها كلها دفعة واحدة.</string>
+    <string name="tour_ai_body">اسأل الذكاء الاصطناعي الذي يعمل على جهازك عن الإسعافات الأولية وطرق النجاة. نزّل نموذج الذكاء الاصطناعي من %1$s ← %2$s ما دام الإنترنت متاحًا. ومن دون نموذج يبقى البحث في الأدلة متاحًا.</string>
+    <string name="tour_guide_body">اقرأ وابحث دون اتصال في أدلة الإسعافات الأولية والماء والنار والمأوى والكوارث.</string>
+    <string name="tour_map_body">اعرف موقعك على خريطة غير متصلة واحفظ الأماكن والمسارات. نزّل خريطة منطقتك من %1$s ← %2$s ما دام الإنترنت متاحًا.</string>
+    <string name="tour_tools_body">%1$s و%2$s و%3$s و%4$s وسائر الأدوات كلها هنا.</string>
+    <string name="tour_replay_hint">يمكنك مشاهدة هذه الجولة مجددًا من %1$s.</string>
+    <string name="tour_replay">عرض الجولة التعريفية مجددًا</string>
+    <string name="tour_next">التالي</string>
+    <string name="tour_skip">تخطي</string>
+    <string name="tour_done">ابدأ</string>
+</resources>

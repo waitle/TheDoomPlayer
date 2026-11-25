@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rn_pressure_big">%1$.1f hPa</string>
+    <string name="rn_altitude">海拔 %1$.0f m</string>
+    <string name="rn_title">降雨预测</string>
+    <string name="rn_collecting">正在收集气压记录 — 首次预测需要1小时(已 %1$d 分钟)。请把手机放在同一高度。</string>
+    <string name="rn_window_first">%1$d小时内</string>
+    <string name="rn_window">%1$d–%2$d小时后</string>
+    <string name="rn_row_usual">平时 %1$d%%</string>
+    <string name="rn_level_low">暂时不太可能下雨</string>
+    <string name="rn_level_possible">可能下雨</string>
+    <string name="rn_level_likely">很可能下雨</string>
+    <string name="rn_basis_p">依据:%1$d小时气压变化</string>
+    <string name="rn_basis_ph">依据:%1$d小时气压变化 + 气温和湿度</string>
+    <string name="rn_weak">仅凭气压信号较弱,只比季节平均略好。输入气温和湿度后会准确得多。</string>
+    <string name="rn_more_hist">记录满6小时后预测会更准确。</string>
+    <string name="rn_moved">检测到海拔变化,已从气压记录中扣除。停留在同一地点时最准确。</string>
+    <string name="rn_disclaimer">这是按季节拟合韩国气象记录得到的统计估算,不是官方预报,可能出错。</string>
+    <string name="rn_ambient_title">气温和湿度</string>
+    <string name="rn_ambient_sensor">传感器:%1$.1f °C · %2$.0f%%</string>
+    <string name="rn_temp">气温(°C)</string>
+    <string name="rn_hum">湿度(%)</string>
+    <string name="rn_apply">应用</string>
+    <string name="rn_ambient_used">使用中:%1$.1f °C · %2$.0f%%(%3$d 分钟前)</string>
+    <string name="rn_ambient_expired">输入的数值已过期,仅用气压预测。</string>
+    <string name="rn_share_title">自动发送给好友</string>
+    <string name="rn_share_none">还没有配对的好友。请先在聊天中添加好友。</string>
+    <string name="rn_share_now">立即发送</string>
+    <string name="rn_share_sent">已发送到 %1$d 个聊天</string>
+    <string name="rn_share_head">🌧 降雨预测(%1$s)</string>
+    <string name="rn_notif_running">正在预测降雨</string>
+    <string name="rn_ambient_auto">用设备传感器自动填写</string>
+    <string name="rn_ask_title">请更新气温和湿度</string>
+    <string name="rn_ask_text">填入当前读数，降雨预测会更准确。点按输入温湿度计的数值。</string>
+    <string name="alt_sec_rain">降雨与天气</string>
+    <string name="alt_sec_altitude">海拔</string>
+    <string name="alt_graph_span">最近 %1$.1f 小时的记录 · 最新一次在 %2$d 分钟前</string>
+</resources>

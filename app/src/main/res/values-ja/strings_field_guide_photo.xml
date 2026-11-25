@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fgv_dl_title">図鑑の写真検索モデル</string>
+    <string name="fgv_done">写真検索モデルをダウンロードしました</string>
+    <string name="fgv_title">写真検索モデル</string>
+    <string name="fgv_desc">写真から図鑑の似た種を探すモデル(BioCLIP 2、約300MB)。図鑑パックとは別にダウンロードします。この端末の中だけで動き、写真はどこにも送りません。</string>
+    <string name="fgv_installed">%1$s版 · %2$s</string>
+    <string name="fgv_download">モデルをダウンロード</string>
+    <string name="fgv_update">モデルを更新</string>
+    <string name="fgv_delete">モデルを削除</string>
+    <string name="fgp_camera">撮って探す</string>
+    <string name="fgp_gallery">写真を選んで探す</string>
+    <string name="fgp_title">写真で探す</string>
+    <string name="fgp_need_model">写真で探すには写真検索モデルが必要です。</string>
+    <string name="fgp_need_vectors">インストール済みの図鑑パックに写真検索データがありません。図鑑パックを更新してください。</string>
+    <string name="fgp_model_mismatch">図鑑パックと写真検索モデルの版が合いません。両方を更新してください。</string>
+    <string name="fgp_working">写真を比べています…</string>
+    <string name="fgp_failed">写真を読み込めませんでした。</string>
+    <string name="fgp_results">似た候補(似ている順)</string>
+    <string name="fgp_danger_banner">候補に致命的または有毒な種があります。触ったり食べたりせず、距離をとってください。</string>
+    <string name="fgp_query_desc">検索する写真</string>
+</resources>

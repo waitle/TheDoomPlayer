@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wk_private_title">비공개 방</string>
+    <string name="wk_private_channel">비공개 %1$s</string>
+    <string name="wk_private_code_label">10자리 방 코드</string>
+    <string name="wk_private_join">참가</string>
+    <string name="wk_private_invalid">10자리 코드를 입력하세요</string>
+    <string name="wk_private_create">비공개 방 만들기</string>
+    <string name="wk_private_add">내 채널에 추가</string>
+    <string name="wk_private_copy">복사</string>
+    <string name="wk_private_copied">코드를 복사했습니다</string>
+    <string name="wk_private_share">공유</string>
+    <string name="wk_private_share_text">무전 비공개 방 코드: %1$s</string>
+    <string name="wk_room_close">무전 닫기</string>
+    <string name="wk_room_full">무전 화면 열기</string>
+    <string name="wk_room_other">다른 채널(%1$s)에 들어가 있습니다.</string>
+    <string name="wk_room_switch">이 방으로 옮기기</string>
+    <string name="wk_room_mesh_paused">무전이 켜져 있는 동안에는 채팅 메시지와 알림을 주고받을 수 없습니다. 무전을 닫으면 다시 받습니다.</string>
+    <string name="wk_room_limit">최대 %1$d명</string>
+    <string name="wk_err_room_full">무전 인원이 가득 찼습니다(최대 %1$d명). 잠시 뒤 다시 들어가 봅니다.</string>
+</resources>

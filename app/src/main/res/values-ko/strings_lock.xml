@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_title">앱 잠금</string>
+    <string name="lock_enter">비밀번호를 입력하세요</string>
+    <string name="lock_wrong">비밀번호가 맞지 않습니다</string>
+    <string name="lock_wait">너무 많이 틀렸습니다. %1$d초 뒤에 다시 시도하세요</string>
+    <string name="lock_emergency">잠금을 풀지 않고 쓰기</string>
+    <string name="lock_group">보안</string>
+    <string name="lock_setting">앱 잠금</string>
+    <string name="lock_change">비밀번호 변경</string>
+    <string name="lock_set_title">비밀번호 설정</string>
+    <string name="lock_off_title">앱 잠금 끄기</string>
+    <string name="lock_current">현재 비밀번호</string>
+    <string name="lock_new">새 비밀번호 (숫자 4~8자리)</string>
+    <string name="lock_again">한 번 더 입력</string>
+    <string name="lock_mismatch">비밀번호가 서로 다릅니다</string>
+    <string name="lock_too_short">숫자를 4자리 이상 입력하세요</string>
+    <string name="lock_satellite_required">보조 디바이스인 동안에는 끌 수 없습니다</string>
+    <string name="lock_satellite_note">%1$s 의 보조 디바이스</string>
+</resources>

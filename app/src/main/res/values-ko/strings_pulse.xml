@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_pulse">심박 측정</string>
+    <string name="tool_pulse_sub">카메라와 플래시로 재기</string>
+    <string name="hr_permission">심박을 재려면 카메라가 필요합니다. 영상은 이 휴대폰 안에서 밝기만 재고 저장하거나 보내지 않습니다.</string>
+    <string name="hr_no_flash">이 기기에는 플래시가 있는 후면 카메라가 없습니다.</string>
+    <string name="hr_start">측정 시작</string>
+    <string name="hr_again">다시 측정</string>
+    <string name="hr_no_finger">손가락 끝으로 렌즈와 플래시를 덮으세요</string>
+    <string name="hr_settling">손가락을 확인했습니다. 가만히 계세요…</string>
+    <string name="hr_measuring">측정 중 — 움직이지 마세요</string>
+    <string name="hr_weak">신호가 약합니다. 누르는 힘을 조금 바꾸고 가만히 계세요.</string>
+    <string name="hr_done">측정 완료 · 분당 %1$d회</string>
+    <string name="hr_timeout">재지 못했습니다. 손이 차가우면 따뜻하게 한 뒤 다시 해 보세요.</string>
+    <string name="hr_sos_busy">구조 신호 손전등이 켜져 있습니다. 끄고 나서 재세요.</string>
+    <string name="hr_disclaimer">의료 기기가 아니며 값이 틀릴 수 있습니다. 맥이 약하거나 불규칙하면(찬 손, 쇼크, 부정맥) 잘 재지지 않습니다. 반응이 없고 숨을 정상으로 쉬지 않는 사람은 재지 말고 바로 신고하고 가슴압박을 시작하세요.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="set_sec_saver">Power saving</string>
+    <string name="set_saver_auto_now">Power saving is on because the battery is low.</string>
+    <string name="set_black_theme">Pure black screen</string>
+    <string name="saver_warn_title">Power saving is on</string>
+    <string name="saver_warn_body">To save battery, Bluetooth signals other than SOS (safety beacon, messenger, walkie-talkie) now transmit at medium strength, so other phones can only pick you up from a shorter distance. SOS signals still transmit at full strength. Nearby devices are also reported in batches, so new ones may appear up to 15 seconds later.</string>
+    <string name="saver_warn_short">Bluetooth range is shorter while on (SOS excepted).</string>
+</resources>

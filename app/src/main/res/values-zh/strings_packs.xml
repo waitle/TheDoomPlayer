@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pk_title">资料包</string>
+    <string name="pk_import">从文件导入</string>
+    <string name="pk_download">从 URL 下载</string>
+    <string name="pk_url_hint">.kbpack 文件或 .json 清单地址</string>
+    <string name="pk_tasks">进行中</string>
+    <string name="pk_installed">已安装的资料包</string>
+    <string name="pk_none">没有已安装的资料包。请导入用 packtool 制作的 .kbpack 文件。</string>
+    <string name="pk_downloading">正在下载 %1$s · %2$s / %3$s</string>
+    <string name="pk_importing">正在导入 %1$s · %2$s / %3$s</string>
+    <string name="pk_failed">失败：%1$s</string>
+    <string name="pk_invalid">不是资料包文件或格式不受支持</string>
+    <string name="pk_no_space">存储空间不足</string>
+    <string name="pk_manifest_failed">无法读取清单</string>
+    <string name="pk_stats">文档 %1$d · 片段 %2$d · %3$s</string>
+    <string name="pk_shards">%1$d 个文件</string>
+    <string name="pk_delete_title">删除资料包</string>
+    <string name="pk_delete_text">将删除 %1$s（%2$s）。再次使用需要重新导入。</string>
+    <plurals name="pk_count">
+        <item quantity="other">%1$d 个资料包 · %2$s</item>
+    </plurals>
+</resources>

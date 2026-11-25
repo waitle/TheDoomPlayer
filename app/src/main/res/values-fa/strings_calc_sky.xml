@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 생존 계산기 -->
+    <string name="calc_tab_water">آب</string>
+    <string name="calc_tab_stock">ذخیره</string>
+    <string name="calc_tab_fallout">بارش رادیواکتیو</string>
+    <string name="calc_tab_feel">دمای محسوس</string>
+    <string name="calc_invalid">اعداد را بررسی کنید.</string>
+    <string name="calc_water_bleach">ضدعفونی با وایتکس</string>
+    <string name="calc_water_liters">آب (لیتر)</string>
+    <string name="calc_water_percent" formatted="false">غلظت وایتکس (درصد هیپوکلریت سدیم، روی برچسب)</string>
+    <string name="calc_water_cloudy">آب کدر یا بسیار سرد</string>
+    <string name="calc_water_drops">%d قطره</string>
+    <string name="calc_water_ml">حدود %s میلی‌لیتر (۱ قطره ≈ 0.05 میلی‌لیتر)</string>
+    <string name="calc_water_wait">هم بزنید و ۳۰ دقیقه صبر کنید. باید کمی بوی کلر بدهد؛ اگر نداد، همان مقدار را دوباره اضافه کنید و ۱۵ دقیقه دیگر صبر کنید.</string>
+    <string name="calc_water_wait_cloudy">اجازه دهید ته‌نشین شود و ابتدا با پارچه صاف کنید، سپس هم بزنید و ۳۰ دقیقه صبر کنید. اگر بوی کلر نداد، یک بار دیگر تکرار کنید.</string>
+    <string name="calc_water_boil">جوشاندن</string>
+    <string name="calc_water_boil_min">%d دقیقه در جوش کامل نگه دارید</string>
+    <string name="calc_water_boil_alt">ارتفاع GPS: حدود %d متر. بالاتر از 2,000 متر ۳ دقیقه بجوشانید.</string>
+    <string name="calc_water_boil_noalt">هنوز ارتفاعی مشخص نیست. بالاتر از 2,000 متر ۳ دقیقه بجوشانید.</string>
+    <string name="calc_stock_people">تعداد افراد</string>
+    <string name="calc_stock_days">تعداد روزها</string>
+    <string name="calc_stock_hot">هوای گرم یا کار سنگین (آب اضافه)</string>
+    <string name="calc_stock_water">آب آشامیدنی</string>
+    <string name="calc_stock_water_v">%1$s لیتر (%2$d بطری ۲ لیتری)</string>
+    <string name="calc_stock_food">انرژی غذا</string>
+    <string name="calc_stock_food_v">%1$,d کیلوکالری (≈ %2$d انرژی‌بار ۲۵۰ کیلوکالری)</string>
+    <string name="calc_fallout_rate">آهنگ دوز اکنون (هر واحدی، مثلاً mSv/h)</string>
+    <string name="calc_fallout_hours">ساعت‌های گذشته از انفجار</string>
+    <string name="calc_fallout_need">آهنگ دوز و ساعت‌های گذشته از انفجار را وارد کنید.</string>
+    <string name="calc_fallout_at">آهنگ در %s</string>
+    <string name="calc_fallout_dose24">دوز در صورت ماندن در اینجا طی ۲۴ ساعت آینده (واحد آهنگ × ساعت)</string>
+    <string name="calc_fallout_target">آهنگ نسبتاً ایمن برای منتظر ماندن (همان واحد)</string>
+    <string name="calc_fallout_until">%s پس از انفجار پایین‌تر از آن می‌شود</string>
+    <string name="calc_fallout_until_wait">یعنی %s از اکنون. تا آن زمان، مگر خلاف آن گفته شود، در عمق ساختمان یا زیرزمین بمانید.</string>
+    <string name="calc_hours_fmt">%s ساعت</string>
+    <string name="calc_days_fmt">%s روز</string>
+    <string name="calc_feel_temp">دمای هوا (°C)</string>
+    <string name="calc_feel_wind">باد (km/h)</string>
+    <string name="calc_feel_rh">رطوبت (۰ تا ۱۰۰)</string>
+    <string name="calc_feel_need">دمای هوا را وارد کنید.</string>
+    <string name="calc_feel_need_wind">در ۱۰ °C یا کمتر، برای محاسبه سرمای باد، سرعت باد را وارد کنید.</string>
+    <string name="calc_feel_need_rh">در ۲۰ °C یا بیشتر، برای محاسبه شاخص گرما، رطوبت را وارد کنید.</string>
+    <string name="calc_feel_mild">بین ۱۰ تا ۲۰ °C نه سرمای باد و نه شاخص گرما کاربرد ندارد.</string>
+    <string name="calc_feel_chill">سرمای باد</string>
+    <string name="calc_feel_heat">شاخص گرما</string>
+    <string name="calc_cold_low">خطر سرمازدگی کم است. لباس خیس همچنان باعث هیپوترمی می‌شود.</string>
+    <string name="calc_cold_30">پوست بدون پوشش ممکن است در ۱۰ تا ۳۰ دقیقه یخ بزند. صورت و دست‌ها را بپوشانید.</string>
+    <string name="calc_cold_10">پوست بدون پوشش ممکن است در ۵ تا ۱۰ دقیقه یخ بزند.</string>
+    <string name="calc_cold_5">پوست بدون پوشش ممکن است در ۲ تا ۵ دقیقه یخ بزند. در پناهگاه بمانید.</string>
+    <string name="calc_cold_2">پوست بدون پوشش در کمتر از ۲ دقیقه یخ می‌زند. بیرون نروید.</string>
+    <string name="calc_heat_low">هشدار گرما در کار نیست.</string>
+    <string name="calc_heat_caution">احتیاط: با قرار گرفتن یا کار طولانی، خستگی ممکن است.</string>
+    <string name="calc_heat_xcaution">احتیاط زیاد: گرفتگی عضلانی و خستگی ناشی از گرما ممکن است. در سایه استراحت کنید و مکرر آب بنوشید.</string>
+    <string name="calc_heat_danger">خطر: خستگی شدید ناشی از گرما محتمل و گرمازدگی ممکن است. در آفتاب کار نکنید.</string>
+    <string name="calc_heat_xdanger">خطر شدید: گرمازدگی محتمل است. خود را به جای خنک برسانید.</string>
+
+    <!-- 하늘 -->
+    <string name="sky_need_location">برای زمان طلوع و غروب، موقعیت مکانی لازم است. فاز ماه بدون آن هم کار می‌کند.</string>
+    <string name="sky_allow_location">اجازه دسترسی به موقعیت</string>
+    <string name="sky_today">امروز</string>
+    <string name="sky_sun">خورشید و شفق</string>
+    <string name="sky_astro_dawn">سپیده نجومی</string>
+    <string name="sky_nautical_dawn">سپیده دریایی</string>
+    <string name="sky_civil_dawn">سپیده مدنی (نور کافی برای راه رفتن)</string>
+    <string name="sky_sunrise">طلوع خورشید</string>
+    <string name="sky_sunset">غروب خورشید</string>
+    <string name="sky_civil_dusk">شفق مدنی (نور تمام می‌شود)</string>
+    <string name="sky_nautical_dusk">شفق دریایی</string>
+    <string name="sky_astro_dusk">شفق نجومی</string>
+    <string name="sky_moon">ماه</string>
+    <string name="sky_moonrise">طلوع ماه</string>
+    <string name="sky_moonset">غروب ماه</string>
+    <string name="sky_moon_now">ماه اکنون</string>
+    <string name="sky_sun_now">خورشید اکنون</string>
+    <string name="sky_pos_fmt">%1$s %2$d°، %3$d° بالای افق</string>
+    <string name="sky_below">زیر افق</string>
+    <string name="sky_always_up">تمام روز بالای افق</string>
+    <string name="sky_always_down">امروز طلوع نمی‌کند</string>
+    <string name="sky_none_today">امروز ندارد</string>
+    <string name="sky_moon_illum">%1$d%% روشن · %2$s روزه</string>
+    <string name="sky_moon_next">ماه کامل %1$d روز دیگر · ماه نو %2$d روز دیگر</string>
+    <string name="sky_night_bright">ماه روشن: تا وقتی بالاست شاید در شب زمین را ببینید، و دیده شدن شما هم آسان‌تر است.</string>
+    <string name="sky_night_some">تا وقتی ماه بالاست، مقداری نور ماه هست.</string>
+    <string name="sky_night_dark">شب‌های تاریک: نور ماه کم است. برای دیدن چراغ‌های علامت خوب است، اما حرکت کردن سخت است.</string>
+    <string name="sky_direction">یافتن شمال بدون قطب‌نما</string>
+    <string name="sky_shadow_rule">چوبی را عمودی نگه دارید. سایه‌اش در جهت مخالف خورشید است. شمال حقیقی %d° در جهت عقربه‌های ساعت از سایه است (خط قرمز).</string>
+    <string name="sky_polaris">خورشید غروب کرده است. در آسمان شمالی دب اکبر را پیدا کنید؛ دو ستاره انتهای کاسه آن را حدود ۵ برابر امتداد دهید تا به ستاره قطبی برسید. ستاره قطبی حدود %d° بالای افق است و شمال حقیقی را نشان می‌دهد.</string>
+    <string name="sky_southern_cross">خورشید غروب کرده است. محور بلند صلیب جنوبی را حدود ۴٫۵ برابر طولش امتداد دهید؛ نقطه زیر آن روی افق نزدیک جنوب حقیقی است. قطب جنوب سماوی حدود %d° بالای افق است.</string>
+    <string name="sky_open_guide">باز کردن راهنمای جهت‌یابی</string>
+    <string name="sky_location_used">موقعیت: %s</string>
+    <string-array name="sky_dirs">
+        <item>ش</item><item>ش‌ش</item><item>ش‌ر</item><item>ج‌ش</item><item>ج</item><item>ج‌غ</item><item>غ</item><item>ش‌غ</item>
+    </string-array>
+    <string-array name="sky_phases">
+        <item>ماه نو</item><item>هلال رو به افزایش</item><item>تربیع اول</item><item>بدر رو به افزایش</item>
+        <item>ماه کامل</item><item>بدر رو به کاهش</item><item>تربیع آخر</item><item>هلال رو به کاهش</item>
+    </string-array>
+</resources>

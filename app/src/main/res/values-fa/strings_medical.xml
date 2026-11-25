@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_medical">کارت پزشکی</string>
+    <string name="tool_medical_sub">گروه خونی، حساسیت‌ها، داروها، مخاطبان</string>
+    <string name="md_fill">کارت را پر کنید</string>
+    <string name="md_for_rescuer">برای امدادگران و کادر درمان</string>
+    <string name="md_name">نام</string>
+    <string name="md_birth">تاریخ تولد</string>
+    <string name="md_blood">گروه خونی</string>
+    <string name="md_allergies">حساسیت‌ها (دارو، غذا، حشرات)</string>
+    <string name="md_conditions">بیماری‌ها</string>
+    <string name="md_meds">داروهایی که مصرف می‌کنم</string>
+    <string name="md_notes">یادداشت‌های دیگر (ایمپلنت، بارداری، بیمه، زبان)</string>
+    <string name="md_contacts">مخاطبان اضطراری</string>
+    <string name="md_open_dialer">باز کردن شماره‌گیر</string>
+    <string name="md_edit">ویرایش</string>
+    <string name="md_share">اشتراک‌گذاری به‌صورت متن</string>
+    <string name="md_edit_title">ویرایش کارت پزشکی</string>
+    <string name="md_med_hint">نام دارو و دوز</string>
+    <string name="md_add">افزودن</string>
+    <string name="md_from_drugs">ذخیره و انتخاب از یابنده قرص</string>
+    <string name="md_c_name">نام مخاطب</string>
+    <string name="md_c_phone">تلفن</string>
+    <string name="md_c_relation">نسبت</string>
+    <string name="md_c_add">افزودن مخاطب</string>
+    <string name="md_save">ذخیره</string>
+    <string name="md_add_my_med">افزودن به داروهای من</string>
+    <string name="md_med_added">به کارت پزشکی اضافه شد</string>
+    <string name="md_med_exists">از قبل در کارت پزشکی هست</string>
+</resources>

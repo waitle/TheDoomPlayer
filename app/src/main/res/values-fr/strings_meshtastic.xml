@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mt_title">Meshtastic (LoRa)</string>
+    <string name="mt_beta">BÊTA</string>
+    <string name="mt_intro">Connectez un nœud Meshtastic LoRa en Bluetooth pour joindre des personnes à plusieurs kilomètres. Il s\'ajoute à la messagerie Bluetooth de téléphone à téléphone sans la remplacer : le LoRa ne transporte que de courts textes, des positions et des SOS. Dans cette version bêta, vous pouvez trouver, associer et vérifier un nœud ; l\'envoi de messages par LoRa n\'est pas encore disponible.</string>
+    <string name="mt_enable">Utiliser Meshtastic</string>
+    <string name="mt_sec_node">Nœud</string>
+    <string name="mt_pair_hint">Allumez le nœud et déconnectez-le d\'abord de l\'application Meshtastic officielle. Un nœud n\'accepte qu\'une seule connexion Bluetooth à la fois.</string>
+    <string name="mt_scan">Chercher des nœuds</string>
+    <string name="mt_scanning">Recherche…</string>
+    <string name="mt_scan_empty">Aucun nœud pour l\'instant. Vérifiez que le nœud est allumé et proche.</string>
+    <string name="mt_rssi">%1$d dBm</string>
+    <string name="mt_pair">Associer</string>
+    <string name="mt_bonded">Associé</string>
+    <string name="mt_bonding">Association…</string>
+    <string name="mt_not_bonded">Non associé</string>
+    <string name="mt_bond_hint">L\'association Bluetooth n\'est pas terminée. Touchez Vérifier la connexion ou Changer de nœud pour réessayer, puis saisissez le code PIN affiché sur le nœud (souvent 123456 sur les nœuds sans écran).</string>
+    <string name="mt_check">Vérifier la connexion</string>
+    <string name="mt_checking">Connexion au nœud…</string>
+    <string name="mt_check_ok">Connecté. Service Meshtastic trouvé (MTU %1$d).</string>
+    <string name="mt_change">Changer de nœud</string>
+    <string name="mt_forget">Oublier ce nœud</string>
+    <string name="mt_sec_node_setup">À régler sur le nœud</string>
+    <string name="mt_guide_region">Région : KR (920–923 MHz) en Corée. Ailleurs, utilisez la région de votre pays.</string>
+    <string name="mt_guide_channel">Tous les nœuds de votre groupe doivent avoir le même nom de canal, la même clé et le même préréglage de modem (LongFast par défaut).</string>
+    <string name="mt_guide_single">Modifiez-les dans l\'application Meshtastic officielle, puis déconnectez-la pour que cette application puisse se connecter.</string>
+    <string name="mt_guide_pin">Conservez le code PIN Bluetooth du nœud en lieu sûr ; il vous faudra pour associer un nouveau téléphone.</string>
+    <string name="mt_sec_app">Dans cette application</string>
+    <string name="mt_channel">Canal du nœud à utiliser</string>
+    <string name="mt_send_kinds">Envoyer aussi par LoRa</string>
+    <string name="mt_kind_dm">Discussions privées</string>
+    <string name="mt_kind_group">Groupes</string>
+    <string name="mt_kind_public">Canal public</string>
+    <string name="mt_kind_public_hint">Désactivé par défaut pour économiser le temps d\'antenne</string>
+    <string name="mt_kind_sos">SOS</string>
+    <string name="mt_pending_note">Ces choix sont enregistrés dès maintenant et s\'appliqueront quand la messagerie LoRa arrivera dans une prochaine mise à jour.</string>
+    <string name="mt_err_no_bt">Ce téléphone n\'a pas de Bluetooth.</string>
+    <string name="mt_err_bt_off">Activez d\'abord le Bluetooth.</string>
+    <string name="mt_err_permission">L\'autorisation Bluetooth est nécessaire pour trouver des nœuds.</string>
+    <string name="mt_err_scan_busy">Le Bluetooth est occupé. Réessayez dans quelques secondes.</string>
+    <string name="mt_err_timeout">Le nœud n\'a pas répondu. Vérifiez qu\'il est allumé, proche et non connecté à une autre application.</string>
+    <string name="mt_err_connect">Connexion impossible. Le nœud est peut-être connecté à un autre téléphone ou à une autre application.</string>
+    <string name="mt_err_not_node">Connecté, mais aucun service Meshtastic n\'a été trouvé sur cet appareil.</string>
+</resources>

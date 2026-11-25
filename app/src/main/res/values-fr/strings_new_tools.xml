@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 도구 이름 -->
+    <string name="tool_sky">Ciel</string>
+    <string name="tool_sky_sub">Soleil, Lune, crépuscule, nord</string>
+    <string name="tool_calc">Calculateurs</string>
+    <string name="tool_calc_sub">Eau, provisions, retombées, ressenti</string>
+    <string name="tool_phrases">Cartes de phrases</string>
+    <string name="tool_phrases_sub">Afficher et dire à voix haute en 15 langues</string>
+    <string name="tool_training">Quiz d\'entraînement</string>
+    <string name="tool_training_sub">Exercez-vous aux bons réflexes</string>
+    <string name="tool_shareapp">Partager cette application</string>
+    <string name="tool_shareapp_sub">Installation sur les téléphones proches, sans internet</string>
+
+    <!-- 훈련 -->
+    <string name="train_missing">Impossible de charger le contenu.</string>
+    <string name="train_all">Tous les sujets (mélangés)</string>
+    <string name="train_count">%1$d questions</string>
+    <string name="train_best">Meilleur %1$d%%</string>
+    <string name="train_progress">Question %1$d / %2$d</string>
+    <string name="train_quit">Quitter</string>
+    <string name="train_right">Correct</string>
+    <string name="train_wrong">Pas tout à fait</string>
+    <string name="train_open_guide">Ouvrir le guide</string>
+    <string name="train_next">Suivant</string>
+    <string name="train_see_result">Voir le résultat</string>
+    <string name="train_score">%1$d / %2$d</string>
+    <string name="train_new_best">Nouveau meilleur score !</string>
+    <string name="train_prev_best">Meilleur score précédent : %1$d%%</string>
+    <string name="train_review">Revoir celles que vous avez ratées</string>
+    <string name="train_retry">Réessayer</string>
+    <string name="train_menu">Choisir un autre sujet</string>
+
+    <!-- 비상 회화 카드 -->
+    <string name="phr_target">Leur langue</string>
+    <string name="phr_cat_urgent">Urgence</string>
+    <string name="phr_cat_medical">Médical</string>
+    <string name="phr_cat_needs">Besoins et directions</string>
+    <string name="phr_cat_talk">Conversation</string>
+    <string name="phr_speak">Lire à voix haute</string>
+    <string name="phr_flip">Retourner</string>
+    <string name="phr_close">Fermer</string>
+
+    <!-- 메시 음성 메모 -->
+    <string name="vm_panel">Voix</string>
+    <string name="vm_title">Mémo vocal</string>
+    <string name="vm_help">Jusqu\'à %1$d secondes. Il est envoyé comme une photo : il faut donc un téléphone proche avec une liaison rapide.</string>
+    <string name="vm_need_mic">L\'autorisation du microphone est nécessaire pour enregistrer.</string>
+    <string name="vm_allow_mic">Autoriser le microphone</string>
+    <string name="vm_record">● Enregistrer</string>
+    <string name="vm_rerecord">● Réenregistrer</string>
+    <string name="vm_stop">■ Arrêter</string>
+    <string name="vm_send">Envoyer</string>
+    <string name="vm_failed">Enregistrement impossible.</string>
+    <string name="vm_send_failed">Non envoyé. Comme les photos, les mémos vocaux nécessitent un téléphone proche avec une liaison rapide.</string>
+    <string name="vm_play_failed">Lecture impossible.</string>
+    <string name="vm_unreadable">Ce mémo vocal n\'a pas pu être lu.</string>
+    <string name="vm_preview">🎙 Mémo vocal %1$s</string>
+    <string name="vm_notify">🎙 Mémo vocal %1$s</string>
+
+    <!-- AI 대화 음성 입력 -->
+    <string name="vi_start">Saisie vocale</string>
+    <string name="vi_stop">Arrêter l\'écoute</string>
+    <string name="vi_unavailable">La reconnaissance vocale n\'est pas disponible. Pour l\'utiliser sans internet, téléchargez le pack vocal hors ligne de votre langue dans les paramètres de saisie vocale du téléphone.</string>
+    <string name="vi_nothing">Je n\'ai pas compris.</string>
+
+    <!-- 앱 나눠 주기 -->
+    <string name="sa_split_warning">Cette copie a été installée en paquets séparés (par exemple depuis une boutique), donc le fichier unique partagé ici risque de ne pas s\'installer. En cas d\'échec, l\'autre personne devra obtenir l\'application à la source d\'origine.</string>
+    <string name="sa_apps_button">Envoyer par Quick Share ou Bluetooth</string>
+    <string name="sa_preparing">Préparation…</string>
+    <string name="sa_chooser">Envoyer l\'application avec</string>
+    <string name="sa_copy_failed">Impossible de préparer l\'installateur.</string>
+    <string name="sa_wifi_title">Télécharger dans un navigateur via le Wi-Fi</string>
+    <string name="sa_wifi_start">Démarrer le partage</string>
+    <string name="sa_step1">1. Sur l\'autre téléphone, scannez ceci pour rejoindre le Wi-Fi de ce téléphone</string>
+    <string name="sa_step2">2. Puis scannez ceci pour ouvrir la page de téléchargement</string>
+    <string name="sa_same_wifi">Sur un téléphone connecté au même Wi-Fi, scannez ceci pour ouvrir la page de téléchargement</string>
+    <string name="sa_wifi_creds">Wi-Fi : %1$s\nMot de passe : %2$s</string>
+    <string name="sa_no_address">Pas encore d\'adresse Wi-Fi. Connectez-vous à un Wi-Fi ou créez un point d\'accès ci-dessous.</string>
+    <string name="sa_downloads">Téléchargements jusqu\'ici : %1$d</string>
+    <string name="sa_hotspot_start">Créer un point d\'accès</string>
+    <string name="sa_hotspot_failed">Impossible de démarrer le point d\'accès. Désactivez le point d\'accès habituel, activez le Wi-Fi et la localisation, puis réessayez.</string>
+    <string name="sa_server_failed">Impossible de démarrer le partage.</string>
+    <string name="sa_stop">Arrêter le partage</string>
+    <string name="sa_keep_open">Gardez cet écran ouvert pendant que les autres téléchargent.</string>
+    <string name="sa_page_title">Application de survie hors ligne</string>
+    <string name="sa_page_body">Touchez le bouton pour télécharger, puis ouvrez le fichier pour l\'installer.\nSi Android le bloque, autorisez « Installer des applications inconnues » pour ce navigateur.</string>
+    <string name="sa_page_button">Télécharger l\'application</string>
+</resources>

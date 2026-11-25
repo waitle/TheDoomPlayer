@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sx_places">Nearest shelter · AED · water point</string>
+    <string name="sx_medical">Medical card to show a rescuer</string>
+    <string name="sx_sec_long">If it lasts for days</string>
+    <string name="sx_outage">No power or water: toilets, hygiene, food</string>
+    <string name="sx_vulnerable">Babies, elderly, patients, pregnancy, disability, pets</string>
+    <string name="sx_psych">Panic, shock, calming yourself and others</string>
+    <string name="sx_sec_where">Where are you stuck?</string>
+    <string name="sx_car_winter">In a car in snow or cold</string>
+    <string name="sx_sea">At sea or on the shore (tide, rip current, adrift)</string>
+    <string name="sx_avalanche">On a snowy mountain</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ud_title">תיקיית המסמכים שלי</string>
+    <string name="ud_desc">בחרו תיקייה עם המסמכים שלכם: מדריכי ציוד, הבית והסביבה, הערות רפואיות או אישיות. האפליקציה יוצרת להם אינדקס בטלפון וה-AI משתמש בהם כמקורות בתשובות. הקבצים לא יוצאים מהטלפון.</string>
+    <string name="ud_formats">קורא קובצי טקסט: .md .txt .csv .json .html. יש להמיר קובצי PDF או Word לטקסט תחילה.</string>
+    <string name="ud_pick">בחירת תיקייה</string>
+    <string name="ud_change">החלפת תיקייה</string>
+    <string name="ud_rebuild">קריאה מחדש</string>
+    <string name="ud_clear">ניתוק</string>
+    <string name="ud_clear_text">מפסיק להשתמש בתיקייה זו ומוחק את האינדקס שלה. הקבצים בתיקייה לא ישתנו.</string>
+    <string name="ud_scanning">מחפש קבצים…</string>
+    <string name="ud_reading">קורא קבצים %1$d / %2$d</string>
+    <string name="ud_stats">%1$d מסמכים · %2$d קבצים דולגו</string>
+    <string name="ud_empty">אין בתיקייה זו מסמכים קריאים.</string>
+    <string name="ud_read_failed">לא ניתן לקרוא את התיקייה. בחרו אותה שוב.</string>
+    <string name="ud_pack_title">המסמכים שלי · %1$s</string>
+    <string name="ud_pack_desc">מסמכים מהתיקייה שנבחרה בטלפון זה</string>
+</resources>

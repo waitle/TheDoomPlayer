@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nest_public_rooms">近くの公開ルーム</string>
+    <string name="nest_public_none">近くに公開ルームはまだありません。</string>
+    <string name="nest_friend_rooms">友だちの待機室</string>
+    <string name="nest_invite">招待</string>
+    <string name="nest_invite_title">友だちを招待</string>
+    <string name="nest_invite_again">もう一度送る</string>
+    <string name="nest_invited">招待済み: %1$s</string>
+    <string name="nest_public">公開</string>
+    <string name="nest_public_on">近くの誰でもこのルームを見て参加できます。</string>
+    <string name="nest_public_off">招待した人だけが参加できます。</string>
+    <string name="nest_public_channel">公開ルーム</string>
+    <string name="nest_close">閉じる</string>
+</resources>

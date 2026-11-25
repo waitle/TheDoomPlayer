@@ -1,0 +1,7 @@
+# 16KB 페이지를 쓰는 기기에서도 올라가도록 맞춘다. 링커 경로는 Gradle 이 환경 변수로 넘긴다.
+# 링커는 NDK 의 clang 을 직접 쓰고(윈도우의 .cmd 래퍼를 피한다) 대상과 최소 API(29)를 여기서 정한다.
+[target.aarch64-linux-android]
+rustflags = ["-C", "link-arg=--target=aarch64-linux-android29", "-C", "link-arg=-Wl,-z,max-page-size=16384"]
+
+[target.x86_64-linux-android]
+rustflags = ["-C", "link-arg=--target=x86_64-linux-android29", "-C", "link-arg=-Wl,-z,max-page-size=16384"]

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dm_title">حالت بحران</string>
+    <string name="dm_failed">نماد برنامه تغییر نکرد. دوباره تلاش کنید.</string>
+</resources>

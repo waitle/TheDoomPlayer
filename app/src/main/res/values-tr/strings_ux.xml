@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux_sos_channel">Kurtarma sinyali</string>
+    <string name="ux_sos_notif_title">Kurtarma sinyali gönderiliyor</string>
+    <string name="ux_sos_notif_text">El feneri ve siren ekran kapalıyken de devam eder</string>
+    <string name="ux_sos_notif_stop">Hepsini durdur</string>
+    <string name="ux_sos_all_on">Hepsini başlat\nEl feneri · Ekran · Siren</string>
+    <string name="ux_sos_all_off">■ Hepsini durdur</string>
+    <string name="ux_sos_sending">Sinyal gönderiliyor</string>
+    <string name="ux_sos_tap_stop">Yanıp sönmeyi durdurmak için ekrana dokunun</string>
+    <string name="ux_sos_tile">Kurtarma sinyali</string>
+    <string name="ux_timer_channel">Zamanlayıcılar</string>
+    <string name="ux_timer_notif_title">Zamanlayıcı bitti</string>
+    <string name="ux_timer_exact_hint">Tam zamanlı alarmlara izin verilmediğinden telefon boştayken zamanlayıcı birkaç dakika geç çalabilir.</string>
+    <string name="ux_timer_exact_allow">Tam zamanlı alarmlara izin ver</string>
+    <string name="ux_tools_recent">Son kullanılanlar</string>
+    <string name="ux_tools_all">Tümü</string>
+    <string name="ux_sit_urgent">Acilse</string>
+    <string name="ux_home_sos_active">Kurtarma sinyali açık</string>
+    <string name="ux_set_display">Ekran</string>
+    <string name="ux_set_theme">Ekran modu</string>
+    <string name="ux_set_theme_dark">Koyu</string>
+    <string name="ux_set_theme_light">Açık</string>
+    <string name="ux_set_theme_red">Kırmızı gece</string>
+    <string name="ux_set_text_size">Yazı boyutu</string>
+    <string name="ux_set_text_normal">Normal</string>
+    <string name="ux_set_text_large">Büyük</string>
+    <string name="ux_set_text_xlarge">En büyük</string>
+</resources>

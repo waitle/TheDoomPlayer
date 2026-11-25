@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hm_slot_pick_title">이 칸에 둘 도구 선택</string>
+    <string name="hm_slot_reset">기본값</string>
+    <string name="tg_signal">신호·구조</string>
+    <string name="tg_comms">통신</string>
+    <string name="tg_nav">길찾기</string>
+    <string name="tg_aid">응급처치</string>
+    <string name="tg_prep">준비</string>
+    <string name="tg_more">기타</string>
+    <string name="ch_load">AI 모델 불러오기</string>
+    <string name="lg_none_all">지도 전체에서 찾지 못했습니다. 다른 검색어나 범례로 시도해 보세요.</string>
+</resources>

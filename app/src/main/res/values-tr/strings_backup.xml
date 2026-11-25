@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bk_backup">Kayıtlarımı yedekle</string>
+    <string name="bk_backup_sub">Günlük, yer imleri, izler, erzak, tıbbi kart</string>
+    <string name="bk_restore">Kayıtları geri yükle</string>
+    <string name="bk_done">%1$d kayıt dosyası kaydedildi. Dosya şifreli değildir; tıbbi kartınızı ve günlüğünüzü içerir.</string>
+    <string name="bk_failed">Yedek yazılamadı.</string>
+    <string name="bk_restore_confirm">Yedekteki kayıtlar bu telefondaki kayıtların yerine geçer (günlük, yer imleri, izler, harita notları, erzak, tıbbi kart, kontrol listeleri, favoriler). Bu işlem geri alınamaz. Haritalar, yapay zeka modelleri, paketler ve ağ arkadaşları yedeğe dahil değildir. Uygulama daha sonra yeniden başlar.</string>
+    <string name="bk_restore_go">Geri yükle</string>
+    <string name="bk_cancel">İptal</string>
+    <string name="bk_restore_failed">Bu dosya bu uygulamanın bir yedeği değil veya bozuk. Hiçbir şey değiştirilmedi.</string>
+    <string name="bk_busy_checkin">Bir dönüş kontrolü çalışıyor. Uygulama yeniden başlayacağı için geri yüklemeden önce bunu bitirin.</string>
+</resources>

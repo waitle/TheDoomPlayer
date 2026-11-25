@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dm_alert_listener">灾害警报检测</string>
+    <string name="dm_alert_channel">灾害警报提示</string>
+    <string name="dm_alert_title">收到紧急警报。要开启灾害模式吗?</string>
+    <string name="dm_alert_on">开启</string>
+    <string name="dm_alert_on_as">开启:%1$s</string>
+    <string name="dm_alert_pick">选择情况</string>
+    <string name="dm_alert_ignore">忽略</string>
+    <string name="dm_alert_done">已开启灾害模式</string>
+    <string name="dm_alert_pick_hint">点按“选择情况”选择发生的灾害。</string>
+    <string name="dm_alert_change">更改情况</string>
+    <string name="dm_alert_set_title">收到紧急警报时询问</string>
+    <string name="dm_alert_set_desc">收到紧急警报时,通过通知询问是否开启灾害模式</string>
+    <string name="dm_alert_set_need_access">需要允许通知使用权才能读取紧急警报</string>
+    <string name="dm_alert_set_need_notif">需要通知权限才能询问</string>
+    <string name="dm_alert_set_ready">已开启 · 正在等待紧急警报</string>
+    <string name="dm_alert_set_grant">允许通知使用权</string>
+    <string name="dm_alert_set_grant_notif">允许通知</string>
+</resources>

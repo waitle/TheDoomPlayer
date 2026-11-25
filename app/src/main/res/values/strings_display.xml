@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="md_title">Map display</string>
+    <string name="md_rot">Map rotation</string>
+    <string name="md_rot_north">North always up</string>
+    <string name="md_rot_free">Twist with two fingers</string>
+    <string name="md_rot_heading">The direction I\'m facing is up</string>
+    <string name="md_compass">Map rotation mode</string>
+    <string name="md_dark">Dark map</string>
+    <string name="md_soft">Soft map colors</string>
+    <string name="md_hills">Terrain shading</string>
+    <string name="md_hills_status">%1$d elevation tiles · %2$s</string>
+    <string name="md_hills_clear">Delete all elevation data</string>
+    <string name="md_hills_extracting">Terrain shading: unpacking…</string>
+    <string name="md_hills_applying">Terrain shading: applying data… %1$d%%</string>
+    <string name="md_buildings_3d">3D buildings</string>
+</resources>

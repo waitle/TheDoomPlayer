@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 생존 계산기 -->
+    <string name="calc_tab_water">물 소독</string>
+    <string name="calc_tab_stock">준비량</string>
+    <string name="calc_tab_fallout">낙진</string>
+    <string name="calc_tab_feel">체감온도</string>
+    <string name="calc_invalid">숫자를 확인하세요.</string>
+    <string name="calc_water_bleach">염소 표백제(락스)로 소독</string>
+    <string name="calc_water_liters">물 (L)</string>
+    <string name="calc_water_percent" formatted="false">표백제 농도 (차아염소산나트륨 %, 라벨에 표시)</string>
+    <string name="calc_water_cloudy">흐리거나 아주 찬 물</string>
+    <string name="calc_water_drops">%d방울</string>
+    <string name="calc_water_ml">약 %s mL (1방울 ≈ 0.05 mL)</string>
+    <string name="calc_water_wait">저은 뒤 30분 기다리세요. 약한 염소 냄새가 나야 합니다. 냄새가 없으면 같은 양을 한 번 더 넣고 15분 더 기다리세요.</string>
+    <string name="calc_water_wait_cloudy">먼저 가라앉히고 천으로 거른 뒤 넣고, 저어서 30분 기다리세요. 염소 냄새가 없으면 한 번 더 넣으세요.</string>
+    <string name="calc_water_boil">끓이기</string>
+    <string name="calc_water_boil_min">펄펄 끓는 상태로 %d분</string>
+    <string name="calc_water_boil_alt">GPS 고도 약 %d m. 해발 2,000 m 이상은 3분 끓이세요.</string>
+    <string name="calc_water_boil_noalt">고도를 아직 모릅니다. 해발 2,000 m 이상은 3분 끓이세요.</string>
+    <string name="calc_stock_people">인원</string>
+    <string name="calc_stock_days">일수</string>
+    <string name="calc_stock_hot">더운 날씨·힘든 활동 (물 여유분)</string>
+    <string name="calc_stock_water">마실 물</string>
+    <string name="calc_stock_water_v">%1$s L (2 L 병 %2$d개)</string>
+    <string name="calc_stock_food">식량 열량</string>
+    <string name="calc_stock_food_v">%1$,d kcal (250 kcal 에너지바 약 %2$d개)</string>
+    <string name="calc_fallout_rate">지금 선량률 (단위 상관없음, 예: mSv/h)</string>
+    <string name="calc_fallout_hours">폭발 후 지난 시간 (시간)</string>
+    <string name="calc_fallout_need">선량률과 폭발 후 지난 시간을 넣으세요.</string>
+    <string name="calc_fallout_at">%s 때 선량률</string>
+    <string name="calc_fallout_dose24">앞으로 24시간 이 자리에 있을 때 쌓이는 선량 (선량률 단위 × 시간)</string>
+    <string name="calc_fallout_target">기다릴 목표 선량률 (같은 단위)</string>
+    <string name="calc_fallout_until">폭발 후 %s에 그 아래로</string>
+    <string name="calc_fallout_until_wait">지금부터 %s 뒤입니다. 다른 지시가 없으면 그때까지 건물 깊숙한 곳이나 지하에 머무르세요.</string>
+    <string name="calc_hours_fmt">%s시간</string>
+    <string name="calc_days_fmt">%s일</string>
+    <string name="calc_feel_temp">기온 (°C)</string>
+    <string name="calc_feel_wind">풍속 (km/h)</string>
+    <string name="calc_feel_rh">습도 (0~100)</string>
+    <string name="calc_feel_need">기온을 넣으세요.</string>
+    <string name="calc_feel_need_wind">10 °C 이하면 바람 체감온도를 보려면 풍속을 넣으세요.</string>
+    <string name="calc_feel_need_rh">20 °C 이상이면 열지수를 보려면 습도를 넣으세요.</string>
+    <string name="calc_feel_mild">10~20 °C 사이에는 바람 체감온도도 열지수도 해당하지 않습니다.</string>
+    <string name="calc_feel_chill">바람 체감온도</string>
+    <string name="calc_feel_heat">열지수 (여름 체감온도)</string>
+    <string name="calc_cold_low">동상 위험은 낮습니다. 옷이 젖으면 저체온증은 생길 수 있습니다.</string>
+    <string name="calc_cold_30">드러난 피부가 10~30분 안에 얼 수 있습니다. 얼굴과 손을 가리세요.</string>
+    <string name="calc_cold_10">드러난 피부가 5~10분 안에 얼 수 있습니다.</string>
+    <string name="calc_cold_5">드러난 피부가 2~5분 안에 얼 수 있습니다. 대피해 있으세요.</string>
+    <string name="calc_cold_2">드러난 피부가 2분 안에 업니다. 밖에 나가지 마세요.</string>
+    <string name="calc_heat_low">더위 경고 단계가 아닙니다.</string>
+    <string name="calc_heat_caution">주의: 오래 있거나 일하면 피로해질 수 있습니다.</string>
+    <string name="calc_heat_xcaution">경고: 열경련·열탈진이 올 수 있습니다. 그늘에서 쉬며 자주 마시세요.</string>
+    <string name="calc_heat_danger">위험: 열탈진이 오기 쉽고 열사병도 가능합니다. 볕에서 일하지 마세요.</string>
+    <string name="calc_heat_xdanger">매우 위험: 열사병이 오기 쉽습니다. 시원한 곳으로 가세요.</string>
+
+    <!-- 하늘 -->
+    <string name="sky_need_location">뜨고 지는 시각에는 위치가 필요합니다. 달 모양은 위치 없이도 보입니다.</string>
+    <string name="sky_allow_location">위치 허용</string>
+    <string name="sky_today">오늘</string>
+    <string name="sky_sun">해와 박명</string>
+    <string name="sky_astro_dawn">천문박명 시작</string>
+    <string name="sky_nautical_dawn">항해박명 시작</string>
+    <string name="sky_civil_dawn">시민박명 시작 (불 없이 걸을 만큼 밝아짐)</string>
+    <string name="sky_sunrise">일출</string>
+    <string name="sky_sunset">일몰</string>
+    <string name="sky_civil_dusk">시민박명 끝 (빛이 다함)</string>
+    <string name="sky_nautical_dusk">항해박명 끝</string>
+    <string name="sky_astro_dusk">천문박명 끝</string>
+    <string name="sky_moon">달</string>
+    <string name="sky_moonrise">월출</string>
+    <string name="sky_moonset">월몰</string>
+    <string name="sky_moon_now">지금 달</string>
+    <string name="sky_sun_now">지금 해</string>
+    <string name="sky_pos_fmt">%1$s %2$d°, 높이 %3$d°</string>
+    <string name="sky_below">지평선 아래</string>
+    <string name="sky_always_up">하루 종일 떠 있음</string>
+    <string name="sky_always_down">오늘은 뜨지 않음</string>
+    <string name="sky_none_today">오늘은 없음</string>
+    <string name="sky_moon_illum">%1$d%% 밝음 · 월령 %2$s일</string>
+    <string name="sky_moon_next">보름까지 %1$d일 · 그믐까지 %2$d일</string>
+    <string name="sky_night_bright">밝은 달: 달이 떠 있는 동안 밤에도 땅이 보일 수 있고, 내 모습도 잘 보입니다.</string>
+    <string name="sky_night_some">달이 떠 있는 동안 어느 정도 달빛이 있습니다.</string>
+    <string name="sky_night_dark">어두운 밤: 달빛이 거의 없습니다. 신호 불빛은 잘 보이지만 이동은 어렵습니다.</string>
+    <string name="sky_direction">나침반 없이 북쪽 찾기</string>
+    <string name="sky_shadow_rule">막대를 똑바로 세우면 그림자는 해 반대쪽을 가리킵니다. 진북은 그림자에서 시계 방향으로 %d° 돈 쪽입니다(빨간 선).</string>
+    <string name="sky_polaris">해가 졌습니다. 북쪽 하늘에서 북두칠성을 찾아 국자 끝 두 별 사이 거리를 약 5배 늘이면 북극성입니다. 북극성은 지평선 위 약 %d° 높이에 있고 진북을 가리킵니다.</string>
+    <string name="sky_southern_cross">해가 졌습니다. 남십자성의 긴 축을 그 길이의 약 4.5배 늘인 점 아래 지평선이 진남쪽에 가깝습니다. 남천극은 약 %d° 높이입니다.</string>
+    <string name="sky_open_guide">방향 찾기 가이드 열기</string>
+    <string name="sky_location_used">위치: %s</string>
+    <string-array name="sky_dirs">
+        <item>북</item><item>북동</item><item>동</item><item>남동</item><item>남</item><item>남서</item><item>서</item><item>북서</item>
+    </string-array>
+    <string-array name="sky_phases">
+        <item>삭(그믐달 직후)</item><item>초승달</item><item>상현달</item><item>차오르는 볼록달</item>
+        <item>보름달</item><item>기우는 볼록달</item><item>하현달</item><item>그믐달</item>
+    </string-array>
+</resources>

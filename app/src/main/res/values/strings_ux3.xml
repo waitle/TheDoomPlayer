@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ux3_my_places">My places</string>
+    <string name="ux3_drawings">Drawings</string>
+    <string name="ux3_no_drawings">No drawings yet.</string>
+    <string name="ux3_drawing_untitled">Untitled drawing</string>
+    <string name="ux3_pen">Pen</string>
+    <string name="ux3_route">Route</string>
+    <string name="ux3_save_current">Save current location</string>
+    <string name="ux3_count_places">%1$d places</string>
+    <string name="ux3_not_installed">Not downloaded</string>
+    <string name="ux3_places_hint">Public data on shelters and AEDs (Korea). It is also downloaded with the Korea map. Once installed, nearby shelters appear on the map when zoomed in, and AEDs when zoomed in further.</string>
+    <string name="ux3_hills_data">Terrain shading data</string>
+    <string name="ux3_hills_hint">Elevation data used to shade terrain. It is downloaded together with each map region; here you can download or delete it per region.</string>
+    <string name="ux3_hills_regions">By region</string>
+    <string name="ux3_hills_no_maps">Download an offline map first.</string>
+    <string name="ux3_hills_of">Terrain shading for %1$s</string>
+</resources>

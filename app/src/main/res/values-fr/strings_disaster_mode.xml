@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dm_title">Mode catastrophe</string>
+    <string name="dm_failed">Impossible de modifier l’icône de l’application. Réessayez.</string>
+</resources>

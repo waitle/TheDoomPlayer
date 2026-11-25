@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hm_slot_pick_title">Elige una herramienta para este hueco</string>
+    <string name="hm_slot_reset">Predeterminado</string>
+    <string name="tg_signal">Señales y rescate</string>
+    <string name="tg_comms">Comunicación</string>
+    <string name="tg_nav">Navegación</string>
+    <string name="tg_aid">Primeros auxilios</string>
+    <string name="tg_prep">Preparación</string>
+    <string name="tg_more">Más</string>
+    <string name="ch_load">Cargar modelo de IA</string>
+    <string name="lg_none_all">No se encontró nada en todo el mapa. Prueba otra palabra o leyenda.</string>
+</resources>

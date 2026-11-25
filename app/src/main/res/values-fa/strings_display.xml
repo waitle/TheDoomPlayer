@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="md_title">نمایش نقشه</string>
+    <string name="md_rot">چرخش نقشه</string>
+    <string name="md_rot_north">شمال همیشه بالا</string>
+    <string name="md_rot_free">چرخاندن با دو انگشت</string>
+    <string name="md_rot_heading">جهتی که به آن نگاه می‌کنم بالاست</string>
+    <string name="md_compass">حالت چرخش نقشه</string>
+    <string name="md_dark">نقشهٔ تیره</string>
+    <string name="md_soft">رنگ‌های ملایم نقشه</string>
+    <string name="md_hills">سایه‌روشن زمین</string>
+    <string name="md_hills_status">%1$d کاشی ارتفاع · %2$s</string>
+    <string name="md_hills_clear">حذف همهٔ داده‌های ارتفاع</string>
+    <string name="md_hills_extracting">سایه‌روشن ناهمواری: در حال باز کردن فشرده‌سازی…</string>
+    <string name="md_hills_applying">سایه‌روشن ناهمواری: در حال اعمال داده… %1$d%%</string>
+    <string name="md_buildings_3d">ساختمان‌های سه‌بعدی</string>
+</resources>

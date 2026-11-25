@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_medical">Tıbbi kart</string>
+    <string name="tool_medical_sub">Kan grubu, alerjiler, ilaçlar, kişiler</string>
+    <string name="md_fill">Kartı doldur</string>
+    <string name="md_for_rescuer">KURTARICILAR VE SAĞLIK PERSONELİ İÇİN</string>
+    <string name="md_name">Ad</string>
+    <string name="md_birth">Doğum tarihi</string>
+    <string name="md_blood">Kan grubu</string>
+    <string name="md_allergies">Alerjiler (ilaç, yiyecek, böcek)</string>
+    <string name="md_conditions">Sağlık sorunları</string>
+    <string name="md_meds">Kullandığım ilaçlar</string>
+    <string name="md_notes">Diğer notlar (implantlar, hamilelik, sigorta, dil)</string>
+    <string name="md_contacts">Acil durum kişileri</string>
+    <string name="md_open_dialer">Tuş takımını aç</string>
+    <string name="md_edit">Düzenle</string>
+    <string name="md_share">Metin olarak paylaş</string>
+    <string name="md_edit_title">Tıbbi kartı düzenle</string>
+    <string name="md_med_hint">İlaç adı ve dozu</string>
+    <string name="md_add">Ekle</string>
+    <string name="md_from_drugs">Kaydet ve ilaç bulucudan seç</string>
+    <string name="md_c_name">Kişi adı</string>
+    <string name="md_c_phone">Telefon</string>
+    <string name="md_c_relation">Yakınlık</string>
+    <string name="md_c_add">Kişi ekle</string>
+    <string name="md_save">Kaydet</string>
+    <string name="md_add_my_med">İlaçlarıma ekle</string>
+    <string name="md_med_added">Tıbbi karta eklendi</string>
+    <string name="md_med_exists">Tıbbi kartta zaten var</string>
+</resources>

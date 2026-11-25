@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 생존 계산기 -->
+    <string name="calc_tab_water">Agua</string>
+    <string name="calc_tab_stock">Provisiones</string>
+    <string name="calc_tab_fallout">Lluvia radiactiva</string>
+    <string name="calc_tab_feel">Sensación térmica</string>
+    <string name="calc_invalid">Revisa los números.</string>
+    <string name="calc_water_bleach">Desinfectar con lejía</string>
+    <string name="calc_water_liters">Agua (L)</string>
+    <string name="calc_water_percent" formatted="false">Concentración de la lejía (% de hipoclorito de sodio, figura en la etiqueta)</string>
+    <string name="calc_water_cloudy">Agua turbia o muy fría</string>
+    <string name="calc_water_drops">%d gotas</string>
+    <string name="calc_water_ml">Unos %s mL (1 gota ≈ 0,05 mL)</string>
+    <string name="calc_water_wait">Remueve y espera 30 minutos. Debe oler ligeramente a cloro; si no, añade la misma cantidad otra vez y espera otros 15 minutos.</string>
+    <string name="calc_water_wait_cloudy">Deja que se asiente y fíltrala primero con un paño; luego remueve y espera 30 minutos. Si no huele a cloro, repite una vez.</string>
+    <string name="calc_water_boil">Hervir</string>
+    <string name="calc_water_boil_min">Mantén a hervor fuerte durante %d min</string>
+    <string name="calc_water_boil_alt">Altitud GPS: unos %d m. Por encima de 2000 m, hierve 3 minutos.</string>
+    <string name="calc_water_boil_noalt">Aún no hay altitud. Por encima de 2000 m, hierve 3 minutos.</string>
+    <string name="calc_stock_people">Personas</string>
+    <string name="calc_stock_days">Días</string>
+    <string name="calc_stock_hot">Calor o trabajo pesado (agua extra)</string>
+    <string name="calc_stock_water">Agua potable</string>
+    <string name="calc_stock_water_v">%1$s L (%2$d botellas de 2 L)</string>
+    <string name="calc_stock_food">Energía de los alimentos</string>
+    <string name="calc_stock_food_v">%1$,d kcal (≈ %2$d barritas energéticas de 250 kcal)</string>
+    <string name="calc_fallout_rate">Tasa de dosis actual (cualquier unidad, p. ej. mSv/h)</string>
+    <string name="calc_fallout_hours">Horas desde la explosión</string>
+    <string name="calc_fallout_need">Introduce la tasa de dosis y las horas desde la explosión.</string>
+    <string name="calc_fallout_at">Tasa a las %s</string>
+    <string name="calc_fallout_dose24">Dosis si te quedas aquí las próximas 24 h (unidad de tasa × h)</string>
+    <string name="calc_fallout_target">Tasa suficientemente segura para esperar (misma unidad)</string>
+    <string name="calc_fallout_until">Por debajo de ese valor a las %s de la explosión</string>
+    <string name="calc_fallout_until_wait">Eso es dentro de %s. Permanece en el interior de un edificio o bajo tierra hasta entonces, salvo que te indiquen otra cosa.</string>
+    <string name="calc_hours_fmt">%s h</string>
+    <string name="calc_days_fmt">%s días</string>
+    <string name="calc_feel_temp">Temperatura del aire (°C)</string>
+    <string name="calc_feel_wind">Viento (km/h)</string>
+    <string name="calc_feel_rh">Humedad (0–100)</string>
+    <string name="calc_feel_need">Introduce la temperatura del aire.</string>
+    <string name="calc_feel_need_wind">A 10 °C o menos, introduce la velocidad del viento para calcular la sensación térmica por frío.</string>
+    <string name="calc_feel_need_rh">A 20 °C o más, introduce la humedad para calcular el índice de calor.</string>
+    <string name="calc_feel_mild">Entre 10 y 20 °C no se aplica ni la sensación térmica por viento ni el índice de calor.</string>
+    <string name="calc_feel_chill">Sensación térmica por viento</string>
+    <string name="calc_feel_heat">Índice de calor</string>
+    <string name="calc_cold_low">Riesgo bajo de congelación. La ropa mojada sigue causando hipotermia.</string>
+    <string name="calc_cold_30">La piel expuesta puede congelarse en 10–30 minutos. Cúbrete la cara y las manos.</string>
+    <string name="calc_cold_10">La piel expuesta puede congelarse en 5–10 minutos.</string>
+    <string name="calc_cold_5">La piel expuesta puede congelarse en 2–5 minutos. Permanece a resguardo.</string>
+    <string name="calc_cold_2">La piel expuesta se congela en menos de 2 minutos. No salgas.</string>
+    <string name="calc_heat_low">Sin nivel de alerta por calor.</string>
+    <string name="calc_heat_caution">Precaución: es posible la fatiga con exposición o trabajo prolongados.</string>
+    <string name="calc_heat_xcaution">Precaución extrema: son posibles calambres y agotamiento por calor. Descansa a la sombra y bebe a menudo.</string>
+    <string name="calc_heat_danger">Peligro: es probable el agotamiento por calor y posible el golpe de calor. Evita trabajar al sol.</string>
+    <string name="calc_heat_xdanger">Peligro extremo: el golpe de calor es probable. Ve a un lugar fresco.</string>
+
+    <!-- 하늘 -->
+    <string name="sky_need_location">Se necesita la ubicación para las horas de salida y puesta. La fase lunar funciona sin ella.</string>
+    <string name="sky_allow_location">Permitir ubicación</string>
+    <string name="sky_today">Hoy</string>
+    <string name="sky_sun">Sol y crepúsculo</string>
+    <string name="sky_astro_dawn">Amanecer astronómico</string>
+    <string name="sky_nautical_dawn">Amanecer náutico</string>
+    <string name="sky_civil_dawn">Amanecer civil (luz suficiente para caminar)</string>
+    <string name="sky_sunrise">Salida del sol</string>
+    <string name="sky_sunset">Puesta del sol</string>
+    <string name="sky_civil_dusk">Anochecer civil (se acaba la luz)</string>
+    <string name="sky_nautical_dusk">Anochecer náutico</string>
+    <string name="sky_astro_dusk">Anochecer astronómico</string>
+    <string name="sky_moon">Luna</string>
+    <string name="sky_moonrise">Salida de la luna</string>
+    <string name="sky_moonset">Puesta de la luna</string>
+    <string name="sky_moon_now">Luna ahora</string>
+    <string name="sky_sun_now">Sol ahora</string>
+    <string name="sky_pos_fmt">%1$s %2$d°, %3$d° de altura</string>
+    <string name="sky_below">Bajo el horizonte</string>
+    <string name="sky_always_up">Visible todo el día</string>
+    <string name="sky_always_down">No sale hoy</string>
+    <string name="sky_none_today">Ninguna hoy</string>
+    <string name="sky_moon_illum">%1$d%% iluminada · %2$s días</string>
+    <string name="sky_moon_next">Llena en %1$d d · nueva en %2$d d</string>
+    <string name="sky_night_bright">Luna brillante: puedes ver el suelo de noche mientras está en el cielo, y también es más fácil que te vean.</string>
+    <string name="sky_night_some">Luz de luna parcial mientras la luna está en el cielo.</string>
+    <string name="sky_night_dark">Noches oscuras: poca luz de luna. Buenas para ver luces de señal, difíciles para moverse.</string>
+    <string name="sky_direction">Encontrar el norte sin brújula</string>
+    <string name="sky_shadow_rule">Sujeta un palo en vertical. Su sombra apunta en dirección contraria al sol. El norte verdadero está a %d° en sentido horario desde la sombra (línea roja).</string>
+    <string name="sky_polaris">El sol se ha puesto. En el cielo del norte busca la Osa Mayor; prolonga unas 5 veces la línea de las dos estrellas del borde del carro hasta la Polar. La Polar está a unos %d° sobre el horizonte e indica el norte verdadero.</string>
+    <string name="sky_southern_cross">El sol se ha puesto. Prolonga unas 4,5 veces su longitud el eje largo de la Cruz del Sur; el punto del horizonte justo debajo está cerca del sur verdadero. El polo sur celeste está a unos %d° de altura.</string>
+    <string name="sky_open_guide">Abrir la guía de orientación</string>
+    <string name="sky_location_used">Posición: %s</string>
+    <string-array name="sky_dirs">
+        <item>N</item><item>NE</item><item>E</item><item>SE</item><item>S</item><item>SO</item><item>O</item><item>NO</item>
+    </string-array>
+    <string-array name="sky_phases">
+        <item>Luna nueva</item><item>Luna creciente</item><item>Cuarto creciente</item><item>Gibosa creciente</item>
+        <item>Luna llena</item><item>Gibosa menguante</item><item>Cuarto menguante</item><item>Luna menguante</item>
+    </string-array>
+</resources>

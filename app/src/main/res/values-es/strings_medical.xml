@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_medical">Ficha médica</string>
+    <string name="tool_medical_sub">Grupo sanguíneo, alergias, medicamentos, contactos</string>
+    <string name="md_fill">Rellenar la ficha</string>
+    <string name="md_for_rescuer">PARA SOCORRISTAS Y PERSONAL SANITARIO</string>
+    <string name="md_name">Nombre</string>
+    <string name="md_birth">Fecha de nacimiento</string>
+    <string name="md_blood">Grupo sanguíneo</string>
+    <string name="md_allergies">Alergias (medicamentos, alimentos, insectos)</string>
+    <string name="md_conditions">Afecciones médicas</string>
+    <string name="md_meds">Medicamentos que tomo</string>
+    <string name="md_notes">Otras notas (implantes, embarazo, seguro, idioma)</string>
+    <string name="md_contacts">Contactos de emergencia</string>
+    <string name="md_open_dialer">Abrir marcador</string>
+    <string name="md_edit">Editar</string>
+    <string name="md_share">Compartir como texto</string>
+    <string name="md_edit_title">Editar ficha médica</string>
+    <string name="md_med_hint">Nombre y dosis del medicamento</string>
+    <string name="md_add">Añadir</string>
+    <string name="md_from_drugs">Guardar y elegir en el buscador de pastillas</string>
+    <string name="md_c_name">Nombre del contacto</string>
+    <string name="md_c_phone">Teléfono</string>
+    <string name="md_c_relation">Parentesco</string>
+    <string name="md_c_add">Añadir contacto</string>
+    <string name="md_save">Guardar</string>
+    <string name="md_add_my_med">Añadir a mis medicamentos</string>
+    <string name="md_med_added">Añadido a la ficha médica</string>
+    <string name="md_med_exists">Ya está en la ficha médica</string>
+</resources>

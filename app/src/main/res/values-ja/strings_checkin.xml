@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_checkin">帰還チェックイン</string>
+    <string name="tool_checkin_sub">応答がなければSOSビーコンを発信</string>
+    <string name="ci_no_call">電話やメッセージは一切送信しません。ルートと帰還時刻は必ず誰かにも伝えてください。</string>
+    <string name="ci_back_in">戻るまでの時間</string>
+    <string name="ci_hours">%1$d時間</string>
+    <string name="ci_minutes">%1$d分</string>
+    <string name="ci_custom_minutes">または分数を入力</string>
+    <string name="ci_due_preview">%1$sにアラーム</string>
+    <string name="ci_impact">強い衝撃のあと動きがない場合も検知する</string>
+    <string name="ci_bt_off">Bluetoothがオフです。オンにするまでSOSビーコンを発信できません。</string>
+    <string name="ci_start">見守りを開始</string>
+    <string name="ci_start_failed">開始できませんでした。Bluetoothと通知の権限を確認してください。</string>
+    <string name="ci_armed_title">見守り中 · %1$sまでに帰還</string>
+    <string name="ci_armed_text">時刻になると5分間アラームが鳴ります。応答がなければSOSビーコンがオンになります。</string>
+    <string name="ci_armed_text_impact">時刻になったとき、または強い衝撃のあと動きがないときにアラームが鳴ります。応答がなければSOSビーコンがオンになります。</string>
+    <string name="ci_im_safe">無事です</string>
+    <string name="ci_im_safe_end">無事に帰還しました(見守りを停止)</string>
+    <string name="ci_im_safe_stop_sos">無事です(SOSをオフ)</string>
+    <string name="ci_extend">+%1$d分</string>
+    <string name="ci_alert_text">カウントダウンが終わるまでに応答しないと、SOSビーコンがオンになります。</string>
+    <string name="ci_escalated_text">応答がなかったため、この端末が最後の位置情報つきでSOSビーコンを発信しています。無事であればオフにしてください。</string>
+    <string name="ci_open_beacon">ビーコン画面を開く</string>
+    <string name="ci_channel_watch">帰還チェックイン</string>
+    <string name="ci_channel_alert">帰還チェックインのアラーム</string>
+    <string name="ci_notif_armed">見守り中 · %1$sまでに帰還</string>
+    <string name="ci_notif_armed_text">アラーム後に応答がないとSOSビーコンがオンになります</string>
+    <string name="ci_notif_alert_due">帰還時刻を過ぎました。無事ですか？</string>
+    <string name="ci_notif_alert_impact">強い衝撃を検知しました。無事ですか？</string>
+    <string name="ci_notif_alert_text">応答がなければ%1$sにSOSビーコンがオンになります</string>
+    <string name="ci_notif_escalated">応答なし。SOSビーコンがオンです</string>
+    <string name="ci_notif_escalated_text">無事であれば「無事です」をタップしてオフにしてください</string>
+    <string name="ci_start_point">出発地点: %1$s</string>
+    <string name="ci_now_point">帰還時刻を過ぎた後の位置: %1$s</string>
+    <string name="ci_point_locating">位置を取得中…</string>
+    <string name="ci_point_stale">新しい位置を取得できなかったため、最後に分かっている位置です。</string>
+    <string name="ci_distance_from_start">出発地点から %1$s</string>
+    <string name="ci_notif_position">%1$s · 出発地点から %2$s</string>
+</resources>

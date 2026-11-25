@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wk_private_title">غرفة خاصة</string>
+    <string name="wk_private_channel">خاصة %1$s</string>
+    <string name="wk_private_code_label">رمز الغرفة المكون من 10 أحرف</string>
+    <string name="wk_private_join">انضمام</string>
+    <string name="wk_private_invalid">أدخل الرمز المكون من 10 أحرف</string>
+    <string name="wk_private_create">إنشاء غرفة خاصة</string>
+    <string name="wk_private_add">إضافة إلى قنواتي</string>
+    <string name="wk_private_copy">نسخ</string>
+    <string name="wk_private_copied">تم نسخ الرمز</string>
+    <string name="wk_private_share">مشاركة</string>
+    <string name="wk_private_share_text">رمز الغرفة الخاصة للاسلكي: %1$s</string>
+    <string name="wk_room_close">إغلاق اللاسلكي</string>
+    <string name="wk_room_full">فتح شاشة اللاسلكي</string>
+    <string name="wk_room_other">أنت في قناة أخرى (%1$s).</string>
+    <string name="wk_room_switch">الانتقال إلى هذه الغرفة</string>
+    <string name="wk_room_mesh_paused">أثناء فتح اللاسلكي لا يمكن إرسال رسائل الدردشة وإشعاراتها أو استلامها. تُستأنف عند إغلاقه.</string>
+    <string name="wk_room_limit">حتى %1$d أشخاص</string>
+    <string name="wk_err_room_full">اللاسلكي ممتلئ (حتى %1$d أشخاص). ستتم المحاولة مرة أخرى بعد قليل.</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tl_sup_people_basis">人数（残り日数の計算）</string>
+    <string name="tl_sup_people_n">%1$d人</string>
+    <string name="tl_sup_people_less">人数を減らす</string>
+    <string name="tl_sup_people_more">人数を増やす</string>
+    <string name="cmp_coord_target">座標の目標</string>
+    <string name="cmp_clear_target">目標を消す</string>
+    <string name="cmp_paste_coord">座標を貼り付け</string>
+    <string name="cmp_pick_map">地図で選ぶ</string>
+    <string name="cmp_keep_on">画面を点けたままにする</string>
+    <string name="cmp_coord_label">座標</string>
+    <string name="cmp_coord_hint">例: 37.5665, 126.9780 または 37°33\'59\"N 126°58\'40\"E</string>
+    <string name="cmp_coord_invalid">座標を読み取れません</string>
+    <string name="cmp_paste">貼り付け</string>
+    <string name="cmp_coord_name">名前（任意）</string>
+    <string name="cmp_set_target">目標に設定</string>
+    <string name="cmp_pick_banner">地図を長押しして「コンパスの目標」を押してください</string>
+    <string name="cmp_aim_here">コンパスの目標</string>
+    <string name="ux_set_dark_detail">ダーク画面の詳細</string>
+    <string name="ux_set_dark_green">極限効率</string>
+    <string name="ux_set_dark_red">暗室モード</string>
+    <string name="wk_private_phrase_body">同じ合言葉を入れた人同士が同じ部屋に入ります。短い言葉でも使えますが、珍しい言葉ほど安全です。</string>
+    <string name="wk_private_phrase_label">部屋の合言葉</string>
+    <string name="wk_private_phrase_hint">仲間と決めた好きな言葉</string>
+    <string name="wk_private_phrase_short">2文字以上入力してください</string>
+    <string name="wk_private_phrase_code">部屋コード %1$s</string>
+    <string name="wk_private_share_phrase">無線の非公開ルームの合言葉: %1$s</string>
+    <string name="set_tool_group_up">%1$sを上へ移動</string>
+    <string name="set_tool_group_down">%1$sを下へ移動</string>
+</resources>

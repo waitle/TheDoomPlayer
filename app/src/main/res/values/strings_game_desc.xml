@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Game descriptions on the start screens. Kept apart because tools/gen_nest_strings.py rewrites strings_nest_games.xml. -->
+<resources>
+    <string name="gd_2048">Swipe to slide every tile that way. Equal numbers merge when they meet. The game ends when the board is full and nothing can move. Aim for the 2048 tile.</string>
+    <string name="gd_sudoku">Fill the empty cells so each row, column and 3×3 box holds 1 to 9 exactly once.</string>
+    <string name="gd_mines">An open cell shows how many mines touch it. Use the numbers to work out where mines are and flag them. Open a mine and it\'s over; open every safe cell to win.</string>
+    <string name="gd_solitaire">Build the seven columns downward in alternating colors. Win by moving every suit from A to K onto the four foundations. Cards are drawn one at a time.</string>
+
+    <string name="gd_ttt">Take turns marking a 3×3 board. The first to line up three across, down or diagonally wins.</string>
+    <string name="gd_drop4">Pick a column and your disc falls to the lowest free cell. The first to line up four across, down or diagonally wins.</string>
+    <string name="gd_flip">Place a disc so it traps opposing discs between yours, and they all flip to your color. Whoever has more discs at the end wins.</string>
+    <string name="gd_checkers">Men move diagonally forward and capture by jumping. If you can capture, you must. A man reaching the far row becomes a king. Win by capturing or blocking every enemy piece.</string>
+    <string name="gd_go9">Take turns placing stones to claim territory on a 9×9 board. Fully surrounded stones are captured. After two passes, mark dead stones and count; White gets 6.5 points of compensation.</string>
+    <string name="gd_xiangqi">Chinese chess. Chariots move straight, cannons capture by jumping over one piece, and the general and advisors stay in the palace. Checkmate the enemy general to win.</string>
+    <string name="gd_fiveduel">Black and White take turns placing stones. The first to line up five across, down or diagonally wins.</string>
+    <string name="gd_chessduel">Each piece moves in its own way. Checkmate the enemy king so it cannot escape to win. No legal move or too few pieces is a draw.</string>
+    <string name="gd_battleship">Hide five ships (5, 4, 3, 3 and 2 cells) on a 10×10 sea, then take turns firing at one enemy cell. Sink the whole enemy fleet first to win.</string>
+    <string name="gd_flightchess">Roll the die to bring all four pieces home. You need a 6 to launch, and a 6 rolls again. Landing on a rival sends that piece back to base. Reaching home takes an exact roll.</string>
+    <string name="gd_propertyrace">Roll two dice around 24 squares, buy empty land and pay rent on others\' land. Each lap earns 100. Run out of money and you\'re out. Be the last one left, or the richest after 40 rounds.</string>
+
+    <string name="gd_oldmaid">Discard pairs of equal numbers, and on your turn draw one card from the next player. Whoever is left holding the joker loses.</string>
+    <string name="gd_colorcards">Play a card matching the top card\'s color or symbol, or draw if you can\'t. Use skip, reverse, +2 and wild cards. Empty your hand first to win.</string>
+    <string name="gd_bombcards">End your turn by drawing a card. Draw a bomb without a defuse and you\'re out. Use skip, attack, shuffle and peek cards to stay alive until you\'re the last one left.</string>
+    <string name="gd_liardeck">Play 1 to 3 cards face down, claiming they all match the table card. The next player continues or calls the lie. The loser pulls the trigger on a six-chamber cylinder; the last survivor wins. Jokers count as anything.</string>
+    <string name="gd_hearts">Follow the suit led; the highest card takes the trick. Hearts are 1 point and the queen of spades is 13, and low scores are good. The game ends when someone reaches 50. Take all 26 and everyone else gets 26.</string>
+    <string name="gd_bigtwo">The holder of ♦3 starts. Play a stronger set of the same shape (single, pair, triple or five-card hand) or pass. 3 is lowest and 2 is highest. Empty your hand first to win.</string>
+    <string name="gd_landlord">Bid 0 to 3 to choose the landlord, who takes three extra cards and plays alone against two farmers. Beat the previous combination; the side that empties a hand first wins. Bombs and the joker pair beat anything.</string>
+    <string name="gd_holdem">Make the best five-card hand from your 2 cards and 5 on the table. Start with 1000 chips and call, raise or fold. The game ends when one player has chips or after 8 hands; the most chips wins.</string>
+    <string name="gd_heroduel">Start with 4 health and draw 2 cards each turn. You may attack once per turn; a target without a dodge loses 1 health. Heal cards restore health. The last survivor wins, and from round 20 everyone loses health every round.</string>
+
+    <string name="gd_twentyfour">Pick two numbers at a time and combine them with +, −, × or ÷. Everyone solves the same numbers separately, and the first to reach 24 wins.</string>
+    <string name="gd_tilesheep">Move the top tile of any of the eight stacks into a seven-slot tray. Three matching tiles vanish. A full tray puts you out; the first to clear everything wins.</string>
+    <string name="gd_fruitmerge">Drop each fruit into a column; matching fruits merge into a bigger one. Everyone stacks the same fruit order separately. The first to make a watermelon wins, and a full board puts you out.</string>
+    <string name="gd_minerace">Everyone solves the same 9×9 field with 10 mines separately. Open all safe cells first to win; opening a mine puts you out.</string>
+    <string name="gd_sudokurace">Everyone solves the same sudoku separately, with 1 to 9 once per row, column and 3×3 box. Wrong numbers are not accepted. The first to finish wins.</string>
+    <string name="gd_race2048">Everyone slides 2048 separately with the same tile order. The first to make 512 wins; if everyone gets stuck, the highest score wins.</string>
+
+    <string name="gd_mahjongguang">Draw and discard one tile at a time to build four sets and a pair. You can chow, pong or kong on discards. The first to complete a hand wins; if the wall runs out, it\'s a draw.</string>
+    <string name="gd_mahjongsi">Only the three number suits are used. Choose one suit to drop at the start and discard it first. There is no chow, only pong and kong. You can only win with none of that suit in hand, and the first to complete a hand wins.</string>
+    <string name="gd_tilerows">Lay down runs (3 or more consecutive numbers of a color) or groups (3 or 4 of a number in different colors). Your first set must total 30 or more; after that you can add tiles to sets on the table. Draw if you can\'t play. Empty your rack first to win.</string>
+    <string name="gd_numbertiles">Keep your number tiles face down in ascending order. On your turn draw one and guess an opponent\'s tile. A right guess reveals that tile; a wrong guess reveals the one you drew. Fully revealed players are out; the last survivor wins.</string>
+
+    <string name="gd_numberbomb">A bomb number hides between 1 and 100. Each call narrows the range, and whoever calls the bomb is out. Be the last one standing.</string>
+    <string name="gd_snakebattle">On a 12×12 board, take turns moving one cell. Food makes you longer; hitting a wall or a snake puts you out. Be the last one alive.</string>
+    <string name="gd_drawguess">Take turns drawing a secret picture with up to 40 dots on a 10×10 grid while others pick from six choices. A correct guess gives the guesser 2 points and the artist 1. After everyone has drawn, the highest score wins.</string>
+    <string name="gd_truthdare">Take turns choosing truth or dare and do what comes up. Everyone can skip once. There are no winners; the game ends after two rounds.</string>
+    <string name="gd_werewolf">At night the wolves pick a target, the seer checks someone, and with 6 or more players the doctor protects one person. By day, everyone votes someone out. The village wins by removing all wolves; the wolves win once they match the villagers.</string>
+</resources>

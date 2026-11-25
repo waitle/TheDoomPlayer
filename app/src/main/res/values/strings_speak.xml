@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sp_read">🔊 Read aloud</string>
+    <string name="sp_stop">■ Stop reading</string>
+    <string name="sp_no_voice">No voice for this language on this phone. Install voice data in the phone\'s text-to-speech settings while you have a connection.</string>
+    <string name="sp_cpr_voice">Voice prompts (30 done, switch)</string>
+</resources>

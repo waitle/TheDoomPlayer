@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rn_pressure_big">%1$.1f hPa</string>
+    <string name="rn_altitude">Altitude %1$.0f m</string>
+    <string name="rn_title">Rain forecast</string>
+    <string name="rn_collecting">Collecting pressure history — the first estimate needs 1 hour (%1$d min so far). Keep the phone at one height.</string>
+    <string name="rn_window_first">Within %1$d h</string>
+    <string name="rn_window">In %1$d–%2$d h</string>
+    <string name="rn_row_usual">usually %1$d%%</string>
+    <string name="rn_level_low">Rain unlikely for now</string>
+    <string name="rn_level_possible">Rain possible</string>
+    <string name="rn_level_likely">Rain likely</string>
+    <string name="rn_basis_p">Based on %1$d h of pressure change</string>
+    <string name="rn_basis_ph">Based on %1$d h of pressure change + temperature and humidity</string>
+    <string name="rn_weak">Pressure alone is a weak signal, only slightly better than the seasonal average. Add temperature and humidity for a much better estimate.</string>
+    <string name="rn_more_hist">The estimate improves once 6 hours of history are collected.</string>
+    <string name="rn_moved">Altitude change detected and removed from the pressure history. Estimates are best when you stay at one height.</string>
+    <string name="rn_disclaimer">A statistical estimate fitted to Korean weather records by season. It is not an official forecast and can be wrong.</string>
+    <string name="rn_ambient_title">Temperature and humidity</string>
+    <string name="rn_ambient_sensor">Sensor: %1$.1f °C · %2$.0f%%</string>
+    <string name="rn_temp">Temp (°C)</string>
+    <string name="rn_hum">Humidity (%)</string>
+    <string name="rn_apply">Apply</string>
+    <string name="rn_ambient_used">In use: %1$.1f °C · %2$.0f%% (%3$d min ago)</string>
+    <string name="rn_ambient_expired">The reading has expired. Using pressure only.</string>
+    <string name="rn_share_title">Send to friends automatically</string>
+    <string name="rn_share_none">No paired friends yet. Add friends in the messenger first.</string>
+    <string name="rn_share_now">Send now</string>
+    <string name="rn_share_sent">Sent to %1$d chat(s)</string>
+    <string name="rn_share_head">🌧 Rain forecast (%1$s)</string>
+    <string name="rn_notif_running">Forecasting rain</string>
+    <string name="rn_ambient_auto">Fill in from the device sensor</string>
+    <string name="rn_ask_title">Update temperature and humidity</string>
+    <string name="rn_ask_text">Rain forecast is more accurate with a current reading. Tap to enter what your thermometer shows.</string>
+    <string name="alt_sec_rain">Rain &amp; weather</string>
+    <string name="alt_sec_altitude">Altitude</string>
+    <string name="alt_graph_span">Last %1$.1f h of readings · latest %2$d min ago</string>
+</resources>

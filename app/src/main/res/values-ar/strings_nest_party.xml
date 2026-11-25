@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ngx_party_blocked">محظور. في انتظار الآخرين</string>
+    <string name="ngx_party_out_wait">لقد خرجت. في انتظار الآخرين</string>
+    <string name="ngx_party_round_of">الجولة %1$d / %2$d</string>
+    <string name="ngx_party_bomb_hint">الجولة %1$d. نادِ رقمًا ضمن النطاق. إذا أصبت القنبلة خرجت</string>
+    <string name="ngx_party_bomb_boom">💥 أصاب %1$s القنبلة: %2$d</string>
+    <string name="ngx_party_24_hint">اختر رقمين واجمعهما. استخدم الأرقام الأربعة كلها للوصول إلى 24</string>
+    <string name="ngx_party_24_ab">a = %1$s   b = %2$s</string>
+    <string name="ngx_party_mine_board">تم فتح %1$d من %2$d خانة آمنة، وتبقّى %3$d لغم</string>
+    <string name="ngx_party_sudoku_wrong">رقم خاطئ. انتظر ثانيتين</string>
+    <string name="ngx_party_sudoku_cell">الصف %1$d، العمود %2$d، القيمة %3$d</string>
+    <string name="ngx_party_sudoku_board">لوحة سودوكو، ممتلئة بنسبة %1$d بالمئة</string>
+    <string name="ngx_party_2048_max">الأعلى %1$d</string>
+    <string name="ngx_party_2048_board">لوحة 2048، أعلى بلاطة %1$d</string>
+    <string name="ngx_party_dir_left">تحريك لليسار</string>
+    <string name="ngx_party_dir_right">تحريك لليمين</string>
+    <string name="ngx_party_dir_up">تحريك للأعلى</string>
+    <string name="ngx_party_dir_down">تحريك للأسفل</string>
+    <string name="ngx_party_snake_board">لوحة الثعبان، طولك %1$d</string>
+    <string name="ngx_party_fruit_rule">تندمج ثمرتان أو أكثر متطابقتان متلامستان في الثمرة التالية</string>
+    <string name="ngx_party_fruit_board">لوحة الفواكه، الثمرة التالية %1$s</string>
+    <string name="ngx_party_dg_last_right">كانت الإجابة %1$s. أصابها %2$s</string>
+    <string name="ngx_party_dg_last_none">كانت الإجابة %1$s. لم يصبها أحد</string>
+    <string name="ngx_party_dg_guessing">الآخرون يخمّنون…</string>
+    <string name="ngx_party_dg_cells">الخانات %1$d/%2$d</string>
+    <string name="ngx_party_dg_board">جارٍ الرسم، %1$d خانة مفعّلة</string>
+    <string name="ngx_party_flight_board">لوحة الطيران، النرد يظهر %1$d</string>
+    <string name="ngx_party_ww_out">لقد خرجت. تشاهد فقط</string>
+    <string name="ngx_party_ww_quiet">كانت الليلة هادئة. لم يمت أحد</string>
+    <string name="ngx_party_ww_wolf_lead">في الليل يختار الذئب صاحب أصغر رقم</string>
+    <string name="ngx_party_ww_dead">خارج</string>
+    <string name="ngx_party_ww_alive">حي</string>
+    <string name="ngx_party_hd_dodged">راوغ %1$s!</string>
+    <string name="ngx_party_hd_hit">تلقّى %1$s ضربة!</string>
+    <string name="ngx_party_hd_pick_target">اضغط على خصم لمهاجمته</string>
+    <string name="ngx_party_hd_panel">%1$s، الصحة %2$d، %3$d أوراق</string>
+    <string name="ngx_party_tf_solution">حل ممكن: %1$s</string>
+    <string name="ngx_party_tf_undo">تراجع</string>
+    <string name="ngx_party_sudoku_mode_cell">الإدخال: الخانة أولًا</string>
+    <string name="ngx_party_sudoku_mode_digit">الإدخال: الرقم أولًا</string>
+    <string name="ngx_party_td_skip">تخطي (مرة واحدة)</string>
+    <string name="ngx_party_flight_stuck">لا توجد طائرة يمكنها التحرك. اضغط تمرير</string>
+    <string name="ngx_party_flight_stuck_again">لا توجد طائرة يمكنها التحرك. اضغط تمرير للرمي مجددًا</string>
+    <string name="ngx_party_flight_third">ستة ثالثة متتالية تنهي الدور</string>
+    <string name="ngx_party_hd_fatigue_hit">إرهاق! خسر الجميع نقطة صحة</string>
+    <string name="ngx_party_hd_fatigue_from">من الجولة %1$d، يخسر الجميع نقطة صحة كل جولة</string>
+    <string name="ngx_party_ww_rules_title">قواعد الذئب المتخفي</string>
+    <string name="ngx_party_ww_rules_body">الليل: يختار الذئب الحي صاحب أصغر رقم هدفًا، ويفحص العرّاف لاعبًا واحدًا، ويحمي الطبيب (6 لاعبين أو أكثر) لاعبًا واحدًا.\n\nالنهار: يصوّت الجميع أو يمتنعون. يُنفى اللاعب الحاصل على أكثر الأصوات. التعادل لا ينفي أحدًا.\n\nيفوز القرويون عند زوال كل الذئاب. يفوز الذئاب عندما يساوون الآخرين عددًا أو يزيدون عليهم. بعد 12 يومًا تنتهي اللعبة بالتعادل.</string>
+</resources>

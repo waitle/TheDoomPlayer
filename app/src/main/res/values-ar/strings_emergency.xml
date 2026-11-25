@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="em_medical">الإسعاف</string>
+    <string name="em_fire">الإطفاء</string>
+    <string name="em_police">الشرطة</string>
+    <string name="em_coast">خفر السواحل</string>
+    <string name="em_country_title">أرقام الطوارئ</string>
+    <string name="em_country_auto">تلقائي: %1$s (%2$s)</string>
+    <string name="em_unknown_country">الدولة غير موجودة في القائمة</string>
+    <string name="em_unknown_note">هذه الدولة غير موجودة في قائمة التطبيق، لذلك يُعرض الرقم الشائع في شبكات GSM وهو 112. قد لا يعمل في كل مكان. تحقق من الرقم المحلي.</string>
+</resources>

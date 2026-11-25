@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_quick_tools_name">ابزارهای سریع</string>
+    <string name="widget_quick_tools_desc">سیگنال SOS، موقعیت شما، قطب‌نما و احیا را با یک لمس باز کنید</string>
+</resources>

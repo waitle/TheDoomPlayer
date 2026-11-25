@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tour_welcome_title">Le damos la bienvenida</string>
+    <string name="tour_welcome_body">Un asistente de supervivencia que funciona incluso sin internet. Este es un breve recorrido por las funciones principales.</string>
+    <string name="tour_status_title">Fila de estado</string>
+    <string name="tour_status_body">Batería, GPS, conexión cercana y tiempo hasta la puesta de sol de un vistazo. Toque una casilla para activar o desactivar el ahorro de energía, el GPS o la conexión. Manténgala pulsada para abrir su pantalla.</string>
+    <string name="tour_quick_title">Herramientas rápidas</string>
+    <string name="tour_quick_body">Abra con un toque las herramientas que más usa. Mantenga pulsada una casilla para elegir qué herramienta va ahí.</string>
+    <string name="tour_beacon_body">Sin internet y por Bluetooth, avisa continuamente a los teléfonos cercanos que usan esta app de su ubicación, de un SOS o de que está a salvo. Elija aquí y active «%1$s» para captar las balizas de otras personas.</string>
+    <string name="tour_sos_body">Abre la pantalla de señales: linterna, pantalla intermitente y sirena. Si hay prisa, mantenga pulsado para encenderlo todo a la vez.</string>
+    <string name="tour_ai_body">Pregunte a la IA del dispositivo sobre primeros auxilios y supervivencia. Descargue un modelo de IA en %1$s → %2$s mientras tenga internet. Sin modelo aún puede buscar en las guías.</string>
+    <string name="tour_guide_body">Lea y busque sin conexión guías de primeros auxilios, agua, fuego, refugio y desastres.</string>
+    <string name="tour_map_body">Vea dónde está en un mapa sin conexión y guarde lugares y rutas. Descargue su región en %1$s → %2$s mientras tenga internet.</string>
+    <string name="tour_tools_body">%1$s, %2$s, %3$s, %4$s y todas las demás herramientas están aquí.</string>
+    <string name="tour_replay_hint">Puede volver a ver este recorrido en %1$s.</string>
+    <string name="tour_replay">Ver de nuevo el recorrido</string>
+    <string name="tour_next">Siguiente</string>
+    <string name="tour_skip">Omitir</string>
+    <string name="tour_done">Empezar</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tf_title">النقل بين الأجهزة</string>
+    <string name="tf_send">إرسال</string>
+    <string name="tf_send_note">تتم مشاركة جميع النماذج والخرائط المثبتة وعددها %1$d (%2$s). يختار الهاتف الآخر ما يستلمه.</string>
+    <string name="tf_nothing">لا توجد نماذج ذكاء اصطناعي أو خرائط مثبتة على هذا الهاتف بعد.</string>
+    <string name="tf_fast">استخدام 5 جيجاهرتز (أسرع)</string>
+    <string name="tf_receive">استلام</string>
+    <string name="tf_code_label">الرمز من الهاتف الآخر</string>
+    <string name="tf_delete_partial">حذف عمليات النقل غير المكتملة (%1$s)</string>
+    <string name="tf_perm_needed">يلزم إذن أجهزة Wi-Fi القريبة لتوصيل الهاتفين.</string>
+    <string name="tf_starting">جارٍ تشغيل Wi-Fi Direct…</string>
+    <string name="tf_show_code">أدخل هذا الرمز على الهاتف الآخر</string>
+    <string name="tf_clients">المتصلون: %1$d · المرسل: %2$s</string>
+    <string name="tf_sharing">ما تتم مشاركته</string>
+    <string name="tf_joining">جارٍ البحث عن الهاتف الآخر…</string>
+    <string name="tf_choose">اختر ما تريد استلامه</string>
+    <string name="tf_none_offered">لا يوجد على الهاتف الآخر ما يمكن لهذا الإصدار من التطبيق استخدامه.</string>
+    <string name="tf_have">" · مثبت بالفعل"</string>
+    <string name="tf_other_version">" · يوجد إصدار آخر مثبت وسيتم استبداله"</string>
+    <string name="tf_busy">" · قيد التنزيل أو الاستخدام"</string>
+    <string name="tf_resume">" · تم استلام %1$s، وسيستأنف من هناك"</string>
+    <string name="tf_low_ram">قد يكون هذا النموذج كبيرًا جدًا على ذاكرة هذا الهاتف.</string>
+    <string name="tf_with_hills">استلام بيانات الارتفاع أيضًا (%1$s)</string>
+    <string name="tf_selected">المحدد: %1$s · المساحة الحرة: %2$s</string>
+    <string name="tf_start">بدء</string>
+    <string name="tf_stop">إيقاف</string>
+    <string name="tf_receiving">جارٍ استلام %1$d من %2$d: %3$s</string>
+    <string name="tf_progress">%1$s / %2$s · %3$s/ث</string>
+    <string name="tf_done">اكتمل النقل</string>
+    <string name="tf_fail_wifi_off">Wi-Fi متوقف. شغّله وحاول مرة أخرى.</string>
+    <string name="tf_fail_unsupported">هذا الهاتف لا يدعم Wi-Fi Direct.</string>
+    <string name="tf_fail_group">تعذّر تشغيل Wi-Fi Direct. أوقف Wi-Fi ثم شغّله وحاول مرة أخرى. إذا كان جهاز اللاسلكي قيد الاستخدام فاخرج منه أولًا.</string>
+    <string name="tf_fail_not_found">تعذّر العثور على الهاتف الآخر. تحقق من الرمز واقترب أكثر. إذا استمرت المشكلة فأوقف 5 جيجاهرتز على الهاتف المرسل.</string>
+    <string name="tf_fail_lost">انقطع الاتصال. تم الاحتفاظ بما استلمته، فابدأ مرة أخرى للمتابعة.</string>
+    <string name="tf_fail_data">فشل التحقق من البيانات المستلمة ولم يتم حفظها. حاول مرة أخرى.</string>
+    <string name="tf_fail_no_space">لا توجد مساحة حرة كافية للعناصر المحددة.</string>
+    <string name="tf_fail_install">تعذّر تثبيت الملف المستلم. تأكد من أنه ليس قيد التنزيل، وإذا كان نموذج الذكاء الاصطناعي نفسه فأزله من الذاكرة في الإعدادات، ثم ابدأ من جديد.</string>
+    <string name="tf_fail_source">لم يعد هذا الملف موجودًا على الهاتف الآخر. ابدأ من جديد برمز جديد.</string>
+    <string name="tf_service_channel">النقل بين الأجهزة</string>
+    <string name="tf_service_title">جارٍ نقل النماذج والخرائط</string>
+    <string name="tf_service_text">إرسال أو استلام عبر Wi-Fi Direct</string>
+    <string name="tf_fail_location">الموقع متوقف. يحتاج Wi-Fi Direct إلى الموقع في هذا الإصدار من Android. شغّل الموقع من إعدادات الجهاز ثم أعد المحاولة.</string>
+</resources>

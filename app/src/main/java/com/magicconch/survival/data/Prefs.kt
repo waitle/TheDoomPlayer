@@ -1,66 +1,35 @@
 package com.magicconch.survival.data
 
-import android.content.Context
-import androidx.core.content.edit
+import android.content.Context; import android.content.SharedPreferences; import androidx.core.content.edit; import kotlin.properties.ReadWriteProperty
+import kotlin.reflect.KProperty
 
-/** 가벼운 설정 저장소. 서버·계정 없이 기기 안에만 저장한다. */
+/** 기기 안에만 저장하는 설정. 키 문자열은 기존 저장값 호환을 위해 바꾸지 않는다. */
 class Prefs(context: Context) {
     private val sp = context.getSharedPreferences("magic_conch", Context.MODE_PRIVATE)
 
-    /** auto = GPU 시도 후 실패하면 CPU, cpu, gpu */
-    var backendMode: String
-        get() = sp.getString("backend", "auto") ?: "auto"
-        set(v) = sp.edit { putString("backend", v) }
+    private fun <T> pref(key: String, def: T, commit: Boolean, get: SharedPreferences.(String, T) -> T, put: SharedPreferences.Editor.(String, T) -> Unit) =
+        object : ReadWriteProperty<Any, T> {
+            override fun getValue(thisRef: Any, property: KProperty<*>) = sp.get(key, def)
+            override fun setValue(thisRef: Any, property: KProperty<*>, value: T) = sp.edit(commit) { this.put(key, value) }
+        }
+    private fun bool(key: String, def: Boolean, commit: Boolean = false) = pref(key, def, commit, SharedPreferences::getBoolean, { k, v -> putBoolean(k, v) })
+    private fun str(key: String, def: String, commit: Boolean = false) = pref(key, def, commit, { k, d -> getString(k, d) ?: d }, { k, v -> putString(k, v) })
+    private fun long(key: String) = pref(key, -1L, false, SharedPreferences::getLong, { k, v -> putLong(k, v) })
 
-    /** 직전 모델 초기화 도중 앱이 죽었는지 판별하는 플래그(네이티브 크래시 방어). */
-    var llmInitPending: Boolean
-        get() = sp.getBoolean("llm_init_pending", false)
-        set(v) = sp.edit(commit = true) { putBoolean("llm_init_pending", v) }
-
-    var llmInitBackend: String
-        get() = sp.getString("llm_init_backend", "") ?: ""
-        set(v) = sp.edit(commit = true) { putString("llm_init_backend", v) }
-
-    var gpuBroken: Boolean
-        get() = sp.getBoolean("gpu_broken", false)
-        set(v) = sp.edit(commit = true) { putBoolean("gpu_broken", v) }
-
-    var thinking: Boolean
-        get() = sp.getBoolean("thinking", false)
-        set(v) = sp.edit { putBoolean("thinking", v) }
-
-    var maxOutputTokens: Int
-        get() = sp.getInt("max_out", 700)
-        set(v) = sp.edit { putInt("max_out", v) }
-
-    var useRag: Boolean
-        get() = sp.getBoolean("use_rag", true)
-        set(v) = sp.edit { putBoolean("use_rag", v) }
-
-    var coordDms: Boolean
-        get() = sp.getBoolean("coord_dms", false)
-        set(v) = sp.edit { putBoolean("coord_dms", v) }
-
-    var powerSaver: Boolean
-        get() = sp.getBoolean("power_saver", false)
-        set(v) = sp.edit { putBoolean("power_saver", v) }
-
-    var wifiOnly: Boolean
-        get() = sp.getBoolean("wifi_only", true)
-        set(v) = sp.edit { putBoolean("wifi_only", v) }
-
-    var disclaimerAccepted: Boolean
-        get() = sp.getBoolean("disclaimer", false)
-        set(v) = sp.edit { putBoolean("disclaimer", v) }
-
-    var modelDownloadId: Long
-        get() = sp.getLong("model_dl_id", -1L)
-        set(v) = sp.edit { putLong("model_dl_id", v) }
-
-    /** 다운로드/가져오기가 끝난 모델 파일의 크기. 현재 파일 크기와 같을 때만 '설치됨'으로 본다. */
-    var modelOkLength: Long
-        get() = sp.getLong("model_ok_len", -1L)
-        set(v) = sp.edit { putLong("model_ok_len", v) }
+    var backendMode by str("backend", "auto") // auto(GPU→CPU) | cpu | gpu
+    // 네이티브 크래시 가드: 초기화 직전·직후 상태를 동기(commit) 저장해 다음 실행에서 판별한다.
+    var llmInitPending by bool("llm_init_pending", false, commit = true)
+    var llmInitBackend by str("llm_init_backend", "", commit = true)
+    var gpuBroken by bool("gpu_broken", false, commit = true)
+    var thinking by bool("thinking", false)
+    var maxOutputTokens by pref("max_out", 700, false, SharedPreferences::getInt, { k, v -> putInt(k, v) })
+    var useRag by bool("use_rag", true)
+    var coordDms by bool("coord_dms", false)
+    var powerSaver by bool("power_saver", false)
+    var wifiOnly by bool("wifi_only", true)
+    var disclaimerAccepted by bool("disclaimer", false)
+    var modelDownloadId by long("model_dl_id")
+    var modelOkLength by long("model_ok_len") // 설치 완료 시 파일 크기. 현재 크기와 같을 때만 '설치됨'
 
     fun getSet(key: String): Set<String> = sp.getStringSet(key, emptySet()) ?: emptySet()
     fun putSet(key: String, value: Set<String>) = sp.edit { putStringSet(key, value) }

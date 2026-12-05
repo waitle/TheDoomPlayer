@@ -32,13 +32,13 @@
 
 ```
 app/src/main/java/com/magicconch/survival/
-  SurvivalApp.kt        전역 싱글턴, 네이티브 크래시 가드, 메모리 트림
-  data/                 Prefs, DownloadManager 래퍼
-  kb/KnowledgeBase.kt   마크다운 → BM25 색인(한국어 2-gram), 동의어 확장, Triage(응급 감지)
-  llm/                  ModelManager(받기/가져오기), LlmEngine(LiteRT-LM, GPU→CPU 폴백), Prompts
+  SurvivalApp.kt        전역 싱글턴(지연 생성), 네이티브 크래시 가드, 메모리 트림
+  data/                 Prefs(프로퍼티 델리게이트), DownloadManager 래퍼(모델·지도 공용 1초 폴링 Downloads.watch)
+  kb/KnowledgeBase.kt   마크다운 → BM25 색인(한국어 2-gram), 동의어 확장·Triage(응급 감지)가 공유하는 위급 패턴
+  llm/                  ModelManager(받기/가져오기), LlmEngine(LiteRT-LM, GPU→CPU 폴백, 로드 전 메모리 예산 확인, 근사 속도), Prompts(근거 번호 [n] 인용)
   location/             LocationManager 기반 GPS(Play 서비스 불필요), 웨이포인트/트랙 저장, 되돌아가기, 일출/일몰, 경로 기록 서비스
   map/                  MapManager(지도 파일 관리), MapController(Mapsforge 레이어)
-  tools/                나침반, SOS, CPR, 체크리스트, 타이머
+  tools/Tools.kt        나침반, SOS, CPR, 체크리스트, 타이머(파일 하나로 통합)
   ui/                   테마, 마크다운 렌더러, 홈/채팅/가이드/지도/설정
 app/src/main/assets/kb/ 지식베이스 원문(@category / @@ id | 제목 | 태그 | 응급여부)
 ```

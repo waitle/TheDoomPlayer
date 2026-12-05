@@ -14,8 +14,7 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "0.1.0"
-        // 온디바이스 LLM(LiteRT-LM)·Mapsforge 는 arm64 기기가 대상. 에뮬레이터용 x86_64 도 유지.
-        ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
+        ndk { abiFilters += listOf("arm64-v8a", "x86_64") } // 실기기 arm64 + 에뮬레이터 x86_64
     }
 
     buildTypes {
@@ -27,10 +26,7 @@ android {
         }
     }
 
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
+    compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     buildFeatures { compose = true }
 
     packaging {
@@ -40,9 +36,7 @@ android {
     androidResources { noCompress += listOf("md") }
 }
 
-kotlin {
-    compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) }
-}
+kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
 
 dependencies {
     implementation(libs.androidx.core.ktx)
@@ -56,7 +50,6 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.material.icons)
     implementation(libs.kotlinx.coroutines.android)
-
     implementation(libs.litertlm)
     implementation(libs.mapsforge.map.android)
     implementation(libs.mapsforge.themes)

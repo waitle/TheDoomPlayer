@@ -59,7 +59,7 @@
 
 - 정리: `Prefs`는 get/set 쌍 대신 프로퍼티 델리게이트를 쓴다. 키 문자열은 그대로이고, 크래시 가드 3종(`llmInitPending`, `llmInitBackend`, `gpuBroken`)은 계속 `commit` 동기 저장이다. `ModelManager`는 다운로드 상태 반영(`onProgress`)과 취소·삭제(`clear`)를 하나씩으로 합쳤다. BM25는 `K1`/`B` 상수와 함수형 루프로 줄였다. 공개 API 이름과 의미는 바꾸지 않았다.
 - 규칙 통합(OfflineOS 참고): `Synonyms`와 `Triage`가 겹치던 심정지·질식 정규식을 `Patterns` 상수 한 곳으로 모았다. 통합 전후 25개 규칙의 대안(`|`) 집합이 같은지 스크립트로 대조했다(전부 일치).
-- 메모리 예산(Survive AI 참고): `LlmEngine.load()`는 로드 전에 `ActivityManager.MemoryInfo.availMem`을 확인한다. 가용 RAM이 모델 파일 크기 + 300MB보다 작으면 로드하지 않고 `State.Error("메모리 부족: 다른 앱을 닫고 다시 시도")`를 낸다. OOM과 네이티브 크래시를 막기 위한 장치다.
+- 메모리 예산(Survive AI 참고): `LlmEngine.load()`는 로드 전에 `ActivityManager.MemoryInfo.availMem`을 확인한다. 시스템이 이미 저메모리 상태(`lowMemory`)이면 로드하지 않고 `State.Error("메모리 부족: 다른 앱을 닫고 다시 시도")`를 낸다. OOM과 네이티브 크래시를 막기 위한 장치다. (리뷰 수정: 처음에는 '가용 RAM < 모델 파일 크기 + 300MB'였으나, 가중치는 mmap 되므로 권장 사양인 8GB 기기에서도 로드가 거부될 수 있어 바꿨다.)
 - 속도 표시(AI Edge Gallery 참고): 생성이 끝나면 `State.Ready.lastStat`에 근사 속도(출력 글자 수 ÷ 경과 초, 예: `12.3자/s`)를 넣는다. 토큰이 아니라 글자 기준이다. 화면 표시는 채팅 배너(U3) 몫이다.
 - 다운로드 폴링 통합(U4): `ModelManager`와 `MapManager`가 각자 갖던 1초 폴링 루프를 `Downloads.watch(scope, job, step)` 하나로 합쳤다. 공개 상태 흐름과 Prefs 키는 그대로다.
 - 근거 번호 인용(OfflineOS·Survive AI 참고, U4): `Prompts.build`가 각 근거 앞에 `[n] 제목`을 붙이고(번호는 출처 칩과 같은 문서 순서), 시스템 지시에 "근거로 쓴 단계 끝에 [n] 표시, 자료에 없는 수치 금지"를 넣었다.

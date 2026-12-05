@@ -1,7 +1,7 @@
 package com.magicconch.survival.llm
 
 import android.app.ActivityManager; import android.content.Context; import com.google.ai.edge.litertlm.*; import com.magicconch.survival.data.Prefs; import kotlinx.coroutines.*
-import kotlinx.coroutines.flow.*; import kotlinx.coroutines.sync.*; import java.io.File
+import kotlinx.coroutines.flow.*; import kotlinx.coroutines.sync.*
 
 data class Turn(val user: String, val model: String)
 
@@ -24,7 +24,8 @@ class LlmEngine(private val ctx: Context, private val prefs: Prefs) {
     suspend fun load(modelPath: String) = lock.withLock {
         if (engine?.isInitialized() == true) return@withLock
         val mi = ActivityManager.MemoryInfo().also { (ctx.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).getMemoryInfo(it) }
-        if (mi.availMem < File(modelPath).length() + 300_000_000L) return@withLock run { _state.value = State.Error("메모리 부족: 다른 앱을 닫고 다시 시도") }
+        // 가중치는 mmap 되므로 파일 크기만큼 여유 RAM이 필요하지 않다. 시스템이 이미 저메모리 상태일 때만 거부(권장 8GB 기기에서도 로드되게).
+        if (mi.lowMemory) return@withLock run { _state.value = State.Error("메모리 부족: 다른 앱을 닫고 다시 시도") }
         _state.value = State.Loading
         _state.value = withContext(Dispatchers.Default) {
             val mode = prefs.backendMode

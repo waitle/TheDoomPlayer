@@ -137,7 +137,8 @@ fun ShareAppSection() {
     LaunchedEffect(server, hotspot) {
         while (server != null) {
             downloads = server?.downloads?.get() ?: 0
-            addresses = ApkShare.localAddresses()
+            // 네트워크 인터페이스를 훑는 일은 화면 스레드 밖에서 한다.
+            addresses = withContext(Dispatchers.IO) { ApkShare.localAddresses() }
             delay(2000)
         }
     }

@@ -160,14 +160,16 @@ private data class ItemRow(val item: Supply, val nested: Boolean) : ListRow { ov
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SuppliesScreen(onOpenFormula: () -> Unit = {}) {
+fun SuppliesScreen(onOpenFormula: () -> Unit = {}, initialCategory: String? = null, initialStatus: SupplyStatus = SupplyStatus.ALL) {
     val app = LocalApp.current
     val ctx = LocalContext.current
     val res = LocalResources.current
     val items by app.supplies.items.collectAsStateWithLifecycle()
     val formula by app.supplies.formula.collectAsStateWithLifecycle()
     val history by app.supplies.history.collectAsStateWithLifecycle()
-    var cat by rememberSaveable { mutableStateOf<String?>(null) }
+    // 홈 위젯의 물품 현황판에서 식수·식량·임박·부족을 눌러 들어오면 그 칩을 고른 채로 연다.
+    var cat by rememberSaveable { mutableStateOf(initialCategory) }
+    var status by rememberSaveable { mutableStateOf(initialStatus) }
     var query by rememberSaveable { mutableStateOf("") }
     var searching by rememberSaveable { mutableStateOf(false) }
     var sort by rememberSaveable { mutableStateOf(SupplySort.ADDED) }
@@ -192,7 +194,7 @@ fun SuppliesScreen(onOpenFormula: () -> Unit = {}) {
     val askNotify = rememberNotifyRequest()
 
     val restock = SupplyLogic.restock(items, days = soon)
-    val shown = SupplyLogic.sort(SupplyLogic.filter(items, cat, SupplyStatus.ALL, query, days = soon), sort, days = soon)
+    val shown = SupplyLogic.sort(SupplyLogic.filter(items, cat, status, query, days = soon), sort, days = soon)
     // 지워졌거나 걸러져 안 보이는 물품은 선택에서 뺀다.
     val chosen = shown.filter { it.id in selected }
     val cats = (SupplyCategories.all + items.map { it.category }).distinct().filter { c -> items.any { it.category == c } }
@@ -308,9 +310,18 @@ fun SuppliesScreen(onOpenFormula: () -> Unit = {}) {
                 if (searching || query.isNotEmpty()) SearchField(query, autoFocus = searching && query.isEmpty(),
                     onChange = { query = it.take(30) }, onClose = { searching = false; query = "" })
             }
-            if (cats.size > 1) {
+            val expiringCount = items.count { SupplyLogic.isExpiring(it, days = soon) }
+            val lowCount = items.count { SupplyLogic.isLow(it) }
+            if (cats.size > 1 || expiringCount > 0 || lowCount > 0 || status != SupplyStatus.ALL) {
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    FilterChip(selected = cat == null, onClick = { cat = null }, label = { Text(stringResource(R.string.tl_sup_all)) })
+                    FilterChip(selected = cat == null && status == SupplyStatus.ALL, onClick = { cat = null; status = SupplyStatus.ALL },
+                        label = { Text(stringResource(R.string.tl_sup_all)) })
+                    if (expiringCount > 0 || status == SupplyStatus.EXPIRING) FilterChip(selected = status == SupplyStatus.EXPIRING,
+                        onClick = { status = if (status == SupplyStatus.EXPIRING) SupplyStatus.ALL else SupplyStatus.EXPIRING },
+                        label = { Text("${stringResource(R.string.hg_sup_expiring)} $expiringCount") })
+                    if (lowCount > 0 || status == SupplyStatus.LOW) FilterChip(selected = status == SupplyStatus.LOW,
+                        onClick = { status = if (status == SupplyStatus.LOW) SupplyStatus.ALL else SupplyStatus.LOW },
+                        label = { Text("${stringResource(R.string.hg_sup_low)} $lowCount") })
                     cats.forEach { c ->
                         FilterChip(selected = cat == c, onClick = { cat = if (cat == c) null else c },
                             label = { Text("${categoryLabel(c)} ${items.count { it.category == c }}") })

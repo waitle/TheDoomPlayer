@@ -39,6 +39,27 @@ class TransferFailure(val reason: Reason) : Exception(reason.name) {
 }
 
 /**
+ * 자주 오는 진행량을 모아 두었다가 [intervalMs] 에 한 번만 [emit] 으로 내보낸다.
+ * 여러 스레드가 함께 불러도 내보낸 양의 합은 받은 양의 합과 같다. 남은 양은 [flush] 가 내보낸다.
+ */
+internal class ProgressThrottle(private val intervalMs: Long, private val clock: () -> Long, private val emit: (Long) -> Unit) {
+    private val pending = AtomicLong()
+    private val last = AtomicLong(clock())
+
+    fun add(n: Long) {
+        pending.addAndGet(n)
+        val now = clock()
+        val prev = last.get()
+        if (now - prev >= intervalMs && last.compareAndSet(prev, now)) flush()
+    }
+
+    fun flush() {
+        val n = pending.getAndSet(0)
+        if (n > 0) emit(n)
+    }
+}
+
+/**
  * 설치된 AI 모델과 지도를 근처 기기로 Wi-Fi Direct 를 통해 복사한다.
  * 보내는 쪽은 설치된 것을 모두 내놓고 받는 쪽이 고른다. 끊기면 받은 데까지 남겨 두고 이어 받는다.
  * 앱 전역에 두어 화면을 벗어나도 전송이 이어진다.
@@ -135,9 +156,15 @@ class TransferManager(private val app: SurvivalApp) {
             val server = s.track(bind(link.host(spec, fast)))
             server.soTimeout = ACCEPT_POLL_MS
             s.update { (it as? State.Hosting)?.copy(ready = true) ?: it }
+            // 조각(1MB)을 보낼 때마다 화면 상태를 새로 쓰지 않고, 받는 쪽처럼 모아서 올린다. 연결이 여럿이어도 합은 그대로다.
+            val sentProgress = ProgressThrottle(PROGRESS_MS, SystemClock::elapsedRealtime) { n ->
+                s.update { st -> (st as? State.Hosting)?.let { h -> h.copy(sent = h.sent + n) } ?: st }
+            }
             var idleSince = android.os.SystemClock.elapsedRealtime()
             while (true) {
                 ensureActive()
+                // 보내다 멈춘 연결이 남긴 나머지도 화면에 올린다.
+                sentProgress.flush()
                 // 아무도 받으러 오지 않는 채 화면만 열어 두면 6시간짜리 깨우기 잠금과 Wi-Fi 고성능 잠금이 그대로 남는다. 일정 시간 뒤 스스로 닫는다.
                 val connected = (_state.value as? State.Hosting)?.connections ?: 0
                 val now = android.os.SystemClock.elapsedRealtime()
@@ -149,11 +176,8 @@ class TransferManager(private val app: SurvivalApp) {
                 s.update { (it as? State.Hosting)?.let { h -> h.copy(connections = h.connections + 1) } ?: it }
                 launch {
                     // 한 연결의 실패로 다른 받는 기기까지 멈추지 않게 여기서 끝낸다.
-                    runCatching {
-                        TransferProtocol.serve(socket, spec.key, shareable()) { n ->
-                            s.update { st -> (st as? State.Hosting)?.let { h -> h.copy(sent = h.sent + n) } ?: st }
-                        }
-                    }
+                    runCatching { TransferProtocol.serve(socket, spec.key, shareable()) { n -> sentProgress.add(n) } }
+                    sentProgress.flush()
                     s.release(socket)
                     s.update { (it as? State.Hosting)?.let { h -> h.copy(connections = (h.connections - 1).coerceAtLeast(0)) } ?: it }
                 }
@@ -415,6 +439,25 @@ class TransferManager(private val app: SurvivalApp) {
         val base = part.name.removeSuffix(PART_SUFFIX).substringBeforeLast('.')
         part.parentFile?.listFiles { f -> f.name != part.name && f.name.startsWith("$base.") && f.name.endsWith(PART_SUFFIX) }
             ?.forEach { it.delete() }
+    }
+
+    /** Install only a new pack. A swarm invitation never authorizes replacing an installed file. */
+    internal suspend fun installSwarm(copy: PackCache): Boolean = withContext(Dispatchers.IO) {
+        val name = copy.index.name
+        val model = ModelCatalog.all.singleOrNull { it.fileName == name }
+        val dir = if (model == null) app.maps.dir else app.models.dir
+        val item = when {
+            model != null -> TransferItem(TransferItem.Kind.MODEL, model.id, copy.index.size, 0)
+            TransferProtocol.isSafeMapName(name) -> TransferItem(TransferItem.Kind.MAP, name, copy.index.size, 0)
+            else -> return@withContext false
+        }
+        if (File(dir, name).exists() || dir.usableSpace < copy.index.size + SPACE_MARGIN) return@withContext false
+        val part = File.createTempFile("swarm-", ".incoming", dir)
+        try {
+            part.outputStream().buffered().use { copy.export(it) }
+            ensureActive()
+            !File(dir, name).exists() && install(item, part)
+        } finally { part.delete() }
     }
 
     private fun install(item: TransferItem, part: File): Boolean {

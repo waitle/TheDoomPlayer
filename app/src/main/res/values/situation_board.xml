@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="sit_title">Situation board</string>
+  <string name="sit_status">Check-in</string>
+  <string name="sit_obstruction">Blocked road</string>
+  <string name="sit_water">Supplies</string>
+  <string name="sit_shelter">Shelter</string>
+  <string name="sit_no_room">Add a friend or create a private group to share updates.</string>
+  <string name="sit_offline">Updates are saved here until the mesh connects.</string>
+  <string name="sit_messenger">Open messenger</string>
+  <string name="sit_note">Update</string>
+  <string name="sit_detach">Remove location (%1$.5f, %2$.5f)</string>
+  <string name="sit_cancel_fix">Cancel location request</string>
+  <string name="sit_attach">Attach my location</string>
+  <string name="sit_scope">Shared with this room for 72 hours. Time is measured from the first post.</string>
+  <string name="sit_post">Post</string>
+  <string name="sit_save">Save</string>
+  <string name="sit_cancel">Cancel</string>
+  <string name="sit_failed">Could not save. Check the room and available space.</string>
+  <string name="sit_empty">No current updates.</string>
+  <string name="sit_until">Expires %s</string>
+  <string name="sit_view_map">Show room on map</string>
+  <string name="sit_edit">Edit</string>
+  <string name="sit_withdraw">Withdraw</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gl_builtin">Вбудовані посібники</string>
+    <string name="gl_search_packs">Пошук за назвою пакета або файлу</string>
+    <string name="gl_search_pack_docs">Пошук за назвами файлів, заголовками або текстом</string>
+    <string name="gl_search_in_doc">Пошук у цьому документі</string>
+    <string name="gl_contents">Зміст</string>
+    <string name="gl_no_packs">Немає встановлених пакетів</string>
+    <string name="gl_section_unavailable">Не вдалося відкрити цей розділ</string>
+    <string name="gl_pack_unavailable">Не вдалося відкрити цей пакет</string>
+    <string name="gl_files_range">%1$d–%2$d із %3$d</string>
+    <string name="gl_refine_results">Показано лише перші результати (%1$d). Уточніть запит, щоб знайти решту.</string>
+</resources>

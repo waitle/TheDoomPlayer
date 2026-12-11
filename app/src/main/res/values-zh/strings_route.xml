@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rt_dl_title">路线数据 %1$s</string>
+    <string name="rt_format">地图格式</string>
+    <string name="rt_format_basic">基本地图</string>
+    <string name="rt_format_routable">带导航的地图</string>
+    <string name="rt_clear_confirm">删除路线数据(%1$s)?</string>
+    <string name="rt_data">路线数据 %1$s</string>
+    <string name="rt_data_partial">路线数据 %1$d/%2$d</string>
+    <string name="rt_data_downloading">路线数据 %1$s / %2$s</string>
+    <string name="rt_data_failed">路线数据下载失败</string>
+    <string name="rt_retry">重试</string>
+    <string name="rt_directions">路线</string>
+    <string name="rt_walk">步行</string>
+    <string name="rt_bike">自行车</string>
+    <string name="rt_car">汽车</string>
+    <string name="rt_finding">正在查找路线…</string>
+    <string name="rt_no_data">此地区没有路线数据</string>
+    <string name="rt_get_data">下载数据</string>
+    <string name="rt_not_found">未找到路线</string>
+    <string name="rt_no_fix">正在获取位置</string>
+    <string name="rt_off_route">已偏离路线 · 重新规划</string>
+    <string name="rt_in">%1$s后</string>
+    <string name="rt_turn_straight">直行</string>
+    <string name="rt_turn_left">左转</string>
+    <string name="rt_turn_slight_left">向左</string>
+    <string name="rt_turn_sharp_left">急左转</string>
+    <string name="rt_turn_right">右转</string>
+    <string name="rt_turn_slight_right">向右</string>
+    <string name="rt_turn_sharp_right">急右转</string>
+    <string name="rt_turn_keep_left">靠左</string>
+    <string name="rt_turn_keep_right">靠右</string>
+    <string name="rt_turn_u">掉头</string>
+    <string name="rt_turn_roundabout">环岛第%1$d个出口</string>
+    <string name="rt_turn_exit_left">左侧出口</string>
+    <string name="rt_turn_exit_right">右侧出口</string>
+    <string name="rt_turn_arrive">到达</string>
+    <string name="rt_steps">导航步骤</string>
+    <string name="rt_end">结束</string>
+    <string name="rt_min">%1$d分钟</string>
+    <string name="rt_hour_min">%1$d小时%2$d分钟</string>
+    <string name="rt_eta">%1$s 到达</string>
+    <string name="rt_arrived">已到达</string>
+    <string name="rt_then">然后</string>
+    <string name="rt_follow">跟随</string>
+</resources>

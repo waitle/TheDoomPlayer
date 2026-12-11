@@ -1,0 +1,20 @@
+<resources>
+    <string name="ft_board_sub">Check-ins and field reports</string>
+    <string name="ft_ranging_sub">Measure distance to a companion</string>
+    <string name="ft_acoustic_sub">Send text and coordinates by sound</string>
+    <string name="ft_terrain_sub">Elevation, visibility and walking range</string>
+    <string name="ft_gnss">Satellite signal check</string>
+    <string name="ft_gnss_sub">GPS signal changes and dead reckoning</string>
+    <string name="gnss_off">Enable location permission and GPS in app settings.</string>
+    <string name="gnss_unavailable">Raw satellite measurements are unavailable.</string>
+    <string name="gnss_wait">Waiting for three GPS L1 signals</string>
+    <string name="gnss_warm">Collecting 60 observations for comparison</string>
+    <string name="gnss_drop">Signal strength dropped. Check obstructions and confirm your position.</string>
+    <string name="gnss_divergent">Signal strength rose as gain fell. Cross-check your position.</string>
+    <string name="gnss_steady">No large signal change across the recent observations</string>
+    <string name="gnss_allow">Allow location</string>
+    <string name="gnss_anchor">GPS position from last stable interval</string>
+    <string name="gnss_age">Measured %1$d seconds ago</string>
+    <string name="gnss_walk_tip">Point the top of the phone in your walking direction. Steps are counted with a calibrated compass while this screen is visible.</string>
+    <string name="gnss_one_step">Count one step</string>
+</resources>

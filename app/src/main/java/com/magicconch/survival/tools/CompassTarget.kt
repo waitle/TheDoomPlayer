@@ -57,7 +57,9 @@ object CompassTargets {
 object CoordParser {
     fun valid(lat: Double, lon: Double) = lat in -90.0..90.0 && lon in -180.0..180.0 && !(lat == 0.0 && lon == 0.0)
 
-    private val DECIMAL_PAIR = Regex("""(-?\d{1,3}(?:\.\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)""")
+    private val GRID_LABEL = Regex("""^\s*(?:국가지점번호|지점번호|MGRS|mgrs)\s*[:：]?\s*""")
+
+    private val DECIMAL_PAIR =Regex("""(-?\d{1,3}(?:\.\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:\.\d+)?)""")
 
     // 도[분[초]]. 반구 글자는 앞에 붙는 꼴과 뒤에 붙는 꼴을 따로 읽는다(둘을 한 식에 넣으면 다음 값의 글자를 가져간다).
     private const val BODY = """(\d{1,3}(?:\.\d+)?)\s*[°º˚]?\s*(?:(\d{1,2}(?:\.\d+)?)\s*['′]\s*)?(?:(\d{1,2}(?:\.\d+)?)\s*(?:["″]|'')\s*)?"""
@@ -67,6 +69,8 @@ object CoordParser {
     fun parse(input: String): Pair<Double, Double>? {
         val text = input.trim().replace('，', ',')
         if (text.isEmpty()) return null
+        // 국가지점번호("다사 5390 5195")와 MGRS("52S CG 23495 59651")는 "52S" 가 도·반구로 읽히기 전에 본다.
+        com.magicconch.survival.location.GridRef.parse(text.replace(GRID_LABEL, ""))?.let { (la, lo) -> if (valid(la, lo)) return la to lo }
         parseDms(text)?.let { return it }
         // 주소 안의 좌표(@lat,lon / q=lat,lon / geo:lat,lon)를 먼저 본다.
         Regex("""(?:@|[?&](?:q|ll|query|center)=|geo:)\s*(-?\d{1,3}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)""").find(text)?.let { m ->

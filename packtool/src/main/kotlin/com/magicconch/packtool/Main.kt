@@ -44,11 +44,12 @@ packtool - 마법의 소라고동 자료 팩(.kbpack) 도구
                --name-col <열> --lat-col <열> --lon-col <열> [--address-col <열>] [--note-col <열,열>]
                [--encoding MS949] [--delimiter tab] [--append true] [--title <제목>] [--source <출처>] [--date <기준일>]
          좌표가 든 CSV 로 위치 팩을 만든다. --append true 로 여러 CSV 를 한 팩에 묶는다.
-  places-fetch --dir <폴더> [--only aed,quake,temp,tsunami,water] [--reuse true] [--date <기준일>] [--rev <판>] [--title <제목>]
+  places-fetch --dir <폴더> [--only aed,quake,temp,tsunami,water,civil-defense] [--reuse true] [--date <기준일>] [--rev <판>] [--title <제목>]
          재난안전데이터 공유플랫폼에서 AED·지진옥외대피소·이재민 임시주거시설·지진해일 대피장소·비상급수시설을 받아
          places-<기준일>.placepack 과 서버에 올릴 manifest.json 을 만든다.
          환경 변수 SAFETY_KEY_AED, SAFETY_KEY_QUAKE, SAFETY_KEY_TEMP, SAFETY_KEY_TSUNAMI, SAFETY_KEY_WATER 가 필요하다(없는 자료는 건너뜀).
          원본은 <폴더>/raw/ 에 남긴다. --reuse true 면 받아 둔 원본으로 팩만 다시 만든다(키마다 하루 호출 한도가 있다).
+         <폴더>/raw/civil-defense.csv 가 있으면 행정안전부 전국민방위대피시설표준데이터도 넣는다.
   guide-build  [--dir tools/field_guide] [--out <file.fieldguide>] [--date <기준일>]
          field_guide 의 종 목록·검수 통과 사진을 도감 팩으로 묶고 옆에 manifest.json 을 쓴다(docs/FIELD_GUIDE.md).
   places-near  <file.placepack> [--lat <위도> --lon <경도>] [--kind <종류>] [-k 10]   팩 정보와 가까운 곳을 보여준다.

@@ -66,7 +66,7 @@ class PairingInvite(
     }
 }
 
-data class PairPeer(val publicKey: ByteArray, val nick: String) {
+data class PairPeer(val publicKey: ByteArray, val nick: String, val supportsDirectChain: Boolean = false) {
     val fingerprint: String get() = fingerprintOf(publicKey)
 }
 
@@ -150,7 +150,7 @@ private class SessionKeys(keyingMaterial: BigInteger) {
     fun identityMessage(role: String, self: Identity, nick: String): ByteArray {
         val nickBytes = sanitizeNick(nick).toByteArray(Charsets.UTF_8)
         val sig = self.sign(bindInput(role, self.publicKey, nickBytes))
-        val plain = ByteWriter().bytes(self.publicKey).lp8(nickBytes).bytes(sig).toByteArray()
+        val plain = ByteWriter().bytes(self.publicKey).lp8(nickBytes).bytes(sig).u8(1).toByteArray()
         val nonce = MeshCrypto.random(MeshCrypto.NONCE_SIZE)
         val sealed = MeshCrypto.seal(session, nonce, role.toByteArray(), plain)
         return ByteWriter().u8(PairMsg.IDENTITY).bytes(nonce).bytes(sealed).toByteArray()
@@ -165,7 +165,8 @@ private class SessionKeys(keyingMaterial: BigInteger) {
         val sig = inner.bytes(MeshCrypto.SIG_SIZE)
         if (nickBytes.size > InnerMessage.MAX_NICK_BYTES) return null
         if (!MeshCrypto.verify(pub, bindInput(role, pub, nickBytes), sig)) return null
-        return PairPeer(pub, nickBytes.toString(Charsets.UTF_8))
+        // Optional capability in the PAKE-authenticated envelope. Legacy peers ignore this suffix.
+        return PairPeer(pub, nickBytes.toString(Charsets.UTF_8), inner.remaining > 0 && (inner.u8() and 1) != 0)
     }
 
     private fun bindInput(role: String, pub: ByteArray, nick: ByteArray) =

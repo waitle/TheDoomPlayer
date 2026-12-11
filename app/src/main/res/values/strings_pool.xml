@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pool_title">Memory layout</string>
+    <string name="pool_size">Pool size</string>
+    <string name="pool_used">%1$s / %2$s</string>
+    <string name="pool_free">%s free</string>
+    <string name="pool_over">%s over</string>
+    <string name="pool_tray">Not placed</string>
+    <string name="pool_no_room">Not enough room in the pool</string>
+    <string name="pool_context">Context %s</string>
+    <string name="pool_draft">Draft model</string>
+</resources>

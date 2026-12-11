@@ -34,4 +34,14 @@
     <string name="mr_credit">Método de recepción adaptado de MorseLightCrypt (© 2026 javimentallab, licencia MIT). Toca para ver la licencia.</string>
     <string name="mr_speed_short">Velocidad %1$d WPM</string>
     <string name="mr_mirror">Modo repetidor</string>
+    <string name="mr_mode_light">Luz</string>
+    <string name="mr_mode_sound">Sonido</string>
+    <string name="mr_mic_permission">Se necesita el micrófono para oír los pitidos Morse. El sonido solo se mide en este teléfono; no se graba ni se envía.</string>
+    <string name="mr_mic_permission_btn">Permitir micrófono</string>
+    <string name="mr_sound_paused">En pausa. Acerca el teléfono a los pitidos y pulsa Empezar a recibir.</string>
+    <string name="mr_sound_listen">Buscando un pitido constante…</string>
+    <string name="mr_sound_found">Pitido encontrado a %1$d Hz, leyendo…</string>
+    <string name="mr_sound_error">No se puede abrir el micrófono. Comprueba que ninguna otra app lo esté usando.</string>
+    <string name="mr_sound_relearn">Volver a escuchar</string>
+    <string name="mr_sound_hint">Lee pitidos, silbatos y tonos CW de radio entre 300 y 1500 Hz. Reduce otros sonidos mientras recibes.</string>
 </resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gl_builtin">内置指南</string>
+    <string name="gl_search_packs">按资料包名或文件名搜索</string>
+    <string name="gl_search_pack_docs">搜索文件名、标题或正文</string>
+    <string name="gl_search_in_doc">在此文档中搜索</string>
+    <string name="gl_contents">目录</string>
+    <string name="gl_no_packs">尚未安装资料包</string>
+    <string name="gl_section_unavailable">无法打开此章节</string>
+    <string name="gl_pack_unavailable">无法打开此资料包</string>
+    <string name="gl_files_range">第 %1$d–%2$d 项，共 %3$d 项</string>
+    <string name="gl_refine_results">仅显示前 %1$d 条结果。请缩小搜索范围以查找其他结果。</string>
+</resources>

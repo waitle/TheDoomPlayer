@@ -99,7 +99,7 @@
     <string name="set_about_title">来源 · 许可</string>
     <string name="about_disclaimer">免责声明：本应用内容为一般参考信息，不能代替医生或救援人员的判断。紧急情况请先拨打当地紧急电话。AI 回答可能有误，药量等数值务必核实。</string>
     <string name="about_models">AI 模型（由您选择）：Liquid AI LFM3 1.7B、Google Gemma 4 E4B——均为 litert-community 的 LiteRT-LM 转换版，各自适用其许可（LFM Open License、Gemma 条款）。</string>
-    <string name="about_maps">地图：© OpenStreetMap contributors，ODbL。© OpenMapTiles (CC BY), OSM Liberty (CC BY, BSD), Maki (CC0), Noto Sans (OFL), MapLibre Native (BSD)。 高程: Mapzen Terrain Tiles (SRTM — NASA/USGS, AWS Open Data).</string>
+    <string name="about_maps">地图：© OpenStreetMap contributors，ODbL。© OpenMapTiles (CC BY), OSM Liberty (CC BY, BSD), Maki (CC0), Noto Sans (OFL), MapLibre Native (BSD), BRouter (MIT)。 高程: Mapzen Terrain Tiles (SRTM — NASA/USGS, AWS Open Data).</string>
     <string name="about_guides">指南：由 AI 根据一般知识撰写的参考文档。仅部分条目（婴儿 CPR、气道梗阻、溺水：2025 年韩国心肺复苏指南；水的煮沸、消毒与日光消毒：CDC）已与官方资料核对，其余数值尚未与官方指南核对或经专家审阅。详见 docs/SOURCES.md。</string>
     <string name="about_sun">GPS 日出/日落采用 NOAA 简化公式，可能有几分钟误差。</string>
     <string name="mm_update_failed">%1$s 更新失败 — 仍可使用现有地图</string>

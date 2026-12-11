@@ -1,0 +1,22 @@
+<resources>
+    <string name="acoustic_title">Acoustic modem</string>
+    <string name="acoustic_hint">Start listening on the other phone before playing. Anyone nearby with a receiver can read text and coordinates. Mesh packets retain their room encryption.</string>
+    <string name="acoustic_text">Text to transmit</string>
+    <string name="acoustic_bytes">%1$d / %2$d bytes</string>
+    <string name="acoustic_location">Last coordinates</string>
+    <string name="acoustic_play">Play signal</string>
+    <string name="acoustic_playing">Playing signal…</string>
+    <string name="acoustic_played">Playback complete</string>
+    <string name="acoustic_listen">Listen for a signal</string>
+    <string name="acoustic_listening">Listening…</string>
+    <string name="acoustic_stop">Stop</string>
+    <string name="acoustic_received">Received</string>
+    <string name="acoustic_timeout">Timed out. Start listening and play the signal again.</string>
+    <string name="acoustic_error">Audio unavailable. Check the microphone or media output.</string>
+    <string name="acoustic_permission">Microphone permission is required to receive.</string>
+    <string name="acoustic_relay">Relay the latest chat packet</string>
+    <string name="acoustic_unavailable">Packet expired or exceeds the acoustic frame limit.</string>
+    <string name="acoustic_import">Pass received packet to mesh</string>
+    <string name="acoustic_imported">Accepted by the mesh router</string>
+    <string name="acoustic_ignored">Mesh unavailable, packet already seen, or packet rejected.</string>
+</resources>

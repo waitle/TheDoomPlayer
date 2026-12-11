@@ -48,6 +48,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -120,22 +121,33 @@ fun HomeScreen(onNav: (String) -> Unit, onAsk: (String) -> Unit) {
     val ctx = LocalContext.current
 
     val fix by app.location.fix.collectAsStateWithLifecycle()
-    val model by app.models.state.collectAsStateWithLifecycle()
+    // 모델 내려받기 진행률은 자주 바뀌지만 홈은 설치 여부만 본다. 진행률마다 홈 전체를 다시 그리지 않게 한다.
+    val modelState = app.models.state.collectAsStateWithLifecycle()
+    val modelMissing by remember {
+        derivedStateOf { modelState.value.let { it is ModelManager.State.NotInstalled || it is ModelManager.State.Failed } }
+    }
     val maps by app.maps.installed.collectAsStateWithLifecycle()
     val supplies by app.supplies.items.collectAsStateWithLifecycle()
     val rooms by app.mesh.rooms.collectAsStateWithLifecycle()
-    val meshMessages by app.mesh.messages.collectAsStateWithLifecycle()
+    // 모든 방의 메시지와 비콘 목록은 자주 바뀐다. 경고에 쓰는 결과가 같으면 홈을 다시 그리지 않게 State 로 넘긴다.
+    val meshMessages = app.mesh.messages.collectAsStateWithLifecycle()
     val battery = rememberBattery()
     val now = rememberNow(30_000L)
-    val beacons by app.beacon.sightings.collectAsStateWithLifecycle()
+    val beacons = app.beacon.sightings.collectAsStateWithLifecycle()
     BeaconListenWhileVisible()
 
     val f = fix
     val fixAge = f?.let { staleFixAgeMs(it.ageMs()) }
     val sunsetLeft = remember(now, f?.lat, f?.lon) { f?.let { Geo.minutesUntilSunset(it.lat, it.lon) } }
     // 오래된 내 위치로 계산한 거리와 방향은 사람을 엉뚱한 곳으로 보낼 수 있어 보여 주지 않는다.
-    val sos = unreadSos(rooms, meshMessages, now) { lat, lon ->
-        f?.takeIf { fixAge == null }?.let { Geo.formatDistance(Geo.distance(it.lat, it.lon, lat, lon)) + " " + Geo.cardinal(ctx, Geo.bearing(it.lat, it.lon, lat, lon)) }
+    // 위치가 오래됐을 때는 나이가 그릴 때마다 달라진다. 그 나이를 열쇠로 쓰면 매번 새로 만들게 되므로 쓸 수 있는 위치만 열쇠로 둔다.
+    val freshFix = f?.takeIf { fixAge == null }
+    val sos by remember(rooms, now, freshFix, ctx) {
+        derivedStateOf {
+            unreadSos(rooms, meshMessages.value, now) { lat, lon ->
+                freshFix?.let { Geo.formatDistance(Geo.distance(it.lat, it.lon, lat, lon)) + " " + Geo.cardinal(ctx, Geo.bearing(it.lat, it.lon, lat, lon)) }
+            }
+        }
     }
     // 밀어 치운 비상채널 경고는 새 메시지가 올 때까지 다시 띄우지 않는다.
     val sosKey = sos?.let { HomeDismissals.sosKey(it.roomId, it.lastAt) }
@@ -147,7 +159,7 @@ fun HomeScreen(onNav: (String) -> Unit, onAsk: (String) -> Unit) {
             charging = battery.charging,
             minutesToSunset = sunsetLeft,
             unreadMessages = rooms.filter { it.room.kind == RoomKind.DM || it.room.kind == RoomKind.GROUP }.sumOf { it.unread },
-            modelMissing = model is ModelManager.State.NotInstalled || model is ModelManager.State.Failed,
+            modelMissing = modelMissing,
             mapMissing = maps.isEmpty(),
             expiringSupplies = app.prefs.supplyExpiryDays.toLong().let { days -> supplies.count { SupplyLogic.isExpiring(it, days = days) } },
             lowSupplies = supplies.count { SupplyLogic.isLow(it) },
@@ -184,23 +196,7 @@ fun HomeScreen(onNav: (String) -> Unit, onAsk: (String) -> Unit) {
                 if (a.sos != null && sosKey != null) DismissableAlert(sosKey) { AlertCard(a, onDismiss = { HomeDismissals.dismiss(sosKey) }) { onNav(a.route) } }
                 else AlertCard(a) { onNav(a.route) }
             }
-            val beaconSos = beacons.filter { it.type == com.magicconch.survival.beacon.BeaconType.SOS }
-            val beaconKey = HomeDismissals.beaconKey(beaconSos.map { it.id.toString() })
-            if (beaconSos.isNotEmpty() && !HomeDismissals.isDismissed(beaconKey)) {
-                val first = beaconSos.first()
-                DismissableAlert(beaconKey) {
-                    AlertCard(
-                        HomeAlert(
-                            AlertLevel.DANGER,
-                            R.string.hm_beacon_sos,
-                            "map",
-                        ),
-                        titleText = if (beaconSos.size > 1) stringResource(R.string.hm_beacon_sos_many, beaconSos.size) else null,
-                        detailText = sightingTitle(first) + " · " + sightingDetail(first, now, f?.takeIf { fixAge == null }?.let { it.lat to it.lon }),
-                        onDismiss = { HomeDismissals.dismiss(beaconKey) },
-                    ) { onNav("map") }
-                }
-            }
+            BeaconSosAlert(beacons, now, f, onNav)
 
             if (slots.isEmpty() && !editing) {
                 OutlinedButton(onClick = { HomeEdit.editing = true; adding = true }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.hg_empty)) }
@@ -250,6 +246,32 @@ fun rememberHomeColumns(): Int {
     val wide = Tablet.isWide(conf.screenWidthDp, conf.screenHeightDp)
     val columnWidthDp = if (wide) Tablet.homeWidthDp(conf.screenWidthDp) else conf.screenWidthDp
     return HomeLayout.columnsFor(columnWidthDp - 28, fontScale)
+}
+
+/**
+ * 주변 SOS 비콘 경고. 비콘 목록은 스캔마다 바뀌므로 여기서만 읽어, 바뀔 때 홈 전체가 아니라 이 칸만 다시 그린다.
+ * SOS 가 아닌 비콘의 변화로는 다시 그리지 않는다.
+ */
+@Composable
+private fun BeaconSosAlert(beacons: androidx.compose.runtime.State<List<com.magicconch.survival.beacon.Sighting>>, now: Long, f: com.magicconch.survival.location.Fix?, onNav: (String) -> Unit) {
+    val beaconSos by remember(beacons) { derivedStateOf { beacons.value.filter { it.type == com.magicconch.survival.beacon.BeaconType.SOS } } }
+    val beaconKey = HomeDismissals.beaconKey(beaconSos.map { it.id.toString() })
+    if (beaconSos.isNotEmpty() && !HomeDismissals.isDismissed(beaconKey)) {
+        val first = beaconSos.first()
+        val fixAge = f?.let { staleFixAgeMs(it.ageMs()) }
+        DismissableAlert(beaconKey) {
+            AlertCard(
+                HomeAlert(
+                    AlertLevel.DANGER,
+                    R.string.hm_beacon_sos,
+                    "map",
+                ),
+                titleText = if (beaconSos.size > 1) stringResource(R.string.hm_beacon_sos_many, beaconSos.size) else null,
+                detailText = sightingTitle(first) + " · " + sightingDetail(first, now, f?.takeIf { fixAge == null }?.let { it.lat to it.lon }),
+                onDismiss = { HomeDismissals.dismiss(beaconKey) },
+            ) { onNav("map") }
+        }
+    }
 }
 
 /** 옆으로 밀어 치울 수 있는 경고. 끝까지 밀면 [key] 를 치운 것으로 남긴다. */
@@ -689,6 +711,8 @@ fun LocateContent(onOpenArticle: (String) -> Unit) {
                 Text(stringResource(R.string.hm_locate_stale, stringResource(age.res, age.value)), fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = Amber)
             }
             Text(Geo.formatCoord(f.lat, f.lon, app.prefs.coordDms), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+            com.magicconch.survival.location.GridRef.toKoreanGrid(f.lat, f.lon)?.let { LabelValue(stringResource(R.string.ln_kgrid), it) }
+            com.magicconch.survival.location.GridRef.toMgrs(f.lat, f.lon)?.let { LabelValue("MGRS", it) }
             LabelValue(stringResource(R.string.hm_locate_accuracy), if (f.accuracy >= 0) "±${f.accuracy.toInt()} m" else stringResource(R.string.hm_locate_unknown))
             LabelValue(stringResource(R.string.hm_locate_altitude), "${f.alt.toInt()} m")
             height?.let { LabelValue(stringResource(R.string.vt_title), it) }

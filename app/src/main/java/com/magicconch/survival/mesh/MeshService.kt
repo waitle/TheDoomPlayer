@@ -70,11 +70,21 @@ class MeshService : Service() {
         private const val NOTIF_ID = 8
         const val ACTION_STOP = "com.magicconch.survival.STOP_MESH"
 
+        /** 뒤에서 막혀 아직 띄우지 못한 시작이 있는지. 앱 화면이 뜰 때 [resumeIfPending] 이 이어 띄운다. */
+        @Volatile private var pending = false
+
         fun start(ctx: Context) {
-            ctx.startForegroundService(Intent(ctx, MeshService::class.java))
+            // 앱이 화면 없이 뒤에서 뜬 때(설치 직후, 시스템이 다시 띄운 때 등)는 안드로이드 12부터 포그라운드 서비스를 못 띄운다.
+            // 그때 죽지 않고 기억해 두었다가 화면이 뜰 때 다시 띄운다.
+            pending = try {
+                ctx.startForegroundService(Intent(ctx, MeshService::class.java)); false
+            } catch (e: IllegalStateException) { true }
         }
 
+        fun resumeIfPending(ctx: Context) { if (pending) start(ctx) }
+
         fun stop(ctx: Context) {
+            pending = false
             ctx.stopService(Intent(ctx, MeshService::class.java))
         }
     }

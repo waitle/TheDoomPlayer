@@ -34,4 +34,14 @@
     <string name="mr_credit">روش دریافت از MorseLightCrypt (© 2026 javimentallab، مجوز MIT) گرفته شده است. برای دیدن مجوز بزنید.</string>
     <string name="mr_speed_short">سرعت %1$d WPM</string>
     <string name="mr_mirror">حالت تکرارکننده</string>
+    <string name="mr_mode_light">نور</string>
+    <string name="mr_mode_sound">صدا</string>
+    <string name="mr_mic_permission">برای شنیدن بوق‌های مورس به میکروفون نیاز است. صدا فقط روی همین گوشی سنجیده می‌شود و ضبط یا ارسال نمی‌شود.</string>
+    <string name="mr_mic_permission_btn">اجازهٔ میکروفون</string>
+    <string name="mr_sound_paused">متوقف. گوشی را نزدیک بوق بگیرید و «شروع دریافت» را بزنید.</string>
+    <string name="mr_sound_listen">در جست‌وجوی بوق یکنواخت…</string>
+    <string name="mr_sound_found">بوق %1$d هرتز پیدا شد، در حال خواندن…</string>
+    <string name="mr_sound_error">میکروفون باز نمی‌شود. بررسی کنید برنامهٔ دیگری از آن استفاده نکند.</string>
+    <string name="mr_sound_relearn">گوش دادن دوباره</string>
+    <string name="mr_sound_hint">بوق، سوت و سیگنال CW بی‌سیم بین ۳۰۰ تا ۱۵۰۰ هرتز را می‌خواند. هنگام دریافت صداهای دیگر را کم کنید.</string>
 </resources>

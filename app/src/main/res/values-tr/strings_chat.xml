@@ -59,4 +59,12 @@
     <string name="ch_model_import_failed">İçe aktarma başarısız: %1$s</string>
     <string name="ch_llm_load_failed">Model yüklenemedi.</string>
     <string name="ch_llm_not_loaded">Model yüklü değil.</string>
+    <string name="ch_history">Sohbet geçmişi</string>
+    <string name="ch_history_empty">Kayıtlı sohbet yok. Bir soru sorduğunuzda sohbet buraya kaydedilir.</string>
+    <string name="ch_history_delete_all">Tümünü sil</string>
+    <string name="ch_history_delete_all_q">Kayıtlı tüm sohbetler silinsin mi? Geri alınamaz.</string>
+    <string name="ch_history_delete_q">Bu sohbet silinsin mi?</string>
+    <string name="ch_history_count">%1$d mesaj</string>
+    <string name="ch_history_current">Şu anki</string>
+    <string name="ch_history_photo_gone">Fotoğraflar geçmişte saklanmaz</string>
 </resources>

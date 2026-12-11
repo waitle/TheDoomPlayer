@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pool_title">Bellek yerleşimi</string>
+    <string name="pool_size">Havuz boyutu</string>
+    <string name="pool_used">%1$s / %2$s</string>
+    <string name="pool_free">%s boş</string>
+    <string name="pool_over">%s fazla</string>
+    <string name="pool_tray">Yerleştirilmemiş</string>
+    <string name="pool_no_room">Havuzda yer yok</string>
+    <string name="pool_context">Bağlam %s</string>
+    <string name="pool_draft">Taslak model</string>
+</resources>

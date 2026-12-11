@@ -34,4 +34,14 @@
     <string name="mr_credit">שיטת הקליטה מבוססת על MorseLightCrypt (© 2026 javimentallab, רישיון MIT). הקישו כדי להציג את הרישיון.</string>
     <string name="mr_speed_short">מהירות %1$d WPM</string>
     <string name="mr_mirror">מצב ממסר</string>
+    <string name="mr_mode_light">אור</string>
+    <string name="mr_mode_sound">צליל</string>
+    <string name="mr_mic_permission">נדרש מיקרופון כדי לשמוע צפצופי מורס. הצליל נמדד רק בטלפון הזה ואינו מוקלט או נשלח.</string>
+    <string name="mr_mic_permission_btn">לאפשר מיקרופון</string>
+    <string name="mr_sound_paused">מושהה. קרבו את הטלפון לצפצוף ולחצו על התחלת קליטה.</string>
+    <string name="mr_sound_listen">מחפש צפצוף יציב…</string>
+    <string name="mr_sound_found">נמצא צפצוף ב-%1$d הרץ, קורא…</string>
+    <string name="mr_sound_error">לא ניתן לפתוח את המיקרופון. בדקו שאף אפליקציה אחרת לא משתמשת בו.</string>
+    <string name="mr_sound_relearn">להאזין מחדש</string>
+    <string name="mr_sound_hint">קורא צפצופים, שריקות ואותות CW של קשר בין 300 ל-1500 הרץ. הנמיכו צלילים אחרים בזמן הקליטה.</string>
 </resources>

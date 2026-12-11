@@ -59,4 +59,12 @@
     <string name="ch_model_import_failed">Error al importar: %1$s</string>
     <string name="ch_llm_load_failed">No se pudo cargar el modelo.</string>
     <string name="ch_llm_not_loaded">El modelo no está cargado.</string>
+    <string name="ch_history">Historial de chats</string>
+    <string name="ch_history_empty">Aún no hay chats guardados. Se guardan aquí cuando haces una pregunta.</string>
+    <string name="ch_history_delete_all">Eliminar todo</string>
+    <string name="ch_history_delete_all_q">¿Eliminar todos los chats guardados? No se puede deshacer.</string>
+    <string name="ch_history_delete_q">¿Eliminar este chat?</string>
+    <string name="ch_history_count">%1$d mensajes</string>
+    <string name="ch_history_current">Actual</string>
+    <string name="ch_history_photo_gone">Las fotos no se guardan en el historial</string>
 </resources>

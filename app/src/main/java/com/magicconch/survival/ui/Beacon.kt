@@ -34,6 +34,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -168,7 +169,9 @@ fun BeaconScreen(onFind: (String) -> Unit = {}) {
         val btOn by app.beacon.btOn.collectAsStateWithLifecycle()
         // 블루투스가 꺼져 있으면 아무것도 나가지 않으므로 보내는 중이라고 하지 않고 그 원인을 제목으로 보인다. 켜면 저절로 이어 보낸다.
         val paused = tx != null && !btOn
-        problem?.takeUnless { paused && it.res == R.string.wk_beacon_err_bt_off }?.let { Text(it.text(), fontSize = 13.sp, color = Sos) }
+        // 블루투스가 꺼진 것은 아래 안내가 알리고 바로 켜게 한다.
+        BluetoothOffPrompt(stringResource(R.string.ci_bt_off))
+        problem?.takeUnless { !btOn && it.res == R.string.wk_beacon_err_bt_off }?.let { Text(it.text(), fontSize = 13.sp, color = Sos) }
         if (tx != null) {
             InfoCard {
                 val f = fix
@@ -201,7 +204,7 @@ fun BeaconScreen(onFind: (String) -> Unit = {}) {
             OutlinedButton(onClick = { run { app.beacon.refreshScan() } }) { Text(stringResource(R.string.wk_beacon_allow_perm)) }
         } else if (sightings.isEmpty()) Text(stringResource(R.string.wk_beacon_none), fontSize = 13.sp)
         val medicals by app.beacon.medicals.collectAsStateWithLifecycle()
-        sightings.forEach { s -> SightingCard(s, now, fix?.let { f -> f.lat to f.lon }, medicals[s.id]) { onFind(BeaconCodec.idHex(s.id)) } }
+        sightings.forEach { s -> key(s.id) { SightingCard(s, now, fix?.let { f -> f.lat to f.lon }, medicals[s.id]) { onFind(BeaconCodec.idHex(s.id)) } } }
     }
 }
 

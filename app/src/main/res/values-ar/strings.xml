@@ -99,7 +99,7 @@
     <string name="set_about_title">المصادر · التراخيص</string>
     <string name="about_disclaimer">إخلاء مسؤولية: محتوى التطبيق معلومات مرجعية عامة ولا يغني عن تقدير الطبيب أو فرق الإنقاذ. في الطوارئ اتصل أولاً بالرقم المحلي. قد تخطئ إجابات الذكاء الاصطناعي، فتحقق دائماً من الأرقام مثل جرعات الأدوية.</string>
     <string name="about_models">نماذج الذكاء الاصطناعي (باختيارك): Liquid AI LFM3 1.7B وGoogle Gemma 4 E4B — جميعها تحويلات LiteRT-LM من litert-community ولكل منها ترخيصه (LFM Open License وشروط Gemma).</string>
-    <string name="about_maps">الخرائط: © مساهمو OpenStreetMap، ترخيص ODbL. © OpenMapTiles (CC BY), OSM Liberty (CC BY, BSD), Maki (CC0), Noto Sans (OFL), MapLibre Native (BSD). الارتفاع: Mapzen Terrain Tiles (SRTM — NASA/USGS, AWS Open Data).</string>
+    <string name="about_maps">الخرائط: © مساهمو OpenStreetMap، ترخيص ODbL. © OpenMapTiles (CC BY), OSM Liberty (CC BY, BSD), Maki (CC0), Noto Sans (OFL), MapLibre Native (BSD), BRouter (MIT). الارتفاع: Mapzen Terrain Tiles (SRTM — NASA/USGS, AWS Open Data).</string>
     <string name="about_guides">الأدلة: وثائق مرجعية كتبها الذكاء الاصطناعي من معرفة عامة. لم تُقارن بالمصادر الرسمية إلا بنود قليلة (الإنعاش القلبي الرئوي للرضع والاختناق والغرق: إرشادات الإنعاش الكورية 2025؛ غلي المياه وتطهيرها وتطهيرها بالشمس: CDC)، أما بقية الأرقام فلم تُراجَع بعد مع الإرشادات الرسمية أو الخبراء. التفاصيل في docs/SOURCES.md.</string>
     <string name="about_sun">يعتمد الشروق والغروب عبر GPS صيغة NOAA المبسطة وقد يختلفان ببضع دقائق.</string>
     <string name="mm_update_failed">فشل تحديث %1$s — تبقى الخريطة الحالية صالحة</string>

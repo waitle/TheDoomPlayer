@@ -104,6 +104,8 @@ class MapManager(private val ctx: Context, private val prefs: Prefs, private val
 
     private val _installed = MutableStateFlow<List<File>>(emptyList())
     val installed: StateFlow<List<File>> = _installed
+    private val _mapVersion = MutableStateFlow(0)
+    internal val mapVersion: StateFlow<Int> = _mapVersion
     private val _downloads = MutableStateFlow<Map<String, MapDownload>>(emptyMap())
     val downloads: StateFlow<Map<String, MapDownload>> = _downloads
     private val _message = MutableStateFlow<String?>(null)
@@ -318,8 +320,11 @@ class MapManager(private val ctx: Context, private val prefs: Prefs, private val
             val bak = File(dir, r.fileName + ".bak")
             bak.delete()
             if (dst.exists()) dst.renameTo(bak)
-            if (tmp.renameTo(dst)) { bak.delete(); _message.value = str(R.string.mm_updated, nm(r)) }
-            else { bak.renameTo(dst); tmp.delete(); _message.value = str(R.string.mm_apply_failed, nm(r)) }
+            if (tmp.renameTo(dst)) {
+                bak.delete()
+                _mapVersion.update { it + 1 }
+                _message.value = str(R.string.mm_updated, nm(r))
+            } else { bak.renameTo(dst); tmp.delete(); _message.value = str(R.string.mm_apply_failed, nm(r)) }
         } else {
             tmp.delete(); _message.value = str(R.string.mm_bad_file, nm(r))
         }

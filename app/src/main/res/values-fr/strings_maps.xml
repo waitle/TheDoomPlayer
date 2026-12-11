@@ -84,4 +84,8 @@
     <string name="mp_zoom_in">Zoom avant</string>
     <string name="mp_zoom_out">Zoom arrière</string>
     <string name="mp_route_rename_fail">Impossible de renommer l’itinéraire</string>
+    <string name="mp_gps_off_app">GPS non utilisé</string>
+    <string name="mp_gps_off_device">Localisation de l’appareil désactivée</string>
+    <string name="mp_turn_on">Activer</string>
+    <string name="mp_open_settings">Réglages</string>
 </resources>

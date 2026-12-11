@@ -34,4 +34,14 @@
     <string name="mr_credit">수신 방식은 MorseLightCrypt(© 2026 javimentallab, MIT 라이선스)를 옮겨 왔습니다. 눌러서 라이선스 보기.</string>
     <string name="mr_speed_short">속도 %1$d WPM</string>
     <string name="mr_mirror">리피터 모드</string>
+    <string name="mr_mode_light">불빛</string>
+    <string name="mr_mode_sound">소리</string>
+    <string name="mr_mic_permission">모스 삐 소리를 들으려면 마이크가 필요합니다. 소리는 이 휴대폰 안에서 세기만 재고 녹음하거나 보내지 않습니다.</string>
+    <string name="mr_mic_permission_btn">마이크 허용</string>
+    <string name="mr_sound_paused">멈춤. 삐 소리 가까이에 휴대폰을 두고 수신 시작을 누르세요.</string>
+    <string name="mr_sound_listen">일정한 삐 소리를 찾는 중…</string>
+    <string name="mr_sound_found">%1$d Hz 삐 소리를 찾았습니다. 읽는 중…</string>
+    <string name="mr_sound_error">마이크를 열 수 없습니다. 다른 앱이 쓰고 있는지 확인하세요.</string>
+    <string name="mr_sound_relearn">다시 듣기</string>
+    <string name="mr_sound_hint">300~1500 Hz의 삐 소리, 호루라기, 무전기 CW 신호를 읽습니다. 받는 동안 다른 소리는 줄여 주세요.</string>
 </resources>

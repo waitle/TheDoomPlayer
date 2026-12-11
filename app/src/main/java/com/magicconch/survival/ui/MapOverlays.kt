@@ -47,8 +47,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -98,7 +98,7 @@ fun MapRoundButton(
     modifier: Modifier = Modifier,
     size: Dp = 44.dp,
     active: Boolean = false,
-    rotation: Float = 0f,
+    rotation: (() -> Float)? = null,
 ) {
     Surface(
         onClick = onClick,
@@ -108,7 +108,8 @@ fun MapRoundButton(
         contentColor = if (active) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
         shadowElevation = ChromeShadow,
     ) {
-        Box(contentAlignment = Alignment.Center) { Icon(icon, description, Modifier.rotate(rotation)) }
+        // 지도가 돌 때마다 다시 구성하지 않고 그릴 때만 각도를 읽는다. 돌지 않는 버튼에는 레이어를 만들지 않는다.
+        Box(contentAlignment = Alignment.Center) { Icon(icon, description, if (rotation != null) Modifier.graphicsLayer { rotationZ = rotation() } else Modifier) }
     }
 }
 

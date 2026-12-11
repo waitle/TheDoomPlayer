@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rt_dl_title">נתוני ניווט %1$s</string>
+    <string name="rt_format">סוג מפה</string>
+    <string name="rt_format_basic">מפה בסיסית</string>
+    <string name="rt_format_routable">מפה עם ניווט</string>
+    <string name="rt_clear_confirm">למחוק את נתוני הניווט (%1$s)?</string>
+    <string name="rt_data">נתוני ניווט %1$s</string>
+    <string name="rt_data_partial">נתוני ניווט %1$d/%2$d</string>
+    <string name="rt_data_downloading">נתוני ניווט %1$s / %2$s</string>
+    <string name="rt_data_failed">הורדת נתוני הניווט נכשלה</string>
+    <string name="rt_retry">נסה שוב</string>
+    <string name="rt_directions">ניווט</string>
+    <string name="rt_walk">הליכה</string>
+    <string name="rt_bike">אופניים</string>
+    <string name="rt_car">רכב</string>
+    <string name="rt_finding">מחפש מסלול…</string>
+    <string name="rt_no_data">אין נתוני ניווט לאזור הזה</string>
+    <string name="rt_get_data">הורד נתונים</string>
+    <string name="rt_not_found">לא נמצא מסלול</string>
+    <string name="rt_no_fix">מאתר את מיקומך</string>
+    <string name="rt_off_route">יצאת מהמסלול · מחשב מחדש</string>
+    <string name="rt_in">בעוד %1$s</string>
+    <string name="rt_turn_straight">המשך ישר</string>
+    <string name="rt_turn_left">פנה שמאלה</string>
+    <string name="rt_turn_slight_left">קצת שמאלה</string>
+    <string name="rt_turn_sharp_left">פנייה חדה שמאלה</string>
+    <string name="rt_turn_right">פנה ימינה</string>
+    <string name="rt_turn_slight_right">קצת ימינה</string>
+    <string name="rt_turn_sharp_right">פנייה חדה ימינה</string>
+    <string name="rt_turn_keep_left">הישאר משמאל</string>
+    <string name="rt_turn_keep_right">הישאר מימין</string>
+    <string name="rt_turn_u">בצע פניית פרסה</string>
+    <string name="rt_turn_roundabout">כיכר, יציאה %1$d</string>
+    <string name="rt_turn_exit_left">יציאה משמאל</string>
+    <string name="rt_turn_exit_right">יציאה מימין</string>
+    <string name="rt_turn_arrive">הגעה</string>
+    <string name="rt_steps">שלבים</string>
+    <string name="rt_end">סיום</string>
+    <string name="rt_min">%1$d דק׳</string>
+    <string name="rt_hour_min">%1$d שע׳ %2$d דק׳</string>
+    <string name="rt_eta">הגעה %1$s</string>
+    <string name="rt_arrived">הגעת</string>
+    <string name="rt_then">אחר כך</string>
+    <string name="rt_follow">מעקב</string>
+</resources>

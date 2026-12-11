@@ -84,4 +84,8 @@
     <string name="mp_zoom_in">Zoom in</string>
     <string name="mp_zoom_out">Zoom out</string>
     <string name="mp_route_rename_fail">Couldn\'t rename the route</string>
+    <string name="mp_gps_off_app">GPS not in use</string>
+    <string name="mp_gps_off_device">Device location off</string>
+    <string name="mp_turn_on">Turn on</string>
+    <string name="mp_open_settings">Settings</string>
 </resources>

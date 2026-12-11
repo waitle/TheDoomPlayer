@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gl_builtin">راهنماهای داخلی</string>
+    <string name="gl_search_packs">جست‌وجو بر اساس نام بسته یا فایل</string>
+    <string name="gl_search_pack_docs">جست‌وجو در نام فایل‌ها، عنوان‌ها یا متن</string>
+    <string name="gl_search_in_doc">جست‌وجو در این سند</string>
+    <string name="gl_contents">فهرست مطالب</string>
+    <string name="gl_no_packs">هیچ بسته‌ای نصب نشده است</string>
+    <string name="gl_section_unavailable">این بخش باز نمی‌شود</string>
+    <string name="gl_pack_unavailable">این بسته باز نمی‌شود</string>
+    <string name="gl_files_range">%1$d تا %2$d از %3$d</string>
+    <string name="gl_refine_results">فقط نتایج نخست (%1$d مورد) نمایش داده شده‌اند. برای یافتن موارد دیگر، جست‌وجو را محدودتر کنید.</string>
+</resources>

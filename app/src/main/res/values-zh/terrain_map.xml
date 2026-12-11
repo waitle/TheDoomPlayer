@@ -1,0 +1,9 @@
+<resources>
+    <string name="terrain_pin_a">A · 起点</string>
+    <string name="terrain_pin_b">B · 终点</string>
+    <string name="terrain_enter_coordinates">输入坐标</string>
+    <string name="terrain_tap_a">点按地图设置起点。</string>
+    <string name="terrain_tap_b">点按距离 A 点 1 米至 20 公里的终点。</string>
+    <string name="terrain_map_time_key">半径 %1$d 公里 · 绿色 10 分钟内 · 黄色 20 分钟内 · 棕色 30 分钟内</string>
+    <string name="terrain_map_sight_key">半径 %1$d 公里 · 绿色 可见 · 棕色 遮挡</string>
+</resources>

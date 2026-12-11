@@ -47,6 +47,7 @@ class PackStore(private val conn: SQLiteConnection, path: String, bytes: Long) :
     private val dfCache = HashMap<String, Int>()
     private val ddfCache = HashMap<String, Int>()
     private val n: Int
+    private val canMatchColumns: Boolean
     /** 문서 층(v2)이 있는지. 없으면 [route] 는 비고 [PackLibrary] 는 이 샤드의 본문 색인을 늘 찾는다. */
     val tiered: Boolean
 
@@ -80,6 +81,7 @@ class PackStore(private val conn: SQLiteConnection, path: String, bytes: Long) :
         )
         n = info.chunkCount.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
         tiered = format >= 2
+        canMatchColumns = meta[PackFormat.Meta.BODY_DETAIL] != "none"
         stop = HashSet<String>().also { s -> conn.prepare("SELECT term FROM stop").use { st -> while (st.step()) s += st.getText(0) } }
         // 읽기 전용 팩: 메모리 맵으로 읽고(256MB 창), 쓰기는 막는다. 실패해도 검색에는 지장이 없다.
         runCatching { conn.execSQL("PRAGMA mmap_size=268435456") }
@@ -105,7 +107,7 @@ class PackStore(private val conn: SQLiteConnection, path: String, bytes: Long) :
     private fun idfLocked(term: String): Double = Bm25.idf(n, dfLocked(term))
 
     private class Row(val id: Long, val doc: Long, val heading: String, val cluster: Long, val off: Int, val len: Int, val tokens: Int)
-    private class Doc(val key: String, val title: String, val category: String, val tags: List<String>, val emergency: Boolean, val path: String) {
+    private class Doc(val key: String, val title: String, val category: String, val tags: List<String>, val emergency: Boolean, val path: String, val source: String) {
         val topic: Set<String> = Tokenizer.tokenize(title + " " + tags.joinToString(" ")).filterNot { it.startsWith("^") }.toSet()
     }
 
@@ -187,6 +189,81 @@ class PackStore(private val conn: SQLiteConnection, path: String, bytes: Long) :
         return search(q, limit).map { it.hit.chunk.article }.distinctBy { it.id }.take(limit)
     }
 
+    /** 찾기 화면의 리터럴 검색. 원본 키·경로는 FTS에 없으므로 작은 docs 표에서 찾고, 본문은 FTS 후보만 푼다. */
+    internal fun browseMatches(text: String, limit: Int, namesOnly: Boolean): List<BrowseMatch> = synchronized(lock) {
+        val found = LinkedHashMap<Long, BrowseMatch>()
+        val sql = """SELECT id, CASE
+            WHEN lower(title) = lower(?1) OR lower(key) = lower(?1) OR lower(source) = lower(?1)
+              OR lower(substr(replace(source,'\','/'), -length(?1)-1)) = '/' || lower(?1) THEN 0
+            WHEN instr(lower(title), lower(?1)) = 1 OR instr(lower(key), lower(?1)) = 1 THEN 1 ELSE 2 END AS priority
+            FROM docs WHERE instr(lower(title), lower(?1)) > 0 OR instr(lower(key), lower(?1)) > 0
+              OR instr(lower(source), lower(?1)) > 0 OR instr(lower(${pathColumn()}), lower(?1)) > 0
+            ORDER BY priority, id LIMIT ?2"""
+        conn.prepare(sql).use { st ->
+            st.bindText(1, text)
+            st.bindLong(2, limit.toLong())
+            while (st.step()) {
+                val id = st.getLong(0)
+                found[id] = BrowseMatch(id, st.getInt(1))
+            }
+        }
+        if (namesOnly || found.size >= limit) return found.values.toList()
+
+        // 한글의 ^첫글자는 어절 중간 찾기를 막으므로 두 글자 조각을 쓴다. 영문은 단어 접두도 후보에 넣는다.
+        val terms = Tokenizer.tokenize(text).filter { it.length >= 2 && !it.startsWith('^') }.distinct().take(PackFormat.MAX_OR_TERMS)
+        if (terms.isEmpty()) return found.values.toList()
+        val termsQuery = terms.joinToString(" AND ") { token -> if (token.any { it in '가'..'힣' }) quote(token) else quote(token) + "*" }
+        val match = if (canMatchColumns) "{heading body} : ($termsQuery)" else termsQuery
+        val bodySql = "SELECT c.id,c.doc,c.heading,c.cluster,c.off,c.len,c.tokens FROM fts JOIN chunks c ON c.id=fts.rowid " +
+            "WHERE fts MATCH ? ORDER BY fts.rowid"
+        conn.prepare(bodySql).use { st ->
+            st.bindText(1, match)
+            while (found.size < limit && st.step()) {
+                val doc = st.getLong(1)
+                if (doc in found) continue
+                val row = readRow(st)
+                val preview = matchingPreview(row, text) ?: continue
+                found[doc] = BrowseMatch(doc, 3, row.id, row.heading, preview)
+            }
+        }
+        found.values.toList()
+    }
+
+    internal fun browseResult(match: BrowseMatch): DocSearchResult? = synchronized(lock) {
+        val doc = summaryLocked(match.docId) ?: return null
+        val sectionIndex = match.chunkId?.let { chunk ->
+            sectionsLocked(match.docId).firstOrNull { chunk in it.firstChunk..it.lastChunk }?.index
+        }
+        DocSearchResult(doc, match.heading, match.preview.ifEmpty { doc.source.ifEmpty { doc.key } }, sectionIndex, match.chunkId)
+    }
+
+    /** 특정 문서만 순서대로 훑으므로 FTS에 없는 한 글자·기호·단어 중간도 찾는다. */
+    internal fun findInDocument(docId: Long, text: String, limit: Int): List<ChunkText> = synchronized(lock) {
+        val result = ArrayList<ChunkText>()
+        val articleId = PackFormat.articleId(info.id, info.shard, docId)
+        conn.prepare("SELECT id,doc,heading,cluster,off,len,tokens FROM chunks WHERE doc=? ORDER BY id").use { st ->
+            st.bindLong(1, docId)
+            while (result.size < limit && st.step()) {
+                val row = readRow(st)
+                val preview = matchingPreview(row, text) ?: continue
+                result += ChunkText(articleId, row.id, row.heading, preview)
+            }
+        }
+        result
+    }
+
+    private fun matchingPreview(row: Row, query: String): String? {
+        val body = textLocked(row).replace("**", "")
+        val index = body.indexOf(query, ignoreCase = true)
+        if (index < 0 && !row.heading.contains(query, ignoreCase = true)) return null
+        val from = (index - 42).coerceAtLeast(0)
+        val to = (from + 160).coerceAtMost(body.length)
+        val preview = body.substring(from, to).replace(WHITESPACE, " ").trim()
+        return (if (from > 0) "…" else "") + preview + (if (to < body.length) "…" else "")
+    }
+
+    private fun readRow(st: SQLiteStatement) = Row(st.getLong(0), st.getLong(1), st.getText(2), st.getLong(3), st.getInt(4), st.getInt(5), st.getInt(6))
+
     private fun quote(token: String): String = "\"" + token.replace("\"", "\"\"") + "\""
 
     private fun candidates(match: String, limit: Int): List<Long> {
@@ -218,7 +295,7 @@ class PackStore(private val conn: SQLiteConnection, path: String, bytes: Long) :
         val marks = ids.joinToString(",") { "?" }
         conn.prepare("SELECT id, doc, heading, cluster, off, len, tokens FROM chunks WHERE id IN ($marks)").use { st ->
             ids.forEachIndexed { i, id -> st.bindLong(i + 1, id) }
-            while (st.step()) out += Row(st.getLong(0), st.getLong(1), st.getText(2), st.getLong(3), st.getInt(4), st.getInt(5), st.getInt(6))
+            while (st.step()) out += readRow(st)
         }
         return out
     }
@@ -373,7 +450,7 @@ class PackStore(private val conn: SQLiteConnection, path: String, bytes: Long) :
         } else emptyList()
         return DocSummary(
             PackFormat.articleId(info.id, info.shard, docId), d.key, d.title, d.category, d.path, d.tags,
-            (last - first + 1).coerceAtLeast(0).toInt(), keywords,
+            (last - first + 1).coerceAtLeast(0).toInt(), keywords, d.emergency, d.source,
         )
     }
 
@@ -456,7 +533,7 @@ class PackStore(private val conn: SQLiteConnection, path: String, bytes: Long) :
         conn.prepare("SELECT id, doc, heading, cluster, off, len, tokens FROM chunks WHERE id BETWEEN ? AND ? ORDER BY id").use { st ->
             st.bindLong(1, first)
             st.bindLong(2, last)
-            while (st.step()) out += Row(st.getLong(0), st.getLong(1), st.getText(2), st.getLong(3), st.getInt(4), st.getInt(5), st.getInt(6))
+            while (st.step()) out += readRow(st)
         }
         return out
     }
@@ -471,12 +548,12 @@ class PackStore(private val conn: SQLiteConnection, path: String, bytes: Long) :
     }
 
     private fun doc(id: Long): Doc? =
-        conn.prepare("SELECT key, title, category, tags, emergency, ${pathColumn()} FROM docs WHERE id = ?").use { st ->
+        conn.prepare("SELECT key, title, category, tags, emergency, ${pathColumn()}, coalesce(source,'') FROM docs WHERE id = ?").use { st ->
             st.bindLong(1, id)
             if (!st.step()) return null
             Doc(
                 st.getText(0), st.getText(1), st.getText(2), st.getText(3).split(',').map { it.trim() }.filter { it.isNotEmpty() },
-                st.getLong(4) != 0L, PackFormat.normalizePath(st.getText(5)),
+                st.getLong(4) != 0L, PackFormat.normalizePath(st.getText(5)), st.getText(6),
             )
         }
 
@@ -500,6 +577,7 @@ class PackStore(private val conn: SQLiteConnection, path: String, bytes: Long) :
     }
 
     private companion object {
+        val WHITESPACE = Regex("\\s+")
         /** 열린 모든 샤드가 함께 쓰는 풀린 클러스터 캐시(LRU). 샤드마다 따로 두면 샤드 수에 비례해 메모리가 는다. */
         const val CLUSTER_CACHE = 48
         const val DF_CACHE = 4096

@@ -1,0 +1,9 @@
+<resources>
+    <string name="terrain_pin_a">A · Origin</string>
+    <string name="terrain_pin_b">B · Destination</string>
+    <string name="terrain_enter_coordinates">Coordinates</string>
+    <string name="terrain_tap_a">Tap the map to set the origin.</string>
+    <string name="terrain_tap_b">Tap a destination 1 m to 20 km from A.</string>
+    <string name="terrain_map_time_key">Within %1$d km · Green ≤10 min · Amber ≤20 min · Brown ≤30 min</string>
+    <string name="terrain_map_sight_key">Within %1$d km · Green visible · Brown blocked</string>
+</resources>

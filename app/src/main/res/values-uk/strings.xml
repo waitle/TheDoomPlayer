@@ -99,7 +99,7 @@
     <string name="set_about_title">Джерела · ліцензії</string>
     <string name="about_disclaimer">Застереження: матеріали застосунку мають довідковий характер і не замінюють рішення лікаря чи рятувальників. У надзвичайній ситуації спершу телефонуйте на місцевий номер. Відповіді ШІ можуть бути хибними; завжди перевіряйте цифри, як-от дозування ліків.</string>
     <string name="about_models">Моделі ШІ (на вибір): Liquid AI LFM3 1.7B, Google Gemma 4 E4B — усі у форматі LiteRT-LM від litert-community, кожна зі своєю ліцензією (LFM Open License, умови Gemma).</string>
-    <string name="about_maps">Мапи: © OpenStreetMap contributors, ODbL. © OpenMapTiles (CC BY), OSM Liberty (CC BY, BSD), Maki (CC0), Noto Sans (OFL), MapLibre Native (BSD). Висоти: Mapzen Terrain Tiles (SRTM — NASA/USGS, AWS Open Data).</string>
+    <string name="about_maps">Мапи: © OpenStreetMap contributors, ODbL. © OpenMapTiles (CC BY), OSM Liberty (CC BY, BSD), Maki (CC0), Noto Sans (OFL), MapLibre Native (BSD), BRouter (MIT). Висоти: Mapzen Terrain Tiles (SRTM — NASA/USGS, AWS Open Data).</string>
     <string name="about_guides">Довідники: довідкові матеріали, написані ШІ на основі загальних знань. Лише окремі розділи (СЛР немовлят, удушення, утоплення: корейські рекомендації зі СЛР 2025; кип\'ятіння, знезараження та сонячне знезараження води: CDC) звірені з офіційними джерелами; решта цифр ще не перевірена за офіційними настановами та експертами. Подробиці — у docs/SOURCES.md.</string>
     <string name="about_sun">Схід і захід сонця за GPS обчислюються за спрощеною формулою NOAA і можуть відрізнятися на кілька хвилин.</string>
     <string name="mm_update_failed">Не вдалося оновити %1$s — стара мапа працює далі</string>

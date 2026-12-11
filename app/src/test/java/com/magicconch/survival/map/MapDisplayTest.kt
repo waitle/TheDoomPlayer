@@ -1,5 +1,7 @@
 package com.magicconch.survival.map
 
+import com.magicconch.survival.beacon.BeaconType
+import com.magicconch.survival.beacon.Sighting
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
@@ -222,5 +224,26 @@ class MapDisplayTest {
         assertEquals("2 km", ScaleBar.label(2000.0))
         assertEquals("50 cm", ScaleBar.label(0.5))
         assertEquals("", ScaleBar.label(0.0))
+    }
+
+    @Test fun beaconPinsChangeOnlyWhenWhatIsDrawnChanges() {
+        fun seen(id: Int, type: BeaconType, lat: Double?, lon: Double?, rssi: Int = -60, lastSeen: Long = 1_000L, seq: Int = 1) = Sighting(
+            id, type, lat, lon, batteryPercent = 80, batteryMinutes = null, accuracyM = 10, fixTime = null,
+            seq = seq, rssi = rssi, firstSeen = 0L, lastSeen = lastSeen,
+        )
+        val byType = { s: Sighting -> s.type.name }
+        val pins = beaconPins(
+            listOf(seen(7, BeaconType.SOS, 37.5, 127.0), seen(8, BeaconType.SOS, null, null), seen(9, BeaconType.LOCATION, 37.6, null), seen(3, BeaconType.SAFE, 35.1, 129.0)),
+            byType,
+        )
+        // 위치가 없는 비콘은 핀이 없다. 순서는 받은 그대로다.
+        assertEquals(listOf(BeaconPin(7, "🆘", "SOS", 37.5, 127.0), BeaconPin(3, "✅", "SAFE", 35.1, 129.0)), pins)
+        // 광고를 다시 받아 세기·받은 시각·순번만 달라진 목록은 같은 핀이다(지도에 다시 올리지 않는다).
+        val heardAgain = listOf(seen(7, BeaconType.SOS, 37.5, 127.0, rssi = -91, lastSeen = 9_000L, seq = 5), seen(3, BeaconType.SAFE, 35.1, 129.0, rssi = -40))
+        assertEquals(pins, beaconPins(heardAgain, byType))
+        // 자리·글자·순서가 바뀌면 다른 핀이다.
+        assertNotEquals(pins, beaconPins(listOf(seen(7, BeaconType.SOS, 37.5001, 127.0), seen(3, BeaconType.SAFE, 35.1, 129.0)), byType))
+        assertNotEquals(pins, beaconPins(heardAgain) { "1분 전" })
+        assertNotEquals(pins, beaconPins(heardAgain.reversed(), byType))
     }
 }

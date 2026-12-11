@@ -84,4 +84,8 @@
     <string name="mp_zoom_in">Ampliar</string>
     <string name="mp_zoom_out">Reducir</string>
     <string name="mp_route_rename_fail">No se pudo cambiar el nombre de la ruta</string>
+    <string name="mp_gps_off_app">GPS sin usar</string>
+    <string name="mp_gps_off_device">Ubicación del dispositivo desactivada</string>
+    <string name="mp_turn_on">Activar</string>
+    <string name="mp_open_settings">Ajustes</string>
 </resources>

@@ -86,6 +86,8 @@ kotlin {
 dependencies {
     implementation(project(":kb-core"))
     implementation(project(":agent-core"))
+    // 오프라인 길찾기 엔진(BRouter, MIT)
+    implementation(project(":brouter"))
     // 자료 팩 읽기: 플랫폼 SQLite 대신 번들 SQLite(FTS5 포함, PC 빌드와 같은 버전)와 zstd 를 쓴다.
     implementation(libs.androidx.sqlite.bundled)
     implementation("com.github.luben:zstd-jni:${libs.versions.zstd.get()}@aar")

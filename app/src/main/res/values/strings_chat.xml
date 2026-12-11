@@ -59,4 +59,12 @@
     <string name="ch_model_import_failed">Import failed: %1$s</string>
     <string name="ch_llm_load_failed">Could not load the model.</string>
     <string name="ch_llm_not_loaded">The model is not loaded.</string>
+    <string name="ch_history">Chat history</string>
+    <string name="ch_history_empty">No saved chats yet. Chats are saved here once you ask something.</string>
+    <string name="ch_history_delete_all">Delete all</string>
+    <string name="ch_history_delete_all_q">Delete all saved chats? This cannot be undone.</string>
+    <string name="ch_history_delete_q">Delete this chat?</string>
+    <string name="ch_history_count">%1$d messages</string>
+    <string name="ch_history_current">Current</string>
+    <string name="ch_history_photo_gone">Photos are not kept in history</string>
 </resources>

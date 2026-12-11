@@ -46,6 +46,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Stop
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material3.AssistChip
 import com.magicconch.survival.ui.Button
 import androidx.compose.material3.ButtonDefaults
@@ -58,6 +59,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -114,6 +116,8 @@ data class ChatMsg(
     val image: Bitmap? = null,
     /** 이 답을 만들 때 참고한 일지 건수. 0 이면 일지를 쓰지 않았다. */
     val diaryRefs: Int = 0,
+    /** 기록에서 불러온 말인데 사진을 붙였었다. 사진은 기록에 남지 않는다. */
+    val photoGone: Boolean = false,
 )
 
 class ChatViewModel(app: Application) : AndroidViewModel(app) {
@@ -155,6 +159,67 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
 
     fun clearImage() { _pending.value = null }
 
+    // ---------- 대화 기록 ----------
+
+    private val store get() = sa.chatHistory
+    val history get() = store.chats
+
+    /** 지금 화면의 대화가 기록에 저장된 id. 아직 한 번도 저장하지 않았으면 null. */
+    var currentChatId: Long? = null
+        private set
+
+    /** 지금 대화를 기록에 남긴다. 사용자가 한 말이 없으면 남기지 않는다. 답이 나오는 중인 말풍선은 빼고 남긴다. */
+    private fun persist() {
+        val list = _msgs.value.filter { !it.streaming }
+        val first = list.firstOrNull { it.fromUser } ?: return
+        val now = System.currentTimeMillis()
+        val id = currentChatId ?: now.also { currentChatId = it }
+        val title = first.text.replace(Regex("\\s+"), " ").trim().ifEmpty { "📷" }.take(ChatHistoryStore.TITLE_CHARS)
+        val chat = SavedChat(id, title, now, list.map {
+            SavedMsg(it.fromUser, it.text, it.sources, it.note, it.alert, it.diaryRefs, hadImage = it.image != null || it.photoGone)
+        })
+        viewModelScope.launch(Dispatchers.IO) { store.save(chat) }
+    }
+
+    /** 화면과 대화 문맥을 비운다. 기록은 건드리지 않는다. */
+    private fun reset() {
+        _msgs.value = emptyList()
+        currentChatId = null
+        retriever.reset()
+        historyWindow.reset()
+        said.clear()
+        plights.clear()
+    }
+
+    /**
+     * 기록에 남긴 대화를 불러와 이어 말한다. 이전 대화와 사용자가 말한 사정은 다시 채우고,
+     * 검색기가 붙잡아 둔 문서와 판단기가 본 곤란한 사정은 그 턴에만 있던 값이라 새로 시작한다.
+     */
+    fun resume(id: Long) {
+        if (id == currentChatId) return
+        val chat = store.get(id) ?: return
+        stop()
+        persist()
+        reset()
+        // 번호는 계속 늘린다. 멈춘 답이 뒤늦게 정리될 때 불러온 말과 번호가 겹치지 않게 한다.
+        _msgs.value = chat.msgs.map {
+            ChatMsg(nextId++, it.fromUser, it.text, it.sources, it.alert, note = it.note, diaryRefs = it.diaryRefs, photoGone = it.hadImage && it.fromUser)
+        }
+        chat.msgs.filter { it.fromUser && it.text.isNotBlank() }.forEach { said += it.text.trim() }
+        currentChatId = id
+    }
+
+    fun deleteChat(id: Long) {
+        if (id == currentChatId) { stop(); reset() }
+        viewModelScope.launch(Dispatchers.IO) { store.remove(id) }
+    }
+
+    fun deleteAllChats() {
+        stop()
+        reset()
+        viewModelScope.launch(Dispatchers.IO) { store.clear() }
+    }
+
     val llmState get() = sa.llm.state
     val modelState get() = sa.models.state
 
@@ -178,15 +243,14 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
         _msgs.value = _msgs.value +
             ChatMsg(nextId++, true, lc.getString(R.string.ch_guide_user_msg, g.emoji, lc.getString(g.titleRes))) +
             ChatMsg(nextId++, false, com.magicconch.survival.kb.DisasterGuides.markdown(getApplication(), g.id), src, note = lc.getString(R.string.ch_guide_note))
+        persist()
     }
 
+    /** 지금 대화는 기록에 남겨 두고 새 대화를 연다. */
     fun newChat() {
         stop()
-        _msgs.value = emptyList()
-        retriever.reset()
-        historyWindow.reset()
-        said.clear()
-        plights.clear()
+        persist()
+        reset()
     }
 
     fun stop() {
@@ -367,6 +431,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
                 }
             } finally {
                 _busy.value = false
+                persist()
             }
         }
     }
@@ -405,7 +470,9 @@ fun ChatScreen(onOpenArticle: (String) -> Unit, onOpenSettings: () -> Unit, vm: 
     val msgs by vm.msgs.collectAsStateWithLifecycle()
     val busy by vm.busy.collectAsStateWithLifecycle()
     val llm by vm.llmState.collectAsStateWithLifecycle()
-    val model by vm.modelState.collectAsStateWithLifecycle()
+    // 내려받기 진행률마다 대화 화면 전체를 다시 그리지 않게 설치 여부만 본다.
+    val modelState = vm.modelState.collectAsStateWithLifecycle()
+    val modelMissing by remember { derivedStateOf { modelState.value !is ModelManager.State.Installed } }
     var input by remember { mutableStateOf("") }
     val pending by vm.pending.collectAsStateWithLifecycle()
     val ctx = LocalContext.current
@@ -416,6 +483,7 @@ fun ChatScreen(onOpenArticle: (String) -> Unit, onOpenSettings: () -> Unit, vm: 
     val camLauncher = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok -> if (ok) camUri?.let { vm.attach(it) } }
     val cameraGate = rememberCameraGate()
     val listState = rememberLazyListState()
+    var showHistory by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
 
     // 화면을 열기만 해서는 모델을 올리지 않는다. 배너의 불러오기 버튼이나 첫 질문을 보낼 때 올린다.
     // 답변 중에는 send 가 무시되므로 끝날 때까지 기다렸다가 보낸다.
@@ -439,10 +507,14 @@ fun ChatScreen(onOpenArticle: (String) -> Unit, onOpenSettings: () -> Unit, vm: 
         if (msgs.lastOrNull()?.fromUser == false && !listState.isScrollInProgress) listState.scrollBy(100_000f)
     }
 
+    if (showHistory) {
+        ChatHistoryPane(vm, onClose = { showHistory = false })
+        return
+    }
     Column(Modifier.fillMaxSize().imePadding()) {
         // 상태 배너
         val banner: String? = when {
-            model !is ModelManager.State.Installed -> stringResource(R.string.ch_banner_not_installed)
+            modelMissing -> stringResource(R.string.ch_banner_not_installed)
             llm is LlmEngine.State.Loading -> stringResource(R.string.ch_banner_loading)
             llm is LlmEngine.State.Error -> stringResource(R.string.ch_banner_error, (llm as LlmEngine.State.Error).message)
             llm is LlmEngine.State.Unloaded -> stringResource(R.string.ch_banner_off)
@@ -451,6 +523,7 @@ fun ChatScreen(onOpenArticle: (String) -> Unit, onOpenSettings: () -> Unit, vm: 
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.ch_title), fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
             if (llm is LlmEngine.State.Ready) Text("● ${(llm as LlmEngine.State.Ready).backend}", color = Moss, fontSize = 12.sp)
+            IconButton(onClick = { showHistory = true }) { Icon(Icons.Default.History, contentDescription = stringResource(R.string.ch_history)) }
             IconButton(onClick = { vm.newChat() }) { Icon(Icons.Default.Add, contentDescription = stringResource(R.string.ch_new_chat)) }
         }
         if (banner != null) {
@@ -458,7 +531,7 @@ fun ChatScreen(onOpenArticle: (String) -> Unit, onOpenSettings: () -> Unit, vm: 
                 verticalAlignment = Alignment.CenterVertically) {
                 if (llm is LlmEngine.State.Loading) BusyIndicator(Modifier.padding(end = 10.dp).size(24.dp), strokeWidth = 2.dp)
                 Text(banner, fontSize = 13.sp, modifier = Modifier.weight(1f))
-                if (model !is ModelManager.State.Installed) TextButton(onClick = onOpenSettings) { Text(stringResource(R.string.ch_install)) }
+                if (modelMissing) TextButton(onClick = onOpenSettings) { Text(stringResource(R.string.ch_install)) }
                 else if (llm is LlmEngine.State.Unloaded) TextButton(onClick = { vm.retryLoad() }) { Text(stringResource(R.string.ch_load)) }
                 else if (llm is LlmEngine.State.Error) TextButton(onClick = { vm.retryLoad() }) { Text(stringResource(R.string.ch_retry)) }
             }
@@ -542,6 +615,7 @@ private fun MessageBubble(m: ChatMsg, onOpenArticle: (String) -> Unit) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
             Column(Modifier.background(MaterialTheme.colorScheme.primary.copy(alpha = 0.18f), RoundedCornerShape(16.dp)).padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 m.image?.let { Image(it.asImageBitmap(), stringResource(R.string.ch_photo_attached), Modifier.size(160.dp).clip(RoundedCornerShape(10.dp)), contentScale = ContentScale.Crop) }
+                if (m.photoGone) Text("📷 " + stringResource(R.string.ch_history_photo_gone), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (m.text.isNotEmpty()) Text(m.text, fontSize = 15.sp)
             }
         }
@@ -556,7 +630,7 @@ private fun MessageBubble(m: ChatMsg, onOpenArticle: (String) -> Unit) {
                     // 손을 쓸 수 없는 응급 상황에서 절차를 바로 들을 수 있게 한다.
                     val app = LocalApp.current
                     val lang = remember { com.magicconch.survival.i18n.AppLocale.effectiveCode(app.prefs.language) }
-                    app.kb.article(a.articleId)?.let { app.guideText.localized(it, lang) }?.let { art ->
+                    remember(a.articleId, lang) { app.kb.article(a.articleId)?.let { app.guideText.localized(it, lang) } }?.let { art ->
                         SpeakButton(remember(art.id) { art.title + ".\n" + SpeechText.fromMarkdown(art.body) })
                     }
                 }

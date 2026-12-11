@@ -99,7 +99,7 @@
     <string name="set_about_title">منابع · مجوزها</string>
     <string name="about_disclaimer">سلب مسئولیت: محتوای این برنامه اطلاعات مرجع عمومی است و جایگزین تشخیص پزشک یا نیروهای امداد نیست. در شرایط اضطراری ابتدا با شماره اضطراری محلی تماس بگیرید. پاسخ‌های هوش مصنوعی ممکن است اشتباه باشد؛ ارقامی مانند دوز دارو را حتماً بررسی کنید.</string>
     <string name="about_models">مدل‌های هوش مصنوعی (به انتخاب شما): Liquid AI LFM3 1.7B، Google Gemma 4 E4B — همگی تبدیل LiteRT-LM از litert-community هستند و هر کدام مجوز خود را دارند (LFM Open License، شرایط Gemma).</string>
-    <string name="about_maps">نقشه: © OpenStreetMap contributors، ODbL. © OpenMapTiles (CC BY), OSM Liberty (CC BY, BSD), Maki (CC0), Noto Sans (OFL), MapLibre Native (BSD). ارتفاع: Mapzen Terrain Tiles (SRTM — NASA/USGS, AWS Open Data).</string>
+    <string name="about_maps">نقشه: © OpenStreetMap contributors، ODbL. © OpenMapTiles (CC BY), OSM Liberty (CC BY, BSD), Maki (CC0), Noto Sans (OFL), MapLibre Native (BSD), BRouter (MIT). ارتفاع: Mapzen Terrain Tiles (SRTM — NASA/USGS, AWS Open Data).</string>
     <string name="about_guides">راهنماها: اسناد مرجعی که هوش مصنوعی از دانش عمومی نوشته است. فقط چند مورد (CPR نوزاد، خفگی، غرق‌شدگی: رهنمود کره‌ای CPR ۲۰۲۵؛ جوشاندن، ضدعفونی و ضدعفونی خورشیدی آب: CDC) با منابع رسمی مطابقت داده شده و بقیه ارقام هنوز با رهنمودهای رسمی مطابقت داده یا توسط کارشناسان بررسی نشده است. جزئیات در docs/SOURCES.md.</string>
     <string name="about_sun">طلوع و غروب با GPS از فرمول ساده NOAA استفاده می‌کند و ممکن است چند دقیقه خطا داشته باشد.</string>
     <string name="mm_update_failed">به‌روزرسانی %1$s ناموفق بود — نقشه فعلی همچنان کار می‌کند</string>

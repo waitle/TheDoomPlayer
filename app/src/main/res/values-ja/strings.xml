@@ -99,7 +99,7 @@
     <string name="set_about_title">出典・ライセンス</string>
     <string name="about_disclaimer">免責: このアプリの内容は一般的な参考情報であり、医師や救助隊の判断に代わるものではありません。緊急時はまず現地の緊急通報番号へ。AIの回答は誤ることがあり、薬の用量などの数値は必ず確認してください。</string>
     <string name="about_models">AIモデル（ユーザーが選択）: Liquid AI LFM3 1.7B、Google Gemma 4 E4B — いずれも litert-community の LiteRT-LM 変換版で、各モデルのライセンス（LFM Open License、Gemma利用規約）が適用されます。</string>
-    <string name="about_maps">地図: © OpenStreetMap contributors, ODbL。© OpenMapTiles (CC BY), OSM Liberty (CC BY, BSD), Maki (CC0), Noto Sans (OFL), MapLibre Native (BSD)。 標高: Mapzen Terrain Tiles (SRTM — NASA/USGS, AWS Open Data).</string>
+    <string name="about_maps">地図: © OpenStreetMap contributors, ODbL。© OpenMapTiles (CC BY), OSM Liberty (CC BY, BSD), Maki (CC0), Noto Sans (OFL), MapLibre Native (BSD), BRouter (MIT)。 標高: Mapzen Terrain Tiles (SRTM — NASA/USGS, AWS Open Data).</string>
     <string name="about_guides">ガイド: AIが一般知識で作成した参考資料です。一部の項目（乳児CPR・気道閉塞・溺水: 2025年韓国心肺蘇生ガイドライン、水の煮沸・消毒・日光消毒: CDC）のみ公式資料と照合済みで、その他の数値は公式指針との照合や専門家の確認がまだです。詳細は docs/SOURCES.md を参照してください。</string>
     <string name="about_sun">GPSの日の出・日の入りはNOAAの簡易式で、数分の誤差があります。</string>
     <string name="mm_update_failed">%1$s の更新に失敗 — 既存の地図をそのまま使います</string>

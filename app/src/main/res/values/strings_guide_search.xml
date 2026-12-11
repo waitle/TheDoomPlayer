@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gl_builtin">Built-in guides</string>
+    <string name="gl_search_packs">Search pack or file names</string>
+    <string name="gl_search_pack_docs">Search filenames, titles, or text</string>
+    <string name="gl_search_in_doc">Search this document</string>
+    <string name="gl_contents">Contents</string>
+    <string name="gl_no_packs">No packs installed</string>
+    <string name="gl_section_unavailable">This section is unavailable</string>
+    <string name="gl_pack_unavailable">This pack is unavailable</string>
+    <string name="gl_files_range">%1$d–%2$d / %3$d</string>
+    <string name="gl_refine_results">Showing the first %1$d results. Refine your search to see others.</string>
+</resources>

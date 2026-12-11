@@ -1,0 +1,24 @@
+<resources>
+    <string name="terrain_title">Terrain analysis</string>
+    <string name="terrain_origin">Origin · latitude, longitude</string>
+    <string name="terrain_location">Use last location fix</string>
+    <string name="terrain_target">Destination · optional, within 20 km</string>
+    <string name="terrain_shelter">Use nearest shelter in place pack</string>
+    <string name="terrain_no_shelter">No shelter found within 20 km in the installed pack.</string>
+    <string name="terrain_threshold">Target elevation above sea level (m)</string>
+    <string name="terrain_run">Analyze terrain</string>
+    <string name="terrain_no_dem">Missing elevation samples. Check the regional elevation pack in Map data.</string>
+    <string name="terrain_profile">Elevation profile</string>
+    <string name="terrain_stats">Straight-line distance %1$s · climb %2$d m · estimated walk %3$d min</string>
+    <string name="terrain_clear">The estimated line of sight is clear at 1.7 m above ground at both endpoints.</string>
+    <string name="terrain_blocked">Terrain or buildings are estimated to block the line of sight at 1.7 m above ground at both endpoints.</string>
+    <string name="terrain_limits">Visibility uses elevation data and any building heights in the installed maps. Maps may omit buildings or use estimated heights. Walking times are based on slope. Check forests, trails, water and current hazards separately. Follow official evacuation guidance.</string>
+    <string name="terrain_area">Within 2 km · north up</string>
+    <string name="terrain_sight">Visibility</string>
+    <string name="terrain_time">Walking time</string>
+    <string name="terrain_sight_key">White · origin   Green · visible   Brown · blocked   Gray · unknown</string>
+    <string name="terrain_time_key">Green · ≤10 min   Amber · ≤20 min   Brown · ≤30 min   Gray · farther or unknown</string>
+    <string name="terrain_high">First terrain meeting the elevation target · %1$s · estimated %2$d min</string>
+    <string name="terrain_no_high">No reachable sample meets the target elevation within 2 km.</string>
+    <string name="terrain_saved">Use a saved map place</string>
+</resources>

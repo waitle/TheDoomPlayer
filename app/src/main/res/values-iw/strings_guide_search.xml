@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gl_builtin">מדריכים מובנים</string>
+    <string name="gl_search_packs">חיפוש לפי שם חבילה או קובץ</string>
+    <string name="gl_search_pack_docs">חיפוש בשמות קבצים, בכותרות או בתוכן</string>
+    <string name="gl_search_in_doc">חיפוש במסמך זה</string>
+    <string name="gl_contents">תוכן עניינים</string>
+    <string name="gl_no_packs">אין חבילות מותקנות</string>
+    <string name="gl_section_unavailable">לא ניתן לפתוח את הקטע הזה</string>
+    <string name="gl_pack_unavailable">לא ניתן לפתוח את החבילה הזו</string>
+    <string name="gl_files_range">%1$d עד %2$d מתוך %3$d</string>
+    <string name="gl_refine_results">מוצגות רק התוצאות הראשונות (%1$d). כדי למצוא תוצאות אחרות, כדאי למקד את החיפוש.</string>
+</resources>

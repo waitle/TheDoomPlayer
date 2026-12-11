@@ -59,4 +59,12 @@
     <string name="ch_model_import_failed">فشل الاستيراد: %1$s</string>
     <string name="ch_llm_load_failed">تعذّر تحميل النموذج.</string>
     <string name="ch_llm_not_loaded">النموذج غير محمَّل.</string>
+    <string name="ch_history">سجل المحادثات</string>
+    <string name="ch_history_empty">لا توجد محادثات محفوظة. تُحفظ المحادثة هنا بعد أن تطرح سؤالاً.</string>
+    <string name="ch_history_delete_all">حذف الكل</string>
+    <string name="ch_history_delete_all_q">حذف كل المحادثات المحفوظة؟ لا يمكن التراجع.</string>
+    <string name="ch_history_delete_q">حذف هذه المحادثة؟</string>
+    <string name="ch_history_count">%1$d رسالة</string>
+    <string name="ch_history_current">الحالية</string>
+    <string name="ch_history_photo_gone">لا تُحفظ الصور في السجل</string>
 </resources>

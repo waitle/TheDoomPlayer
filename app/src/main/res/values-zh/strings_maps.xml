@@ -84,4 +84,8 @@
     <string name="mp_zoom_in">放大</string>
     <string name="mp_zoom_out">缩小</string>
     <string name="mp_route_rename_fail">无法重命名路线</string>
+    <string name="mp_gps_off_app">未使用GPS</string>
+    <string name="mp_gps_off_device">设备定位已关闭</string>
+    <string name="mp_turn_on">开启</string>
+    <string name="mp_open_settings">设置</string>
 </resources>

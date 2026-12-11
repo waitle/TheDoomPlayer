@@ -78,6 +78,15 @@ class MeshManager(private val app: SurvivalApp) : LinkListener, MeshEngineListen
     private lateinit var router: MeshRouter
     private lateinit var transport: BleTransport
 
+    private val board = SituationSync(storage::loadBoard, storage::saveBoard, { engine }, clock)
+    val boardRecords get() = board.records
+    private var boardReady = false
+
+    fun writeBoard(roomId: String, id: String?, category: Int, text: String, lat: Double?, lon: Double?, result: (Boolean) -> Unit) = post {
+        val saved = runCatching { boardReady && board.edit(roomId, id, category, text, lat, lon, nick) }.getOrDefault(false)
+        mainHandler.post { result(saved) }
+    }
+
     private val _status = MutableStateFlow(MeshStatus())
     val status: StateFlow<MeshStatus> = _status
     private val _rooms = MutableStateFlow<List<RoomSummary>>(emptyList())
@@ -103,6 +112,10 @@ class MeshManager(private val app: SurvivalApp) : LinkListener, MeshEngineListen
         var ephemeral: String? = null
         var pairingOpen = false
         var greeted = false
+        val challenge = MeshCrypto.random(16)
+        var peerChallenge: ByteArray? = null
+        var proofRead = false
+        var provenRoomId: String? = null
         var helloSent = false
         var lastHeard = 0L
     }
@@ -205,6 +218,25 @@ class MeshManager(private val app: SurvivalApp) : LinkListener, MeshEngineListen
     }
 
     fun sendText(roomId: String, text: String) = post { engine.sendText(roomId, text) }
+
+    /** Keep acoustic link access on the same thread as BLE and the relay store. */
+    suspend fun acousticPacket(messageId: String): ByteArray? = kotlinx.coroutines.suspendCancellableCoroutine { reply ->
+        handler.post {
+            if (reply.isActive) reply.resumeWith(runCatching {
+                if (::router.isInitialized) router.exportRoomPacket(messageId) else null
+            })
+        }
+    }
+
+    suspend fun receiveAcousticPacket(bytes: ByteArray): Boolean = kotlinx.coroutines.suspendCancellableCoroutine { reply ->
+        handler.post {
+            if (reply.isActive) reply.resumeWith(runCatching {
+                val packet = MeshPacket.decode(bytes)
+                ::router.isInitialized && packet != null && packet.type == MeshPacket.TYPE_ROOM &&
+                    packet.ttl in 1..packet.ttlCap && router.inject(packet)
+            })
+        }
+    }
     fun sendLocation(roomId: String, lat: Double, lon: Double) = post { engine.sendLocation(roomId, lat, lon) }
     fun sendPlace(roomId: String, name: String, type: String, lat: Double, lon: Double) =
         post { engine.sendPlace(roomId, name, type, lat, lon) }
@@ -244,6 +276,9 @@ class MeshManager(private val app: SurvivalApp) : LinkListener, MeshEngineListen
     /** 게임 신호 보내기. 받은 신호는 [gameSignals] 로 흘러 들어온다. */
     fun sendGameSignal(roomId: String, body: ByteArray) = post { engine.sendGameSignal(roomId, body) }
 
+    internal fun attestPackManifest(id: String): String? =
+        if (::engine.isInitialized) com.magicconch.survival.transfer.PackAttestation.sign(engine.identity, id) else null
+
     /** 내 신원 비밀에서 용도별 키를 만든다. 신원을 아직 못 불러왔으면 null. 신원 키 자체는 밖으로 내지 않는다. */
     fun deriveKey(label: String): ByteArray? =
         if (::engine.isInitialized) MeshCrypto.hkdf(engine.identity.seed, label.toByteArray()) else null
@@ -274,6 +309,7 @@ class MeshManager(private val app: SurvivalApp) : LinkListener, MeshEngineListen
     }
 
     private fun edgeCast(packet: MeshPacket, own: Boolean) {
+        if (packet.type == MeshPacket.TYPE_CARRIER) return // Only the router allocates carrier copies.
         if (!radioOn || !::edge.isInitialized || !EdgeWire.eligible(packet)) return
         // 레이더·게임 신호는 자주 오가고 가까운 사람끼리라 내 것만 뿌린다.
         if (!own && packet.isEphemeral) return
@@ -613,6 +649,7 @@ class MeshManager(private val app: SurvivalApp) : LinkListener, MeshEngineListen
             val reader = ByteReader(frame)
             when (val type = reader.u8()) {
                 LinkFrame.HELLO -> onHello(linkId, reader)
+                LinkFrame.AUTH -> onLinkProof(sender, reader)
                 LinkFrame.PAIR -> onPairFrame(linkId, reader.rest())
                 LinkFrame.PACKET, LinkFrame.INV, LinkFrame.WANT -> router.onFrame(linkId, type, reader)
                 LinkFrame.EDGE -> if (edgeRx && sender.greeted && edgeToken(linkId)) {
@@ -642,7 +679,7 @@ class MeshManager(private val app: SurvivalApp) : LinkListener, MeshEngineListen
         val info = links[linkId] ?: return
         info.helloSent = true
         val flags = if (pairingOpenNow()) LinkFrame.FLAG_PAIRING else 0
-        transport.send(linkId, LinkFrame.hello(ephemeral, flags))
+        transport.send(linkId, LinkFrame.hello(ephemeral, flags, info.challenge))
     }
 
     private fun onHello(linkId: String, reader: ByteReader) {
@@ -669,16 +706,53 @@ class MeshManager(private val app: SurvivalApp) : LinkListener, MeshEngineListen
             if (closeThis) return
         }
         if (!info.helloSent) sendHello(linkId)
+        if (!info.greeted && reader.remaining == 16) {
+            val theirs = reader.bytes(16)
+            info.peerChallenge = theirs
+            val transcript = proofInput(info.challenge, theirs)
+            val peers = engine.contacts().take(64)
+            val proof = ByteWriter().u8(LinkFrame.AUTH).u8(peers.size)
+            peers.forEach { proof.bytes(linkTag(it, transcript)) }
+            transport.send(linkId, proof.toByteArray())
+        }
         if (!info.greeted) {
             info.greeted = true
             router.linkUp(linkId)
+            if (boardReady) board.announce()
         }
         if (guestSecret != null) tryNextHost()
     }
 
+    private fun proofInput(sender: ByteArray, receiver: ByteArray) =
+        "mc-link-proof-v1".toByteArray() + sender + receiver
+
+    private fun linkTag(room: Room, transcript: ByteArray) = DirectChain.mac(
+        MeshCrypto.hkdf(room.key, "mc-link-proof-key-v1".toByteArray()), transcript,
+    ).copyOf(16)
+
+    private fun onLinkProof(info: LinkInfo, reader: ByteReader) {
+        val peer = info.peerChallenge ?: return
+        if (info.proofRead || reader.remaining < 1 || peer.contentEquals(info.challenge)) return
+        info.proofRead = true
+        val count = reader.u8()
+        if (count !in 1..64 || reader.remaining != count * 16) return
+        val tags = List(count) { reader.bytes(16) }
+        val transcript = proofInput(peer, info.challenge)
+        val match = engine.contacts().take(64).firstOrNull { room ->
+            val expected = linkTag(room, transcript)
+            tags.any { java.security.MessageDigest.isEqual(expected, it) }
+        }
+        info.provenRoomId = match?.id
+    }
+
     // ---------- 엔진 이벤트 ----------
 
+    override fun onBoard(room: Room, peer: String, bytes: ByteArray) {
+        if (boardReady) board.receive(room, peer, bytes)
+    }
+
     override fun onRoomsChanged() {
+        if (boardReady) board.prune()
         publishAllMessages()
         publishRooms()
     }
@@ -718,18 +792,21 @@ class MeshManager(private val app: SurvivalApp) : LinkListener, MeshEngineListen
         val (devices, visible) = engine.roomList().partition { it.device }
         _deviceRooms.value = devices.sortedBy { it.displayName }
         _rooms.value = visible
-            .map { RoomSummary(it, engine.messages(it.id).lastOrNull(), unread[it.id] ?: 0) }
+            .map { RoomSummary(it, engine.lastMessage(it.id), unread[it.id] ?: 0) }
             .sortedWith(compareByDescending<RoomSummary> { it.room.kind == RoomKind.SOS }.thenByDescending { it.room.isBuiltIn }.thenBy { it.room.displayName })
     }
 
     private fun publishStatus(ready: Boolean = _status.value.ready) {
         val identity = if (::engine.isInitialized) engine.identity else null
-        val ctx = app.localized()
         _status.value = _status.value.copy(
             enabled = radioOn,
             links = links.values.count { it.greeted },
             relaying = if (::router.isInitialized) router.storedCount else 0,
-            problem = problemRes?.let { if (it == R.string.ms_scan_failed) ctx.getString(it, problemArg) else ctx.getString(it) },
+            // 받는 프레임마다 불리므로, 문제가 있을 때만 번역용 컨텍스트를 만든다.
+            problem = problemRes?.let {
+                val ctx = app.localized()
+                if (it == R.string.ms_scan_failed) ctx.getString(it, problemArg) else ctx.getString(it)
+            },
             problemRes = problemRes,
             problemArg = problemArg,
             fingerprint = identity?.fingerprint.orEmpty(),
@@ -783,6 +860,10 @@ class MeshManager(private val app: SurvivalApp) : LinkListener, MeshEngineListen
         override fun run() {
             post {
                 router.tick()
+                if (boardReady) {
+                    board.prune()
+                    if (radioOn && links.isNotEmpty()) board.announce()
+                }
                 if (radioOn) {
                     val now = clock()
                     if (now - lastRotation >= EPHEMERAL_ROTATION_MS) {
@@ -874,6 +955,7 @@ class MeshManager(private val app: SurvivalApp) : LinkListener, MeshEngineListen
                 onStoreChanged = ::scheduleRelaySave,
                 linkCarries = { id, type -> type != MeshPacket.TYPE_PHOTO || transport.isFastLink(id) },
                 onSeen = { edge.markKnown(it) },
+                verifiedLink = { id -> links[id]?.provenRoomId?.let(engine::room) != null },
             )
             transport.setEdgeRx(edgeRx)
             try {
@@ -882,6 +964,9 @@ class MeshManager(private val app: SurvivalApp) : LinkListener, MeshEngineListen
                 failToLoad(e)
                 return@post
             }
+            boardReady = runCatching { board.load() }.onFailure {
+                android.util.Log.e(TAG, "Cannot load situation board", it)
+            }.isSuccess
             storage.loadRelay()?.let(router::restore)
             publishAllMessages()
             publishRooms()

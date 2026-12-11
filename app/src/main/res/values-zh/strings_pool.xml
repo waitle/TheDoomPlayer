@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pool_title">内存布局</string>
+    <string name="pool_size">内存池大小</string>
+    <string name="pool_used">%1$s / %2$s</string>
+    <string name="pool_free">剩余 %s</string>
+    <string name="pool_over">超出 %s</string>
+    <string name="pool_tray">未放置</string>
+    <string name="pool_no_room">内存池空间不足</string>
+    <string name="pool_context">上下文 %s</string>
+    <string name="pool_draft">草稿模型</string>
+</resources>

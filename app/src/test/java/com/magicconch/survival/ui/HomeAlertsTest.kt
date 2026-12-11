@@ -34,7 +34,7 @@ class HomeAlertsTest {
             HomeSnapshot(batteryPercent = 20, minutesToSunset = 30, unreadMessages = 1, mapMissing = true, expiringSupplies = 2),
             limit = 10,
         )
-        assertEquals(listOf("article/battery", "article/shelter-site", "tool/mesh", "settings/data/maps", "tool/supplies"), all.map { it.route })
+        assertEquals(listOf("article/battery", "article/shelter-site", "tool/mesh", "settings/data/maps", "tool/supplies/view/expiring"), all.map { it.route })
     }
 
     @Test
@@ -42,7 +42,7 @@ class HomeAlertsTest {
         val low = homeAlerts(HomeSnapshot(lowSupplies = 3))
         assertEquals(listOf(R.string.hm_alert_supplies_low), low.map { it.titleRes })
         assertEquals(3, low[0].titleArg)
-        assertEquals("tool/supplies", low[0].route)
+        assertEquals("tool/supplies/view/low", low[0].route)
         val both = homeAlerts(HomeSnapshot(expiringSupplies = 2, lowSupplies = 3), limit = 10)
         assertEquals(listOf(R.string.hm_alert_supplies), both.map { it.titleRes })
         assertEquals(2, both[0].titleArg)

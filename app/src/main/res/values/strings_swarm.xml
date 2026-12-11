@@ -1,0 +1,35 @@
+<resources>
+    <string name="swarm_title">Pack swarm</string>
+    <string name="swarm_open">Open pack swarm</string>
+    <string name="swarm_collapse">Collapse</string>
+    <string name="swarm_note">Connect all phones to the same Wi-Fi or hotspot. Keep this screen open. Get invitations from trusted senders. Received files can be saved and imported.</string>
+    <string name="swarm_share">Share an installed pack</string>
+    <string name="swarm_relay">Share verified chunks</string>
+    <string name="swarm_indexing">Preparing chunk hashes…</string>
+    <string name="swarm_qr">Pack invitation QR</string>
+    <string name="swarm_invite">Share invitation</string>
+    <string name="swarm_stop_share">Stop sharing</string>
+    <string name="swarm_peers">Invitations (one per line, up to eight)</string>
+    <string name="swarm_read_qr">Read QR photo</string>
+    <string name="swarm_progress">%1$s · %2$d/%3$d verified chunks</string>
+    <string name="swarm_save">Save file</string>
+    <string name="swarm_saved">File saved</string>
+    <string name="swarm_clear">Clear downloaded chunks</string>
+    <string name="swarm_failed">Transfer interrupted. Check Wi-Fi, sender availability and free storage, then retry to resume.</string>
+    <string name="swarm_bad_invite">Use invitations for the same pack from a local network.</string>
+    <string name="swarm_save_failed">Could not save the file. Choose a destination with enough space.</string>
+    <string name="swarm_issuer">Source device signature · %1$s</string>
+    <string name="swarm_install">Install as a new pack</string>
+    <string name="swarm_installed">Pack installed</string>
+    <string name="swarm_install_failed">Could not install. Check storage, file format and whether this pack is already installed.</string>
+    <string name="swarm_light">Send files by QR</string>
+    <string name="swarm_light_note">Up to 64 KiB. The sender displays a sequence of QR codes. Photograph each frame on the receiving phone and select the photos together. One missed data frame per group can be repaired.</string>
+    <string name="swarm_light_bad_file">Choose a nonempty file of 64 KiB or less.</string>
+    <string name="swarm_light_bad_photo">No verified file yet. Rescan clear photos from the same sender and file.</string>
+    <string name="swarm_light_choose">Choose file to display</string>
+    <string name="swarm_light_frame">Frame %1$d/%2$d · one loop ~%3$d seconds</string>
+    <string name="swarm_light_play">Play</string>
+    <string name="swarm_light_photos">Read frame photos</string>
+    <string name="swarm_light_count">%1$s · %2$d/%3$d frames</string>
+    <string name="swarm_light_reset">Start a new file</string>
+</resources>

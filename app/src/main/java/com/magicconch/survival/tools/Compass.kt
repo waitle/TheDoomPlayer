@@ -1,12 +1,6 @@
 package com.magicconch.survival.tools
 
 import android.hardware.GeomagneticField
-import android.hardware.Sensor
-import android.hardware.SensorEvent
-import android.hardware.SensorEventListener
-import android.hardware.SensorManager
-import android.os.SystemClock
-import android.view.Surface
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.size
@@ -14,6 +8,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentPaste
+import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material3.AssistChip
@@ -42,7 +37,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -61,7 +55,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.magicconch.survival.R
 import com.magicconch.survival.location.Geo
@@ -72,12 +65,11 @@ import com.magicconch.survival.ui.TrackLocation
 import com.magicconch.survival.ui.rememberLocGate
 import kotlin.math.cos
 import kotlin.math.sin
-import kotlin.math.sqrt
 
 private val CARDINALS = arrayOf("N", "E", "S", "W")
 
 @Composable
-fun CompassScreen(onPickOnMap: () -> Unit = {}) {
+fun CompassScreen(onPickOnMap: () -> Unit = {}, onOpenLandNav: () -> Unit = {}) {
     val ctx = LocalContext.current
     val app = LocalApp.current
     val gate = rememberLocGate()
@@ -86,15 +78,15 @@ fun CompassScreen(onPickOnMap: () -> Unit = {}) {
     val fix by app.location.fix.collectAsStateWithLifecycle()
     val waypoints by app.waypoints.items.collectAsStateWithLifecycle()
 
-    var magHeading by remember { mutableFloatStateOf(0f) }
-    var quality by remember { mutableStateOf(CompassQuality.GOOD) }
-    var hasSensor by remember { mutableStateOf(true) }
+    val hs = rememberHeading()
+    val quality = hs.quality
+    val hasSensor = hs.hasSensor
+    var mils by remember { mutableStateOf(app.prefs.bearingMils) }
     CompassTargets.load(app.prefs) // 처음 한 번만 읽고 이후엔 바로 돌아온다
     val coordTarget by CompassTargets.target.collectAsStateWithLifecycle()
     var targetId by rememberSaveable { mutableStateOf(if (coordTarget != null) COORD_ID else null) }
     var pasting by remember { mutableStateOf(false) }
     var keepOn by remember { mutableStateOf(app.prefs.compassKeepOn) }
-    val filter = remember { CompassFilter() }
     val view = LocalView.current
     // 지도에서 고르고 돌아오면 그 자리를 바로 목표로 잡는다.
     LaunchedEffect(Unit) { CompassTargets.picking.value = false }
@@ -108,68 +100,17 @@ fun CompassScreen(onPickOnMap: () -> Unit = {}) {
         onDispose { view.keepScreenOn = false }
     }
 
-    // 비콘이나 무전기 서비스가 돌면 화면을 벗어나도 센서 값이 계속 오므로 보이는 동안만 듣는다.
-    LifecycleStartEffect(Unit) {
-        val sm = ctx.getSystemService(SensorManager::class.java)
-        val rot = sm.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR)
-        val mag = sm.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD)
-        val gravitySensor = sm.getDefaultSensor(Sensor.TYPE_GRAVITY) ?: sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
-        if (rot == null && (mag == null || gravitySensor == null)) { hasSensor = false; return@LifecycleStartEffect onStopOrDispose { } }
-        val r = FloatArray(9)
-        val shown = FloatArray(9)
-        val gravity = FloatArray(3)
-        var hasGravity = false
-
-        /** 화면이 돌아가 있으면 화면 위쪽이 가리키는 방향을 구한다. */
-        fun screenHeading(): Float? {
-            val axes = when (view.display?.rotation) {
-                Surface.ROTATION_90 -> SensorManager.AXIS_Y to SensorManager.AXIS_MINUS_X
-                Surface.ROTATION_180 -> SensorManager.AXIS_MINUS_X to SensorManager.AXIS_MINUS_Y
-                Surface.ROTATION_270 -> SensorManager.AXIS_MINUS_Y to SensorManager.AXIS_X
-                else -> null
-            } ?: return CompassMath.heading(r)
-            SensorManager.remapCoordinateSystem(r, axes.first, axes.second, shown)
-            return CompassMath.heading(shown)
-        }
-
-        val l = object : SensorEventListener {
-            override fun onSensorChanged(e: SensorEvent) {
-                when (e.sensor.type) {
-                    Sensor.TYPE_ROTATION_VECTOR -> {
-                        SensorManager.getRotationMatrixFromVector(r, e.values)
-                        // 다섯 번째 값은 추정 방위 오차(라디안)이고, 모르면 음수다.
-                        val accuracyDeg = e.values.getOrNull(4)?.takeIf { it > 0f }?.let { Math.toDegrees(it.toDouble()).toFloat() }
-                        screenHeading()?.let { filter.onFused(it, accuracyDeg) }
-                    }
-                    Sensor.TYPE_GRAVITY, Sensor.TYPE_ACCELEROMETER -> {
-                        for (i in 0..2) gravity[i] = if (hasGravity) gravity[i] + 0.2f * (e.values[i] - gravity[i]) else e.values[i]
-                        hasGravity = true
-                    }
-                    Sensor.TYPE_MAGNETIC_FIELD -> {
-                        val field = sqrt(e.values[0] * e.values[0] + e.values[1] * e.values[1] + e.values[2] * e.values[2])
-                        val deg = if (hasGravity && SensorManager.getRotationMatrix(r, null, gravity, e.values)) screenHeading() else null
-                        filter.onMagnetic(deg, field, e.accuracy, SystemClock.elapsedRealtime())
-                    }
-                }
-                filter.heading?.let { magHeading = it }
-                quality = filter.quality
-            }
-            override fun onAccuracyChanged(s: Sensor?, a: Int) = Unit
-        }
-        // 바늘은 초당 십여 번만 움직여도 읽는 데 지장이 없다. 게임용 빈도(초당 50번쯤)로 받으면 그만큼 다시 그리느라 전기를 쓴다.
-        listOfNotNull(rot, mag, gravitySensor).forEach { sm.registerListener(l, it, SensorManager.SENSOR_DELAY_UI) }
-        onStopOrDispose { sm.unregisterListener(l) }
-    }
 
     val field = remember(fix?.lat?.toInt(), fix?.lon?.toInt()) {
         fix?.let { GeomagneticField(it.lat.toFloat(), it.lon.toFloat(), it.alt.toFloat(), System.currentTimeMillis()) }
     }
     val declination = field?.declination ?: 0f
-    filter.expectedFieldUt = field?.let { it.fieldStrength / 1000f } // nT → µT
+    hs.setExpectedField(field?.let { it.fieldStrength / 1000f }) // nT → µT
     // 방위 값은 그리기 단계와 숫자 표시에서만 읽는다. 센서 값이 올 때마다 화면 전체를 다시 구성하지 않고,
-    // 숫자는 1도가 바뀔 때만, 바늘은 그리기만 다시 한다.
+    // 숫자는 1도(밀은 10밀)가 바뀔 때만, 바늘은 그리기만 다시 한다.
     val declinationNow by rememberUpdatedState(declination)
-    val headingDeg by remember { derivedStateOf { CompassMath.normalize(magHeading + declinationNow).toInt() } }
+    val headingDeg by remember { derivedStateOf { CompassMath.normalize(hs.magnetic + declinationNow).toInt() } }
+    val headingMils by remember { derivedStateOf { Bearings.toMils(CompassMath.normalize(hs.magnetic + declinationNow).toDouble()) / 10 * 10 } }
     val tickCos = remember { FloatArray(72) { cos(Math.toRadians(it * 5.0 - 90)).toFloat() } }
     val tickSin = remember { FloatArray(72) { sin(Math.toRadians(it * 5.0 - 90)).toFloat() } }
     val labelPaint = remember {
@@ -193,8 +134,15 @@ fun CompassScreen(onPickOnMap: () -> Unit = {}) {
             CompassQuality.DISTURBED -> R.string.tl_cmp_disturbed
         }
         Text(
-            "$headingDeg° ${Geo.cardinal(headingDeg.toDouble())}", fontSize = 40.sp, fontWeight = FontWeight.ExtraBold,
+            (if (mils) "%04d mil".format(headingMils) else "$headingDeg°") + " ${Geo.cardinal(headingDeg.toDouble())}",
+            fontSize = 40.sp, fontWeight = FontWeight.ExtraBold,
             color = if (warning != null) Amber else MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.clickable { mils = !mils; app.prefs.bearingMils = mils },
+        )
+        // 왔던 길로 돌아가거나 뒤쪽 지형지물을 확인할 때 쓰는 역방위
+        Text(
+            stringResource(R.string.ln_back_bearing, Bearings.format(Bearings.back(if (mils) Bearings.fromMils(headingMils.toDouble()) else headingDeg.toDouble()), mils)),
+            fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Text(
             if (fix != null) stringResource(R.string.tl_cmp_true, declination) else stringResource(R.string.tl_cmp_mag),
@@ -208,7 +156,7 @@ fun CompassScreen(onPickOnMap: () -> Unit = {}) {
             val labelColor = MaterialTheme.colorScheme.onSurface.toArgb()
             val northColor = Sos
             Canvas(Modifier.fillMaxSize()) {
-                val heading = CompassMath.normalize(magHeading + declination)
+                val heading = CompassMath.normalize(hs.magnetic + declination)
                 val c = Offset(size.width / 2, size.height / 2)
                 val rad = size.minDimension / 2 - 8.dp.toPx()
                 drawCircle(ring, rad, c, style = Stroke(3.dp.toPx()))
@@ -256,7 +204,7 @@ fun CompassScreen(onPickOnMap: () -> Unit = {}) {
 
         if (tgt != null && fix != null) {
             val d = Geo.distance(fix!!.lat, fix!!.lon, tgt.lat, tgt.lon)
-            Text("${tgt.name}: ${Geo.formatDistance(d)} · ${tgtBearing!!.toInt()}° ${Geo.cardinal(tgtBearing.toDouble())}", color = Color(0xFFE91E63), fontWeight = FontWeight.Bold)
+            Text("${tgt.name}: ${Geo.formatDistance(d)} · ${Bearings.format(tgtBearing!!.toDouble(), mils)} ${Geo.cardinal(tgtBearing.toDouble())}", color = Color(0xFFE91E63), fontWeight = FontWeight.Bold)
         }
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             FilterChip(selected = targetId == null, onClick = { targetId = null }, label = { Text(stringResource(R.string.tl_cmp_none)) })
@@ -278,6 +226,12 @@ fun CompassScreen(onPickOnMap: () -> Unit = {}) {
                 leadingIcon = { Icon(Icons.Default.ContentPaste, null, Modifier.size(18.dp)) })
             AssistChip(onClick = { CompassTargets.picking.value = true; onPickOnMap() }, label = { Text(stringResource(R.string.cmp_pick_map)) },
                 leadingIcon = { Icon(Icons.Default.Map, null, Modifier.size(18.dp)) })
+            AssistChip(onClick = onOpenLandNav, label = { Text(stringResource(R.string.tool_landnav)) },
+                leadingIcon = { Icon(Icons.Default.Explore, null, Modifier.size(18.dp)) })
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            FilterChip(selected = !mils, onClick = { mils = false; app.prefs.bearingMils = false }, label = { Text(stringResource(R.string.ln_unit_deg)) })
+            FilterChip(selected = mils, onClick = { mils = true; app.prefs.bearingMils = true }, label = { Text(stringResource(R.string.ln_unit_mil)) })
         }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Default.LightMode, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)

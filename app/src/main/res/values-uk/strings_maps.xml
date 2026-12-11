@@ -84,4 +84,8 @@
     <string name="mp_zoom_in">Збільшити</string>
     <string name="mp_zoom_out">Зменшити</string>
     <string name="mp_route_rename_fail">Не вдалося перейменувати маршрут</string>
+    <string name="mp_gps_off_app">GPS не використовується</string>
+    <string name="mp_gps_off_device">Геолокацію пристрою вимкнено</string>
+    <string name="mp_turn_on">Увімкнути</string>
+    <string name="mp_open_settings">Налаштування</string>
 </resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pool_title">פריסת זיכרון</string>
+    <string name="pool_size">גודל המאגר</string>
+    <string name="pool_used">%1$s / %2$s</string>
+    <string name="pool_free">פנוי %s</string>
+    <string name="pool_over">חריגה %s</string>
+    <string name="pool_tray">לא ממוקמים</string>
+    <string name="pool_no_room">אין מקום במאגר</string>
+    <string name="pool_context">הקשר %s</string>
+    <string name="pool_draft">מודל טיוטה</string>
+</resources>

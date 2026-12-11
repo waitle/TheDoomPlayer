@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rt_dl_title">Rota verisi %1$s</string>
+    <string name="rt_format">Harita biçimi</string>
+    <string name="rt_format_basic">Temel harita</string>
+    <string name="rt_format_routable">Yol tarifli harita</string>
+    <string name="rt_clear_confirm">Rota verisi (%1$s) silinsin mi?</string>
+    <string name="rt_data">Rota verisi %1$s</string>
+    <string name="rt_data_partial">Rota verisi %1$d/%2$d</string>
+    <string name="rt_data_downloading">Rota verisi %1$s / %2$s</string>
+    <string name="rt_data_failed">Rota verisi indirilemedi</string>
+    <string name="rt_retry">Yeniden dene</string>
+    <string name="rt_directions">Yol tarifi</string>
+    <string name="rt_walk">Yürüyüş</string>
+    <string name="rt_bike">Bisiklet</string>
+    <string name="rt_car">Araç</string>
+    <string name="rt_finding">Rota aranıyor…</string>
+    <string name="rt_no_data">Bu bölge için rota verisi yok</string>
+    <string name="rt_get_data">Veriyi indir</string>
+    <string name="rt_not_found">Rota bulunamadı</string>
+    <string name="rt_no_fix">Konumunuz aranıyor</string>
+    <string name="rt_off_route">Rotadan çıkıldı · yeniden hesaplanıyor</string>
+    <string name="rt_in">%1$s sonra</string>
+    <string name="rt_turn_straight">Düz devam edin</string>
+    <string name="rt_turn_left">Sola dönün</string>
+    <string name="rt_turn_slight_left">Hafif sola</string>
+    <string name="rt_turn_sharp_left">Keskin sola</string>
+    <string name="rt_turn_right">Sağa dönün</string>
+    <string name="rt_turn_slight_right">Hafif sağa</string>
+    <string name="rt_turn_sharp_right">Keskin sağa</string>
+    <string name="rt_turn_keep_left">Soldan devam edin</string>
+    <string name="rt_turn_keep_right">Sağdan devam edin</string>
+    <string name="rt_turn_u">U dönüşü yapın</string>
+    <string name="rt_turn_roundabout">Göbekte %1$d. çıkış</string>
+    <string name="rt_turn_exit_left">Soldan çıkış</string>
+    <string name="rt_turn_exit_right">Sağdan çıkış</string>
+    <string name="rt_turn_arrive">Varış</string>
+    <string name="rt_steps">Adımlar</string>
+    <string name="rt_end">Bitir</string>
+    <string name="rt_min">%1$d dk</string>
+    <string name="rt_hour_min">%1$d sa %2$d dk</string>
+    <string name="rt_eta">Varış %1$s</string>
+    <string name="rt_arrived">Vardınız</string>
+    <string name="rt_then">Sonra</string>
+    <string name="rt_follow">Takip et</string>
+</resources>

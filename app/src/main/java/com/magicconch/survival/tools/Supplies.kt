@@ -310,6 +310,26 @@ enum class SupplySort { ADDED, EXPIRY, NAME, LOW_FIRST }
 
 enum class SupplyStatus { ALL, LOW, EXPIRING }
 
+/** 물품 화면을 칩 하나를 고른 채로 여는 경로 조각("tool/supplies/view/{filter}"). 홈 위젯의 물품 현황판이 쓴다. */
+object SupplyFilter {
+    const val EXPIRING = "expiring"
+    const val LOW = "low"
+    const val WATER = "water"
+    const val FOOD = "food"
+
+    /** 그 칩을 고른 채로 여는 물품 화면 경로. */
+    fun route(filter: String) = "tool/supplies/view/$filter"
+
+    /** 경로 조각을 (분류, 상태)로 바꾼다. 분류 이름은 저장된 물품의 분류 값(한국어)이다. */
+    fun parse(filter: String?): Pair<String?, SupplyStatus> = when (filter) {
+        EXPIRING -> null to SupplyStatus.EXPIRING
+        LOW -> null to SupplyStatus.LOW
+        WATER -> "식수" to SupplyStatus.ALL
+        FOOD -> "식량" to SupplyStatus.ALL
+        else -> null to SupplyStatus.ALL
+    }
+}
+
 /** 화면과 떨어진 순수 계산. 단위 테스트 대상. */
 object SupplyLogic {
     /** 유통기한이 이 날수 안으로 들어오면 '임박'. 사용자가 [EXPIRING_CHOICES] 중에서 바꿀 수 있고, 이 값은 기본값이다. */

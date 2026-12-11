@@ -59,4 +59,12 @@
     <string name="ch_model_import_failed">Échec de l\'importation : %1$s</string>
     <string name="ch_llm_load_failed">Impossible de charger le modèle.</string>
     <string name="ch_llm_not_loaded">Le modèle n\'est pas chargé.</string>
+    <string name="ch_history">Historique des discussions</string>
+    <string name="ch_history_empty">Aucune discussion enregistrée. Elles sont enregistrées ici dès que vous posez une question.</string>
+    <string name="ch_history_delete_all">Tout supprimer</string>
+    <string name="ch_history_delete_all_q">Supprimer toutes les discussions enregistrées ? Action irréversible.</string>
+    <string name="ch_history_delete_q">Supprimer cette discussion ?</string>
+    <string name="ch_history_count">%1$d messages</string>
+    <string name="ch_history_current">En cours</string>
+    <string name="ch_history_photo_gone">Les photos ne sont pas conservées dans l’historique</string>
 </resources>

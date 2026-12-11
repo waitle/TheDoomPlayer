@@ -23,6 +23,44 @@ data class PoiHit(
 /** 지도 파일에서 읽은 점 하나(속성 + 위치). 속성은 지도 파일의 것 그대로(class, subclass, name …). */
 class RawPoi(val tags: Map<String, String>, val lat: Double, val lon: Double)
 
+/** 검색 조건에 맞은 곳 하나. 거리는 지도 중심에 따라 달라 담지 않는다. [item] 과 [name] 은 [PoiHit] 에 그대로 들어간다. */
+internal class PoiMatch(val item: LegendItem?, val name: String?, val lat: Double, val lon: Double)
+
+/**
+ * 구역마다 검색 조건에 맞은 곳을 기억해 둔다. 범례·이름 검색 중에는 지도를 옮길 때마다 같은 구역을 다시 찾는데,
+ * 그때마다 타일 수십~수천 칸을 풀어 읽지 않게 한다. 지도 파일의 속성은 버리고 맞은 곳만 남겨 한 곳에 100바이트쯤 든다.
+ *
+ * 검색 한 번([search])은 가까운 구역부터 읽는다. 자리가 모자라면 다른 검색이 남긴 것을 오래 안 쓴 순으로 내보내고,
+ * 그래도 모자라면 지금 읽은 먼 구역을 담지 않는다. 가까운 구역을 밀어내면 다음에 같은 순서로 찾을 때 하나도 맞지 않는다.
+ */
+internal class PoiBlockCache<K : Any>(private val maxBlocks: Int, private val maxMatches: Int) {
+    private class Entry(val matches: List<PoiMatch>, var search: Any)
+
+    private val entries = LinkedHashMap<K, Entry>(64, 0.75f, true)
+    private var matchCount = 0
+
+    @Synchronized
+    fun get(key: K, search: Any): List<PoiMatch>? = entries[key]?.also { it.search = search }?.matches
+
+    @Synchronized
+    fun put(key: K, matches: List<PoiMatch>, search: Any) {
+        entries.remove(key)?.let { matchCount -= it.matches.size }
+        if (maxBlocks <= 0 || matches.size > maxMatches) return
+        val oldest = entries.values.iterator()
+        while (entries.size >= maxBlocks || matchCount + matches.size > maxMatches) {
+            val e = oldest.next()
+            if (e.search === search) return
+            matchCount -= e.matches.size
+            oldest.remove()
+        }
+        entries[key] = Entry(matches, search)
+        matchCount += matches.size
+    }
+
+    @Synchronized
+    fun clear() { entries.clear(); matchCount = 0 }
+}
+
 /**
  * 설치된 오프라인 지도(.pmtiles)에 들어 있는 장소(POI)를 읽어 근처의 범례·이름을 찾는다. 인터넷이 필요 없다.
  * 지도 그림을 그리는 쪽과 따로 파일을 열어 읽으므로, 지도를 움직여도 서로 방해하지 않는다.
@@ -34,9 +72,30 @@ object PoiSearch {
     /** [scan] 의 결과. [covered] 는 설치된 지도 중 이 자리를 덮는 것이 있었는지. */
     class Scan(val pois: List<RawPoi>, val covered: Boolean)
 
-    /** 타일 한 칸에 든 장소를 [out] 에 더한다. 옆 칸과 겹치게 들어 있는 가장자리 밖의 점은 뺀다. */
-    private fun readTile(pm: PmTiles, z: Int, x: Int, y: Int, out: MutableList<RawPoi>) {
-        val bytes = runCatching { pm.tile(z, x, y) }.getOrNull() ?: return
+    /** 구역 하나의 검색 결과를 찾는 열쇠. [file] 은 경로·크기·수정 시각이라 지도 파일이 바뀌면 다른 열쇠가 된다. */
+    private data class BlockKey(
+        val file: String, val z: Int, val x0: Int, val y0: Int, val x1: Int, val y1: Int,
+        val lang: String, val item: LegendItem?, val query: String?,
+    )
+
+    // 빈 구역도 "여기엔 없다"를 기억해 둘 값어치가 있어 구역 수는 넉넉히 두고(구역마다 150바이트쯤, 다 차도 1MB 아래),
+    // 메모리는 맞은 곳의 수로 묶는다(한 곳에 100바이트쯤, 다 차면 3MB 안팎).
+    private const val CACHE_BLOCKS = 4096
+    private const val CACHE_MATCHES = 30_000
+    private val cache = PoiBlockCache<BlockKey>(CACHE_BLOCKS, CACHE_MATCHES)
+
+    private fun fileKey(f: File) = "${f.absolutePath}|${f.length()}|${f.lastModified()}"
+
+    /** 기억해 둔 검색 결과를 비운다. 다음 검색은 지도 파일에서 다시 읽는다. */
+    fun trimCache() = cache.clear()
+
+    /**
+     * 타일 한 칸에 든 장소를 [out] 에 더한다. 옆 칸과 겹치게 들어 있는 가장자리 밖의 점은 뺀다.
+     * 읽다가 오류가 났으면 false. 그 자리에 타일이 없는 것은 오류가 아니다.
+     */
+    private fun readTile(pm: PmTiles, z: Int, x: Int, y: Int, out: MutableList<RawPoi>): Boolean {
+        val read = runCatching { pm.tile(z, x, y) }
+        val bytes = read.getOrNull() ?: return read.isSuccess
         for ((layer, points) in Mvt.points(bytes, PoiClasses.LAYERS)) {
             for (p in points) {
                 if (p.fx < 0.0 || p.fx >= 1.0 || p.fy < 0.0 || p.fy >= 1.0) continue
@@ -44,6 +103,7 @@ object PoiSearch {
                 out += RawPoi(tags, TileMath.lat(y, p.fy, z), TileMath.lon(x, p.fx, z))
             }
         }
+        return true
     }
 
     private fun zoomOf(pm: PmTiles) = minOf(ZOOM, pm.header.maxZoom)
@@ -80,9 +140,14 @@ object PoiSearch {
     fun pick(
         raws: List<RawPoi>, center: LatLong, lang: String, item: LegendItem?, nameQuery: String?,
         labelOf: (LegendItem) -> String, limit: Int = 60,
-    ): List<PoiHit> {
-        val q = nameQuery?.trim()?.lowercase()?.takeIf { it.isNotEmpty() }
-        val hits = ArrayList<PoiHit>()
+    ): List<PoiHit> = hitsOf(matches(raws, lang, item, queryOf(nameQuery)), center, labelOf, limit)
+
+    /** 이름 검색어. 앞뒤 공백을 빼고 소문자로 맞춘다. 비어 있으면 null. */
+    private fun queryOf(nameQuery: String?): String? = nameQuery?.trim()?.lowercase()?.takeIf { it.isNotEmpty() }
+
+    /** [raws] 가운데 [item] 범례인 곳, [item] 이 없으면 이름에 [q] 가 든 곳. 순서는 [raws] 그대로다. */
+    private fun matches(raws: List<RawPoi>, lang: String, item: LegendItem?, q: String?): List<PoiMatch> {
+        val found = ArrayList<PoiMatch>()
         for (r in raws) {
             val own = PoiClasses.itemOf(r.tags)?.takeIf { it.searchable }
             val name = nameOf(r.tags, lang)
@@ -91,10 +156,36 @@ object PoiSearch {
                 q != null -> if (name != null && name.lowercase().contains(q)) own else continue
                 else -> continue
             }
-            val d = Geo.distance(center.latitude, center.longitude, r.lat, r.lon)
-            hits += PoiHit(matched, name ?: matched?.let(labelOf) ?: "", r.lat, r.lon, d)
+            found += PoiMatch(matched, name, r.lat, r.lon)
+        }
+        return if (found.isEmpty()) emptyList() else found
+    }
+
+    /** 맞은 곳들에 [center] 에서의 거리를 매겨 가까운 순으로 [limit] 곳을 고른다. */
+    private fun hitsOf(found: List<PoiMatch>, center: LatLong, labelOf: (LegendItem) -> String, limit: Int): List<PoiHit> {
+        if (found.isEmpty()) return emptyList()
+        val hits = ArrayList<PoiHit>(found.size)
+        for (m in found) {
+            val d = Geo.distance(center.latitude, center.longitude, m.lat, m.lon)
+            hits += PoiHit(m.item, m.name ?: m.item?.let(labelOf) ?: "", m.lat, m.lon, d)
         }
         return pick0(hits, limit)
+    }
+
+    /** 구역 [b] 에서 조건에 맞은 곳. 전에 찾아 둔 구역이면 지도 파일을 다시 읽지 않는다. */
+    private fun blockMatches(
+        pm: PmTiles, file: String, z: Int, b: IntArray, lang: String, item: LegendItem?, q: String?, search: Any,
+    ): List<PoiMatch> {
+        // 범례로 찾을 때는 이름 검색어를 보지 않으므로 열쇠에도 넣지 않는다.
+        val key = BlockKey(file, z, b[0], b[1], b[2], b[3], lang, item, if (item == null) q else null)
+        cache.get(key, search)?.let { return it }
+        val raws = ArrayList<RawPoi>()
+        var complete = true
+        for (y in b[1]..b[3]) for (x in b[0]..b[2]) if (!readTile(pm, z, x, y, raws)) complete = false
+        val found = matches(raws, lang, item, q)
+        // 읽다가 오류가 난 구역은 담아 두지 않는다. 다음에 다시 읽으면 나올 수 있다.
+        if (complete) cache.put(key, found, search)
+        return found
     }
 
     /** 가까운 곳부터 넓혀 가며 찾는다(3×3칸 → 7×7칸). 충분히 나오면 거기서 멈춘다. */
@@ -137,6 +228,9 @@ object PoiSearch {
     ): Result {
         var any = false
         var all = emptyList<PoiHit>()
+        val q = queryOf(nameQuery)
+        // 이번 검색이 쓴 구역을 알아보는 표. 기억해 둔 것 가운데 이번에 쓴(가까운) 구역은 내보내지 않게 한다.
+        val search = Any()
         for (f in files) {
             if (!alive()) break
             val pm = PmTiles.open(f) ?: continue
@@ -155,14 +249,13 @@ object PoiSearch {
                 }
                 // 중심에 가까운 구역부터 읽는다.
                 val near = blocks.map { it to blockDistance(center, it, z) }.sortedBy { it.second }
+                val file = fileKey(f)
                 for ((b, d) in near) {
                     if (!alive()) break
                     if (all.size >= limit && d > all.last().meters) break
                     // 이미 더 가까운 곳으로 채울 수 있는 거리 밖은 읽지 않는다. 드문 기호는 이게 없으면 지도 전체를 읽는다.
                     if (d > maxMeters) break
-                    val raws = ArrayList<RawPoi>()
-                    for (y in b[1]..b[3]) for (x in b[0]..b[2]) readTile(pm, z, x, y, raws)
-                    val part = pick(raws, center, lang, item, nameQuery, labelOf, limit)
+                    val part = hitsOf(blockMatches(pm, file, z, b, lang, item, q, search), center, labelOf, limit)
                     if (part.isNotEmpty()) all = pick0(all + part, limit)
                 }
             }

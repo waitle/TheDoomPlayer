@@ -99,7 +99,7 @@
     <string name="set_about_title">출처 · 라이선스</string>
     <string name="about_disclaimer">면책: 이 앱의 내용은 일반적인 참고 정보이며 의사·구조대의 판단을 대체하지 않습니다. 위급하면 119(해상 122)에 먼저 연락하세요. AI 답변은 틀릴 수 있으며, 약 용량 같은 수치는 반드시 확인하세요.</string>
     <string name="about_models">AI 모델(사용자가 선택): Liquid AI LFM3 1.7B, Google Gemma 4 E4B — 모두 litert-community 의 LiteRT-LM 변환본이며 각 모델의 라이선스(LFM Open License, Gemma 약관)가 적용됩니다.</string>
-    <string name="about_maps">지도: © OpenStreetMap contributors, ODbL. © OpenMapTiles (CC BY), OSM Liberty (CC BY, BSD), Maki (CC0), Noto Sans (OFL), MapLibre Native (BSD). 고도: Mapzen Terrain Tiles (SRTM — NASA/USGS, AWS Open Data).</string>
+    <string name="about_maps">지도: © OpenStreetMap contributors, ODbL. © OpenMapTiles (CC BY), OSM Liberty (CC BY, BSD), Maki (CC0), Noto Sans (OFL), MapLibre Native (BSD), BRouter (MIT). 고도: Mapzen Terrain Tiles (SRTM — NASA/USGS, AWS Open Data).</string>
     <string name="about_guides">가이드: AI가 일반 지식으로 작성한 참고 문서입니다. 일부 항목(영아 CPR·기도폐쇄·익수: 2025 한국 심폐소생술 가이드라인, 물 끓이기·소독·햇빛 소독: CDC)만 공식 자료와 대조했고, 나머지 수치는 아직 공식 지침과 대조·전문가 검수 전입니다. 자세한 출처와 검증 상태는 docs/SOURCES.md 에 있습니다.</string>
     <string name="about_sun">GPS 일출/일몰은 NOAA 간이식으로 ±수 분 오차가 있습니다.</string>
     <string name="mm_update_failed">%1$s 업데이트 실패 — 기존 지도는 그대로 사용합니다</string>

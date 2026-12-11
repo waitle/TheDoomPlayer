@@ -99,7 +99,7 @@
     <string name="set_about_title">Источники · лицензии</string>
     <string name="about_disclaimer">Отказ от ответственности: материалы приложения носят справочный характер и не заменяют решение врача или спасателей. В экстренной ситуации сначала звоните по местному номеру. Ответы ИИ могут быть неверными; всегда проверяйте цифры, например дозировки лекарств.</string>
     <string name="about_models">Модели ИИ (на выбор): Liquid AI LFM3 1.7B, Google Gemma 4 E4B — все в формате LiteRT-LM от litert-community, у каждой своя лицензия (LFM Open License, условия Gemma).</string>
-    <string name="about_maps">Карты: © OpenStreetMap contributors, ODbL. © OpenMapTiles (CC BY), OSM Liberty (CC BY, BSD), Maki (CC0), Noto Sans (OFL), MapLibre Native (BSD). Высоты: Mapzen Terrain Tiles (SRTM — NASA/USGS, AWS Open Data).</string>
+    <string name="about_maps">Карты: © OpenStreetMap contributors, ODbL. © OpenMapTiles (CC BY), OSM Liberty (CC BY, BSD), Maki (CC0), Noto Sans (OFL), MapLibre Native (BSD), BRouter (MIT). Высоты: Mapzen Terrain Tiles (SRTM — NASA/USGS, AWS Open Data).</string>
     <string name="about_guides">Справочники: справочные материалы, написанные ИИ на основе общих знаний. Только отдельные разделы (СЛР младенцев, удушье, утопление: корейские рекомендации по СЛР 2025; кипячение, обеззараживание и солнечное обеззараживание воды: CDC) сверены с официальными источниками; остальные цифры ещё не проверены по официальным рекомендациям и экспертами. Подробности — в docs/SOURCES.md.</string>
     <string name="about_sun">Восход и закат по GPS считаются по упрощённой формуле NOAA и могут отличаться на несколько минут.</string>
     <string name="mm_update_failed">Не удалось обновить %1$s — старая карта продолжает работать</string>

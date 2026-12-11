@@ -98,6 +98,29 @@ class Prefs(context: Context) {
             putLong("ctx_ceiling_until", System.currentTimeMillis() + 7 * 86_400_000L)
         }
 
+    /**
+     * 메모리 배치에서 사용자가 정한 대화 기억(컨텍스트) 크기. 0 이면 정하지 않았다(여유 메모리로 고른다).
+     * 엔진은 이것과 [contextCeiling] 중 작은 쪽을 상한으로 쓴다(MemoryPool.ceiling).
+     */
+    var contextLimit: Int
+        get() = sp.getInt("ctx_limit", 0)
+        set(v) = sp.edit { putInt("ctx_limit", v) }
+
+    /** 메모리 배치에서 결정 모델을 풀에 넣어 두었는지. 빼 두면 받아 두었어도 올리지 않는다. */
+    var decisionPlaced: Boolean
+        get() = sp.getBoolean("decision_placed", true)
+        set(v) = sp.edit { putBoolean("decision_placed", v) }
+
+    /** 메모리 배치에서 사용자가 정한 풀 크기(바이트). 0 이면 자동(지금 남은 메모리 + 올려 둔 모델). */
+    var aiPoolBytes: Long
+        get() = sp.getLong("ai_pool_bytes", 0L)
+        set(v) = sp.edit { putLong("ai_pool_bytes", v) }
+
+    /** 가속 장치에 올렸을 때 잰 모델 [id] 의 토큰당 KV 캐시 크기. 재지 않았으면 0. */
+    fun kvPerToken(id: String): Long = sp.getLong("kv_per_token_$id", 0L)
+
+    fun setKvPerToken(id: String, bytes: Long) = sp.edit { putLong("kv_per_token_$id", bytes) }
+
     var gpuBroken: Boolean
         get() = sp.getBoolean("gpu_broken", false)
         set(v) = sp.edit(commit = true) { putBoolean("gpu_broken", v) }
@@ -237,6 +260,16 @@ class Prefs(context: Context) {
     var compassKeepOn: Boolean
         get() = sp.getBoolean("compass_keep_on", false)
         set(v) = sp.edit { putBoolean("compass_keep_on", v) }
+
+    /** 방위를 밀(6400)로 보일지. 끄면 도. */
+    var bearingMils: Boolean
+        get() = sp.getBoolean("bearing_mils", false)
+        set(v) = sp.edit { putBoolean("bearing_mils", v) }
+
+    /** 보폭 추측항법에 쓰는 한 걸음 길이(m). */
+    var paceStrideM: Float
+        get() = sp.getFloat("pace_stride_m", com.magicconch.survival.tools.DeadReckoning.DEFAULT_STRIDE_M.toFloat())
+        set(v) = sp.edit { putFloat("pace_stride_m", v) }
 
     /** 나침반 목표(지점이 아닌 좌표): "위도,경도,이름". 비어 있으면 없음. */
     var compassTarget: String

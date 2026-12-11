@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pool_title">Распределение памяти</string>
+    <string name="pool_size">Размер пула</string>
+    <string name="pool_used">%1$s / %2$s</string>
+    <string name="pool_free">Свободно %s</string>
+    <string name="pool_over">Превышение %s</string>
+    <string name="pool_tray">Не размещены</string>
+    <string name="pool_no_room">В пуле нет места</string>
+    <string name="pool_context">Контекст %s</string>
+    <string name="pool_draft">Черновая модель</string>
+</resources>

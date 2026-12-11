@@ -232,6 +232,7 @@ class MainActivity : ComponentActivity() {
         if (android.os.Build.VERSION.SDK_INT >= 33) setRecentsScreenshotEnabled(!com.magicconch.survival.ui.AppLock.enabled(app.prefs))
         com.magicconch.survival.beacon.BeaconService.resumeIfInterrupted(application as SurvivalApp)
         com.magicconch.survival.safety.SafetyService.resumeIfArmed(application as SurvivalApp)
+        com.magicconch.survival.mesh.MeshService.resumeIfPending(application as SurvivalApp)
     }
 
     override fun dispatchTouchEvent(ev: android.view.MotionEvent): Boolean {
@@ -388,10 +389,42 @@ private fun MeshSplit(initial: String?, go: (String) -> Unit, onBack: () -> Unit
 @Composable
 private fun LibrarySplit(onNav: (String) -> Unit) {
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
+    var section by rememberSaveable { mutableStateOf<Int?>(null) }
+    var chunk by rememberSaveable { mutableStateOf<Long?>(null) }
+    var fieldGuide by rememberSaveable { mutableStateOf(false) }
+    androidx.activity.compose.BackHandler(enabled = selected != null || fieldGuide) { if (fieldGuide) fieldGuide = false else selected = null }
+    if (fieldGuide) {
+        ToolFrame({ fieldGuide = false }) { com.magicconch.survival.tools.FieldGuideScreen() }
+        return
+    }
     ListDetail(
-        list = { LibraryScreen(onOpen = { selected = it }, onNav = onNav) },
-        detail = selected?.let { id -> { key(id) { ArticleScreen(id, onBack = { selected = null }, onAsk = {}) } } },
+        list = { LibraryScreen(onOpen = { target -> selected = target.id; section = target.section; chunk = target.chunk }, onNav = onNav,
+            listHandlesBack = selected == null, onScopeChanged = { selected = null }, onFieldGuide = { selected = null; fieldGuide = true }) },
+        detail = selected?.let { id -> { key(id, section, chunk) {
+            ArticleScreen(id, onBack = { selected = null }, onAsk = {}, initialSection = section, initialChunk = chunk)
+        } } },
         empty = stringResource(R.string.hm_lib_title),
+    )
+}
+
+private const val TERRAIN_FORM = "terrain.coordinate.form"
+private const val TERRAIN_SELECTION = "terrain.coordinate.selection"
+
+@Composable
+private fun TerrainAwareMap(entry: androidx.navigation.NavBackStackEntry, startTerrain: Boolean, go: (String) -> Unit, onExit: (() -> Unit)? = null) {
+    val selection by entry.savedStateHandle.getStateFlow<DoubleArray?>(TERRAIN_SELECTION, null).collectAsStateWithLifecycle()
+    val values = selection
+    val origin = values?.let { com.magicconch.survival.map.LatLong(it[1], it[2]) }
+    val target = values?.takeIf { it.size == 5 }?.let { com.magicconch.survival.map.LatLong(it[3], it[4]) }
+    MapScreen(
+        onOpenSettings = { go("settings/data/maps") }, onOpenCompass = { go("tool/compass") },
+        startTerrain = startTerrain, onTerrainExit = onExit, terrainOrigin = origin, terrainTarget = target,
+        terrainThreshold = values?.firstOrNull() ?: 30.0,
+        onTerrainCoordinates = { form ->
+            entry.savedStateHandle[TERRAIN_FORM] = form
+            go("tool/terrain/coordinates")
+        },
+        onTerrainSeedConsumed = { entry.savedStateHandle.set<DoubleArray?>(TERRAIN_SELECTION, null) },
     )
 }
 
@@ -512,9 +545,13 @@ private fun Root(app: SurvivalApp) {
             composable("chat") { ReadableWidth { ChatScreen(onOpenArticle = { go("article/$it") }, onOpenSettings = { go("settings/ai/model") }) } }
             composable("library") {
                 // 넓은 화면에서는 목록 옆에 문서를 바로 펼친다.
-                if (twoPane) LibrarySplit(onNav = { go(it) }) else ReadableWidth { LibraryScreen(onOpen = { go("article/$it") }, onNav = { go(it) }) }
+                if (twoPane) LibrarySplit(onNav = { go(it) }) else ReadableWidth {
+                    LibraryScreen(onOpen = { target ->
+                        go("article/${target.id}?section=${target.section ?: -1}&chunk=${target.chunk ?: -1L}")
+                    }, onNav = { go(it) })
+                }
             }
-            composable("map") { MapScreen(onOpenSettings = { go("settings/data/maps") }, onOpenCompass = { go("tool/compass") }) }
+            composable("map") { TerrainAwareMap(it, false, ::go) }
             composable("tools") { ToolsHub(onNav = { go(it) }) }
             composable("settings") { ReadableWidth { SettingsScreen(onBack = { nav.popBackStack() }, onOpenTransfer = { nav.navigate("transfer") }) } }
             // 지도 없음·모델 없음 넛지에서 해당 소메뉴로 바로 들어온다.
@@ -531,15 +568,40 @@ private fun Root(app: SurvivalApp) {
                 }
             }
             composable("transfer") { ReadableWidth { com.magicconch.survival.ui.TransferScreen(onBack = { nav.popBackStack() }) } }
-            composable("article/{id}", arguments = listOf(navArgument("id") { type = NavType.StringType })) {
-                ReadableWidth { ArticleScreen(it.arguments?.getString("id").orEmpty(), onBack = { nav.popBackStack() }, onAsk = {}) }
+            composable("article/{id}?section={section}&chunk={chunk}", arguments = listOf(
+                navArgument("id") { type = NavType.StringType },
+                navArgument("section") { type = NavType.IntType; defaultValue = -1 },
+                navArgument("chunk") { type = NavType.LongType; defaultValue = -1L },
+            )) {
+                ReadableWidth {
+                    ArticleScreen(it.arguments?.getString("id").orEmpty(), onBack = { nav.popBackStack() }, onAsk = {},
+                        initialSection = it.arguments?.getInt("section")?.takeIf { n -> n >= 0 },
+                        initialChunk = it.arguments?.getLong("chunk")?.takeIf { n -> n >= 0 })
+                }
             }
             composable("tool/optimize") { ToolFrame(back) { com.magicconch.survival.tools.AppOptimizeScreen() } }
             composable("tool/sky") { ToolFrame(back) { com.magicconch.survival.tools.SkyScreen(onOpenArticle = { go("article/$it") }) } }
             composable("tool/calc") { ToolFrame(back) { com.magicconch.survival.tools.CalculatorsScreen() } }
             composable("tool/phrases") { ToolFrame(back) { com.magicconch.survival.tools.PhrasesScreen() } }
             composable("tool/training") { ToolFrame(back) { com.magicconch.survival.tools.TrainingScreen(onOpenArticle = { go("article/$it") }) } }
-            composable("tool/compass") { ToolFrame(back) { CompassScreen(onPickOnMap = { go("map") }) } }
+            composable("tool/compass") { ToolFrame(back) { CompassScreen(onPickOnMap = { go("map") }, onOpenLandNav = { go("tool/landnav") }) } }
+            composable("tool/board") { ToolFrame(back) { com.magicconch.survival.tools.SituationBoardScreen() } }
+            composable("tool/ranging") { ToolFrame(back) { com.magicconch.survival.ranging.CooperativeRangingScreen() } }
+            composable("tool/acoustic") { ToolFrame(back) { com.magicconch.survival.tools.AcousticModemScreen() } }
+            composable("tool/terrain") { TerrainAwareMap(it, true, ::go, back) }
+            composable("tool/terrain/coordinates") {
+                ToolFrame(back) {
+                    val form = nav.previousBackStackEntry?.savedStateHandle?.get<DoubleArray>(TERRAIN_FORM)
+                    com.magicconch.survival.tools.TerrainAnalysisScreen(form) { origin, target, threshold ->
+                        val values = doubleArrayOf(threshold, origin.lat, origin.lon)
+                        nav.previousBackStackEntry?.savedStateHandle?.set(TERRAIN_SELECTION,
+                            if (target == null) values else values + doubleArrayOf(target.lat, target.lon))
+                        nav.popBackStack()
+                    }
+                }
+            }
+            composable("tool/gnss") { ToolFrame(back) { com.magicconch.survival.tools.GnssIntegrityScreen { go("tool/compass") } } }
+            composable("tool/landnav") { ToolFrame(back) { com.magicconch.survival.tools.LandNavScreen(onOpenCompass = { if (!nav.popBackStack("tool/compass", false)) go("tool/compass") }) } }
             composable("tool/sos") { ToolFrame(back) { SosScreen() } }
             // 모스 수신 화면은 원본 배치를 그대로 두므로 뒤로 버튼 줄을 얹지 않는다.
             composable("tool/morse") { com.magicconch.survival.tools.MorseReceiverScreen() }
@@ -558,6 +620,10 @@ private fun Root(app: SurvivalApp) {
             composable("tool/altimeter") { ToolFrame(back) { AltimeterScreen() } }
             composable("tool/radio") { ToolFrame(back) { RadioScreen() } }
             composable("tool/supplies") { ToolFrame(back) { com.magicconch.survival.tools.SuppliesScreen(onOpenFormula = { go("tool/supplies/formula") }) } }
+            composable("tool/supplies/view/{filter}", arguments = listOf(navArgument("filter") { type = NavType.StringType })) {
+                val (cat, status) = com.magicconch.survival.tools.SupplyFilter.parse(it.arguments?.getString("filter"))
+                ToolFrame(back) { com.magicconch.survival.tools.SuppliesScreen(onOpenFormula = { go("tool/supplies/formula") }, initialCategory = cat, initialStatus = status) }
+            }
             composable("tool/supplies/formula") { ToolFrame(back) { com.magicconch.survival.tools.SupplyFormulaScreen() } }
             composable("tool/drugs") { ToolFrame(back) { com.magicconch.survival.tools.DrugSearchScreen() } }
             composable("tool/fieldguide") { ToolFrame(back) { com.magicconch.survival.tools.FieldGuideScreen() } }

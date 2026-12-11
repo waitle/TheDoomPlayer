@@ -1,0 +1,24 @@
+<resources>
+    <string name="terrain_title">지형 분석</string>
+    <string name="terrain_origin">출발점 · 위도, 경도</string>
+    <string name="terrain_location">마지막으로 확인한 내 위치</string>
+    <string name="terrain_target">도착점 · 선택, 20 km 이내</string>
+    <string name="terrain_shelter">위치 팩에서 가까운 대피소 선택</string>
+    <string name="terrain_no_shelter">설치한 위치 팩에 20 km 이내 대피소가 없습니다.</string>
+    <string name="terrain_threshold">찾을 지점의 최소 해발고도 (m)</string>
+    <string name="terrain_run">지형 분석하기</string>
+    <string name="terrain_no_dem">고도값이 없는 구간입니다. 지도 데이터에서 해당 지역의 고도 묶음을 확인하세요.</string>
+    <string name="terrain_profile">직선 구간 고도</string>
+    <string name="terrain_stats">직선거리 %1$s · 누적 상승 %2$d m · 도보 추정 %3$d분</string>
+    <string name="terrain_clear">양 끝 지상 1.7 m 높이에서 서로 보일 것으로 추정됩니다.</string>
+    <string name="terrain_blocked">양 끝 지상 1.7 m 높이를 이은 시선이 지형이나 건물에 가려질 것으로 추정됩니다.</string>
+    <string name="terrain_limits">가시권은 설치한 고도 자료와 지도에 담긴 건물 높이로 추정합니다. 지도에 빠진 건물이 있거나 높이가 추정값일 수 있습니다. 도보 시간은 경사를 기준으로 계산합니다. 숲·등산로·수면·현재 위험은 별도로 확인하고, 대피할 때는 공식 안내를 따르세요.</string>
+    <string name="terrain_area">주변 2 km · 위쪽이 북쪽</string>
+    <string name="terrain_sight">가시권</string>
+    <string name="terrain_time">도보 시간</string>
+    <string name="terrain_sight_key">흰색 출발점 · 초록 보임 · 갈색 가림 · 회색 미확인</string>
+    <string name="terrain_time_key">초록 10분 이내 · 노랑 20분 이내 · 갈색 30분 이내 · 회색 범위 밖 또는 미확인</string>
+    <string name="terrain_high">기준 고도에 닿는 예상 최단 시간 지점 · %1$s · 약 %2$d분</string>
+    <string name="terrain_no_high">2 km 안에서 기준 고도에 닿는 지점을 찾지 못했습니다.</string>
+    <string name="terrain_saved">지도에 저장한 장소 선택</string>
+</resources>

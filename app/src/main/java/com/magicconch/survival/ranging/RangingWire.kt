@@ -99,6 +99,9 @@ sealed class RadarSignal {
     /** UWB 한 판을 여는 제안. [params]의 세션 번호가 판 번호다. */
     class UwbOffer(override val sessionId: Int, val params: UwbParams) : RadarSignal()
     class UwbAnswer(override val sessionId: Int, val round: Int, val addr: Int) : RadarSignal()
+    class Radio(override val sessionId: Int, val round: Int, val frame: ByteArray) : RadarSignal()
+    /** Displacements in centimetres from the explicitly agreed common starting point. */
+    class Walk(override val sessionId: Int, val origin: Int, val tick: Int, val east: Int, val north: Int, val up: Int?) : RadarSignal()
     class End(override val sessionId: Int) : RadarSignal()
 
     fun encode(): ByteArray = when (this) {
@@ -114,6 +117,9 @@ sealed class RadarSignal {
             .u8(params.channel).u8(params.preamble).bytes(params.key).u16(params.controllerAddr)
             .toByteArray()
         is UwbAnswer -> ByteWriter().u8(UWB_ANSWER).u32(sessionId).u32(round).u16(addr).toByteArray()
+        is Radio -> ByteWriter().u8(RADIO).u32(sessionId).u32(round).bytes(frame).toByteArray()
+        is Walk -> ByteWriter().u8(WALK).u32(sessionId).u32(origin).u32(tick)
+            .u32(east).u32(north).u32(up ?: Int.MIN_VALUE).toByteArray()
         is End -> ByteWriter().u8(END).u32(sessionId).toByteArray()
     }
 
@@ -124,6 +130,9 @@ sealed class RadarSignal {
         private const val END = 4
         private const val UWB_OFFER = 5
         private const val UWB_ANSWER = 6
+        // 7 was used by acoustic ranging and must not be reused.
+        private const val RADIO = 8
+        private const val WALK = 9
         private const val FLAG_MULTICAST = 1
         private const val NO_ACCURACY = 0xFFFF
         private const val COORD_SCALE = 1e7
@@ -158,6 +167,19 @@ sealed class RadarSignal {
                     val round = r.u32()
                     val addr = r.u16()
                     if (round == 0) null else UwbAnswer(session, round, addr)
+                }
+                RADIO -> {
+                    val round = r.u32()
+                    if (round == 0 || r.remaining > 1024) null else Radio(session, round, r.rest())
+                }
+                WALK -> {
+                    val origin = r.u32()
+                    val tick = r.u32()
+                    val east = r.u32()
+                    val north = r.u32()
+                    val up = r.u32().takeUnless { it == Int.MIN_VALUE }
+                    if (origin == 0 || tick < 0 || east !in -1_000_000..1_000_000 || north !in -1_000_000..1_000_000 ||
+                        up != null && up !in -100_000..100_000) null else Walk(session, origin, tick, east, north, up)
                 }
                 END -> End(session)
                 else -> null

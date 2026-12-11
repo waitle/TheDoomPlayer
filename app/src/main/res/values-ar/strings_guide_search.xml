@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gl_builtin">الأدلة المضمّنة</string>
+    <string name="gl_search_packs">البحث باسم الحزمة أو الملف</string>
+    <string name="gl_search_pack_docs">البحث في أسماء الملفات أو العناوين أو النص</string>
+    <string name="gl_search_in_doc">البحث في هذا المستند</string>
+    <string name="gl_contents">جدول المحتويات</string>
+    <string name="gl_no_packs">لا توجد حزم مثبّتة</string>
+    <string name="gl_section_unavailable">يتعذر فتح هذا القسم</string>
+    <string name="gl_pack_unavailable">يتعذر فتح هذه الحزمة</string>
+    <string name="gl_files_range">%1$d إلى %2$d من %3$d</string>
+    <string name="gl_refine_results">تظهر النتائج الأولى فقط (%1$d). ضيّق نطاق البحث للعثور على نتائج أخرى.</string>
+</resources>

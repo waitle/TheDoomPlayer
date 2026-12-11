@@ -30,6 +30,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Hub
+import androidx.compose.material.icons.filled.TravelExplore
 import androidx.compose.material3.AssistChip
 import androidx.compose.material.icons.filled.BatteryChargingFull
 import androidx.compose.material.icons.filled.Calculate
@@ -116,6 +117,7 @@ fun toolTiles(ctx: Context): List<ToolTile> = buildList {
     add(ToolTile("tool/satellite", R.string.tool_satellite, R.string.tool_satellite_sub, Icons.Default.Hub, Color(0xFF26A69A)))
     add(ToolTile("tool/walkie", R.string.tool_walkie, R.string.tool_walkie_sub, ToolIcons.Walkie, Color(0xFF26A69A)))
     add(ToolTile("tool/compass", R.string.tool_compass, R.string.tool_compass_sub, Icons.Default.Explore, Color(0xFF42A5F5)))
+    add(ToolTile("tool/landnav", R.string.tool_landnav, R.string.tool_landnav_sub, Icons.Default.TravelExplore, Color(0xFF5C9CE6)))
     add(ToolTile("tool/sos", R.string.tool_sos, R.string.tool_sos_sub, Icons.Default.Sos, Color(0xFFE53935)))
     if (ctx.packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_CAMERA_ANY)) {
         add(ToolTile("tool/morse", R.string.tool_morse, R.string.tool_morse_sub, ToolIcons.Morse, Color(0xFFFFCA28)))
@@ -142,14 +144,19 @@ fun toolTiles(ctx: Context): List<ToolTile> = buildList {
     add(ToolTile("tool/sky", R.string.tool_sky, R.string.tool_sky_sub, Icons.Default.NightsStay, Color(0xFF7986CB)))
     add(ToolTile("tool/calc", R.string.tool_calc, R.string.tool_calc_sub, Icons.Default.Calculate, Color(0xFF4DB6AC)))
     add(ToolTile("tool/phrases", R.string.tool_phrases, R.string.tool_phrases_sub, Icons.Default.Translate, Color(0xFFFFB74D)))
+    add(ToolTile("tool/board", R.string.sit_title, R.string.ft_board_sub, Icons.Default.Forum, Color(0xFF5C6BC0)))
+    add(ToolTile("tool/ranging", R.string.acdist_title, R.string.ft_ranging_sub, Icons.Default.Radar, Color(0xFF00ACC1)))
+    add(ToolTile("tool/acoustic", R.string.acoustic_title, R.string.ft_acoustic_sub, Icons.Default.Radio, Color(0xFF26A69A)))
+    add(ToolTile("tool/terrain", R.string.terrain_title, R.string.ft_terrain_sub, Icons.Default.Terrain, Color(0xFF8D6E63)))
+    add(ToolTile("tool/gnss", R.string.ft_gnss, R.string.ft_gnss_sub, Icons.Default.Explore, Color(0xFF42A5F5)))
     add(ToolTile("tool/training", R.string.tool_training, R.string.tool_training_sub, Icons.Default.School, Color(0xFFBA68C8)))
 }
 
 /** 도구 탭에서 도구를 묶는 종류. 순서대로 보인다. */
 enum class ToolGroup(@StringRes val title: Int, val routes: Set<String>) {
     SIGNAL(R.string.tg_signal, setOf("tool/sos", "tool/morse", "tool/beacon", "tool/radar", "tool/checkin")),
-    COMMS(R.string.tg_comms, setOf("tool/radio", "tool/mesh", "tool/satellite", "tool/walkie", "tool/phrases")),
-    NAV(R.string.tg_nav, setOf("tool/compass", "tool/altimeter", "tool/sky")),
+    COMMS(R.string.tg_comms, setOf("tool/radio", "tool/mesh", "tool/satellite", "tool/walkie", "tool/phrases", "tool/board", "tool/acoustic")),
+    NAV(R.string.tg_nav, setOf("tool/compass", "tool/landnav", "tool/altimeter", "tool/sky", "tool/gnss", "tool/terrain", "tool/ranging")),
     AID(R.string.tg_aid, setOf("tool/cpr", "tool/pulse", "tool/drugs", "tool/medical", "tool/fieldguide")),
     PREP(R.string.tg_prep, setOf("tool/supplies", "tool/checklist", "tool/readiness", "tool/timer", "tool/optimize", "tool/calc", "tool/training")),
     MORE(R.string.tg_more, emptySet());

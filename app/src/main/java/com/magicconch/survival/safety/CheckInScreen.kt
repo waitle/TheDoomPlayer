@@ -66,7 +66,6 @@ fun CheckInScreen(onOpenBeacon: () -> Unit) {
     val ctx = LocalContext.current
     val mgr = app.checkIn
     val state by mgr.state.collectAsStateWithLifecycle()
-    val btOn by app.beacon.btOn.collectAsStateWithLifecycle()
     val now = com.magicconch.survival.ui.rememberNow(1_000L)
     val runTx = rememberBeaconPermissionRunner(needLocation = true)
     val time = remember { DateFormat.getTimeInstance(DateFormat.SHORT) }
@@ -101,7 +100,7 @@ fun CheckInScreen(onOpenBeacon: () -> Unit) {
                     }
                     Switch(checked = impact, onCheckedChange = { impact = it })
                 }
-                if (!btOn) Text(stringResource(R.string.ci_bt_off), color = Sos, fontSize = 13.sp)
+                com.magicconch.survival.ui.BluetoothOffPrompt(stringResource(R.string.ci_bt_off))
                 Button(onClick = {
                     runTx {
                         mgr.lastMinutes = minutes
@@ -120,7 +119,7 @@ fun CheckInScreen(onOpenBeacon: () -> Unit) {
                 PositionReport(mgr, afterDue = false)
                 SafeButton(stringResource(R.string.ci_im_safe_end)) { SafetyService.confirm(app) }
                 ExtendRow { mgr.extend(it); SafetyService.sync(ctx) }
-                if (!btOn) Text(stringResource(R.string.ci_bt_off), color = Sos, fontSize = 13.sp)
+                com.magicconch.survival.ui.BluetoothOffPrompt(stringResource(R.string.ci_bt_off))
             }
 
             CheckInPhase.ALERTING -> {

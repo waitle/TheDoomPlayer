@@ -59,4 +59,12 @@
     <string name="ch_model_import_failed">درون‌ریزی ناموفق: %1$s</string>
     <string name="ch_llm_load_failed">مدل بارگذاری نشد.</string>
     <string name="ch_llm_not_loaded">مدل بارگذاری نشده است.</string>
+    <string name="ch_history">تاریخچه گفتگو</string>
+    <string name="ch_history_empty">گفتگوی ذخیره‌شده‌ای نیست. پس از پرسیدن سؤال، گفتگو اینجا ذخیره می‌شود.</string>
+    <string name="ch_history_delete_all">حذف همه</string>
+    <string name="ch_history_delete_all_q">همه گفتگوهای ذخیره‌شده حذف شوند؟ قابل بازگشت نیست.</string>
+    <string name="ch_history_delete_q">این گفتگو حذف شود؟</string>
+    <string name="ch_history_count">%1$d پیام</string>
+    <string name="ch_history_current">گفتگوی فعلی</string>
+    <string name="ch_history_photo_gone">عکس‌ها در تاریخچه نگه داشته نمی‌شوند</string>
 </resources>

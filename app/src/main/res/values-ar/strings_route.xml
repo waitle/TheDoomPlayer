@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rt_dl_title">بيانات المسارات %1$s</string>
+    <string name="rt_format">تنسيق الخريطة</string>
+    <string name="rt_format_basic">خريطة أساسية</string>
+    <string name="rt_format_routable">خريطة مع الاتجاهات</string>
+    <string name="rt_clear_confirm">حذف بيانات المسارات (%1$s)؟</string>
+    <string name="rt_data">بيانات المسارات %1$s</string>
+    <string name="rt_data_partial">بيانات المسارات %1$d/%2$d</string>
+    <string name="rt_data_downloading">بيانات المسارات %1$s / %2$s</string>
+    <string name="rt_data_failed">تعذّر تنزيل بيانات المسارات</string>
+    <string name="rt_retry">إعادة المحاولة</string>
+    <string name="rt_directions">الاتجاهات</string>
+    <string name="rt_walk">سيرًا</string>
+    <string name="rt_bike">دراجة</string>
+    <string name="rt_car">سيارة</string>
+    <string name="rt_finding">جارٍ البحث عن مسار…</string>
+    <string name="rt_no_data">لا توجد بيانات مسارات لهذه المنطقة</string>
+    <string name="rt_get_data">تنزيل البيانات</string>
+    <string name="rt_not_found">لم يُعثر على مسار</string>
+    <string name="rt_no_fix">جارٍ تحديد موقعك</string>
+    <string name="rt_off_route">خارج المسار · إعادة الحساب</string>
+    <string name="rt_in">بعد %1$s</string>
+    <string name="rt_turn_straight">تابع مباشرة</string>
+    <string name="rt_turn_left">انعطف يسارًا</string>
+    <string name="rt_turn_slight_left">يسارًا قليلًا</string>
+    <string name="rt_turn_sharp_left">انعطاف حاد يسارًا</string>
+    <string name="rt_turn_right">انعطف يمينًا</string>
+    <string name="rt_turn_slight_right">يمينًا قليلًا</string>
+    <string name="rt_turn_sharp_right">انعطاف حاد يمينًا</string>
+    <string name="rt_turn_keep_left">الزم اليسار</string>
+    <string name="rt_turn_keep_right">الزم اليمين</string>
+    <string name="rt_turn_u">استدر للخلف</string>
+    <string name="rt_turn_roundabout">الدوّار، المخرج %1$d</string>
+    <string name="rt_turn_exit_left">مخرج يسارًا</string>
+    <string name="rt_turn_exit_right">مخرج يمينًا</string>
+    <string name="rt_turn_arrive">الوصول</string>
+    <string name="rt_steps">الخطوات</string>
+    <string name="rt_end">إنهاء</string>
+    <string name="rt_min">%1$d د</string>
+    <string name="rt_hour_min">%1$d س %2$d د</string>
+    <string name="rt_eta">الوصول %1$s</string>
+    <string name="rt_arrived">لقد وصلت</string>
+    <string name="rt_then">ثم</string>
+    <string name="rt_follow">تتبّع</string>
+</resources>

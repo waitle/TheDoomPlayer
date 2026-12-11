@@ -191,6 +191,36 @@ fun MeshOffPrompt(message: String, modifier: Modifier = Modifier) {
     }
 }
 
+/**
+ * 블루투스가 꺼져 있어 이 도구(무전기·비콘·귀환 확인 등)가 아무것도 보내거나 받지 못할 때 띄우는 안내.
+ * [MeshOffPrompt] 처럼 그 자리에서 "지금 켤까요?"로 묻고 시스템에 켜 달라고 요청한다. 켜지면 저절로 사라진다.
+ * 안드로이드 12 이상에서 켜 달라는 요청에는 근처 기기 연결 권한이 있어야 해서, 없으면 그 권한부터 묻는다.
+ */
+@Composable
+fun BluetoothOffPrompt(message: String, modifier: Modifier = Modifier) {
+    val app = LocalApp.current
+    val ctx = LocalContext.current
+    val btOn by app.beacon.btOn.collectAsStateWithLifecycle()
+    // 블루투스가 아예 없는 기기에서는 켤 것이 없다.
+    val hasAdapter = remember { runCatching { ctx.getSystemService(android.bluetooth.BluetoothManager::class.java)?.adapter != null }.getOrDefault(false) }
+    if (btOn || !hasAdapter) return
+    val needBt = stringResource(R.string.ms_toast_need_bt_permission)
+    val enableBluetooth = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {}
+    fun request() { runCatching { enableBluetooth.launch(Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE)) } }
+    val connect = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> if (ok) request() else ctx.toast(needBt) }
+    InfoCard(modifier.fillMaxWidth(), container = Color(0xFF2A1A12)) {
+        Text(message, color = Amber, fontSize = 13.sp)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.ms_prompt_ask), fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+            Button(onClick = {
+                if (Build.VERSION.SDK_INT >= 31 &&
+                    ContextCompat.checkSelfPermission(ctx, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED
+                ) connect.launch(Manifest.permission.BLUETOOTH_CONNECT) else request()
+            }) { Text(stringResource(R.string.ms_prompt_on)) }
+        }
+    }
+}
+
 private fun locationServiceOn(ctx: Context): Boolean =
     ctx.getSystemService(android.location.LocationManager::class.java)?.isLocationEnabled != false
 
@@ -631,7 +661,6 @@ fun MeshRoomScreen(roomId: String, onBack: () -> Unit, onOpenWalkie: () -> Unit 
     val rooms by app.mesh.rooms.collectAsStateWithLifecycle()
     val allMessages by app.mesh.messages.collectAsStateWithLifecycle()
     val status by app.mesh.status.collectAsStateWithLifecycle()
-    val fix by app.location.fix.collectAsStateWithLifecycle()
     val room = rooms.firstOrNull { it.room.id == roomId }?.room
     val messages = allMessages[roomId].orEmpty()
     var text by remember { mutableStateOf("") }
@@ -805,7 +834,8 @@ fun MeshRoomScreen(roomId: String, onBack: () -> Unit, onOpenWalkie: () -> Unit 
                 full = room.kind != RoomKind.SOS,
                 onAction = { attachAction = it; attachOpen = false },
                 onLocation = {
-                    val f = fix
+                    // 위치는 보낼 때만 쓴다. 위치가 바뀔 때마다 방 화면 전체를 다시 그리지 않게 눌렀을 때 읽는다.
+                    val f = app.location.fix.value
                     when {
                         !locGate.granted.value -> locGate.request()
                         f == null -> ctx.toast(noLocation)
@@ -923,6 +953,8 @@ private fun RoomInfoDialog(room: Room, rooms: List<RoomSummary>, onDismiss: () -
                 if (room.kind == RoomKind.DM) {
                     if (room.displayName != room.name) Text(stringResource(R.string.ms_friend_their_name, room.name), fontSize = 13.sp)
                     room.peerPub?.let { Text(stringResource(R.string.ms_peer_id, fingerprintOf(it.unhex())), fontFamily = FontFamily.Monospace) }
+                    Text(stringResource(if (room.directChain) R.string.ms_direct_chain else R.string.ms_direct_legacy),
+                        fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     if (room.memo.isNotBlank()) Text(room.memo, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     TextButton(onClick = { editing = true }) { Text(stringResource(R.string.ms_friend_edit)) }
                 }

@@ -1,0 +1,9 @@
+<resources>
+    <string name="terrain_pin_a">A · Origen</string>
+    <string name="terrain_pin_b">B · Destino</string>
+    <string name="terrain_enter_coordinates">Coordenadas</string>
+    <string name="terrain_tap_a">Toca el mapa para definir el origen.</string>
+    <string name="terrain_tap_b">Toca un destino situado entre 1 m y 20 km de A.</string>
+    <string name="terrain_map_time_key">Radio de %1$d km · Verde ≤10 min · Ámbar ≤20 min · Marrón ≤30 min</string>
+    <string name="terrain_map_sight_key">Radio de %1$d km · Verde visible · Marrón oculto</string>
+</resources>

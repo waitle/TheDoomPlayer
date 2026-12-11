@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gl_builtin">Guides intégrés</string>
+    <string name="gl_search_packs">Rechercher par nom de pack ou de fichier</string>
+    <string name="gl_search_pack_docs">Rechercher dans les noms de fichiers, les titres ou le texte</string>
+    <string name="gl_search_in_doc">Rechercher dans ce document</string>
+    <string name="gl_contents">Sommaire</string>
+    <string name="gl_no_packs">Aucun pack installé</string>
+    <string name="gl_section_unavailable">Impossible d’ouvrir cette section</string>
+    <string name="gl_pack_unavailable">Impossible d’ouvrir ce pack</string>
+    <string name="gl_files_range">%1$d–%2$d sur %3$d</string>
+    <string name="gl_refine_results">Seuls les %1$d premiers résultats sont affichés. Précisez votre recherche pour en trouver d’autres.</string>
+</resources>

@@ -77,7 +77,8 @@ fun MessageActionHost(room: Room, message: ChatMessage, onDismiss: () -> Unit) {
     val status by app.mesh.status.collectAsStateWithLifecycle()
     val coordDms = app.prefs.coordDms
     val copyText = remember(message.id) { copyableText(message, coordDms) }
-    val isPhoto = message.kind == MessageKind.IMAGE && decodeReceivedImage(message.data) != null
+    // 사진인지 보려고 다시 그릴 때마다 전체 비트맵을 풀지 않는다.
+    val isPhoto = remember(message.id, message.kind, message.data) { message.kind == MessageKind.IMAGE && decodeReceivedImage(message.data) != null }
     val canSavePoint = message.lat != null && message.lon != null && message.kind != MessageKind.ROUTE && message.kind != MessageKind.IMAGE
     val savedToast = stringResource(R.string.ms_toast_waypoint_saved)
     val photoSavedToast = stringResource(R.string.ms_viewer_saved)

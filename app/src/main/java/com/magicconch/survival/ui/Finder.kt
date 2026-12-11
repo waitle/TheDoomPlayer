@@ -35,6 +35,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -43,7 +44,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalView
@@ -58,6 +59,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.magicconch.survival.R
 import com.magicconch.survival.beacon.BeaconType
+import com.magicconch.survival.location.Fix
 import com.magicconch.survival.location.Geo
 import com.magicconch.survival.mesh.RoomKind
 import com.magicconch.survival.ranging.Guidance
@@ -95,7 +97,8 @@ fun FindScreen(idHex: String) {
     val sighting = state?.sighting
     val now = rememberNow(15_000L)
     val fix by app.location.fix.collectAsStateWithLifecycle()
-    val heading by rememberDeviceHeading()
+    // 센서 이벤트마다 화면 전체가 다시 그려지지 않게 State 그대로 화살표까지 넘긴다.
+    val heading = rememberDeviceHeading()
 
     val uwbLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
     val wantsUwb = sighting?.type == BeaconType.SOS && sighting.uwb != null
@@ -135,7 +138,7 @@ fun RadarScreen(onOpenMesh: () -> Unit) {
     val invite by app.radar.invite.collectAsStateWithLifecycle()
     val status by app.mesh.status.collectAsStateWithLifecycle()
     val rooms by app.mesh.rooms.collectAsStateWithLifecycle()
-    val heading by rememberDeviceHeading()
+    val heading = rememberDeviceHeading()
     var selected by remember { mutableStateOf(setOf<String>()) }
     var pending by remember { mutableStateOf<(() -> Unit)?>(null) }
 
@@ -214,7 +217,7 @@ fun RadarScreen(onOpenMesh: () -> Unit) {
 }
 
 @Composable
-private fun GuidancePanel(g: PeerGuidance, heading: Float?) {
+private fun GuidancePanel(g: PeerGuidance, heading: State<Float?>) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
             stringResource(when (g.mode) {
@@ -241,7 +244,7 @@ private fun GuidancePanel(g: PeerGuidance, heading: Float?) {
 private fun UwbGuidance(g: PeerGuidance) {
     val reading = g.uwb ?: return
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        reading.azimuthDeg?.let { DirectionArrow(it) }
+        reading.azimuthDeg?.let { az -> DirectionArrow { az } }
         Text("%.1f m".format(reading.distanceM), fontSize = 36.sp, fontWeight = FontWeight.ExtraBold)
     }
     if (reading.azimuthDeg == null) Text(stringResource(R.string.rg_uwb_no_direction), fontSize = 13.sp)
@@ -272,11 +275,13 @@ private fun SignalGuidance(g: PeerGuidance) {
 }
 
 @Composable
-private fun GpsGuidance(g: PeerGuidance, heading: Float?) {
+private fun GpsGuidance(g: PeerGuidance, heading: State<Float?>) {
     val distance = g.gpsDistanceM ?: return
     val bearing = g.gpsBearingDeg ?: return
+    // 화살표 유무만 구성 단계에서 보고, 각도는 그리기 단계에서 읽는다.
+    val hasHeading by remember(heading) { derivedStateOf { heading.value != null } }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        heading?.let { DirectionArrow(bearing.toFloat() - it) }
+        if (hasHeading) DirectionArrow { heading.value?.let { bearing.toFloat() - it } ?: 0f }
         Text(Geo.formatDistance(distance), fontSize = 32.sp, fontWeight = FontWeight.ExtraBold)
     }
     Text(stringResource(R.string.rg_gps_bearing, Geo.cardinal(bearing)), fontSize = 13.sp)
@@ -294,8 +299,8 @@ private fun gpsLine(distance: Double, radius: Float?): String =
     Geo.formatDistance(distance) + (radius?.let { " · " + stringResource(R.string.rg_gps_error, Geo.formatDistance(it.toDouble())) } ?: "")
 
 @Composable
-private fun DirectionArrow(deg: Float) {
-    Icon(Icons.Default.Navigation, null, Modifier.size(56.dp).rotate(deg), tint = MaterialTheme.colorScheme.primary)
+private fun DirectionArrow(deg: () -> Float) {
+    Icon(Icons.Default.Navigation, null, Modifier.size(56.dp).graphicsLayer { rotationZ = deg() }, tint = MaterialTheme.colorScheme.primary)
 }
 
 @Composable
@@ -360,6 +365,9 @@ internal fun rememberDeviceHeading(enabled: Boolean = true): State<Float?> {
         val sm = ctx.getSystemService(SensorManager::class.java)
         val sensor = sm.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR) ?: return@LifecycleStartEffect onStopOrDispose { }
         val r = FloatArray(9)
+        // 편각은 위치가 바뀔 때만 다시 계산한다. 센서 이벤트마다 GeomagneticField를 만들 필요가 없다.
+        var declinationFix: Fix? = null
+        var declination = 0f
         val listener = object : SensorEventListener {
             override fun onSensorChanged(event: SensorEvent) {
                 SensorManager.getRotationMatrixFromVector(r, event.values)
@@ -368,9 +376,13 @@ internal fun rememberDeviceHeading(enabled: Boolean = true): State<Float?> {
                     state.value = null
                     return
                 }
-                val declination = app.location.fix.value?.let {
-                    GeomagneticField(it.lat.toFloat(), it.lon.toFloat(), it.alt.toFloat(), it.time).declination
-                } ?: 0f
+                val fix = app.location.fix.value
+                if (fix !== declinationFix) {
+                    declinationFix = fix
+                    declination = fix?.let {
+                        GeomagneticField(it.lat.toFloat(), it.lon.toFloat(), it.alt.toFloat(), it.time).declination
+                    } ?: 0f
+                }
                 val screen = when (view.display?.rotation) {
                     Surface.ROTATION_90 -> 90f
                     Surface.ROTATION_180 -> 180f

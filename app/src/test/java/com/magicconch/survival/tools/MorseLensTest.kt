@@ -100,4 +100,18 @@ class MorseLensTest {
         assertEquals(60 to 60, pickFpsRange(listOf(60 to 60)))
         assertNull(pickFpsRange(emptyList()))
     }
+
+    @Test
+    fun lensButtonFollowsZoom() {
+        val zooms = listOf(0.6f, 1f, 3f)
+        assertEquals(1, activeLensIndex(zooms, 1f))
+        assertEquals(1, activeLensIndex(zooms, 2.9f))
+        // 논리 카메라가 줌 3배에서 망원으로 넘어가면 망원 단추가 켜진다.
+        assertEquals(2, activeLensIndex(zooms, 3f))
+        assertEquals(2, activeLensIndex(zooms, 8f))
+        assertEquals(0, activeLensIndex(zooms, 0.6f))
+        assertEquals(0, activeLensIndex(zooms, 0.8f))
+        // 가장 넓은 렌즈보다 더 넓게 잡혀도 맨 앞 단추를 켠다.
+        assertEquals(0, activeLensIndex(zooms, 0.5f))
+    }
 }

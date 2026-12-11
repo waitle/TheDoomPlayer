@@ -4,4 +4,5 @@
     <string name="sh_displaced">Afetzede barınağı</string>
     <string name="sh_quake">Deprem toplanma alanı</string>
     <string name="sh_tsunami">Tsunami sığınağı</string>
+    <string name="sh_civil_defense">Sivil savunma sığınağı</string>
 </resources>

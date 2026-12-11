@@ -29,7 +29,7 @@ enum class LegendItem(
     POLICE("🚓", R.string.lg_police, tg("amenity" to "police,embassy", "building" to "embassy")),
     FIRE("🚒", R.string.lg_fire, tg("amenity" to "fire_station", "building" to "fire_station")),
     SHELTER("🛖", R.string.lg_shelter, tg("amenity" to "shelter", "tourism" to "alpine_hut")),
-    /** 공공 데이터의 재난 대피소(이재민·지진·지진해일). 지도 파일에는 없고 위치 팩에서만 찾는다. 종류는 [ShelterType]. */
+    /** 공공 데이터의 대피소. 지도 파일에는 없고 위치 팩에서만 찾는다. 종류는 [ShelterType]. */
     EVAC("🛡️", R.string.lg_evac, emptyMap()),
     AED("💓", R.string.lg_aed, tg("emergency" to "defibrillator")),
     CAMP("🏕️", R.string.lg_camp, tg("tourism" to "camp_site,caravan_site")),

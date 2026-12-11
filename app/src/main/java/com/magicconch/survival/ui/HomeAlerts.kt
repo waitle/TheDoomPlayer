@@ -5,6 +5,7 @@ import com.magicconch.survival.R
 import com.magicconch.survival.mesh.ChatMessage
 import com.magicconch.survival.mesh.RoomKind
 import com.magicconch.survival.mesh.RoomSummary
+import com.magicconch.survival.tools.SupplyFilter
 
 enum class AlertLevel { DANGER, WARNING, INFO }
 
@@ -135,11 +136,11 @@ fun homeAlerts(s: HomeSnapshot, limit: Int = 2): List<HomeAlert> = buildList {
         }
         add(HomeAlert(AlertLevel.INFO, missing, route, null, R.string.hm_alert_missing_detail))
     }
-    // 둘 다 같은 화면으로 가므로 한 칸만 쓴다. 임박이 없을 때만 부족을 알린다.
+    // 한 칸만 쓴다. 임박이 없을 때만 부족을 알린다. 누르면 알린 쪽(임박·부족)만 걸러 보여 준다.
     if (s.expiringSupplies > 0) {
-        add(HomeAlert(AlertLevel.INFO, R.string.hm_alert_supplies, "tool/supplies", s.expiringSupplies, R.string.hm_alert_supplies_detail))
+        add(HomeAlert(AlertLevel.INFO, R.string.hm_alert_supplies, SupplyFilter.route(SupplyFilter.EXPIRING), s.expiringSupplies, R.string.hm_alert_supplies_detail))
     } else if (s.lowSupplies > 0) {
-        add(HomeAlert(AlertLevel.INFO, R.string.hm_alert_supplies_low, "tool/supplies", s.lowSupplies, R.string.hm_alert_supplies_detail))
+        add(HomeAlert(AlertLevel.INFO, R.string.hm_alert_supplies_low, SupplyFilter.route(SupplyFilter.LOW), s.lowSupplies, R.string.hm_alert_supplies_detail))
     }
 }.take(limit)
 

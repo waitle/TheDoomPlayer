@@ -203,6 +203,38 @@ class PackLibrary {
         return DocPage(packId, PackFormat.normalizePath(category), offset, total, out)
     }
 
+    /** 설치한 모든 팩에서 문서 제목·키·원본 경로를 찾는다. 본문 색인과 압축 글은 읽지 않는다. */
+    fun searchDocumentNames(query: String, limit: Int = 30): List<DocSearchResult> =
+        browseSearch(stores.toList(), query, limit, namesOnly = true)
+
+    /** 고른 팩의 모든 샤드에서 파일명과 내용을 찾는다. 한 문서의 여러 일치는 한 줄로 돌려준다. */
+    fun searchDocuments(packId: String, query: String, limit: Int = 40): List<DocSearchResult> =
+        browseSearch(shardsOf(packId), query, limit, namesOnly = false)
+
+    private fun browseSearch(selected: List<PackStore>, query: String, limit: Int, namesOnly: Boolean): List<DocSearchResult> {
+        val text = query.trim()
+        val count = limit.coerceIn(0, 100)
+        if (text.isEmpty() || count == 0) return emptyList()
+        val matches = parallel(selected) { store -> runCatching { store.browseMatches(text, count, namesOnly) }.getOrDefault(emptyList()) }
+        return matches.flatMap { (store, rows) -> rows.map { store to it } }
+            .sortedWith(compareBy({ it.second.priority }, { it.first.info.id }, { it.first.info.shard }, { it.second.docId }))
+            .take(count).mapNotNull { (store, match) -> runCatching { store.browseResult(match) }.getOrNull() }
+    }
+
+    /** 한 문서 안의 실제 문자열 일치. [ChunkText.text]는 일치 위치 주변의 화면 표시용 발췌다. */
+    fun findInDocument(articleId: String, query: String, limit: Int = 40): List<ChunkText> {
+        val text = query.trim()
+        if (text.isEmpty() || limit <= 0) return emptyList()
+        val (store, doc) = resolve(articleId) ?: return emptyList()
+        return runCatching { store.findInDocument(doc, text, limit.coerceAtMost(100)) }.getOrDefault(emptyList())
+    }
+
+    /** 본문과 목차를 읽지 않고 문서 한 줄의 메타데이터를 연다. */
+    fun summary(articleId: String): DocSummary? {
+        val (store, doc) = resolve(articleId) ?: return null
+        return runCatching { store.summary(doc) }.getOrNull()
+    }
+
     /** 문서 목차. */
     fun outline(articleId: String): DocOutline? {
         val (store, doc) = resolve(articleId) ?: return null

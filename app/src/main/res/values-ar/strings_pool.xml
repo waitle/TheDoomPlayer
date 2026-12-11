@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pool_title">توزيع الذاكرة</string>
+    <string name="pool_size">حجم المجمّع</string>
+    <string name="pool_used">%1$s / %2$s</string>
+    <string name="pool_free">المتاح %s</string>
+    <string name="pool_over">تجاوز %s</string>
+    <string name="pool_tray">غير موضوعة</string>
+    <string name="pool_no_room">لا توجد مساحة في المجمّع</string>
+    <string name="pool_context">السياق %s</string>
+    <string name="pool_draft">نموذج المسودة</string>
+</resources>

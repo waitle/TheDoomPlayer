@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rt_dl_title">経路データ %1$s</string>
+    <string name="rt_format">地図の形式</string>
+    <string name="rt_format_basic">基本地図</string>
+    <string name="rt_format_routable">経路案内つき地図</string>
+    <string name="rt_clear_confirm">経路データ(%1$s)を削除しますか?</string>
+    <string name="rt_data">経路データ %1$s</string>
+    <string name="rt_data_partial">経路データ %1$d/%2$d</string>
+    <string name="rt_data_downloading">経路データ %1$s / %2$s</string>
+    <string name="rt_data_failed">経路データの取得に失敗</string>
+    <string name="rt_retry">再取得</string>
+    <string name="rt_directions">経路案内</string>
+    <string name="rt_walk">徒歩</string>
+    <string name="rt_bike">自転車</string>
+    <string name="rt_car">車</string>
+    <string name="rt_finding">経路を検索中…</string>
+    <string name="rt_no_data">この地域の経路データがありません</string>
+    <string name="rt_get_data">データを取得</string>
+    <string name="rt_not_found">経路が見つかりません</string>
+    <string name="rt_no_fix">現在地を取得中</string>
+    <string name="rt_off_route">経路を外れました · 再検索中</string>
+    <string name="rt_in">%1$s先</string>
+    <string name="rt_turn_straight">直進</string>
+    <string name="rt_turn_left">左折</string>
+    <string name="rt_turn_slight_left">左方向</string>
+    <string name="rt_turn_sharp_left">鋭角に左折</string>
+    <string name="rt_turn_right">右折</string>
+    <string name="rt_turn_slight_right">右方向</string>
+    <string name="rt_turn_sharp_right">鋭角に右折</string>
+    <string name="rt_turn_keep_left">左側を進む</string>
+    <string name="rt_turn_keep_right">右側を進む</string>
+    <string name="rt_turn_u">Uターン</string>
+    <string name="rt_turn_roundabout">ラウンドアバウト %1$d番目の出口</string>
+    <string name="rt_turn_exit_left">左の出口</string>
+    <string name="rt_turn_exit_right">右の出口</string>
+    <string name="rt_turn_arrive">到着</string>
+    <string name="rt_steps">案内一覧</string>
+    <string name="rt_end">終了</string>
+    <string name="rt_min">%1$d分</string>
+    <string name="rt_hour_min">%1$d時間%2$d分</string>
+    <string name="rt_eta">%1$s 到着</string>
+    <string name="rt_arrived">到着しました</string>
+    <string name="rt_then">次に</string>
+    <string name="rt_follow">追従</string>
+</resources>

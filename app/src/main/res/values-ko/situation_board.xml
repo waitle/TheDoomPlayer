@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="sit_title">일행 상황판</string>
+  <string name="sit_status">안부</string>
+  <string name="sit_obstruction">통행 제한</string>
+  <string name="sit_water">물자</string>
+  <string name="sit_shelter">대피소</string>
+  <string name="sit_no_room">친구를 추가하거나 비공개 그룹을 만들면 상황을 공유할 수 있습니다.</string>
+  <string name="sit_offline">메시 연결 전에는 여기에 기록을 보관합니다.</string>
+  <string name="sit_messenger">메신저 열기</string>
+  <string name="sit_note">상황 기록</string>
+  <string name="sit_detach">위치 빼기 (%1$.5f, %2$.5f)</string>
+  <string name="sit_cancel_fix">위치 요청 취소</string>
+  <string name="sit_attach">내 위치 첨부</string>
+  <string name="sit_scope">이 방에 첫 작성 시각부터 72시간 동안 공유됩니다.</string>
+  <string name="sit_post">게시</string>
+  <string name="sit_save">수정 저장</string>
+  <string name="sit_cancel">취소</string>
+  <string name="sit_failed">저장하지 못했습니다. 방과 남은 공간을 확인하세요.</string>
+  <string name="sit_empty">현재 공유된 기록이 없습니다.</string>
+  <string name="sit_until">%s까지 표시</string>
+  <string name="sit_view_map">지도에서 이 방 보기</string>
+  <string name="sit_edit">수정</string>
+  <string name="sit_withdraw">철회</string>
+</resources>

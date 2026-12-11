@@ -99,7 +99,7 @@
     <string name="set_about_title">מקורות · רישיונות</string>
     <string name="about_disclaimer">כתב ויתור: תוכן האפליקציה הוא מידע כללי לעיון ואינו מחליף שיקול דעת של רופא או גורמי הצלה. במצב חירום התקשרו קודם למספר המקומי. תשובות הבינה המלאכותית עלולות להיות שגויות; בדקו תמיד נתונים כמו מינוני תרופות.</string>
     <string name="about_models">מודלי בינה מלאכותית (לבחירתכם): Liquid AI LFM3 1.7B, Google Gemma 4 E4B — כולם המרות LiteRT-LM של litert-community, לכל אחד רישיון משלו (LFM Open License, תנאי Gemma).</string>
-    <string name="about_maps">מפות: © OpenStreetMap contributors, ODbL. © OpenMapTiles (CC BY), OSM Liberty (CC BY, BSD), Maki (CC0), Noto Sans (OFL), MapLibre Native (BSD). גובה: Mapzen Terrain Tiles (SRTM — NASA/USGS, AWS Open Data).</string>
+    <string name="about_maps">מפות: © OpenStreetMap contributors, ODbL. © OpenMapTiles (CC BY), OSM Liberty (CC BY, BSD), Maki (CC0), Noto Sans (OFL), MapLibre Native (BSD), BRouter (MIT). גובה: Mapzen Terrain Tiles (SRTM — NASA/USGS, AWS Open Data).</string>
     <string name="about_guides">מדריכים: מסמכי עזר שנכתבו על ידי בינה מלאכותית מידע כללי. רק פריטים מעטים (החייאת תינוקות, חנק, טביעה: הנחיות החייאה קוריאניות 2025; הרתחה, חיטוי וחיטוי סולארי של מים: CDC) נבדקו מול מקורות רשמיים; שאר הנתונים טרם נבדקו מול הנחיות רשמיות או נסקרו על ידי מומחים. פרטים ב-docs/SOURCES.md.</string>
     <string name="about_sun">זריחה ושקיעה לפי GPS מחושבות בנוסחת NOAA מפושטת ועשויות לסטות בכמה דקות.</string>
     <string name="mm_update_failed">עדכון %1$s נכשל — המפה הקיימת ממשיכה לפעול</string>

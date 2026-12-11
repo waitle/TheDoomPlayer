@@ -206,7 +206,11 @@ class SatelliteSensors(private val app: SurvivalApp, private val onEvent: (type:
                 rec.startRecording()
                 while (soundOn) {
                     val n = rec.read(buf, 0, buf.size)
-                    if (n <= 0) continue
+                    if (n <= 0) {
+                        // 마이크를 빼앗겼거나 오류가 이어지면 읽기가 기다리지 않고 바로 돌아온다. 쉬지 않고 다시 읽으면 코어 하나를 계속 돌린다.
+                        android.os.SystemClock.sleep(READ_RETRY_MS)
+                        continue
+                    }
                     var sum = 0.0
                     for (i in 0 until n) sum += buf[i].toDouble() * buf[i]
                     val db = 20 * log10(sqrt(sum / n).coerceAtLeast(1.0))
@@ -462,6 +466,8 @@ class SatelliteSensors(private val app: SurvivalApp, private val onEvent: (type:
         const val SOUND_JUMP_DB = 18.0
         const val SOUND_MIN_DB = 50.0
         const val EVENT_GAP_MS = 60_000L
+        /** 소리를 읽지 못했을 때 다시 읽기까지 쉬는 시간. 버퍼 하나(0.1초)와 같다. */
+        const val READ_RETRY_MS = 100L
         const val VIBRATION_WARMUP_MS = 2_000L
         const val FRAME_W = 640
         const val FRAME_H = 480

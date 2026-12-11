@@ -26,8 +26,10 @@ internal object CustomChecklists {
 
     fun newId(): String = UUID.randomUUID().toString().replace("-", "").take(12)
 
+    private val SPACES = Regex("\\s+")
+
     /** 앞뒤 공백을 없애고 줄바꿈·연속 공백을 한 칸으로 줄인 뒤 [max] 자로 자른다. */
-    fun clean(text: String, max: Int): String = text.trim().replace(Regex("\\s+"), " ").take(max).trim()
+    fun clean(text: String, max: Int): String = text.trim().replace(SPACES, " ").take(max).trim()
 
     fun encode(lists: List<UserCheckList>): String = JSONArray().apply {
         lists.forEach { l ->

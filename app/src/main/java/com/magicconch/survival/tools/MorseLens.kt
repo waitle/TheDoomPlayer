@@ -65,6 +65,14 @@ internal fun buildLensOptions(specs: List<LensSpec>): List<LensOption> {
     }
 }
 
+/**
+ * 지금 배율([magnification], 일반 렌즈를 1로 잡은 값)에서 렌즈 단추 가운데 켜 보일 것.
+ * 여러 렌즈를 묶은 논리 카메라는 줌을 올리고 내리면 기기가 스스로 렌즈를 바꾸므로, 카메라 앱처럼 배율이 넘어선 가장 긴 렌즈를 고른다.
+ * [zooms] 는 렌즈 단추의 배율로, 넓은 것부터 늘어서 있다.
+ */
+internal fun activeLensIndex(zooms: List<Float>, magnification: Float): Int =
+    zooms.indices.lastOrNull { zooms[it] <= magnification * 1.01f } ?: 0
+
 /** 1x, 0.6x, 2.5x처럼 짧게 적는다. */
 internal fun zoomLabel(zoom: Float): String {
     val tenths = (zoom * 10).roundToInt()

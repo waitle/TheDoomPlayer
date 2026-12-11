@@ -101,7 +101,19 @@ fun userIdOf(publicKey: ByteArray): String = MeshCrypto.sha256(publicKey).copyOf
 fun fingerprintOf(publicKey: ByteArray): String =
     MeshCrypto.sha256(publicKey).copyOf(8).hex().uppercase().chunked(4).joinToString("-")
 
-fun ByteArray.hex(): String = joinToString("") { "%02x".format(it) }
+private val HEX_DIGITS = "0123456789abcdef".toCharArray()
+
+/** 소문자 16진수. 스캔 결과와 패킷마다 여러 번 불리므로 포맷 문자열을 거치지 않고 표에서 바로 찾는다. */
+fun ByteArray.hex(): String {
+    val out = CharArray(size * 2)
+    var at = 0
+    for (b in this) {
+        val v = b.toInt() and 0xFF
+        out[at++] = HEX_DIGITS[v ushr 4]
+        out[at++] = HEX_DIGITS[v and 0x0F]
+    }
+    return String(out)
+}
 
 fun String.unhex(): ByteArray {
     require(length % 2 == 0) { "odd hex length" }

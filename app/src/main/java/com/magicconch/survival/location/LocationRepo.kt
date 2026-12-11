@@ -11,8 +11,12 @@ import android.location.LocationManager
 import android.os.Handler
 import android.os.Looper
 import androidx.core.content.ContextCompat
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 
 data class Fix(
     val lat: Double,
@@ -39,13 +43,26 @@ data class Fix(
  * GPS 직접 사용(LocationManager). Google Play 서비스나 네트워크 없이도 동작한다.
  * 여러 화면/서비스가 서로 다른 갱신 주기를 요청할 수 있어 가장 짧은 주기를 적용한다.
  */
-class LocationRepo(private val ctx: Context, private val prefs: com.magicconch.survival.data.Prefs) {
+class LocationRepo(
+    private val ctx: Context,
+    private val prefs: com.magicconch.survival.data.Prefs,
+    scope: CoroutineScope,
+) {
     private val lm = ctx.getSystemService(Context.LOCATION_SERVICE) as LocationManager
     private val _fix = MutableStateFlow<Fix?>(null)
     val fix: StateFlow<Fix?> = _fix
     private val _sats = MutableStateFlow(0 to 0)
-    /** (위치 계산에 쓰인 위성 수, 보이는 위성 수) */
+    /**
+     * (위치 계산에 쓰인 위성 수, 보이는 위성 수). 이 값을 보는 화면이 있는 동안에만 갱신한다.
+     * 위성 상태는 GPS 가 켜져 있는 내내 1초마다 앱을 깨우므로, 화면을 끄고 경로를 기록하거나 비콘이 위치를 재는 동안에는 받지 않는다.
+     */
     val satellites: StateFlow<Pair<Int, Int>> = _sats
+
+    /** 위성 수를 보는 화면이 있는지. */
+    private var satsWatched = false
+    /** GPS 위치 갱신을 실제로 걸어 둔 상태인지. */
+    private var gpsActive = false
+    private var gnssRegistered = false
 
     private val requesters = HashMap<String, Long>()
     private val _requesters = MutableStateFlow<Map<String, Long>>(emptyMap())
@@ -71,6 +88,14 @@ class LocationRepo(private val ctx: Context, private val prefs: com.magicconch.s
         runCatching {
             val f = android.content.IntentFilter(LocationManager.PROVIDERS_CHANGED_ACTION)
             ContextCompat.registerReceiver(ctx.applicationContext, providerReceiver, f, ContextCompat.RECEIVER_NOT_EXPORTED)
+        }
+        scope.launch {
+            _sats.subscriptionCount.map { it > 0 }.distinctUntilChanged().collect { watched ->
+                synchronized(this@LocationRepo) {
+                    satsWatched = watched
+                    syncGnss()
+                }
+            }
         }
     }
 
@@ -138,20 +163,37 @@ class LocationRepo(private val ctx: Context, private val prefs: com.magicconch.s
         if (want == activeInterval) return
         runCatching {
             lm.removeUpdates(listener)
-            runCatching { lm.unregisterGnssStatusCallback(gnssCallback) }
+            gpsActive = false
             activeInterval = want
-            if (want < 0) return
-            if (lm.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
+            if (want >= 0 && lm.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
                 lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, want, 0f, listener, Looper.getMainLooper())
-                @Suppress("DEPRECATION")
-                lm.registerGnssStatusCallback(gnssCallback, handler)
+                gpsActive = true
             }
-            // 네트워크 위치는 요청하지 않는다. 데이터 통신이 없으면 답이 거의 오지 않는데, 요청하는 동안 Wi-Fi 스캔과 기지국 조회는 계속 돈다.
-            // 시스템이 이미 들고 있는 마지막 위치를 읽는 것은 비용이 없어 첫 표시용으로 남긴다.
-            if (_fix.value == null) {
+        }
+        // 위치 요청이 실패했거나 꺼졌으면 위성 상태도 내린다. 주기만 바뀐 것이면 걸어 둔 콜백을 그대로 둔다.
+        syncGnss()
+        if (want < 0) return
+        // 네트워크 위치는 요청하지 않는다. 데이터 통신이 없으면 답이 거의 오지 않는데, 요청하는 동안 Wi-Fi 스캔과 기지국 조회는 계속 돈다.
+        // 시스템이 이미 들고 있는 마지막 위치를 읽는 것은 비용이 없어 첫 표시용으로 남긴다.
+        if (_fix.value == null) {
+            runCatching {
                 (lm.getLastKnownLocation(LocationManager.GPS_PROVIDER) ?: lm.getLastKnownLocation(LocationManager.NETWORK_PROVIDER))
                     ?.let { publish(it) }
             }
+        }
+    }
+
+    /** 위성 수를 보는 화면이 있고 GPS 가 켜져 있을 때만 위성 상태 콜백을 걸어 둔다. [apply] 와 같은 잠금 안에서 부른다. */
+    @SuppressLint("MissingPermission")
+    private fun syncGnss() {
+        val want = satsWatched && gpsActive
+        if (want == gnssRegistered) return
+        if (want) {
+            @Suppress("DEPRECATION")
+            gnssRegistered = runCatching { lm.registerGnssStatusCallback(gnssCallback, handler) }.getOrDefault(false)
+        } else {
+            runCatching { lm.unregisterGnssStatusCallback(gnssCallback) }
+            gnssRegistered = false
         }
     }
 

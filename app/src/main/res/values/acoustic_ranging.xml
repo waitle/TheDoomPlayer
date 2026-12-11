@@ -1,0 +1,25 @@
+<resources>
+    <string name="acdist_title">Cooperative ranging</string>
+    <string name="acdist_setup">Start Party radar with a friend and accept the invitation on their phone. Open this tool on both phones.</string>
+    <string name="acdist_uwb">UWB · %1$.1f m</string>
+    <string name="acdist_gps">GPS · %1$.0f m · estimated error %2$.0f m · %3$d min ago</string>
+    <string name="acdist_cancel">Cancel measurement</string>
+    <string name="acdist_emit">Measure distance</string>
+    <string name="acdist_radio">Android radio ranging</string>
+    <string name="acdist_high">high</string>
+    <string name="acdist_medium">medium</string>
+    <string name="acdist_low">low</string>
+    <string name="acdist_radio_reading">Last %1$s measurement · %2$.1f m · confidence %3$s</string>
+    <string name="acdist_radio_failed">No radio measurement. Check nearby-device access.</string>
+    <string name="acdist_radio_permission">Allow nearby ranging</string>
+    <string name="acdist_radio_arm">Wait for radio ranging</string>
+    <string name="acdist_plot">Relative party positions</string>
+    <string name="acdist_origin_tip">Stand together. Each person marks the same starting point and keeps this screen open while walking. Displacements are shared with active radar partners.</string>
+    <string name="acdist_origin">Mark our common starting point</string>
+    <string name="acdist_walk_tip">Point the phone forward while walking. Estimated from %1$d steps. Center is you, up is magnetic north.</string>
+    <string name="acdist_wait_origin">Waiting for a partner at the same starting point…</string>
+    <string name="acdist_offset">%1$s · east %2$+.1f m · north %3$+.1f m</string>
+    <string name="acdist_height">Relative height · %1$+.1f m</string>
+    <string name="acdist_step">Count one step</string>
+    <string name="acdist_end_plot">Stop sharing displacements</string>
+</resources>

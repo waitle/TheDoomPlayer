@@ -141,6 +141,7 @@ fun PhotoViewerDialog(message: ChatMessage, onDismiss: () -> Unit) {
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     val bmp = remember(message.id) { decodeReceivedImage(message.data) }
+    val image = remember(bmp) { bmp?.asImageBitmap() }
     var scale by remember { mutableFloatStateOf(1f) }
     var offset by remember { mutableStateOf(Offset.Zero) }
     var box by remember { mutableStateOf(IntSize.Zero) }
@@ -155,9 +156,9 @@ fun PhotoViewerDialog(message: ChatMessage, onDismiss: () -> Unit) {
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Box(Modifier.fillMaxSize().background(Color.Black).onSizeChanged { box = it }) {
-            if (bmp != null) {
+            if (image != null) {
                 Image(
-                    bmp.asImageBitmap(), stringResource(R.string.ms_photo_received),
+                    image, stringResource(R.string.ms_photo_received),
                     Modifier.fillMaxSize()
                         .pointerInput(Unit) {
                             detectTapGestures(onDoubleTap = {
@@ -176,7 +177,13 @@ fun PhotoViewerDialog(message: ChatMessage, onDismiss: () -> Unit) {
                                 scale = next
                             }
                         }
-                        .graphicsLayer(scaleX = scale, scaleY = scale, translationX = offset.x, translationY = offset.y),
+                        .graphicsLayer {
+                            // 제스처 값은 그리기 단계에서만 읽어 매 프레임 재구성을 피한다
+                            scaleX = scale
+                            scaleY = scale
+                            translationX = offset.x
+                            translationY = offset.y
+                        },
                     contentScale = ContentScale.Fit,
                     filterQuality = FilterQuality.Medium,
                 )

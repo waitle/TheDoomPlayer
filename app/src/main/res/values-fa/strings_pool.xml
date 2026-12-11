@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pool_title">چیدمان حافظه</string>
+    <string name="pool_size">اندازه استخر</string>
+    <string name="pool_used">%1$s / %2$s</string>
+    <string name="pool_free">آزاد %s</string>
+    <string name="pool_over">%s بیش از حد</string>
+    <string name="pool_tray">جای‌گذاری‌نشده</string>
+    <string name="pool_no_room">جا در استخر نیست</string>
+    <string name="pool_context">زمینه %s</string>
+    <string name="pool_draft">مدل پیش‌نویس</string>
+</resources>

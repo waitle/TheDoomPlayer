@@ -313,8 +313,11 @@ private fun BigToggle(title: String, on: Boolean, enabled: Boolean = true, modif
     ) { Text(stringResource(if (on) R.string.tl_sos_stop else R.string.tl_sos_start, title), fontSize = 15.sp, modifier = Modifier.padding(vertical = 10.dp)) }
 }
 
+// 파형은 늘 같아서 한 번만 만든다. 켜고 끌 때마다 메인 스레드에서 다시 계산하지 않는다. AudioTrack 은 복사해 가므로 배열은 바뀌지 않는다.
+private val sirenPcm: ShortArray by lazy { SirenPcm.generate() }
+
 internal fun buildSiren(): AudioTrack {
-    val buf = SirenPcm.generate()
+    val buf = sirenPcm
     val track = AudioTrack.Builder()
         .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
         .setAudioFormat(AudioFormat.Builder().setEncoding(AudioFormat.ENCODING_PCM_16BIT).setSampleRate(SirenPcm.SAMPLE_RATE).setChannelMask(AudioFormat.CHANNEL_OUT_STEREO).build())

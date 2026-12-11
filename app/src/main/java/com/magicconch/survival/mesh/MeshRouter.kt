@@ -17,6 +17,7 @@ class MeshRouter(
     private val config: Config = Config(),
     /** 처음 본(또는 내가 만든) 패킷의 shortId. 방송 수신기가 이미 아는 세대를 그만 모으게 한다. */
     private val onSeen: (shortId: String) -> Unit = {},
+    private val verifiedLink: (String) -> Boolean = { false },
 ) {
     data class Config(
         val retentionMs: Long = 24 * 60 * 60 * 1000L,
@@ -28,10 +29,12 @@ class MeshRouter(
         val refillPerSecond: Double = 20.0,
     )
 
-    private class Stored(val packet: MeshPacket, val expiresAt: Long)
+    private class Stored(var packet: MeshPacket, val expiresAt: Long)
     private class LinkState(var tokens: Double, var refilledAt: Long)
 
     private val links = LinkedHashMap<String, LinkState>()
+    private val control = HashMap<String, LinkState>()
+    private val strangers = LinkState(config.burstPerLink, clock())
     private val seen = object : LinkedHashMap<String, Boolean>() {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Boolean>?) = size > config.maxSeen
     }
@@ -43,6 +46,7 @@ class MeshRouter(
 
     fun linkUp(linkId: String) {
         val now = clock()
+        control[linkId] = LinkState(config.burstPerLink, now)
         links[linkId] = LinkState(config.burstPerLink, now)
         purgeExpired(now)
         sendInventory(linkId)
@@ -60,6 +64,7 @@ class MeshRouter(
 
     fun linkDown(linkId: String) {
         links.remove(linkId)
+        control.remove(linkId)
     }
 
     /** 내가 만든 패킷을 내보낸다. 돌려주는 값은 넘겨준 인접 링크 수. */
@@ -105,10 +110,25 @@ class MeshRouter(
     /** 이 패킷을 이미 아는지. */
     fun knows(shortId: String): Boolean = shortId in seen
 
+    /** A user-selected chat item may be carried across a disconnected link until its normal expiry. */
+    fun exportRoomPacket(messageId: String): ByteArray? {
+        purgeExpired(clock())
+        return store.values.firstOrNull { it.packet.idHex == messageId && it.packet.type == MeshPacket.TYPE_ROOM }
+            ?.packet?.encode()
+    }
+
     private fun accept(packet: MeshPacket, exclude: String?) {
         seen[packet.shortId] = true
         onSeen(packet.shortId)
         onPacket(packet)
+        if (packet.type == MeshPacket.TYPE_CARRIER) {
+            if (packet.ttl > 0) {
+                val copy = packet.withTtl(packet.ttl.coerceAtMost(MeshPacket.MAX_COPIES))
+                remember(copy)
+                flood(copy, exclude)
+            }
+            return
+        }
         val nextTtl = packet.ttl.coerceAtMost(packet.ttlCap) - 1
         if (nextTtl <= 0) return
         val relay = packet.withTtl(nextTtl)
@@ -117,6 +137,7 @@ class MeshRouter(
     }
 
     private fun onInventory(linkId: String, reader: ByteReader) {
+        if (!takeControl(linkId)) return
         val ids = LinkFrame.parseIds(reader, config.maxInventory) ?: return
         val wanted = ids.filter { it !in seen }
         if (wanted.isNotEmpty()) send(linkId, LinkFrame.ids(LinkFrame.WANT, wanted))
@@ -124,19 +145,38 @@ class MeshRouter(
 
     private fun onWant(linkId: String, reader: ByteReader) {
         val ids = LinkFrame.parseIds(reader, config.maxInventory) ?: return
-        ids.forEach { id ->
+        if (!takeControl(linkId)) return
+        ids.distinct().forEach { id ->
             val stored = store[id] ?: return@forEach
             if (!linkCarries(linkId, stored.packet.type)) return@forEach
-            if (send(linkId, LinkFrame.packet(stored.packet.encode()))) onForwarded(stored.packet.idHex)
+            if (!takeControl(linkId)) return
+            val sent = if (stored.packet.type == MeshPacket.TYPE_CARRIER) sendCarrier(linkId, stored)
+                else send(linkId, LinkFrame.packet(stored.packet.encode()))
+            if (sent) onForwarded(stored.packet.idHex)
         }
     }
 
     private fun flood(packet: MeshPacket, exclude: String?): Int {
+        if (packet.type == MeshPacket.TYPE_CARRIER) {
+            val stored = store[packet.shortId] ?: return 0
+            return links.keys.count { it != exclude && linkCarries(it, packet.type) && sendCarrier(it, stored) }
+        }
         val frame = LinkFrame.packet(packet.encode())
         var sent = 0
         links.keys.forEach { id -> if (id != exclude && linkCarries(id, packet.type) && send(id, frame)) sent++ }
         if (sent > 0) onForwarded(packet.idHex)
         return sent
+    }
+
+    private fun sendCarrier(link: String, stored: Stored): Boolean {
+        val packet = stored.packet
+        val given = packet.ttl / 2
+        if (!send(link, LinkFrame.packet(packet.encode(given)))) return false
+        if (given > 0) {
+            stored.packet = packet.withTtl(packet.ttl - given)
+            onStoreChanged()
+        }
+        return true
     }
 
     private fun remember(packet: MeshPacket) {
@@ -168,12 +208,22 @@ class MeshRouter(
 
     private val injectState = LinkState(config.burstPerLink / 4, clock())
 
+    private fun takeControl(linkId: String): Boolean {
+        val state = control[linkId] ?: return false
+        return spend(state, config.burstPerLink, config.refillPerSecond)
+    }
+
     private fun takeToken(linkId: String): Boolean {
         val state = if (linkId == INJECT_LINK) injectState else links[linkId] ?: return false
-        val now = clock()
-        val elapsed = (now - state.refilledAt).coerceAtLeast(0) / 1000.0
         val burst = if (linkId == INJECT_LINK) config.burstPerLink / 4 else config.burstPerLink
         val rate = if (linkId == INJECT_LINK) config.refillPerSecond / 4 else config.refillPerSecond
+        if (!spend(state, burst, rate)) return false
+        return linkId == INJECT_LINK || verifiedLink(linkId) || spend(strangers, config.burstPerLink, config.refillPerSecond)
+    }
+
+    private fun spend(state: LinkState, burst: Double, rate: Double): Boolean {
+        val now = clock()
+        val elapsed = (now - state.refilledAt).coerceAtLeast(0) / 1000.0
         state.tokens = (state.tokens + elapsed * rate).coerceAtMost(burst)
         state.refilledAt = now
         if (state.tokens < 1.0) return false

@@ -41,7 +41,11 @@ class SurvivalApp : Application() {
     lateinit var supplies: com.magicconch.survival.tools.SupplyStore
     lateinit var diary: com.magicconch.survival.diary.DiaryStore
     lateinit var maps: MapManager
+    /** 길찾기 데이터와 기기 안 길찾기. */
+    lateinit var routes: com.magicconch.survival.map.RouteData
     val kb: KnowledgeBase by lazy { KnowledgeBase.load(this) }
+    /** AI 대화 기록. 대화 화면을 열 때 처음 읽는다. */
+    val chatHistory: com.magicconch.survival.ui.ChatHistoryStore by lazy { com.magicconch.survival.ui.ChatHistoryStore(this) }
     val guideText: com.magicconch.survival.kb.GuideTranslations by lazy { com.magicconch.survival.kb.GuideTranslations(this) }
     /** 내려받거나 가져온 자료 팩. 내장 가이드와 함께 대화 근거로 쓴다. */
     lateinit var packs: PackManager
@@ -92,7 +96,7 @@ class SurvivalApp : Application() {
         if (prefs.decisionResident) prefs.decisionResident = false
         models =ModelManager(this, prefs, appScope)
         llm = LlmEngine(this, prefs) { power.isActive }
-        location = LocationRepo(this, prefs)
+        location = LocationRepo(this, prefs, appScope)
         waypoints = WaypointStore(this)
         tracks = TrackStore(this)
         drawings = DrawingStore(this)
@@ -100,6 +104,7 @@ class SurvivalApp : Application() {
         com.magicconch.survival.tools.SupplyAlerts.schedule(this)
         diary = com.magicconch.survival.diary.DiaryStore(this)
         maps = MapManager(this, prefs, appScope)
+        routes = com.magicconch.survival.map.RouteData(this, prefs, appScope, maps)
         packs = PackManager(this, prefs, appScope)
         userDocs = com.magicconch.survival.kb.UserDocsPack(this, prefs, appScope, packs)
         battery.start()
@@ -189,5 +194,10 @@ class SurvivalApp : Application() {
         // 앱이 백그라운드로 가고 메모리가 부족해지면 수 GB 를 차지하는 모델부터 내린다.
         // 답을 만드는 중에는 잠깐 다른 앱을 본 것만으로 끊지 않는다. 시스템이 정말 메모리를 비우라는 단계(COMPLETE)에서만 중단하고 내린다.
         if (level >= ComponentCallbacks2.TRIM_MEMORY_COMPLETE || (level >= ComponentCallbacks2.TRIM_MEMORY_BACKGROUND && !llm.isGenerating)) llm.unload()
+        // 화면이 가려지면 목록용으로 기억해 둔 경로 점들과 장소 검색 결과도 비운다. 다시 열면 다시 읽는다.
+        if (level >= ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) {
+            tracks.trimCache()
+            com.magicconch.survival.map.PoiSearch.trimCache()
+        }
     }
 }

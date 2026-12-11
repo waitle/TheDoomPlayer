@@ -146,8 +146,8 @@ fun AltimeterScreen() {
                 Text(msg.first, fontSize = 14.sp, color = msg.second, fontWeight = FontWeight.SemiBold)
             }
             if (hist.size >= 2) {
-                val lo = hist.minOf { it.second }
-                val hi = hist.maxOf { it.second }
+                // 기압 표본마다 다시 그려지므로, 기록이 바뀔 때만 최저·최고를 다시 찾는다.
+                val (lo, hi) = remember(hist) { hist.minOf { it.second } to hist.maxOf { it.second } }
                 val color = MaterialTheme.colorScheme.primary
                 Canvas(Modifier.fillMaxWidth().height(80.dp)) {
                     val span = (hi - lo).coerceAtLeast(0.5f)

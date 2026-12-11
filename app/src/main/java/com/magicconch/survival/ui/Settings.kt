@@ -5,6 +5,7 @@ import com.magicconch.survival.tools.ToolGroup
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 
 import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material.icons.filled.Memory
 
 import android.net.Uri
 import android.provider.OpenableColumns
@@ -71,6 +72,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
@@ -116,6 +118,7 @@ import com.magicconch.survival.kb.pack.PackInfo
 import com.magicconch.survival.map.MapGroup
 import com.magicconch.survival.map.MapLayerKey
 import com.magicconch.survival.map.MapManager
+import com.magicconch.survival.map.MapFormat
 import com.magicconch.survival.power.PowerPolicy
 import com.magicconch.survival.tools.EmergencyNumbers
 import com.magicconch.survival.tools.ToolMenu
@@ -133,6 +136,7 @@ enum class SettingsPage {
     DATA,
     AI,
     MODEL,
+    POOL,
     PACKS,
     MAP,
     MAPS,
@@ -181,6 +185,7 @@ fun SettingsScreen(onBack: () -> Unit, onOpenTransfer: () -> Unit, startPage: St
         SettingsPage.DATA -> DataPage(::up, focus, onFocusShown = { focus = null }) { open(it) }
         SettingsPage.AI -> AiPage(::up, focus, onFocusShown = { focus = null }) { open(it) }
         SettingsPage.MODEL -> ModelPage(::up)
+        SettingsPage.POOL -> MemoryPoolPage(::up)
         SettingsPage.PACKS -> PacksPage(::up)
         SettingsPage.MAP -> MapPage(::up) { open(it) }
         SettingsPage.MAPS -> MapsPage(::up)
@@ -195,7 +200,7 @@ fun SettingsScreen(onBack: () -> Unit, onOpenTransfer: () -> Unit, startPage: St
 }
 
 @Composable
-private fun PageHeader(title: String, onBack: () -> Unit, actions: @Composable () -> Unit = {}) {
+internal fun PageHeader(title: String, onBack: () -> Unit, actions: @Composable () -> Unit = {}) {
     Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.common_back)) }
         Text(title, Modifier.weight(1f), fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -219,7 +224,9 @@ internal fun ScrollPage(title: String, onBack: () -> Unit, content: @Composable 
 private fun RootPage(onBack: () -> Unit, onOpen: (SettingsPage) -> Unit, onOpenTransfer: () -> Unit) {
     val app = LocalApp.current
     val prefs = app.prefs
-    val model by app.models.state.collectAsStateWithLifecycle()
+    // 대메뉴는 설치 여부만 보이므로 내려받기 진행률마다 다시 그리지 않는다.
+    val modelState = app.models.state.collectAsStateWithLifecycle()
+    val modelMissing by remember { derivedStateOf { modelState.value !is ModelManager.State.Installed } }
     val selected by app.models.selected.collectAsStateWithLifecycle()
     val installed by app.maps.installed.collectAsStateWithLifecycle()
     val updates by app.maps.updates.collectAsStateWithLifecycle()
@@ -231,7 +238,7 @@ private fun RootPage(onBack: () -> Unit, onOpen: (SettingsPage) -> Unit, onOpenT
         SettingGroup {
             SettingNavRow(stringResource(R.string.set_sec_general), languageName(prefs.language), Icons.Default.Tune) { onOpen(SettingsPage.GENERAL) }
             SettingNavRow(stringResource(R.string.xd_title), dataSummary(), Icons.Default.CloudDownload) { onOpen(SettingsPage.DATA) }
-            SettingNavRow(stringResource(R.string.xd_ai_title), selected.name, Icons.Default.Psychology, badge = model !is ModelManager.State.Installed) { onOpen(SettingsPage.AI) }
+            SettingNavRow(stringResource(R.string.xd_ai_title), selected.name, Icons.Default.Psychology, badge = modelMissing) { onOpen(SettingsPage.AI) }
             SettingNavRow(
                 stringResource(R.string.ui_map),
                 stringResource(R.string.ui_installed_n, installed.size),
@@ -415,6 +422,8 @@ private fun AiPage(onBack: () -> Unit, focus: String?, onFocusShown: () -> Unit,
                 selected.name, modelStateLabel(model),
                 missing = model !is ModelManager.State.Installed, focused = focus == DataKey.MODEL, onFocusShown = onFocusShown,
             ) { onOpen(SettingsPage.MODEL) }
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            SettingNavRow(stringResource(R.string.pool_title), icon = Icons.Default.Memory) { onOpen(SettingsPage.POOL) }
             if (model is ModelManager.State.Installed) {
                 val s = llm
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
@@ -852,6 +861,25 @@ private fun HillsPage(onBack: () -> Unit) {
     }
 }
 
+/** 지도 한 줄 아래에 붙는 길찾기 데이터 상태. 실패하면 그 자리에서 다시 받는다. */
+@Composable
+private fun RouteDataLine(c: com.magicconch.survival.map.RouteCoverage) {
+    val app = LocalApp.current
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    when {
+        c.downloading -> {
+            Text("🧭 " + stringResource(R.string.rt_data_downloading, formatBytes(c.done), formatBytes(c.total)), fontSize = 12.sp, color = muted)
+            LinearProgressIndicator(progress = { (c.done.toFloat() / c.total).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth().padding(top = 2.dp))
+        }
+        c.failed -> Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("🧭 " + stringResource(R.string.rt_data_failed), fontSize = 12.sp, color = Sos, modifier = Modifier.weight(1f, fill = false))
+            TextButton(onClick = { app.routes.retry() }) { Text(stringResource(R.string.rt_retry), fontSize = 12.sp) }
+        }
+        c.complete -> Text("🧭 " + stringResource(R.string.rt_data, formatBytes(c.bytes)), fontSize = 12.sp, color = Moss)
+        else -> Text("🧭 " + stringResource(R.string.rt_data_partial, c.have, c.tiles.size), fontSize = 12.sp, color = muted)
+    }
+}
+
 /** 오프라인 지도 내려받기. 항목이 많아 이 화면만 지연 목록을 쓴다. */
 @Composable
 private fun MapsPage(onBack: () -> Unit) {
@@ -864,6 +892,9 @@ private fun MapsPage(onBack: () -> Unit) {
     val updates by app.maps.updates.collectAsStateWithLifecycle()
     val checking by app.maps.checking.collectAsStateWithLifecycle()
     val onServer by app.maps.onServer.collectAsStateWithLifecycle()
+    val mapFormat by app.routes.format.collectAsStateWithLifecycle()
+    val routeCoverage by app.routes.coverage.collectAsStateWithLifecycle()
+    var confirmBasic by remember { mutableStateOf<Long?>(null) }
     LaunchedEffect(Unit) { app.maps.loadAvailability() }
     var filterKey by rememberSaveable { mutableStateOf<String?>(null) }
     var query by rememberSaveable { mutableStateOf("") }
@@ -917,10 +948,19 @@ private fun MapsPage(onBack: () -> Unit) {
     Column(Modifier.fillMaxSize()) {
         PageHeader(stringResource(R.string.ui_offline_maps), onBack) {
             IconButton(onClick = { picker.launch(arrayOf("*/*")) }) { Icon(Icons.Default.FileOpen, stringResource(R.string.map_import)) }
-            IconButton(enabled = !checking, onClick = { scope.launch { app.maps.checkUpdates() } }) {
+            IconButton(enabled = !checking, onClick = { scope.launch { app.maps.checkUpdates(); app.routes.checkUpdates() } }) {
                 if (checking) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
                 else Icon(Icons.Default.Refresh, stringResource(R.string.map_check))
             }
+        }
+        // 지도 형식: 기본 지도(보기·검색)와 길찾기 지도(받은 지도마다 길찾기 데이터를 더 받는다).
+        SettingSegments(
+            stringResource(R.string.rt_format),
+            listOf(MapFormat.BASIC to stringResource(R.string.rt_format_basic), MapFormat.ROUTABLE to stringResource(R.string.rt_format_routable)),
+            mapFormat,
+        ) { f ->
+            val have = app.routes.totalBytes()
+            if (f == MapFormat.BASIC && have > 0) confirmBasic = have else app.routes.setFormat(f)
         }
         OutlinedTextField(
             value = query, onValueChange = { query = it }, singleLine = true,
@@ -973,6 +1013,7 @@ private fun MapsPage(onBack: () -> Unit) {
                                 }, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                             if (d != null && !d.failed && d.total > 0) LinearProgressIndicator(progress = { (d.done.toFloat() / d.total).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp))
+                            if (have != null && mapFormat == MapFormat.ROUTABLE) routeCoverage[r.fileName]?.let { RouteDataLine(it) }
                             // 한국 지도에는 대피소·AED 위치가 함께 들어 있다. 받았는지, 받는 중인지를 지도 줄 아래에 적는다.
                             if (PlaceBundle.covers(r.isos)) {
                                 val placeLine = when {
@@ -1009,6 +1050,14 @@ private fun MapsPage(onBack: () -> Unit) {
         }
     }
 
+    confirmBasic?.let { bytes ->
+        AlertDialog(
+            onDismissRequest = { confirmBasic = null },
+            title = { Text(stringResource(R.string.rt_clear_confirm, formatBytes(bytes))) },
+            confirmButton = { TextButton(onClick = { app.routes.setFormat(MapFormat.BASIC); confirmBasic = null }) { Text(stringResource(R.string.common_delete)) } },
+            dismissButton = { TextButton(onClick = { confirmBasic = null }) { Text(stringResource(R.string.common_cancel)) } },
+        )
+    }
     delFile?.let { f ->
         AlertDialog(
             onDismissRequest = { delFile = null },

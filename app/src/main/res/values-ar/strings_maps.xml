@@ -84,4 +84,8 @@
     <string name="mp_zoom_in">تكبير</string>
     <string name="mp_zoom_out">تصغير</string>
     <string name="mp_route_rename_fail">تعذّرت إعادة تسمية المسار</string>
+    <string name="mp_gps_off_app">GPS غير مستخدم</string>
+    <string name="mp_gps_off_device">موقع الجهاز متوقف</string>
+    <string name="mp_turn_on">تشغيل</string>
+    <string name="mp_open_settings">الإعدادات</string>
 </resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rt_dl_title">길찾기 데이터 %1$s</string>
+    <string name="rt_format">지도 형식</string>
+    <string name="rt_format_basic">기본 지도</string>
+    <string name="rt_format_routable">길찾기 지도</string>
+    <string name="rt_clear_confirm">길찾기 데이터(%1$s)를 지울까요?</string>
+    <string name="rt_data">길찾기 데이터 %1$s</string>
+    <string name="rt_data_partial">길찾기 데이터 %1$d/%2$d</string>
+    <string name="rt_data_downloading">길찾기 데이터 %1$s / %2$s</string>
+    <string name="rt_data_failed">길찾기 데이터 받기 실패</string>
+    <string name="rt_retry">다시 받기</string>
+    <string name="rt_directions">길찾기</string>
+    <string name="rt_walk">도보</string>
+    <string name="rt_bike">자전거</string>
+    <string name="rt_car">자동차</string>
+    <string name="rt_finding">길을 찾는 중…</string>
+    <string name="rt_no_data">이 지역의 길찾기 데이터가 없어요</string>
+    <string name="rt_get_data">데이터 받기</string>
+    <string name="rt_not_found">길을 찾지 못했어요</string>
+    <string name="rt_no_fix">내 위치를 찾는 중</string>
+    <string name="rt_off_route">경로를 벗어남 · 다시 찾는 중</string>
+    <string name="rt_in">%1$s 후</string>
+    <string name="rt_turn_straight">직진</string>
+    <string name="rt_turn_left">좌회전</string>
+    <string name="rt_turn_slight_left">왼쪽 방향</string>
+    <string name="rt_turn_sharp_left">급좌회전</string>
+    <string name="rt_turn_right">우회전</string>
+    <string name="rt_turn_slight_right">오른쪽 방향</string>
+    <string name="rt_turn_sharp_right">급우회전</string>
+    <string name="rt_turn_keep_left">왼쪽 유지</string>
+    <string name="rt_turn_keep_right">오른쪽 유지</string>
+    <string name="rt_turn_u">유턴</string>
+    <string name="rt_turn_roundabout">회전교차로 %1$d번째 출구</string>
+    <string name="rt_turn_exit_left">왼쪽 출구</string>
+    <string name="rt_turn_exit_right">오른쪽 출구</string>
+    <string name="rt_turn_arrive">도착</string>
+    <string name="rt_steps">안내 목록</string>
+    <string name="rt_end">종료</string>
+    <string name="rt_min">%1$d분</string>
+    <string name="rt_hour_min">%1$d시간 %2$d분</string>
+    <string name="rt_eta">%1$s 도착</string>
+    <string name="rt_arrived">도착했어요</string>
+    <string name="rt_then">그다음</string>
+    <string name="rt_follow">따라가기</string>
+</resources>

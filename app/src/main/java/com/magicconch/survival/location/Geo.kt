@@ -96,6 +96,8 @@ object Geo {
                 else -> RescuePart(R.string.hm_rescue_stale_day, listOf(la, lo, fixAge.value))
             },
         )
+        // 한국 119·산악구조대는 국가지점번호판 번호로도 위치를 찾는다.
+        GridRef.toKoreanGrid(lat, lon)?.let { add(RescuePart(R.string.hm_rescue_grid, listOf(it))) }
         if (altitudeM != null && altitudeM != 0.0) add(RescuePart(R.string.hm_rescue_alt, listOf(altitudeM.toInt())))
         if (accuracyM != null) add(RescuePart(R.string.hm_rescue_acc, listOf(accuracyM.toInt())))
     }

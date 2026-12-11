@@ -84,4 +84,8 @@
     <string name="mp_zoom_in">확대</string>
     <string name="mp_zoom_out">축소</string>
     <string name="mp_route_rename_fail">경로 이름을 바꾸지 못했습니다</string>
+    <string name="mp_gps_off_app">GPS 사용 안 함</string>
+    <string name="mp_gps_off_device">기기 위치 꺼짐</string>
+    <string name="mp_turn_on">켜기</string>
+    <string name="mp_open_settings">설정</string>
 </resources>

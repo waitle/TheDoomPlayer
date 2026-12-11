@@ -268,6 +268,8 @@ fun WalkieScreen() {
             IconButton(onClick = { settingsOpen = true }) { Icon(Icons.Default.Settings, stringResource(R.string.wk_settings)) }
         }
         if (WalkieEngine.meshPaused) Text(stringResource(R.string.wk_mesh_paused), fontSize = 12.sp, color = Amber)
+        // 블루투스가 꺼져 있으면 채널에 들어가도 아무도 찾지 못한다. 들어가기 전에 켜게 한다.
+        com.magicconch.survival.ui.BluetoothOffPrompt(stringResource(R.string.wk_beacon_err_bt_off))
         // 장갑을 끼었거나 손이 젖었을 때는 볼륨 내림 키를 누르고 있는 동안 송신한다.
         com.magicconch.survival.ui.VolumeDownKey(enabled = joined) { down -> if (down) WalkieEngine.press() else WalkieEngine.release() }
         ChannelList(

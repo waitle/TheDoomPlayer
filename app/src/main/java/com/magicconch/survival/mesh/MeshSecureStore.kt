@@ -57,8 +57,7 @@ class MeshSecureStore(context: Context) : MeshStorage {
             it.fd.sync()
         }
         if (!tmp.renameTo(file)) {
-            file.delete()
-            tmp.renameTo(file)
+            throw IOException("Cannot replace " + file.name)
         }
     }
 
@@ -84,6 +83,27 @@ class MeshSecureStore(context: Context) : MeshStorage {
 
     override fun loadState(): String? = readSecure(stateFile)?.toString(Charsets.UTF_8)
     override fun saveState(json: String) = writeAtomic(stateFile, encrypt(json.toByteArray(Charsets.UTF_8)))
+
+    private val boardFile = android.util.AtomicFile(File(dir, "situation.bin"))
+
+    fun loadBoard(): ByteArray? = try {
+        boardFile.openRead().use { input ->
+            require(input.channel.size() <= 600_000)
+            decrypt(input.readBytes()) ?: throw IOException("Cannot decrypt situation board")
+        }
+    } catch (_: java.io.FileNotFoundException) { null }
+
+    fun saveBoard(bytes: ByteArray) {
+        val sealed = encrypt(bytes)
+        val output = boardFile.startWrite()
+        try {
+            output.write(sealed)
+            boardFile.finishWrite(output)
+        } catch (e: Exception) {
+            boardFile.failWrite(output)
+            throw e
+        }
+    }
 
     private fun logFile(roomId: String): File {
         require(roomId.all { it in '0'..'9' || it in 'a'..'f' }) { "invalid room id" }

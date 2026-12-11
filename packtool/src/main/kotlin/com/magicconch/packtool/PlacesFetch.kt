@@ -1,6 +1,7 @@
 package com.magicconch.packtool
 
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import com.magicconch.survival.kb.place.Csv
 import com.magicconch.survival.kb.place.PlaceFormat
 import com.magicconch.survival.kb.place.PlacePackBuilder
 import com.magicconch.survival.kb.place.PlaceRecord
@@ -8,6 +9,11 @@ import org.json.JSONObject
 import java.io.File
 import java.net.URI
 import java.net.URLEncoder
+import java.nio.ByteBuffer
+import java.nio.charset.CharacterCodingException
+import java.nio.file.FileSystemException
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption.REPLACE_EXISTING
 import java.time.LocalDate
 import kotlin.math.atan
 import kotlin.math.exp
@@ -24,6 +30,8 @@ private class SafetySource(
 
 private const val SAFETY_BASE = "https://www.safetydata.go.kr/V2/api"
 private const val SAFETY_ROWS = 1000
+private const val CIVIL_DEFENSE = "civil-defense"
+private const val CIVIL_DEFENSE_SOURCE = "행정안전부 전국민방위대피시설표준데이터"
 
 private fun JSONObject.num(name: String): Double? = text(name).toDoubleOrNull()
 
@@ -129,6 +137,63 @@ private fun safetyDownload(s: SafetySource, key: String, raw: File) {
     println("${s.label}: 받음 $seen → ${raw.name}")
 }
 
+/** 전국민방위대피시설표준데이터 CSV에서 현재 사용할 수 있는 EPSG:4326 좌표를 읽는다. */
+private fun addCivilDefenseShelters(csv: File, builder: PlacePackBuilder): Long {
+    val bytes = csv.readBytes()
+    val text = try {
+        Charsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString()
+    } catch (_: CharacterCodingException) {
+        bytes.toString(charset("MS949"))
+    }
+    val rows = Csv.parse(text)
+    val header = rows.firstOrNull().orEmpty().map { it.trim() }
+    fun column(name: String): Int = header.indexOf(name).also {
+        if (it < 0) throw UsageException("${csv.name}: '$name' 열이 없습니다")
+    }
+    val status = column("운영상태")
+    val released = column("해제일자")
+    val name = column("시설명")
+    val road = column("도로명전체주소")
+    val lot = column("소재지전체주소")
+    val location = column("시설위치(지상/지하)")
+    val capacity = column("최대수용인원")
+    val latitude = column("위도(EPSG4326)")
+    val longitude = column("경도(EPSG4326)")
+
+    var added = 0L
+    for (row in rows.drop(1)) {
+        fun cell(index: Int) = row.getOrNull(index).orEmpty().trim()
+        if (cell(status) != "사용중" || cell(released).isNotEmpty()) continue
+        val lat = cell(latitude).toDoubleOrNull() ?: continue
+        val lon = cell(longitude).toDoubleOrNull() ?: continue
+        if (lat !in 33.0..39.0 || lon !in 124.0..132.0) continue
+        val address = cell(road).ifBlank { cell(lot) }
+        val people = cell(capacity).replace(",", "").toIntOrNull()?.takeIf { it > 0 }
+        val note = listOfNotNull(
+            PlaceFormat.CIVIL_DEFENSE_SHELTER_NOTE,
+            cell(location).takeIf { it.isNotBlank() },
+            people?.let { "수용 ${it}명" },
+        ).joinToString(" · ")
+        if (builder.add(PlaceRecord(PlaceFormat.SHELTER, cell(name), lat, lon, address, note))) added++
+    }
+    if (added == 0L) throw UsageException("${csv.name}: 유효한 민방위 대피시설이 없습니다")
+    println("민방위 대피시설: 원본 ${rows.size - 1}, 넣음 $added, 건너뜀(미사용·좌표 없음·중복) ${rows.size - 1 - added}")
+    return added
+}
+
+private fun movePlacePack(part: File, out: File) {
+    // Windows에서는 SQLite 연결을 닫은 직후에도 큰 팩의 이름 변경이 잠시 거절될 수 있다.
+    repeat(6) { attempt ->
+        try {
+            Files.move(part.toPath(), out.toPath(), REPLACE_EXISTING)
+            return
+        } catch (e: FileSystemException) {
+            if (attempt == 5) throw e
+            Thread.sleep(200L * (attempt + 1))
+        }
+    }
+}
+
 /**
  * 재난안전데이터 공유플랫폼에서 대피소·AED·비상급수시설 좌표를 받아 위치 팩(.placepack)을 만들고, 옆에 서버에 올릴 manifest.json 을 쓴다.
  * 인증키는 자료마다 따로 발급되므로 SAFETY_KEY_AED, SAFETY_KEY_QUAKE, SAFETY_KEY_TEMP, SAFETY_KEY_TSUNAMI, SAFETY_KEY_WATER 환경 변수로 준다.
@@ -140,23 +205,36 @@ fun placesFetch(a: Args) {
     val date = (a.get("--date") ?: LocalDate.now().toString()) + a.get("--rev")?.let { ".$it" }.orEmpty()
     val dir = File(a.require("--dir")).absoluteFile.also { it.mkdirs() }
     val only = a.get("--only")?.split(',')?.map { it.trim() }?.filter { it.isNotEmpty() }?.toSet()
-    only?.minus(SAFETY_SOURCES.map { it.id }.toSet())?.takeIf { it.isNotEmpty() }?.let { throw UsageException("--only 에 모르는 값: $it") }
+    only?.minus(SAFETY_SOURCES.map { it.id }.toSet() + CIVIL_DEFENSE)?.takeIf { it.isNotEmpty() }?.let { throw UsageException("--only 에 모르는 값: $it") }
     val reuse = a.get("--reuse")?.lowercase() in setOf("true", "1", "yes")
     val rawDir = File(dir, "raw").also { it.mkdirs() }
+    val civilCsv = if (only == null || CIVIL_DEFENSE in only) {
+        val csv = File(rawDir, "$CIVIL_DEFENSE.csv")
+        if (only != null && !csv.isFile) throw UsageException("민방위 대피시설 CSV가 없습니다: $csv")
+        csv.takeIf { it.isFile }
+    } else {
+        null
+    }
     val sources = SAFETY_SOURCES.filter { only == null || it.id in only }.mapNotNull { s ->
         val raw = File(rawDir, "${s.id}.jsonl")
         if (reuse && raw.isFile) { println("${s.label}: 받아 둔 원본을 씁니다 (${raw.name})"); return@mapNotNull s to raw }
         val key = System.getenv(s.env)?.takeIf { it.isNotBlank() }
         if (key == null) { println("${s.label}: 환경 변수 ${s.env} 가 없어 건너뜁니다"); null } else { safetyDownload(s, key, raw); s to raw }
     }
-    if (sources.isEmpty()) throw UsageException("인증키가 하나도 없습니다. 환경 변수: ${SAFETY_SOURCES.joinToString(", ") { it.env }}")
+    if (sources.isEmpty() && civilCsv == null) {
+        throw UsageException("위치 원본이 없습니다. 환경 변수: ${SAFETY_SOURCES.joinToString(", ") { it.env }} 또는 raw/$CIVIL_DEFENSE.csv")
+    }
 
     val out = File(dir, "places-$date.${PlaceFormat.EXTENSION}")
     val part = File(out.path + ".part").also { it.delete() }
     val conn = BundledSQLiteDriver().open(part.path)
     val kinds = LinkedHashMap<String, Long>()
     val total = try {
-        PlacePackBuilder(conn, a.get("--title") ?: "대피소·AED·급수 위치", "행정안전부 재난안전데이터 공유플랫폼", date).use { b ->
+        val source = listOfNotNull(
+            "행정안전부 재난안전데이터 공유플랫폼".takeIf { sources.isNotEmpty() },
+            CIVIL_DEFENSE_SOURCE.takeIf { civilCsv != null },
+        ).joinToString(" · ")
+        PlacePackBuilder(conn, a.get("--title") ?: "대피소·AED·급수 위치", source, date).use { b ->
             for ((s, raw) in sources) {
                 var seen = 0
                 var added = 0L
@@ -170,6 +248,9 @@ fun placesFetch(a: Args) {
                 kinds.merge(s.kind, added, Long::plus)
                 println("${s.label}: 원본 $seen, 넣음 $added, 건너뜀(좌표 없음·중복·미사용) ${seen - added}")
             }
+            if (civilCsv != null) {
+                kinds.merge(PlaceFormat.SHELTER, addCivilDefenseShelters(civilCsv, b), Long::plus)
+            }
             b.finish()
         }
     } catch (e: Exception) {
@@ -178,8 +259,7 @@ fun placesFetch(a: Args) {
         throw e
     }
     conn.close()
-    out.delete()
-    check(part.renameTo(out)) { "이름을 바꾸지 못했습니다: $part" }
+    movePlacePack(part, out)
 
     val manifest = JSONObject()
         .put("format", PlaceFormat.VERSION)

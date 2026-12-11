@@ -1,0 +1,9 @@
+<resources>
+    <string name="terrain_pin_a">A · 出発点</string>
+    <string name="terrain_pin_b">B · 目的地</string>
+    <string name="terrain_enter_coordinates">座標入力</string>
+    <string name="terrain_tap_a">地図をタップして出発点を設定します。</string>
+    <string name="terrain_tap_b">A から 1 m～20 km の範囲で目的地をタップします。</string>
+    <string name="terrain_map_time_key">半径%1$d km · 緑 10分以内 · 黄 20分以内 · 茶 30分以内</string>
+    <string name="terrain_map_sight_key">半径%1$d km · 緑 見える · 茶 遮られる</string>
+</resources>

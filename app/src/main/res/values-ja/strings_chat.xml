@@ -59,4 +59,12 @@
     <string name="ch_model_import_failed">読み込み失敗: %1$s</string>
     <string name="ch_llm_load_failed">モデルを読み込めませんでした。</string>
     <string name="ch_llm_not_loaded">モデルが読み込まれていません。</string>
+    <string name="ch_history">会話履歴</string>
+    <string name="ch_history_empty">保存された会話はありません。質問すると会話がここに保存されます。</string>
+    <string name="ch_history_delete_all">すべて削除</string>
+    <string name="ch_history_delete_all_q">保存した会話をすべて削除しますか？元に戻せません。</string>
+    <string name="ch_history_delete_q">この会話を削除しますか？</string>
+    <string name="ch_history_count">メッセージ%1$d件</string>
+    <string name="ch_history_current">現在の会話</string>
+    <string name="ch_history_photo_gone">写真は履歴に残りません</string>
 </resources>

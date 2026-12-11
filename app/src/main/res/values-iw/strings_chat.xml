@@ -59,4 +59,12 @@
     <string name="ch_model_import_failed">הייבוא נכשל: %1$s</string>
     <string name="ch_llm_load_failed">לא ניתן לטעון את המודל.</string>
     <string name="ch_llm_not_loaded">המודל לא נטען.</string>
+    <string name="ch_history">היסטוריית שיחות</string>
+    <string name="ch_history_empty">אין שיחות שמורות. שיחה נשמרת כאן אחרי שתשאלו שאלה.</string>
+    <string name="ch_history_delete_all">מחק הכול</string>
+    <string name="ch_history_delete_all_q">למחוק את כל השיחות השמורות? לא ניתן לבטל.</string>
+    <string name="ch_history_delete_q">למחוק את השיחה הזו?</string>
+    <string name="ch_history_count">%1$d הודעות</string>
+    <string name="ch_history_current">נוכחית</string>
+    <string name="ch_history_photo_gone">תמונות לא נשמרות בהיסטוריה</string>
 </resources>

@@ -84,4 +84,8 @@
     <string name="mp_zoom_in">بزرگ‌نمایی</string>
     <string name="mp_zoom_out">کوچک‌نمایی</string>
     <string name="mp_route_rename_fail">تغییر نام مسیر ممکن نشد</string>
+    <string name="mp_gps_off_app">GPS استفاده نمی‌شود</string>
+    <string name="mp_gps_off_device">موقعیت دستگاه خاموش است</string>
+    <string name="mp_turn_on">روشن کردن</string>
+    <string name="mp_open_settings">تنظیمات</string>
 </resources>

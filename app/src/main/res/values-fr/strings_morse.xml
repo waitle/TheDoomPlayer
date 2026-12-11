@@ -34,4 +34,14 @@
     <string name="mr_credit">Méthode de réception adaptée de MorseLightCrypt (© 2026 javimentallab, licence MIT). Touchez pour afficher la licence.</string>
     <string name="mr_speed_short">Vitesse %1$d WPM</string>
     <string name="mr_mirror">Mode répéteur</string>
+    <string name="mr_mode_light">Lumière</string>
+    <string name="mr_mode_sound">Son</string>
+    <string name="mr_mic_permission">Le micro est nécessaire pour entendre les bips Morse. Le son est seulement mesuré sur ce téléphone, ni enregistré ni envoyé.</string>
+    <string name="mr_mic_permission_btn">Autoriser le micro</string>
+    <string name="mr_sound_paused">En pause. Approchez le téléphone des bips et appuyez sur Démarrer la réception.</string>
+    <string name="mr_sound_listen">Recherche d\'un bip régulier…</string>
+    <string name="mr_sound_found">Bip trouvé à %1$d Hz, lecture…</string>
+    <string name="mr_sound_error">Impossible d\'ouvrir le micro. Vérifiez qu\'aucune autre app ne l\'utilise.</string>
+    <string name="mr_sound_relearn">Réécouter</string>
+    <string name="mr_sound_hint">Lit les bips, sifflets et tonalités CW radio entre 300 et 1500 Hz. Limitez les autres bruits pendant la réception.</string>
 </resources>

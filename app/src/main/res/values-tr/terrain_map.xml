@@ -1,0 +1,9 @@
+<resources>
+    <string name="terrain_pin_a">A · Başlangıç</string>
+    <string name="terrain_pin_b">B · Varış</string>
+    <string name="terrain_enter_coordinates">Koordinatlar</string>
+    <string name="terrain_tap_a">Başlangıcı belirlemek için haritaya dokunun.</string>
+    <string name="terrain_tap_b">A noktasına 1 m ile 20 km uzaklıkta bir hedefe dokunun.</string>
+    <string name="terrain_map_time_key">%1$d km yarıçap · Yeşil ≤10 dk · Sarı ≤20 dk · Kahverengi ≤30 dk</string>
+    <string name="terrain_map_sight_key">%1$d km yarıçap · Yeşil görünür · Kahverengi görüş dışı</string>
+</resources>

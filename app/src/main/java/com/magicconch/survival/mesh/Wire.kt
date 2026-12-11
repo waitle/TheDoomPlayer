@@ -73,6 +73,7 @@ class MeshPacket(
     val ttlCap: Int get() = when (type) {
         TYPE_PHOTO -> MAX_PHOTO_TTL
         TYPE_SIGNAL -> MAX_SIGNAL_TTL
+        TYPE_CARRIER -> MAX_COPIES
         else -> MAX_TTL
     }
 
@@ -89,6 +90,9 @@ class MeshPacket(
 
         /** 일행 레이더 신호. 가까운 사람끼리 주고받으므로 몇 홉만 가고 보관하지 않는다. 이 값을 모르는 이전 버전은 중계하지 않는다. */
         const val TYPE_SIGNAL = 3
+        /** For board records the mutable hop byte is the remaining carrier budget (zero means deliver only). */
+        const val TYPE_CARRIER = 4
+        const val MAX_COPIES = 8
         const val MAX_SIGNAL_TTL = 3
         const val ID_SIZE = 16
         const val SHORT_ID_SIZE = 8
@@ -101,7 +105,7 @@ class MeshPacket(
                 val r = ByteReader(data)
                 val version = r.u8()
                 val type = r.u8()
-                if (version != VERSION || (type != TYPE_ROOM && type != TYPE_PHOTO && type != TYPE_SIGNAL)) return null
+                if (version != VERSION || (type != TYPE_ROOM && type != TYPE_PHOTO && type != TYPE_SIGNAL && type != TYPE_CARRIER)) return null
                 val ttl = r.u8()
                 val msgId = r.bytes(ID_SIZE)
                 val nonce = r.bytes(MeshCrypto.NONCE_SIZE)
@@ -145,6 +149,7 @@ object MessageKind {
 
     /** 주인과 위성 기기 사이의 제어·상태·이벤트. 1:1 방에서만 쓰고 대화 기록에 남지 않는다. 옛 버전은 모르는 종류라 무시한다. */
     const val SATELLITE = 16
+    const val BOARD = 17
 }
 
 /** 암호문 안쪽 내용. 서명은 [signedBytes] 전체를 덮으므로 다른 방으로 옮겨 재전송할 수 없다. */
@@ -210,13 +215,14 @@ object LinkFrame {
     const val PAIR = 5
 
     /** 방송으로 들은 RLNC 심볼([EdgeWire]). 받은 기기만 쓰고 더 넘기지 않는다. */
+    const val AUTH = 8
     const val EDGE = 6
     const val MAX_SIZE = 8192
     const val EPHEMERAL_SIZE = 8
     const val FLAG_PAIRING = 0x01
 
-    fun hello(ephemeral: ByteArray, flags: Int): ByteArray =
-        ByteWriter().u8(HELLO).bytes(ephemeral).u8(flags).toByteArray()
+    fun hello(ephemeral: ByteArray, flags: Int, challenge: ByteArray = byteArrayOf()): ByteArray =
+        ByteWriter().u8(HELLO).bytes(ephemeral).u8(flags).bytes(challenge).toByteArray()
 
     fun packet(encoded: ByteArray): ByteArray = ByteWriter().u8(PACKET).bytes(encoded).toByteArray()
 

@@ -33,7 +33,17 @@ data class DocSummary(
     val tags: List<String>,
     val chunkCount: Int,
     val keywords: List<String>,
+    val emergency: Boolean = false,
+    val source: String = "",
 )
+
+/** 파일 찾기의 문서 한 건. 본문에서 찾았으면 실제로 일치한 절·발췌·목차 번호를 함께 제공한다. */
+data class DocSearchResult(val doc: DocSummary, val heading: String?, val preview: String, val sectionIndex: Int?, val chunkId: Long? = null) {
+    val source: String get() = doc.source
+}
+
+/** 여러 샤드의 이름 일치를 본문 일치보다 먼저 정렬한 뒤 실제 표시할 문서만 읽는다. */
+internal data class BrowseMatch(val docId: Long, val priority: Int, val chunkId: Long? = null, val heading: String? = null, val preview: String = "")
 
 /** [PackLibrary.documents] 의 한 쪽. [total] 은 쪽과 상관없는 전체 문서 수다. */
 data class DocPage(val packId: String, val category: String, val offset: Int, val total: Long, val docs: List<DocSummary>)

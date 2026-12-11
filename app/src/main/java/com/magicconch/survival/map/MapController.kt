@@ -57,6 +57,7 @@ class MapController(private val ctx: Context, powerSaver: Boolean = false) {
     val mapView: MapView
     private var map: MapLibreMap? = null
     private var style: Style? = null
+    private val terrainOverlay = TerrainOverlay()
     private var styleJson: String? = null
     private var saver = powerSaver
     private var mapFiles: List<File> = emptyList()
@@ -74,6 +75,7 @@ class MapController(private val ctx: Context, powerSaver: Boolean = false) {
     var onUserPan: (() -> Unit)? = null
     /** 지도의 빈 곳을 짧게 눌렀을 때(마커 위가 아닐 때). 동선 직접 찍기에 쓴다. */
     var onMapTap: ((LatLong) -> Unit)? = null
+    internal var onTerrainTap: ((LatLong) -> Unit)? = null
     var onTapWaypoint: ((String) -> Unit)? = null
     var onTapBeacon: ((Int) -> Unit)? = null
     var onTapPoi: ((Int) -> Unit)? = null
@@ -120,7 +122,8 @@ class MapController(private val ctx: Context, powerSaver: Boolean = false) {
     // 지도 위에 얹는 것들. 스타일을 다시 올리면 레이어가 사라지므로 값을 들고 있다가 다시 넣는다.
     private var fix: Fix? = null
     private var waypoints: List<Waypoint> = emptyList()
-    private var beacons: List<Pair<Sighting, String>> = emptyList()
+    private var situationPins = emptyList<com.magicconch.survival.mesh.SituationRecord>()
+    private var beacons: List<BeaconPin> = emptyList()
     private var hits: List<PoiHit> = emptyList()
     private var hitSelected: Int? = null
     private var safety: List<SafetyPin> = emptyList()
@@ -130,6 +133,9 @@ class MapController(private val ctx: Context, powerSaver: Boolean = false) {
     private var strokes: List<Stroke> = emptyList()
     private var draft: List<LatLong> = emptyList()
     private var pending: Pair<LatLong, String>? = null
+    private var route: List<LatLong> = emptyList()
+    private var routeTurns: List<LatLong> = emptyList()
+    private var routeEnd: LatLong? = null
     // 그리기 펜. 색이 null 이면 펜이 꺼져 있고 손가락은 지도를 움직인다.
     private var penColor: Int? = null
     private var penWidth = 6f
@@ -292,6 +298,7 @@ class MapController(private val ctx: Context, powerSaver: Boolean = false) {
     }
 
     private fun handleTap(m: MapLibreMap, ll: LatLng): Boolean {
+        onTerrainTap?.let { pick -> pick(LatLong(ll.latitude, ll.longitude)); return true }
         val at = m.projection.toScreenLocation(ll)
         val f = runCatching { m.queryRenderedFeatures(at, L_WAYPOINT, L_BEACON, L_SEARCH, L_SAFETY) }.getOrNull()?.firstOrNull()
         val key = f?.getStringProperty(P_KEY)
@@ -360,6 +367,7 @@ class MapController(private val ctx: Context, powerSaver: Boolean = false) {
             // 자리 잡기(겹침 검사) 간격은 그대로라 계산이 늘지는 않는다.
             s.transition = TransitionOptions(0, 0, true)
             installOverlays(s)
+            terrainOverlay.attach(s)
             buildingsShown = null
             syncBuildings3d()
             pushAll()
@@ -480,7 +488,8 @@ class MapController(private val ctx: Context, powerSaver: Boolean = false) {
     }
 
     /** [points] 가 모두 화면에 들어오게 옮긴다. 점이 하나(또는 한 자리)면 그 자리로 간다. */
-    fun fit(points: List<LatLong>) {
+    /** [points] 가 다 보이게 맞춘다. [topPx]·[bottomPx] 는 위아래에 지도를 가리는 것(검색줄·카드)의 높이. */
+    fun fit(points: List<LatLong>, topPx: Int = 0, bottomPx: Int = 0, leftPx: Int = 0, rightPx: Int = 0) {
         if (points.isEmpty()) return
         val m = map
         val lats = points.map { it.latitude }
@@ -488,7 +497,7 @@ class MapController(private val ctx: Context, powerSaver: Boolean = false) {
         if (m == null || (lats.max() - lats.min() < 1e-6 && lons.max() - lons.min() < 1e-6)) { moveTo(points.first(), maxOf(zoom, 15)); return }
         val b = LatLngBounds.from(lats.max(), lons.max(), lats.min(), lons.min())
         val pad = (FIT_PADDING_DP * ctx.resources.displayMetrics.density).toInt()
-        runCatching { m.animateCamera(CameraUpdateFactory.newLatLngBounds(b, pad), 300) }
+        runCatching { m.animateCamera(CameraUpdateFactory.newLatLngBounds(b, pad + leftPx, pad + topPx, pad + rightPx, pad + bottomPx), 300) }
     }
 
     fun zoomBy(delta: Int) {
@@ -508,8 +517,11 @@ class MapController(private val ctx: Context, powerSaver: Boolean = false) {
 
     /** 받은 비콘을 지도에 올린다. 위치가 없는 비콘은 올리지 않는다. */
     fun updateBeacons(list: List<Sighting>, now: Long) {
-        beacons = list.filter { it.lat != null && it.lon != null }
-            .map { it to (ctx.getString(it.type.labelRes) + " " + ageText(ctx, now - it.lastSeen)) }
+        val next = beaconPins(list) { ctx.getString(it.type.labelRes) + " " + ageText(ctx, now - it.lastSeen) }
+        // 비콘은 광고를 받을 때마다 세기와 받은 시각이 바뀐다. 자리와 글자가 그대로면 다시 올리지 않는다.
+        // 스타일을 다시 올릴 때는 pushAll 이 늘 넣는다.
+        if (next == beacons) return
+        beacons = next
         pushBeacons()
     }
 
@@ -527,10 +539,21 @@ class MapController(private val ctx: Context, powerSaver: Boolean = false) {
         pushSafety()
     }
 
-    fun updateTrack(points: List<TrackPoint>) { track = points; pushTrack() }
+    fun updateTrack(points: List<TrackPoint>) {
+        // 같은 목록이 다시 오면 이미 올라가 있다(목록은 바뀔 때마다 새로 만들어진다).
+        if (points === track) return
+        track = points
+        pushTrack()
+    }
 
     /** 내 위치 → 목표(웨이포인트 또는 되돌아가기 지점) 점선 */
-    fun updateTargetLine(from: Fix?, to: LatLong?) { target = if (from != null && to != null) from to to else null; pushTarget() }
+    fun updateTargetLine(from: Fix?, to: LatLong?) {
+        val next = if (from != null && to != null) from to to else null
+        // 목표가 없을 때 위치가 올 때마다 빈 선을 다시 올리지 않는다.
+        if (next == null && target == null) return
+        target = next
+        pushTarget()
+    }
 
     /** 손으로 그린 선들을 지도 레이어로 그린다(지도를 움직여도 따라간다). */
     fun updateDrawings(list: List<Stroke>) { strokes = list; pushDrawings() }
@@ -538,10 +561,31 @@ class MapController(private val ctx: Context, powerSaver: Boolean = false) {
     /** 동선을 직접 찍는 중인 임시 선과 꼭짓점 표시. */
     fun updateDraft(points: List<LatLong>) { draft = points; pushDraft() }
 
+    /** 길찾기로 찾은 경로. 빈 목록이면 지운다. */
+    fun updateRoute(points: List<LatLong>) {
+        if (points === route) return
+        route = points
+        pushRoute()
+    }
+
+    /** 길찾기 경로 위의 표시: 앞으로 돌 자리([turns])와 도착점([end]). */
+    fun updateRouteMarks(turns: List<LatLong>, end: LatLong?) {
+        if (turns == routeTurns && end == routeEnd) return
+        routeTurns = turns; routeEnd = end
+        pushRouteMarks()
+    }
+
     /** 길게 눌러 고른 자리(아직 저장 전)를 핀으로 표시한다. null 이면 지운다. */
     fun updatePending(p: LatLong?, label: String) { pending = p?.let { it to label }; pushPending() }
 
+    internal fun updateTerrain(origin: TerrainAnalysis.Point?, target: TerrainAnalysis.Point?,
+                               area: TerrainAnalysis.Area?, profile: TerrainAnalysis.Profile?, walking: Boolean) {
+        terrainOverlay.update(style, origin, target, area, profile, walking)
+    }
+
     fun destroy() {
+        onTerrainTap = null
+        terrainOverlay.update(null, null, null, null, null, false)
         pause()
         style = null
         map = null
@@ -563,6 +607,29 @@ class MapController(private val ctx: Context, powerSaver: Boolean = false) {
             LineLayer(L_DRAW_LIVE, S_DRAW_LIVE).withProperties(
                 PropertyFactory.lineColor(penColor ?: Color.TRANSPARENT), PropertyFactory.lineWidth(penWidth * px),
                 PropertyFactory.lineCap(Property.LINE_CAP_ROUND), PropertyFactory.lineJoin(Property.LINE_JOIN_ROUND),
+            ),
+        )
+        // 길찾기 경로: 흰 테두리 위에 굵은 파란 선. 지도 길 위에서도 잘 보이게 한다.
+        s.addLayer(
+            LineLayer(L_ROUTE_CASING, S_ROUTE).withProperties(
+                PropertyFactory.lineColor(Color.WHITE), PropertyFactory.lineWidth(11f * px),
+                PropertyFactory.lineCap(Property.LINE_CAP_ROUND), PropertyFactory.lineJoin(Property.LINE_JOIN_ROUND),
+            ),
+        )
+        s.addLayer(
+            LineLayer(S_ROUTE, S_ROUTE).withProperties(
+                PropertyFactory.lineColor(Color.rgb(25, 118, 210)), PropertyFactory.lineWidth(7f * px),
+                PropertyFactory.lineCap(Property.LINE_CAP_ROUND), PropertyFactory.lineJoin(Property.LINE_JOIN_ROUND),
+            ),
+        )
+        // 돌 자리는 흰 점, 도착점은 붉은 큰 점.
+        val isEnd = Expression.toBool(Expression.get(P_END))
+        s.addLayer(
+            CircleLayer(S_ROUTE_MARKS, S_ROUTE_MARKS).withProperties(
+                PropertyFactory.circleColor(Expression.switchCase(isEnd, Expression.color(Color.rgb(229, 57, 53)), Expression.color(Color.WHITE))),
+                PropertyFactory.circleRadius(Expression.switchCase(isEnd, Expression.literal(8f), Expression.literal(4.5f))),
+                PropertyFactory.circleStrokeColor(Expression.switchCase(isEnd, Expression.color(Color.WHITE), Expression.color(Color.rgb(13, 71, 161)))),
+                PropertyFactory.circleStrokeWidth(Expression.switchCase(isEnd, Expression.literal(3f), Expression.literal(2.5f))),
             ),
         )
         s.addLayer(
@@ -602,6 +669,7 @@ class MapController(private val ctx: Context, powerSaver: Boolean = false) {
         // 늘 올려 두는 안전 시설 핀은 검색 결과 아래에 둔다. 핀마다 정해진 배율부터 보이므로 배율이 바뀔 때 핀을 다시 올리지 않는다.
         s.addLayer(placePins(L_SAFETY, S_SAFETY).withFilter(Expression.gte(Expression.zoom(), Expression.toNumber(Expression.get(P_MINZ)))))
         s.addLayer(placePins(L_SEARCH, S_SEARCH))
+        s.addLayer(placePins(L_BOARD, S_BOARD))
         for ((layer, source) in listOf(L_BEACON to S_BEACON, L_WAYPOINT to S_WAYPOINT, L_PENDING to S_PENDING)) {
             s.addLayer(
                 SymbolLayer(layer, source).withProperties(
@@ -625,7 +693,7 @@ class MapController(private val ctx: Context, powerSaver: Boolean = false) {
         )
     }
 
-    private fun pushAll() { pushMe(); pushWaypoints(); pushBeacons(); pushSafety(); pushSearch(); pushTrack(); pushTarget(); pushDrawings(); pushDraft(); pushLive(); pushPending() }
+    private fun pushAll() { pushMe(); pushWaypoints(); pushSituation(); pushBeacons(); pushSafety(); pushSearch(); pushTrack(); pushRoute(); pushRouteMarks(); pushTarget(); pushDrawings(); pushDraft(); pushLive(); pushPending() }
 
     private fun set(source: String, features: List<Feature>) {
         style?.getSourceAs<GeoJsonSource>(source)?.setGeoJson(FeatureCollection.fromFeatures(features))
@@ -677,9 +745,28 @@ class MapController(private val ctx: Context, powerSaver: Boolean = false) {
         set(S_WAYPOINT, pins(K_WAYPOINT, waypoints.map { w -> Triple(WaypointTypes.emoji(w.type), w.name, marker(w.lat, w.lon, K_WAYPOINT, w.id)) }))
     }
 
+    fun updateSituation(list: List<com.magicconch.survival.mesh.SituationRecord>) {
+        situationPins = list
+        pushSituation()
+    }
+
+    private fun pushSituation() {
+        val s = style ?: return
+        set(S_BOARD, situationPins.mapNotNull { row ->
+            val lat = row.lat ?: return@mapNotNull null
+            val lon = row.lon ?: return@mapNotNull null
+            val icon = when (row.category) { 2 -> "⚠"; 3 -> "📦"; 4 -> "🏠"; else -> "👤" }
+            marker(lat, lon, "situation", row.key).apply {
+                addStringProperty(P_ICON, emojiIcon(s, icon))
+                addStringProperty(P_LABEL, row.text.take(LABEL_MAX))
+                addNumberProperty(P_ORDER, 0)
+            }
+        })
+    }
+
     private fun pushBeacons() {
         if (style == null) return
-        set(S_BEACON, pins(K_BEACON, beacons.map { (b, label) -> Triple(b.type.emoji, label, marker(b.lat!!, b.lon!!, K_BEACON, b.id.toString())) }))
+        set(S_BEACON, pins(K_BEACON, beacons.map { b -> Triple(b.emoji, b.label, marker(b.lat, b.lon, K_BEACON, b.id.toString())) }))
     }
 
     /** 기호 그림의 이름. 그림은 종류(기호)마다 한 번만 만들어 둔다. 몇 곳이든 그림은 열 장 안팎이다. */
@@ -731,6 +818,15 @@ class MapController(private val ctx: Context, powerSaver: Boolean = false) {
 
     private fun pushTrack() {
         set(S_TRACK, if (track.size < 2) emptyList() else listOf(line(track.map { pt(it.lat, it.lon) }).apply { addStringProperty(P_KIND, K_TRACK) }))
+    }
+
+    private fun pushRoute() {
+        set(S_ROUTE, if (route.size < 2) emptyList() else listOf(line(route.map { pt(it.latitude, it.longitude) })))
+    }
+
+    private fun pushRouteMarks() {
+        fun dot(p: LatLong, end: Boolean) = Feature.fromGeometry(pt(p.latitude, p.longitude)).apply { addBooleanProperty(P_END, end) }
+        set(S_ROUTE_MARKS, routeTurns.map { dot(it, false) } + listOfNotNull(routeEnd?.let { dot(it, true) }))
     }
 
     private fun pushTarget() {
@@ -791,17 +887,23 @@ class MapController(private val ctx: Context, powerSaver: Boolean = false) {
         const val S_DRAWINGS = "ov-drawings"
         const val S_TRACK = "ov-track"
         const val S_TARGET = "ov-target"
+        const val S_ROUTE = "ov-route"
+        const val S_ROUTE_MARKS = "ov-route-marks"
+        const val P_END = "end"
+        const val L_ROUTE_CASING = "ov-route-casing"
         const val S_DRAFT = "ov-draft"
         const val S_DRAFT_DOTS = "ov-draft-dots"
         const val S_ACCURACY = "ov-accuracy"
         const val S_SEARCH = "ov-search"
         const val S_SAFETY = "ov-safety"
+        const val S_BOARD = "ov-situation"
+        const val L_BOARD = "ov-situation-pins"
         const val S_BEACON = "ov-beacon"
         const val S_WAYPOINT = "ov-waypoint"
         const val S_ME = "ov-me"
         const val S_DRAW_LIVE = "ov-draw-live"
         const val S_PENDING = "ov-pending"
-        val SOURCES = listOf(S_DRAWINGS, S_DRAW_LIVE, S_TRACK, S_TARGET, S_DRAFT, S_DRAFT_DOTS, S_ACCURACY, S_SAFETY, S_SEARCH, S_BEACON, S_WAYPOINT, S_PENDING, S_ME)
+        val SOURCES = listOf(S_DRAWINGS, S_DRAW_LIVE, S_ROUTE, S_ROUTE_MARKS, S_TRACK, S_TARGET, S_DRAFT, S_DRAFT_DOTS, S_ACCURACY, S_SAFETY, S_SEARCH, S_BOARD, S_BEACON, S_WAYPOINT, S_PENDING, S_ME)
         const val L_DRAW_LIVE = "ov-draw-live-line"
         /** 이 각도보다 기울이면 입체 건물을 세운다. */
         private const val TILT_SHOW_3D = 5.0
@@ -841,6 +943,16 @@ class MapController(private val ctx: Context, powerSaver: Boolean = false) {
         fun metersPerDp(zoom: Double, lat: Double): Double =
             40_075_016.686 * cos(Math.toRadians(lat)) / (512.0 * Math.pow(2.0, zoom))
     }
+}
+
+/** 지도에 올리는 비콘 핀 하나. 그리는 데 쓰는 값만 담아, 세기나 받은 시각만 다른 비콘은 같은 핀이 된다. */
+internal data class BeaconPin(val id: Int, val emoji: String, val label: String, val lat: Double, val lon: Double)
+
+/** 위치가 있는 비콘만 핀으로 바꾼다. 순서는 [list] 그대로다. */
+internal fun beaconPins(list: List<Sighting>, labelOf: (Sighting) -> String): List<BeaconPin> = list.mapNotNull { b ->
+    val lat = b.lat
+    val lon = b.lon
+    if (lat == null || lon == null) null else BeaconPin(b.id, b.type.emoji, labelOf(b), lat, lon)
 }
 
 /** 어림하기 좋은 길이(1·2·5 × 10ⁿ)의 막대와 숫자로 축척을 보여 준다. */

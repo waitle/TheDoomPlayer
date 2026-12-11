@@ -1,0 +1,9 @@
+<resources>
+    <string name="terrain_pin_a">A · מוצא</string>
+    <string name="terrain_pin_b">B · יעד</string>
+    <string name="terrain_enter_coordinates">קואורדינטות</string>
+    <string name="terrain_tap_a">יש להקיש על המפה כדי לקבוע מוצא.</string>
+    <string name="terrain_tap_b">יש להקיש על יעד במרחק מטר עד 20 ק״מ מנקודה A.</string>
+    <string name="terrain_map_time_key">עד %1$d ק״מ · ירוק עד 10 דקות · ענבר עד 20 דקות · חום עד 30 דקות</string>
+    <string name="terrain_map_sight_key">עד %1$d ק״מ · ירוק גלוי · חום מוסתר</string>
+</resources>

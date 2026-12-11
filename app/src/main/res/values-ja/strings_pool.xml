@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pool_title">メモリ配置</string>
+    <string name="pool_size">プールサイズ</string>
+    <string name="pool_used">%1$s / %2$s</string>
+    <string name="pool_free">空き %s</string>
+    <string name="pool_over">%s 超過</string>
+    <string name="pool_tray">未配置</string>
+    <string name="pool_no_room">プールに空きがありません</string>
+    <string name="pool_context">会話メモリ %s</string>
+    <string name="pool_draft">ドラフトモデル</string>
+</resources>

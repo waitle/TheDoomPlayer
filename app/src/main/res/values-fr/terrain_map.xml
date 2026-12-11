@@ -1,0 +1,9 @@
+<resources>
+    <string name="terrain_pin_a">A · Départ</string>
+    <string name="terrain_pin_b">B · Arrivée</string>
+    <string name="terrain_enter_coordinates">Coordonnées</string>
+    <string name="terrain_tap_a">Touchez la carte pour placer le départ.</string>
+    <string name="terrain_tap_b">Touchez une destination située entre 1 m et 20 km de A.</string>
+    <string name="terrain_map_time_key">Rayon de %1$d km · Vert ≤10 min · Ambre ≤20 min · Brun ≤30 min</string>
+    <string name="terrain_map_sight_key">Rayon de %1$d km · Vert visible · Brun masqué</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pool_title">Distribución de memoria</string>
+    <string name="pool_size">Tamaño del grupo</string>
+    <string name="pool_used">%1$s / %2$s</string>
+    <string name="pool_free">%s libres</string>
+    <string name="pool_over">%s de más</string>
+    <string name="pool_tray">Sin colocar</string>
+    <string name="pool_no_room">No hay espacio en el grupo</string>
+    <string name="pool_context">Contexto %s</string>
+    <string name="pool_draft">Modelo borrador</string>
+</resources>

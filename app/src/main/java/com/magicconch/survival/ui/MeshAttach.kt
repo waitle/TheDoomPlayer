@@ -394,10 +394,10 @@ fun AttachmentContent(
         }
 
         MessageKind.IMAGE -> {
-            val bmp = remember(message.id) { decodeReceivedImage(message.data) }
-            if (bmp != null) {
+            val image = remember(message.id) { decodeReceivedImage(message.data)?.asImageBitmap() }
+            if (image != null) {
                 Image(
-                    bmp.asImageBitmap(), stringResource(R.string.ms_photo_received),
+                    image, stringResource(R.string.ms_photo_received),
                     Modifier.widthIn(max = 260.dp).heightIn(max = 260.dp).combinedClickable(
                         onClick = { onOpenImage?.invoke() }, onLongClick = onLongPress,
                     ),

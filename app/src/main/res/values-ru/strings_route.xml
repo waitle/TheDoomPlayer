@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rt_dl_title">Данные маршрутов %1$s</string>
+    <string name="rt_format">Формат карты</string>
+    <string name="rt_format_basic">Обычная карта</string>
+    <string name="rt_format_routable">Карта с маршрутами</string>
+    <string name="rt_clear_confirm">Удалить данные маршрутов (%1$s)?</string>
+    <string name="rt_data">Данные маршрутов %1$s</string>
+    <string name="rt_data_partial">Данные маршрутов %1$d/%2$d</string>
+    <string name="rt_data_downloading">Данные маршрутов %1$s / %2$s</string>
+    <string name="rt_data_failed">Не удалось загрузить данные маршрутов</string>
+    <string name="rt_retry">Повторить</string>
+    <string name="rt_directions">Маршрут</string>
+    <string name="rt_walk">Пешком</string>
+    <string name="rt_bike">Велосипед</string>
+    <string name="rt_car">Авто</string>
+    <string name="rt_finding">Поиск маршрута…</string>
+    <string name="rt_no_data">Нет данных маршрутов для этого района</string>
+    <string name="rt_get_data">Загрузить</string>
+    <string name="rt_not_found">Маршрут не найден</string>
+    <string name="rt_no_fix">Определяем местоположение</string>
+    <string name="rt_off_route">Сход с маршрута · пересчёт</string>
+    <string name="rt_in">Через %1$s</string>
+    <string name="rt_turn_straight">Прямо</string>
+    <string name="rt_turn_left">Налево</string>
+    <string name="rt_turn_slight_left">Плавно налево</string>
+    <string name="rt_turn_sharp_left">Резко налево</string>
+    <string name="rt_turn_right">Направо</string>
+    <string name="rt_turn_slight_right">Плавно направо</string>
+    <string name="rt_turn_sharp_right">Резко направо</string>
+    <string name="rt_turn_keep_left">Держитесь левее</string>
+    <string name="rt_turn_keep_right">Держитесь правее</string>
+    <string name="rt_turn_u">Разворот</string>
+    <string name="rt_turn_roundabout">Кольцо, %1$d-й съезд</string>
+    <string name="rt_turn_exit_left">Съезд налево</string>
+    <string name="rt_turn_exit_right">Съезд направо</string>
+    <string name="rt_turn_arrive">Прибытие</string>
+    <string name="rt_steps">Шаги</string>
+    <string name="rt_end">Завершить</string>
+    <string name="rt_min">%1$d мин</string>
+    <string name="rt_hour_min">%1$d ч %2$d мин</string>
+    <string name="rt_eta">Прибытие %1$s</string>
+    <string name="rt_arrived">Вы прибыли</string>
+    <string name="rt_then">Затем</string>
+    <string name="rt_follow">Следовать</string>
+</resources>

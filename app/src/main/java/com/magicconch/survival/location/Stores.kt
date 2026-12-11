@@ -120,6 +120,9 @@ internal fun parseTrackLine(line: String): TrackPoint? {
 /** 화면에 올라온 선 [view] 가 저장 파일의 점들 [file] 과 같은 것인지. 빈 선은 같다고 보지 않는다. */
 internal fun viewShowsFile(view: List<TrackPoint>, file: List<TrackPoint>): Boolean = view.isNotEmpty() && view == file
 
+/** 목록에서 읽은 경로 파일을 기억해 두는 점의 수 상한. */
+private const val TRACK_CACHE_POINTS = 50_000
+
 /** 이동 경로(브레드크럼). 점마다 CSV 한 줄씩 즉시 기록해 앱이 죽어도 남는다. */
 class TrackStore(private val ctx: Context) {
     private val dir = File(ctx.filesDir, "tracks").also { it.mkdirs() }
@@ -209,6 +212,39 @@ class TrackStore(private val ctx: Context) {
     /** 저장된 경로 파일의 점들을 읽는다(화면에 올리지 않고). */
     fun readFile(f: File): List<TrackPoint> = read(f)
 
+    private class Cached(val modified: Long, val length: Long, val points: List<TrackPoint>)
+    // 목록 줄이 화면에 다시 들어올 때마다 같은 파일을 다시 읽지 않도록 둔다. 수정 시각과 크기가 같을 때만 쓴다.
+    private val cache = LinkedHashMap<String, Cached>(16, 0.75f, true)
+    private var cachedPoints = 0
+
+    /** [readFile] 과 같은 점들. 파일이 바뀌지 않았으면 전에 읽은 것을 준다. */
+    fun readFileCached(f: File): List<TrackPoint> {
+        val key = f.absolutePath
+        val modified = f.lastModified()
+        val length = f.length()
+        synchronized(cache) {
+            val c = cache[key]
+            if (c != null && c.modified == modified && c.length == length) return c.points
+        }
+        val pts = read(f)
+        synchronized(cache) {
+            cache.remove(key)?.let { cachedPoints -= it.points.size }
+            // 빈 결과는 읽기 실패일 수도 있어 담아 두지 않는다.
+            if (pts.isNotEmpty() && pts.size <= TRACK_CACHE_POINTS) {
+                cache[key] = Cached(modified, length, pts)
+                cachedPoints += pts.size
+                val old = cache.values.iterator()
+                while (cachedPoints > TRACK_CACHE_POINTS && old.hasNext()) { cachedPoints -= old.next().points.size; old.remove() }
+            }
+        }
+        return pts
+    }
+
+    private fun forget(f: File) { synchronized(cache) { cache.remove(f.absolutePath)?.let { cachedPoints -= it.points.size } } }
+
+    /** 기억해 둔 경로 점들을 비운다(화면이 가려졌을 때). 다음에 필요하면 다시 읽는다. */
+    fun trimCache() { synchronized(cache) { cache.clear(); cachedPoints = 0 } }
+
     /** 받은 경로나 지도에서 손으로 찍은 동선을 이름을 붙여 저장한다. 기록한 경로와 같은 목록에 들어간다. */
     fun saveRoute(name: String, pts: List<TrackPoint>): File? {
         if (pts.size < 2) return null
@@ -238,6 +274,7 @@ class TrackStore(private val ctx: Context) {
         val to = freeFile(safe)
         val time = f.lastModified()
         if (!f.renameTo(to)) return null
+        forget(f); forget(to)
         to.setLastModified(time)
         if (out == f) {
             closeSink() // 다음 점은 새 이름으로 다시 열어 쓴다.
@@ -258,6 +295,7 @@ class TrackStore(private val ctx: Context) {
         if (out == f && _recording.value) stop()
         val onScreen = viewShowsFile(_points.value, read(f))
         f.delete()
+        forget(f)
         if (onScreen) _points.value = emptyList()
     }
 

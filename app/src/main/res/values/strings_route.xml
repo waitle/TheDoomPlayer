@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rt_dl_title">Directions data %1$s</string>
+    <string name="rt_format">Map format</string>
+    <string name="rt_format_basic">Basic map</string>
+    <string name="rt_format_routable">Map + directions</string>
+    <string name="rt_clear_confirm">Delete directions data (%1$s)?</string>
+    <string name="rt_data">Directions data %1$s</string>
+    <string name="rt_data_partial">Directions data %1$d/%2$d</string>
+    <string name="rt_data_downloading">Directions data %1$s / %2$s</string>
+    <string name="rt_data_failed">Directions data failed</string>
+    <string name="rt_retry">Retry</string>
+    <string name="rt_directions">Directions</string>
+    <string name="rt_walk">Walk</string>
+    <string name="rt_bike">Bike</string>
+    <string name="rt_car">Car</string>
+    <string name="rt_finding">Finding route…</string>
+    <string name="rt_no_data">No directions data for this area</string>
+    <string name="rt_get_data">Get data</string>
+    <string name="rt_not_found">No route found</string>
+    <string name="rt_no_fix">Waiting for your location</string>
+    <string name="rt_off_route">Off route · recalculating</string>
+    <string name="rt_in">In %1$s</string>
+    <string name="rt_turn_straight">Go straight</string>
+    <string name="rt_turn_left">Turn left</string>
+    <string name="rt_turn_slight_left">Bear left</string>
+    <string name="rt_turn_sharp_left">Sharp left</string>
+    <string name="rt_turn_right">Turn right</string>
+    <string name="rt_turn_slight_right">Bear right</string>
+    <string name="rt_turn_sharp_right">Sharp right</string>
+    <string name="rt_turn_keep_left">Keep left</string>
+    <string name="rt_turn_keep_right">Keep right</string>
+    <string name="rt_turn_u">Make a U-turn</string>
+    <string name="rt_turn_roundabout">Roundabout, exit %1$d</string>
+    <string name="rt_turn_exit_left">Exit left</string>
+    <string name="rt_turn_exit_right">Exit right</string>
+    <string name="rt_turn_arrive">Arrive</string>
+    <string name="rt_steps">Steps</string>
+    <string name="rt_end">End</string>
+    <string name="rt_min">%1$d min</string>
+    <string name="rt_hour_min">%1$d h %2$d min</string>
+    <string name="rt_eta">Arrive %1$s</string>
+    <string name="rt_arrived">You\'ve arrived</string>
+    <string name="rt_then">Then</string>
+    <string name="rt_follow">Follow</string>
+</resources>

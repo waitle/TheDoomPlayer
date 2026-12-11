@@ -26,6 +26,7 @@ object PlaceFormat {
     }
 
     const val SHELTER = "shelter"
+    const val CIVIL_DEFENSE_SHELTER_NOTE = "민방위 대피시설"
     const val AED = "aed"
     const val WATER = "water"
     const val HOSPITAL = "hospital"

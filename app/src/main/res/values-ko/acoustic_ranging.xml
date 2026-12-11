@@ -1,0 +1,25 @@
+<resources>
+    <string name="acdist_title">협력 거리 측정</string>
+    <string name="acdist_setup">일행 레이더에서 친구에게 요청을 보내고 상대 폰에서 수락하세요. 두 폰 모두 이 도구를 엽니다.</string>
+    <string name="acdist_uwb">UWB · %1$.1f m</string>
+    <string name="acdist_gps">GPS · %1$.0f m · 추정 오차 %2$.0f m · %3$d분 전</string>
+    <string name="acdist_cancel">측정 취소</string>
+    <string name="acdist_emit">거리 재기</string>
+    <string name="acdist_radio">Android 전파 거리 측정</string>
+    <string name="acdist_high">높음</string>
+    <string name="acdist_medium">보통</string>
+    <string name="acdist_low">낮음</string>
+    <string name="acdist_radio_reading">최근 %1$s 측정 · %2$.1f m · 신뢰도 %3$s</string>
+    <string name="acdist_radio_failed">전파 거리를 재지 못했습니다. 주변 기기 권한을 확인하세요.</string>
+    <string name="acdist_radio_permission">주변 기기 거리 측정 허용</string>
+    <string name="acdist_radio_arm">전파 측정 대기</string>
+    <string name="acdist_plot">일행 상대 위치도</string>
+    <string name="acdist_origin_tip">함께 서 있는 자리에서 먼저 요청한 사람, 이어서 일행이 출발점을 표시하세요. 걸을 때는 화면을 열어 두세요. 움직인 거리를 현재 레이더 일행과 공유합니다.</string>
+    <string name="acdist_origin">여기를 함께 출발한 곳으로</string>
+    <string name="acdist_walk_tip">폰 위쪽을 진행 방향으로 향하세요. %1$d걸음 기준 추정 · 가운데는 나, 위쪽은 자북입니다.</string>
+    <string name="acdist_wait_origin">같은 출발점을 표시한 일행을 기다리는 중…</string>
+    <string name="acdist_offset">%1$s · 동쪽 %2$+.1f m · 북쪽 %3$+.1f m</string>
+    <string name="acdist_height">상대 높이 · %1$+.1f m</string>
+    <string name="acdist_step">한 걸음 추가</string>
+    <string name="acdist_end_plot">이동 거리 공유 종료</string>
+</resources>

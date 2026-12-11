@@ -84,4 +84,8 @@
     <string name="mp_zoom_in">הגדלה</string>
     <string name="mp_zoom_out">הקטנה</string>
     <string name="mp_route_rename_fail">לא ניתן לשנות את שם המסלול</string>
+    <string name="mp_gps_off_app">GPS לא בשימוש</string>
+    <string name="mp_gps_off_device">מיקום המכשיר כבוי</string>
+    <string name="mp_turn_on">הפעל</string>
+    <string name="mp_open_settings">הגדרות</string>
 </resources>

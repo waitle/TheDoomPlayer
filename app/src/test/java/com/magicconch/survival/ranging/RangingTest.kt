@@ -161,8 +161,36 @@ class RangingTest {
         assertNull(RadarSignal.decode(body.copyOf(body.size - 1)))
         assertNull(RadarSignal.decode(body + 0))
         assertNull(RadarSignal.decode(byteArrayOf(99, 0, 0, 0, 1)))
+        val legacyAcoustic = byteArrayOf(7, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+        assertNull(RadarSignal.decode(legacyAcoustic))
         assertNull(RadarSignal.decode(RadarSignal.End(0).encode()))
         assertNull(RadarSignal.decode(ByteArray(0)))
+    }
+
+    @Test
+    fun `radio and walk reports keep their wire ids and validate boundaries`() {
+        val raw = ByteArray(1024) { it.toByte() }
+        val radio = RadarSignal.Radio(1, 3, raw).encode()
+        assertEquals(8, radio[0].toInt())
+        val parsed = RadarSignal.decode(radio) as RadarSignal.Radio
+        assertArrayEquals(raw, parsed.frame)
+        assertNull(RadarSignal.decode(RadarSignal.Radio(1, 3, raw + 0).encode()))
+        val walk = RadarSignal.Walk(1, 42, 5, -6, 7, null).encode()
+        assertEquals(9, walk[0].toInt())
+        val report = RadarSignal.decode(walk) as RadarSignal.Walk
+        assertEquals(-6, report.east)
+        assertNull(report.up)
+        assertNull(RadarSignal.decode(RadarSignal.Walk(1, 42, -1, 0, 0, null).encode()))
+    }
+
+    @Test
+    fun `relative position uses height and retains horizontal direction`() {
+        val offset = WalkOffset(3.0, 4.0, 12.0)
+        assertEquals(offset, offset.constrained(13.0))
+        assertEquals(6.0, offset.constrained(kotlin.math.sqrt(244.0)).east, 1e-8)
+        assertEquals(offset, offset.constrained(8.0))
+        val unknownHeight = offset.copy(up = null)
+        assertEquals(unknownHeight, unknownHeight.constrained(40.0))
     }
 
     @Test

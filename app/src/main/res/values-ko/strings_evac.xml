@@ -4,4 +4,5 @@
     <string name="sh_displaced">이재민 대피소</string>
     <string name="sh_quake">지진 대피소</string>
     <string name="sh_tsunami">해일 대피소</string>
+    <string name="sh_civil_defense">민방위 대피시설</string>
 </resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pool_title">메모리 배치</string>
+    <string name="pool_size">풀 크기</string>
+    <string name="pool_used">%1$s / %2$s</string>
+    <string name="pool_free">여유 %s</string>
+    <string name="pool_over">%s 초과</string>
+    <string name="pool_tray">꺼낸 블록</string>
+    <string name="pool_no_room">풀에 자리가 없습니다</string>
+    <string name="pool_context">대화 기억 %s</string>
+    <string name="pool_draft">초안 모델</string>
+</resources>

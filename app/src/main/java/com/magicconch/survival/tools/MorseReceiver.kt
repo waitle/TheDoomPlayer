@@ -39,6 +39,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -75,6 +78,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -90,6 +94,7 @@ import com.magicconch.survival.ui.Amber
 import com.magicconch.survival.ui.LocalApp
 import com.magicconch.survival.ui.copyText
 import com.magicconch.survival.ui.toast
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlin.math.roundToInt
@@ -99,6 +104,9 @@ private const val OVERLAY_TEXT_CHARS = 24
 private const val LIVE_CAPTION_CHARS = 120
 private const val KEY_RX_WPM = "morse_rx_wpm"
 private const val KEY_RX_MIRROR = "morse_rx_mirror"
+
+/** 1이면 소리로 받는다. 마지막에 쓴 방식으로 다시 연다. */
+private const val KEY_RX_MODE = "morse_rx_mode"
 private val RECEIVED_HEIGHT = 132.dp
 
 /** 그래프의 세로 폭을 이보다 좁히지 않는다. 센서 잡음이 신호처럼 크게 그려지지 않게 한다. */
@@ -111,29 +119,59 @@ private val receivedMessages = mutableStateListOf<String>()
 
 @Composable
 fun MorseReceiverScreen() {
+    val prefs = LocalApp.current.prefs
+    var sound by remember { mutableStateOf(prefs.getLong(KEY_RX_MODE, 0L) == 1L) }
+    Column(Modifier.fillMaxSize()) {
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)) {
+            listOf(false to R.string.mr_mode_light, true to R.string.mr_mode_sound).forEachIndexed { i, (isSound, label) ->
+                SegmentedButton(
+                    selected = sound == isSound,
+                    onClick = {
+                        sound = isSound
+                        prefs.putLong(KEY_RX_MODE, if (isSound) 1L else 0L)
+                    },
+                    shape = SegmentedButtonDefaults.itemShape(i, 2),
+                    label = { Text(stringResource(label), maxLines = 1) },
+                )
+            }
+        }
+        Box(Modifier.fillMaxWidth().weight(1f)) {
+            // 방식을 바꾸면 앞 방식의 화면이 사라지며 카메라나 마이크를 닫는다.
+            if (sound) {
+                PermissionGate(Manifest.permission.RECORD_AUDIO, R.string.mr_mic_permission, R.string.mr_mic_permission_btn) { SoundReceiverContent() }
+            } else {
+                PermissionGate(Manifest.permission.CAMERA, R.string.mr_permission, R.string.mr_permission_btn) { ReceiverContent() }
+            }
+        }
+    }
+}
+
+/** [permission]이 있으면 [content]를 그리고, 없으면 묻는다. 다시 묻지 않기 상태면 설정으로 보낸다. */
+@Composable
+private fun PermissionGate(permission: String, why: Int, allow: Int, content: @Composable () -> Unit) {
     val ctx = LocalContext.current
-    fun check() = ContextCompat.checkSelfPermission(ctx, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
+    fun check() = ContextCompat.checkSelfPermission(ctx, permission) == PackageManager.PERMISSION_GRANTED
     val activity = LocalActivity.current
-    var granted by remember { mutableStateOf(check()) }
+    var granted by remember(permission) { mutableStateOf(check()) }
     // 다시 묻지 않기 상태에서는 요청해도 창이 뜨지 않으므로 설정으로 보낸다.
-    var blocked by remember { mutableStateOf(false) }
+    var blocked by remember(permission) { mutableStateOf(false) }
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
         granted = ok
-        blocked = !ok && activity != null && !ActivityCompat.shouldShowRequestPermissionRationale(activity, Manifest.permission.CAMERA)
+        blocked = !ok && activity != null && !ActivityCompat.shouldShowRequestPermissionRationale(activity, permission)
     }
-    LaunchedEffect(Unit) { if (!granted) launcher.launch(Manifest.permission.CAMERA) }
+    LaunchedEffect(permission) { if (!granted) launcher.launch(permission) }
     // 설정 앱에서 권한을 켜고 돌아온 경우
-    LifecycleResumeEffect(Unit) {
+    LifecycleResumeEffect(permission) {
         granted = check()
         onPauseOrDispose {}
     }
     if (granted) {
-        ReceiverContent()
+        content()
     } else {
         Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(stringResource(R.string.tool_morse), fontSize = 24.sp, fontWeight = FontWeight.ExtraBold)
-            Text(stringResource(R.string.mr_permission))
-            Button(onClick = { launcher.launch(Manifest.permission.CAMERA) }) { Text(stringResource(R.string.mr_permission_btn)) }
+            Text(stringResource(why))
+            Button(onClick = { launcher.launch(permission) }) { Text(stringResource(allow)) }
             if (blocked) {
                 TextButton(onClick = {
                     runCatching {
@@ -168,7 +206,6 @@ private fun ReceiverContent() {
     // 미러: 읽은 불빛을 플래시로 그대로 따라 한다. 플래시가 없는 렌즈에서는 숨긴다.
     var mirror by remember { mutableStateOf(prefs.getLong(KEY_RX_MIRROR, 0L) == 1L) }
     val canMirror = lens.hasFlash
-    val received = receivedMessages
     val camera = remember { MorseCamera(ctx) }
     // 수신 상태는 프레임마다 바뀌므로 그것을 그리는 작은 화면 조각에서만 읽는다. 여기서 읽으면 화면 전체가 초당 30번 다시 그려진다.
     val calibrating by camera.calibrating.collectAsStateWithLifecycle()
@@ -176,10 +213,7 @@ private fun ReceiverContent() {
     val lensFailed = stringResource(R.string.mr_lens_failed)
 
     DisposableEffect(camera, selected) {
-        camera.onFinished = { text ->
-            received.add(0, text)
-            if (received.size > MAX_RECEIVED) received.removeAt(received.lastIndex)
-        }
+        camera.onFinished = { addReceived(it) }
         camera.onFailed = {
             if (selected != mainIndex) {
                 ctx.toast(lensFailed)
@@ -263,8 +297,14 @@ private fun ReceiverContent() {
                     update = { it.holder.setFixedSize(sizes.preview.width, sizes.preview.height) },
                     modifier = Modifier.fillMaxSize(),
                 )
-                PreviewOverlay(camera, listening)
-                LensSwitcher(lenses, lens, Modifier.align(Alignment.BottomCenter).padding(bottom = 10.dp)) { selected = it }
+                PreviewOverlay(camera.state, listening)
+                LensSwitcher(lenses, lens.option.zoom * zoom, Modifier.align(Alignment.BottomCenter).padding(bottom = 10.dp)) { i ->
+                    // 지금 렌즈의 단추를 누르면 줌을 그 렌즈의 1배로 되돌린다. 줌으로 다른 단추가 켜져 있어도 눌린 단추가 다시 켜진다.
+                    if (i == selected) {
+                        zoom = 1f.coerceIn(lens.zoomMin, lens.zoomMax)
+                        camera.setZoom(zoom)
+                    } else selected = i
+                }
             }
         }
         Column(
@@ -305,7 +345,7 @@ private fun ReceiverContent() {
                     Text(stringResource(R.string.mr_recalibrate), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
-            SignalGraph(camera, listening, Modifier.fillMaxWidth().height(40.dp))
+            SignalGraph(camera.state, listening, Modifier.fillMaxWidth().height(40.dp))
             // 렌즈가 줌을 받지 않으면 막아 두되 숨기지 않는다. 배율은 일반 렌즈를 1로 잡은 값이다.
             val canZoom = lens.zoomMax > lens.zoomMin * 1.05f
             SliderRow(stringResource(R.string.mr_zoom, zoomLabel(lens.option.zoom * zoom))) {
@@ -328,31 +368,164 @@ private fun ReceiverContent() {
                     steps = MORSE_WPM_MAX - MORSE_WPM_MIN - 1,
                 )
             }
-            // 받은 문구가 늘어도 배치가 밀리지 않게 높이를 정해 두고 그 안에서만 스크롤한다.
-            Column(
-                Modifier
-                    .fillMaxWidth()
-                    .height(RECEIVED_HEIGHT)
-                    .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(16.dp))
-                    .padding(start = 14.dp, end = 4.dp, bottom = 8.dp),
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.height(40.dp)) {
-                    Text(stringResource(R.string.mr_received), fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                    if (received.isNotEmpty() || listening) {
-                        TextButton(onClick = {
-                            received.clear()
-                            camera.clearText()
-                        }) { Text(stringResource(R.string.mr_clear)) }
-                    }
-                }
-                Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(end = 10.dp)) {
-                    if (listening) LiveRow(camera, showEmpty = received.isEmpty())
-                    else if (received.isEmpty()) Text(stringResource(R.string.mr_received_empty), fontSize = 14.sp)
-                    received.forEach { ReceivedRow(it, null) }
-                }
-            }
+            ReceivedBox(receivedMessages, listening, camera.state) { camera.clearText() }
         }
     }
+}
+
+/** 받은 문구들. 듣는 중이면 지금 읽는 문구를 맨 위에 둔다. */
+@Composable
+private fun ReceivedBox(received: MutableList<String>, listening: Boolean, state: StateFlow<ReceiveState>, onClear: () -> Unit) {
+    // 받은 문구가 늘어도 배치가 밀리지 않게 높이를 정해 두고 그 안에서만 스크롤한다.
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .height(RECEIVED_HEIGHT)
+            .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(16.dp))
+            .padding(start = 14.dp, end = 4.dp, bottom = 8.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.height(40.dp)) {
+            Text(stringResource(R.string.mr_received), fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+            if (received.isNotEmpty() || listening) {
+                TextButton(onClick = {
+                    received.clear()
+                    onClear()
+                }) { Text(stringResource(R.string.mr_clear)) }
+            }
+        }
+        Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(end = 10.dp)) {
+            if (listening) LiveRow(state, showEmpty = received.isEmpty())
+            else if (received.isEmpty()) Text(stringResource(R.string.mr_received_empty), fontSize = 14.sp)
+            received.forEach { ReceivedRow(it, null) }
+        }
+    }
+}
+
+/** 받은 문구를 목록 맨 앞에 넣는다. 오래된 것은 [MAX_RECEIVED]개를 넘으면 지운다. */
+private fun addReceived(text: String) {
+    receivedMessages.add(0, text)
+    if (receivedMessages.size > MAX_RECEIVED) receivedMessages.removeAt(receivedMessages.lastIndex)
+}
+
+/**
+ * 마이크로 삐 소리 모스를 받는다. 불빛 수신과 같은 해독기를 쓰고, 받은 문구도 같은 목록에 쌓는다.
+ * 마이크는 화면이 보이는 동안만 연다.
+ */
+@Composable
+private fun SoundReceiverContent() {
+    val ctx = LocalContext.current
+    val view = LocalView.current
+    val prefs = LocalApp.current.prefs
+    val mic = remember { MorseMic(ctx) }
+    val listening by mic.listening.collectAsStateWithLifecycle()
+    var failed by remember { mutableStateOf(false) }
+    var attempt by remember { mutableIntStateOf(0) }
+    var expectedWpm by remember {
+        mutableIntStateOf(prefs.getLong(KEY_RX_WPM, MORSE_WPM_DEFAULT.toLong()).toInt().coerceIn(MORSE_WPM_MIN, MORSE_WPM_MAX))
+    }
+
+    DisposableEffect(mic) {
+        mic.onFinished = { addReceived(it) }
+        mic.onFailed = { failed = true }
+        onDispose { mic.release() }
+    }
+    LaunchedEffect(mic, expectedWpm) { mic.setExpectedUnitMs(morseUnitMs(expectedWpm).toDouble()) }
+    // 화면이 꺼지면 마이크도 닫혀 읽던 문구가 끊긴다.
+    DisposableEffect(view) {
+        view.keepScreenOn = true
+        onDispose { view.keepScreenOn = false }
+    }
+    LifecycleResumeEffect(mic, attempt) {
+        failed = false
+        mic.start()
+        onPauseOrDispose { mic.stop() }
+    }
+
+    Column(
+        Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        SoundPanel(mic, listening, Modifier.fillMaxWidth().weight(1f))
+        if (failed) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.mr_sound_error), color = Amber, fontSize = 13.sp, modifier = Modifier.weight(1f))
+                TextButton(onClick = { attempt++ }) { Text(stringResource(R.string.mr_retry)) }
+            }
+        } else {
+            SoundStatusLine(mic, listening)
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Button(
+                onClick = { if (listening) mic.stopListening() else mic.startListening() },
+                enabled = listening || !failed,
+                colors = if (listening) ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error) else ButtonDefaults.buttonColors(),
+                modifier = Modifier.weight(1f),
+            ) { Text(stringResource(if (listening) R.string.mr_stop else R.string.mr_start), maxLines = 1) }
+            OutlinedButton(onClick = { mic.relearn() }, enabled = !failed, modifier = Modifier.weight(1f)) {
+                Text(stringResource(R.string.mr_sound_relearn), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        }
+        SignalGraph(mic.state, listening, Modifier.fillMaxWidth().height(40.dp))
+        SliderRow(stringResource(R.string.mr_speed_short, expectedWpm)) {
+            Slider(
+                value = expectedWpm.toFloat(),
+                onValueChange = { expectedWpm = it.roundToInt().coerceIn(MORSE_WPM_MIN, MORSE_WPM_MAX) },
+                onValueChangeFinished = { prefs.putLong(KEY_RX_WPM, expectedWpm.toLong()) },
+                valueRange = MORSE_WPM_MIN.toFloat()..MORSE_WPM_MAX.toFloat(),
+                steps = MORSE_WPM_MAX - MORSE_WPM_MIN - 1,
+            )
+        }
+        ReceivedBox(receivedMessages, listening, mic.state) { mic.clearText() }
+    }
+}
+
+/** 미리보기 대신 보이는 판. 소리를 켜짐으로 듣는 동안 큰 등을 밝히고, 귀를 맞춘 주파수와 읽은 줄을 띄운다. */
+@Composable
+private fun SoundPanel(mic: MorseMic, listening: Boolean, modifier: Modifier) {
+    val state by mic.state.collectAsStateWithLifecycle()
+    val hz by mic.toneHz.collectAsStateWithLifecycle()
+    val lit = listening && state.isOn
+    Column(
+        modifier.background(Color.Black, RoundedCornerShape(16.dp)).padding(12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically),
+    ) {
+        Canvas(Modifier.size(72.dp)) {
+            val radius = size.minDimension / 2
+            if (lit) drawCircle(DecodedColor, radius)
+            drawCircle(Color.White, radius - 1.5.dp.toPx(), style = Stroke(3.dp.toPx()))
+        }
+        Text(hz?.let { "$it Hz" } ?: "– Hz", color = Color.White, fontSize = 15.sp, style = LtrMono)
+        val line = lastLine(state.decoded)
+        if (listening && line.isNotEmpty()) {
+            Text(
+                line,
+                color = DecodedColor,
+                fontSize = 22.sp,
+                fontWeight = FontWeight.ExtraBold,
+                style = LtrMono,
+                maxLines = 1,
+                softWrap = false,
+                overflow = TextOverflow.StartEllipsis,
+            )
+        } else if (!listening) {
+            Text(stringResource(R.string.mr_sound_hint), color = Color.White.copy(alpha = 0.75f), fontSize = 13.sp, textAlign = TextAlign.Center)
+        }
+    }
+}
+
+@Composable
+private fun SoundStatusLine(mic: MorseMic, listening: Boolean) {
+    val state by mic.state.collectAsStateWithLifecycle()
+    val hz by mic.toneHz.collectAsStateWithLifecycle()
+    val wpm = state.decoded.wpm
+    val status = when {
+        !listening -> stringResource(R.string.mr_sound_paused)
+        !state.hasSignal -> stringResource(R.string.mr_sound_listen)
+        wpm != null -> stringResource(R.string.mr_live, wpm)
+        else -> hz?.let { stringResource(R.string.mr_sound_found, it) } ?: stringResource(R.string.mr_sound_listen)
+    }
+    Text(status, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = if (listening && state.hasSignal) DecodedColor else Color.Unspecified)
 }
 
 /** 이름표와 슬라이더를 한 줄에 둔다. 이름표 폭을 고정해 두 슬라이더가 나란히 선다. */
@@ -366,7 +539,9 @@ private fun SliderRow(label: String, slider: @Composable () -> Unit) {
 
 /** 카메라 앱처럼 미리보기 아래쪽에 배율만 적은 동그란 단추를 늘어놓는다. */
 @Composable
-private fun LensSwitcher(lenses: List<LensHardware>, current: LensHardware, modifier: Modifier, onSelect: (Int) -> Unit) {
+private fun LensSwitcher(lenses: List<LensHardware>, magnification: Float, modifier: Modifier, onSelect: (Int) -> Unit) {
+    // 고른 렌즈가 아니라 지금 배율을 따라 켠다. 줌으로 기기가 렌즈를 바꾸면 단추도 함께 옮겨 간다.
+    val active = remember(lenses, magnification) { activeLensIndex(lenses.map { it.option.zoom }, magnification) }
     Row(
         modifier
             .background(Color.Black.copy(alpha = 0.45f), RoundedCornerShape(50))
@@ -374,7 +549,7 @@ private fun LensSwitcher(lenses: List<LensHardware>, current: LensHardware, modi
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         lenses.forEachIndexed { i, hardware ->
-            val on = hardware === current
+            val on = i == active
             val name = stringResource(lensTitle(hardware.option.kind), zoomLabel(hardware.option.zoom))
             Box(
                 Modifier
@@ -420,8 +595,8 @@ private fun ReceivedRow(text: String, caption: String?) {
 
 /** 미리보기 위에 그리는 것들. 프레임마다 바뀌는 수신 상태를 이 조각에서만 읽는다. */
 @Composable
-private fun BoxScope.PreviewOverlay(camera: MorseCamera, listening: Boolean) {
-    val state by camera.state.collectAsStateWithLifecycle()
+private fun BoxScope.PreviewOverlay(flow: StateFlow<ReceiveState>, listening: Boolean) {
+    val state by flow.collectAsStateWithLifecycle()
     val lit = listening && state.isOn
     ScanSquare(lit)
     Lamp(lit, Modifier.align(Alignment.TopEnd).padding(10.dp))
@@ -438,11 +613,7 @@ private fun BoxScope.PreviewOverlay(camera: MorseCamera, listening: Boolean) {
                 .padding(horizontal = 12.dp, vertical = 6.dp),
         )
     }
-    val decoded = state.decoded
-    // 긴 쉼은 줄을 바꾸므로 마지막 줄만 띄운다. 넘치면 앞쪽을 줄여 방금 읽은 글자가 늘 보이게 한다.
-    // 줄을 막 바꿨으면 새 줄은 비어 있다. 앞 줄에 새 점·선을 붙여 보이지 않는다.
-    val line = (decoded.text.substringAfterLast('\n').trimEnd().takeLast(OVERLAY_TEXT_CHARS) +
-        decoded.pending.let { if (it.isEmpty()) "" else " $it" }).trim()
+    val line = lastLine(state.decoded)
     if (listening && line.isNotEmpty()) {
         Text(
             line,
@@ -462,6 +633,14 @@ private fun BoxScope.PreviewOverlay(camera: MorseCamera, listening: Boolean) {
     }
 }
 
+/**
+ * 긴 쉼은 줄을 바꾸므로 마지막 줄만 띄운다. 넘치면 앞쪽을 줄여 방금 읽은 글자가 늘 보이게 한다.
+ * 줄을 막 바꿨으면 새 줄은 비어 있다. 앞 줄에 새 점·선을 붙여 보이지 않는다.
+ */
+private fun lastLine(decoded: MorseDecoded): String =
+    (decoded.text.substringAfterLast('\n').trimEnd().takeLast(OVERLAY_TEXT_CHARS) +
+        decoded.pending.let { if (it.isEmpty()) "" else " $it" }).trim()
+
 @Composable
 private fun StatusLine(camera: MorseCamera, listening: Boolean, calibrating: Boolean) {
     val state by camera.state.collectAsStateWithLifecycle()
@@ -479,8 +658,8 @@ private fun StatusLine(camera: MorseCamera, listening: Boolean, calibrating: Boo
 
 /** 지금 읽고 있는 문구. 아래 점·선은 길어지면 앞을 잘라 최근 것만 둔다. */
 @Composable
-private fun LiveRow(camera: MorseCamera, showEmpty: Boolean) {
-    val state by camera.state.collectAsStateWithLifecycle()
+private fun LiveRow(flow: StateFlow<ReceiveState>, showEmpty: Boolean) {
+    val state by flow.collectAsStateWithLifecycle()
     val decoded = state.decoded
     val morse = (decoded.morse + " " + decoded.pending).trim()
     val caption = if (morse.length > LIVE_CAPTION_CHARS) "…" + morse.takeLast(LIVE_CAPTION_CHARS) else morse
@@ -515,8 +694,8 @@ private fun Lamp(lit: Boolean, modifier: Modifier) {
 
 /** 최근 밝기와 켜짐 문턱. 오른쪽이 지금이다. */
 @Composable
-private fun SignalGraph(camera: MorseCamera, listening: Boolean, modifier: Modifier) {
-    val state by camera.state.collectAsStateWithLifecycle()
+private fun SignalGraph(flow: StateFlow<ReceiveState>, listening: Boolean, modifier: Modifier) {
+    val state by flow.collectAsStateWithLifecycle()
     val line = MaterialTheme.colorScheme.onSurface
     val frame = MaterialTheme.colorScheme.outlineVariant
     Canvas(modifier) {

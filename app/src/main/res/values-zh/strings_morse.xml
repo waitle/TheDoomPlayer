@@ -34,4 +34,14 @@
     <string name="mr_credit">接收方法改编自 MorseLightCrypt(© 2026 javimentallab,MIT 许可证)。点按可查看许可证。</string>
     <string name="mr_speed_short">速度 %1$d WPM</string>
     <string name="mr_mirror">中继模式</string>
+    <string name="mr_mode_light">灯光</string>
+    <string name="mr_mode_sound">声音</string>
+    <string name="mr_mic_permission">需要麦克风来听摩尔斯哔声。声音只在本机测量强度，不会录音或发送。</string>
+    <string name="mr_mic_permission_btn">允许麦克风</string>
+    <string name="mr_sound_paused">已暂停。把手机放在哔声附近，然后点开始接收。</string>
+    <string name="mr_sound_listen">正在寻找稳定的哔声…</string>
+    <string name="mr_sound_found">找到 %1$d Hz 的哔声，正在读取…</string>
+    <string name="mr_sound_error">无法打开麦克风。请检查是否有其他应用正在使用。</string>
+    <string name="mr_sound_relearn">重新聆听</string>
+    <string name="mr_sound_hint">可读取 300–1500 Hz 的哔声、哨声和无线电 CW 信号。接收时请减少其他声音。</string>
 </resources>

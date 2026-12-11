@@ -30,6 +30,7 @@ data class Room(
      * 이미 친구였던 상대를 보조 디바이스로 연결하면 친구 방 그대로 두고 이 값은 false 로 남는다.
      */
     val device: Boolean = false,
+    val directChain: Boolean = false,
 ) {
     val canPost: Boolean get() = !closed
 
@@ -115,6 +116,7 @@ interface MeshEngineListener {
     fun onMessagesChanged(roomId: String) {}
     fun onRangingSignal(room: Room, timestamp: Long, body: ByteArray) {}
     fun onGameSignal(room: Room, senderPub: String, nick: String, body: ByteArray) {}
+    fun onBoard(room: Room, peer: String, bytes: ByteArray) {}
     fun onIncoming(room: Room, message: ChatMessage) {}
     /** 1:1 상대가 보낸 위성 제어·보고. 누구를 위성(주인)으로 믿을지는 받는 쪽이 정한다. */
     fun onSatellite(room: Room, timestamp: Long, body: ByteArray) {}
@@ -168,6 +170,8 @@ class MeshEngine(
     private val listener: MeshEngineListener,
 ) {
     private val rooms = LinkedHashMap<String, Room>()
+    private val sessions = HashMap<String, DirectSession>()
+    private var chainsChanged = false
     private val messages = HashMap<String, MutableList<ChatMessage>>()
     private val knownIds = object : LinkedHashSet<String>() {
         override fun add(element: String): Boolean {
@@ -178,6 +182,12 @@ class MeshEngine(
     }
     private val strangerBudget = HashMap<String, Pair<Double, Long>>()
     private var nextSeq = 1
+
+    /**
+     * 아직 이웃에게 넘어가지 않은 내 메시지의 ID. 라우터는 남의 것까지 중계하는 패킷마다 [onForwarded] 를 부르므로,
+     * 그때마다 모든 대화를 훑지 않도록 여기에 있는 것만 찾아본다. 지운 메시지의 ID가 남아 있어도 찾지 못할 뿐이다.
+     */
+    private val myUnforwarded = HashSet<String>()
 
     /** 상대(공개키)별로 가장 최근에 본 표시 이름과 그 시각. 메모리에만 두며 기록에서 다시 만든다. */
     private val latestNicks = object : LinkedHashMap<String, Pair<String, Long>>(16, 0.75f, true) {
@@ -195,9 +205,11 @@ class MeshEngine(
     fun roomList(): List<Room> = rooms.values.toList()
     fun room(id: String): Room? = rooms[id]
     fun messages(roomId: String): List<ChatMessage> = messages[roomId]?.toList().orEmpty()
+    /** 방의 마지막 메시지. 방 목록을 만들 때마다 대화 전체를 복사하지 않게 한다. */
+    fun lastMessage(roomId: String): ChatMessage? = messages[roomId]?.lastOrNull()
     fun contacts(): List<Room> = rooms.values.filter { it.kind == RoomKind.DM }
     fun sosRoomId(): String = RoomIds.public(RoomIds.SOS_NAME)
-    fun isContact(pubHex: String): Boolean = contacts().any { it.peerPub == pubHex }
+    fun isContact(pubHex: String): Boolean = rooms.values.any { it.kind == RoomKind.DM && it.peerPub == pubHex }
 
     // ---------- 방 만들기 ----------
 
@@ -205,9 +217,13 @@ class MeshEngine(
         val pubHex = result.peer.publicKey.hex()
         val id = RoomIds.dm(identity.publicKey, result.peer.publicKey)
         val old = rooms[id]
+        val chain = result.peer.supportsDirectChain
+        if (chain) sessions[id] = DirectSession.create(result.dmKey, identity.publicHex, pubHex)
+        else sessions.remove(id)
         // 다시 친구 추가를 해도 내가 붙인 별명·메모·즐겨찾기는 남긴다.
         val room = Room(
-            id, RoomKind.DM, sanitizeNick(result.peer.nick), result.dmKey, peerPub = pubHex,
+            id, RoomKind.DM, sanitizeNick(result.peer.nick), if (chain) DirectSession.roomKey(result.dmKey) else result.dmKey,
+            peerPub = pubHex, directChain = chain,
             alias = old?.alias, memo = old?.memo.orEmpty(), favorite = old?.favorite == true,
             addedAt = old?.addedAt?.takeIf { it > 0 } ?: clock(),
             // 친구로 다시 맺으면 친구 방이 된다. 보조 디바이스로 다시 맺어도 친구 방은 친구 방으로 남는다.
@@ -267,7 +283,8 @@ class MeshEngine(
             sendInternal(room, MessageKind.LEFT, ByteArray(0))
         }
         rooms.remove(roomId)
-        messages.remove(roomId)
+        sessions.remove(roomId)
+        messages.remove(roomId)?.forEach { myUnforwarded.remove(it.id) }
         storage.deleteRoomLog(roomId)
         persist()
         listener.onRoomsChanged()
@@ -281,6 +298,7 @@ class MeshEngine(
         val list = messages[roomId] ?: return false
         if (!list.removeAll { it.id == messageId }) return false
         knownIds += messageId
+        myUnforwarded.remove(messageId)
         storage.appendRoomLog(roomId, JSONObject().put("del", messageId).toString())
         listener.onMessagesChanged(roomId)
         return true
@@ -369,7 +387,7 @@ class MeshEngine(
         append(room.id, message)
         persist()
         listener.onMessagesChanged(room.id)
-        built.forEach { publish(it.first) }
+        built.forEach { publishReady(it.first) }
         return messages(room.id).first { it.id == message.id }
     }
 
@@ -385,17 +403,17 @@ class MeshEngine(
         append(room.id, message)
         persist()
         listener.onMessagesChanged(room.id)
-        publish(packet)
+        publishReady(packet)
         return messages(room.id).first { it.id == message.id }
     }
 
     /** 일행 레이더 신호를 1:1 암호 채널로 보낸다. 자주 오가므로 기록하지도, 상태를 저장하지도 않는다. */
     fun sendRangingSignal(roomId: String, body: ByteArray): Boolean {
         val room = rooms[roomId]?.takeIf { it.kind == RoomKind.DM && it.canPost } ?: return false
-        if (body.size > MAX_SIGNAL_BYTES) return false
+        if (!fitsRangingEnvelope(body)) return false
         val (packet, _) = buildPacket(room, MessageKind.RANGING, body, MeshPacket.TYPE_SIGNAL, MeshPacket.MAX_SIGNAL_TTL)
         knownIds += packet.idHex
-        publish(packet)
+        publishReady(packet)
         return true
     }
 
@@ -405,7 +423,7 @@ class MeshEngine(
         if (body.size > MAX_SIGNAL_BYTES) return false
         val (packet, _) = buildPacket(room, MessageKind.GAME, body, MeshPacket.TYPE_SIGNAL, MeshPacket.MAX_SIGNAL_TTL)
         knownIds += packet.idHex
-        publish(packet)
+        publishReady(packet)
         return true
     }
 
@@ -421,14 +439,32 @@ class MeshEngine(
         val cap = if (ephemeral) MeshPacket.MAX_SIGNAL_TTL else MeshPacket.MAX_TTL
         val (packet, _) = buildPacket(room, MessageKind.SATELLITE, body, type, ttl.coerceIn(1, cap))
         knownIds += packet.idHex
-        publish(packet)
+        publishReady(packet)
+        return true
+    }
+
+    fun sendBoard(roomId: String, body: ByteArray, ephemeral: Boolean): Boolean {
+        val room = rooms[roomId]?.takeIf { it.supportsBoard } ?: return false
+        if (body.size !in 1..1025) return false
+        val type = if (ephemeral) MeshPacket.TYPE_SIGNAL else MeshPacket.TYPE_CARRIER
+        val ttl = if (ephemeral) MeshPacket.MAX_SIGNAL_TTL else MeshPacket.MAX_COPIES
+        val (packet, _) = buildPacket(room, MessageKind.BOARD, body, type, ttl)
+        knownIds += packet.idHex
+        publishReady(packet)
         return true
     }
 
     private fun sendInternal(room: Room, kind: Int, body: ByteArray) {
         val (packet, _) = buildPacket(room, kind, body)
         knownIds += packet.idHex
-        persist()
+        // 수신 확인은 방 상태를 바꾸지 않고 대화 순서에도 쓰이지 않는다. 메시지를 받을 때마다 상태 전체를 다시 암호화해 내려쓰지 않는다.
+        if (kind != MessageKind.RECEIPT && !room.directChain) persist()
+        publishReady(packet)
+    }
+
+    // Commit all chain steps (including a batch of photo fragments) before transmission.
+    private fun publishReady(packet: MeshPacket) {
+        if (chainsChanged) persist()
         publish(packet)
     }
 
@@ -436,19 +472,29 @@ class MeshEngine(
         room: Room, kind: Int, body: ByteArray, type: Int = MeshPacket.TYPE_ROOM, ttl: Int = MeshPacket.MAX_TTL,
     ): Pair<MeshPacket, InnerMessage> {
         val msgId = MeshCrypto.random(MeshPacket.ID_SIZE)
-        val nonce = MeshCrypto.random(MeshCrypto.NONCE_SIZE)
+        val session = sessions[room.id]?.takeUnless { type == MeshPacket.TYPE_SIGNAL }
+        val step = session?.send?.send()
+        val nonce = if (session == null) MeshCrypto.random(MeshCrypto.NONCE_SIZE)
+            else DirectSession.nonce(room.key, msgId, session.send.index)
         val seq = nextSeq++
         val draft = MeshPacket(ttl, msgId, nonce, ByteArray(MeshCrypto.TAG_SIZE), type = type)
         val unsigned = InnerMessage(identity.publicKey, sanitizeNick(nick()), clock(), seq, kind, room.id.unhex(), body)
         val inner = unsigned.withSignature(identity.sign(unsigned.signedBytes(draft.aad())))
-        val sealed = MeshCrypto.seal(room.key, nonce, draft.aad(), inner.encode())
+        val sealed = MeshCrypto.seal(step?.key ?: room.key, nonce, draft.aad(), inner.encode())
+        if (session != null && step != null) {
+            session.send = step.next
+            chainsChanged = true
+        }
         return MeshPacket(ttl, msgId, nonce, sealed, type = type) to inner
     }
 
     /** 라우터가 패킷을 인접 기기로 넘겼을 때 호출한다. */
     fun onForwarded(msgIdHex: String) {
+        if (msgIdHex !in myUnforwarded) return
         updateMyStatus(msgIdHex, MsgStatus.FORWARDED)
     }
+
+    private fun isUnforwarded(m: ChatMessage) = m.mine && m.status.ordinal < MsgStatus.FORWARDED.ordinal
 
     private fun updateMyStatus(msgIdHex: String, status: MsgStatus) {
         messages.forEach { (roomId, list) ->
@@ -457,6 +503,7 @@ class MeshEngine(
             val current = list[index]
             if (current.status.ordinal >= status.ordinal) return
             list[index] = current.copy(status = status)
+            myUnforwarded -= msgIdHex
             storage.appendRoomLog(roomId, JSONObject().put("status", msgIdHex).put("value", status.name).toString())
             listener.onMessagesChanged(roomId)
             return
@@ -470,13 +517,24 @@ class MeshEngine(
         val aad = packet.aad()
         for (room in rooms.values.toList()) {
             if (room.closed) continue // 닫힌 방의 키는 지워졌다.
-            val plain = MeshCrypto.open(room.key, packet.nonce, aad, packet.ciphertext) ?: continue
+            val session = sessions[room.id]?.takeUnless { packet.isEphemeral }
+            val step = if (session == null) null else {
+                val index = DirectSession.counter(room.key, packet) ?: continue
+                session.receive.receive(index) ?: continue
+            }
+            val plain = MeshCrypto.open(step?.key ?: room.key, packet.nonce, aad, packet.ciphertext) ?: continue
             val inner = InnerMessage.decode(plain) ?: return
             if (inner.roomId.hex() != room.id) return
             if (!inner.verify(aad)) return
             if (inner.senderPub.contentEquals(identity.publicKey)) return
+            if (room.kind == RoomKind.DM && inner.senderPub.hex() != room.peerPub) return
+            if (session != null && step != null) {
+                session.receive = step.next
+                chainsChanged = true
+            }
             knownIds += packet.idHex
             handle(room, packet, inner)
+            if (chainsChanged) persist()
             return
         }
         // 어떤 키로도 안 열리면 내가 속하지 않은 방의 메시지다. 라우터가 그대로 중계한다.
@@ -485,17 +543,32 @@ class MeshEngine(
     private fun handle(room: Room, packet: MeshPacket, inner: InnerMessage) {
         val senderHex = inner.senderPub.hex()
         if (room.kind == RoomKind.DM && senderHex != room.peerPub) return
+        if (room.kind == RoomKind.GROUP && room.members.none { it.pubHex == senderHex }) {
+            // A signed ordinary message from outside the local roster is displayed as untrusted.
+            // Control events and game/board mutations still require current membership.
+            when (inner.kind) {
+                MessageKind.TEXT, MessageKind.LOCATION, MessageKind.PLACE, MessageKind.ROUTE,
+                MessageKind.IMAGE, MessageKind.IMAGE_PART -> Unit
+                else -> return
+            }
+        }
         // 사진 조각만 사진 타입 패킷에 실린다. 그렇지 않으면 홉 제한과 1M 제한을 피해 갈 수 있다.
         if ((inner.kind == MessageKind.IMAGE_PART) != (packet.type == MeshPacket.TYPE_PHOTO)) return
         // 신호 패킷에는 레이더 신호만 싣는다. 대화 메시지가 보관 없는 패킷으로 사라지거나 그 반대가 되지 않게 한다.
         // 위성 메시지는 둘 다 될 수 있다(자주 오는 상태·백업 조각은 보관하지 않는 신호 패킷으로 보낸다).
         val signalOnly = inner.kind == MessageKind.RANGING || inner.kind == MessageKind.GAME
-        val signalOk = signalOnly || inner.kind == MessageKind.SATELLITE
+        if (packet.type == MeshPacket.TYPE_CARRIER && inner.kind != MessageKind.BOARD) return
+        val signalOk = signalOnly || inner.kind == MessageKind.SATELLITE || inner.kind == MessageKind.BOARD
         if (signalOnly && packet.type != MeshPacket.TYPE_SIGNAL) return
         if (packet.type == MeshPacket.TYPE_SIGNAL && !signalOk) return
         when (inner.kind) {
+            MessageKind.BOARD -> if (packet.type in setOf(MeshPacket.TYPE_CARRIER, MeshPacket.TYPE_SIGNAL) && inner.body.size in 1..1025 &&
+                (inner.body[0] == SituationSync.RECORD) == (packet.type == MeshPacket.TYPE_CARRIER) &&
+                room.boardMember(senderHex, identity.publicHex)) {
+                listener.onBoard(room, senderHex, inner.body)
+            }
             MessageKind.IMAGE_PART -> onPhotoPart(room, packet, inner, senderHex)
-            MessageKind.RANGING -> if (room.kind == RoomKind.DM && inner.body.size <= MAX_SIGNAL_BYTES) {
+            MessageKind.RANGING -> if (room.kind == RoomKind.DM && fitsRangingEnvelope(inner.body)) {
                 listener.onRangingSignal(room, inner.timestamp, inner.body)
             }
             MessageKind.GAME -> if (room.carriesGames && !room.closed && inner.body.size <= MAX_SIGNAL_BYTES) {
@@ -630,10 +703,12 @@ class MeshEngine(
     private fun append(roomId: String, message: ChatMessage) {
         val list = messages.getOrPut(roomId) { mutableListOf() }
         MessageOrder.insert(list, message)
+        if (isUnforwarded(message)) myUnforwarded.add(message.id)
         storage.appendRoomLog(roomId, messageToJson(message).toString())
         // 다시 쓰기는 줄마다 Keystore를 거쳐 느리므로 메시지마다 하지 않고 모아서 한다.
         val limit = if (rooms[roomId]?.isOpenToStrangers == true) MAX_MESSAGES_OPEN_ROOM else MAX_MESSAGES_PER_ROOM
         if (list.size > limit + TRIM_BATCH) {
+            list.take(list.size - limit).forEach { myUnforwarded.remove(it.id) }
             val keep = list.takeLast(limit)
             list.clear()
             list.addAll(keep)
@@ -734,13 +809,19 @@ class MeshEngine(
         val group = rooms[groupId]?.takeIf { it.kind == RoomKind.GROUP && it.ownerPub == identity.publicHex && !it.closed } ?: return false
         val contact = rooms[contactRoomId]?.takeIf { it.kind == RoomKind.DM } ?: return false
         val pub = contact.peerPub ?: return false
-        if (group.members.none { it.pubHex == pub } && group.members.size >= MAX_MEMBERS) return false
-        val members = if (group.members.any { it.pubHex == pub }) group.members else group.members + Member(pub, contact.name)
-        val updated = group.copy(members = members, rosterVersion = group.rosterVersion + 1)
+        if (group.members.any { it.pubHex == pub }) {
+            sendInternal(contact, MessageKind.GROUP_KEY, groupPayload(group, includeKey = true))
+            return true
+        }
+        if (group.members.size >= MAX_MEMBERS) return false
+        val members = group.members + Member(pub, contact.name)
+        val recipients = members.filter { it.pubHex != identity.publicHex }.map { contactOf(it.pubHex) ?: return false }
+        val updated = group.copy(key = MeshCrypto.random(MeshCrypto.KEY_SIZE), keyVersion = group.keyVersion + 1,
+            members = members, rosterVersion = group.rosterVersion + 1)
         rooms[groupId] = updated
         persist()
-        sendInternal(contact, MessageKind.GROUP_KEY, groupPayload(updated, includeKey = true))
-        sendInternal(updated, MessageKind.ROSTER, groupPayload(updated, includeKey = false))
+        val keyPayload = groupPayload(updated, includeKey = true)
+        recipients.forEach { sendInternal(it, MessageKind.GROUP_KEY, keyPayload) }
         listener.onRoomsChanged()
         return true
     }
@@ -854,6 +935,7 @@ class MeshEngine(
         val arr = JSONArray()
         rooms.values.forEach { arr.put(roomToJson(it)) }
         storage.saveState(JSONObject().put("nextSeq", nextSeq).put("rooms", arr).toString())
+        chainsChanged = false
     }
 
     private fun loadState() {
@@ -863,7 +945,9 @@ class MeshEngine(
         nextSeq = json.optInt("nextSeq", 1)
         val arr = json.getJSONArray("rooms")
         for (i in 0 until arr.length()) {
-            val room = roomFromJson(arr.getJSONObject(i))
+            val record = arr.getJSONObject(i)
+            val room = roomFromJson(record)
+            if (room.directChain) sessions[room.id] = DirectSession.read(record.getJSONObject("directChain"))
             rooms[room.id] = room
         }
     }
@@ -889,6 +973,7 @@ class MeshEngine(
             }
         }
         messages[roomId] = list
+        list.filter(::isUnforwarded).forEach { myUnforwarded.add(it.id) }
     }
 
     private fun roomToJson(r: Room) = JSONObject()
@@ -900,6 +985,7 @@ class MeshEngine(
         .put("members", membersToJson(r.members)).put("closed", r.closed)
         .put("alias", r.alias ?: JSONObject.NULL).put("memo", r.memo)
         .put("favorite", r.favorite).put("addedAt", r.addedAt).put("device", r.device)
+        .also { if (r.directChain) it.put("directChain", sessions.getValue(r.id).json()) }
 
     private fun roomFromJson(o: JSONObject) = Room(
         o.getString("id"), RoomKind.valueOf(o.getString("kind")), o.getString("name"),
@@ -909,7 +995,7 @@ class MeshEngine(
         membersFromJson(o.getJSONArray("members")), o.optBoolean("closed"),
         alias = if (o.has("alias")) o.nullableString("alias") else null,
         memo = o.optString("memo"), favorite = o.optBoolean("favorite"), addedAt = o.optLong("addedAt"),
-        device = o.optBoolean("device"),
+        device = o.optBoolean("device"), directChain = o.has("directChain"),
     )
 
     private fun membersToJson(list: List<Member>) = JSONArray().also { arr ->
@@ -944,6 +1030,9 @@ class MeshEngine(
     companion object {
         const val MAX_TEXT_BYTES = 600
         const val MAX_SIGNAL_BYTES = 64
+        // Only a decoded Android 16 negotiation frame gets the larger allowance.
+        private fun fitsRangingEnvelope(body: ByteArray): Boolean = body.size <= MAX_SIGNAL_BYTES ||
+            com.magicconch.survival.ranging.RadarSignal.decode(body) is com.magicconch.survival.ranging.RadarSignal.Radio
         /** 위성 메시지 본문 상한. 백업 조각이 가장 크다. 패킷 전체 4096바이트 안에 머리·서명이 들어간다. */
         const val MAX_SATELLITE_BYTES = 3400
         const val SATELLITE_TTL = 3

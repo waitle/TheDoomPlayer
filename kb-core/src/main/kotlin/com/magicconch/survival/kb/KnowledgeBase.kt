@@ -56,12 +56,15 @@ class KnowledgeBase private constructor(
     fun search(query: String, k: Int = 4, perArticle: Int = 2): List<Hit> {
         val qTerms = Tokenizer.tokenize(Synonyms.expand(query))
         if (qTerms.isEmpty()) return emptyList()
+        // 질문의 낱말과 그 희소성은 절마다 같으니 절을 훑기 전에 한 번만 구한다. 더하는 순서는 그대로라 점수도 그대로다.
+        val terms = qTerms.distinct()
+        val idfs = DoubleArray(terms.size) { idf(terms[it]) }
         val scored = ArrayList<Hit>()
         for (c in chunks) {
             var s = 0.0
-            for (t in qTerms.distinct()) {
-                val tf = c.termFreq[t] ?: continue
-                s += Bm25.term(tf, idf(t), c.length, avgLen)
+            for (i in terms.indices) {
+                val tf = c.termFreq[terms[i]] ?: continue
+                s += Bm25.term(tf, idfs[i], c.length, avgLen)
             }
             if (s > 0) scored += Hit(c, s)
         }

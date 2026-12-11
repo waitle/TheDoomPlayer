@@ -59,4 +59,12 @@
     <string name="ch_model_import_failed">Ошибка импорта: %1$s</string>
     <string name="ch_llm_load_failed">Не удалось загрузить модель.</string>
     <string name="ch_llm_not_loaded">Модель не загружена.</string>
+    <string name="ch_history">История чатов</string>
+    <string name="ch_history_empty">Сохранённых чатов нет. Чат сохраняется здесь после первого вопроса.</string>
+    <string name="ch_history_delete_all">Удалить все</string>
+    <string name="ch_history_delete_all_q">Удалить все сохранённые чаты? Это нельзя отменить.</string>
+    <string name="ch_history_delete_q">Удалить этот чат?</string>
+    <string name="ch_history_count">Сообщений: %1$d</string>
+    <string name="ch_history_current">Текущий</string>
+    <string name="ch_history_photo_gone">Фото не сохраняются в истории</string>
 </resources>

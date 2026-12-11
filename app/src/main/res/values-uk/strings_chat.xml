@@ -59,4 +59,12 @@
     <string name="ch_model_import_failed">Помилка імпорту: %1$s</string>
     <string name="ch_llm_load_failed">Не вдалося завантажити модель.</string>
     <string name="ch_llm_not_loaded">Модель не завантажено.</string>
+    <string name="ch_history">Історія чатів</string>
+    <string name="ch_history_empty">Збережених чатів немає. Чат зберігається тут після першого запитання.</string>
+    <string name="ch_history_delete_all">Видалити все</string>
+    <string name="ch_history_delete_all_q">Видалити всі збережені чати? Це не можна скасувати.</string>
+    <string name="ch_history_delete_q">Видалити цей чат?</string>
+    <string name="ch_history_count">Повідомлень: %1$d</string>
+    <string name="ch_history_current">Поточний</string>
+    <string name="ch_history_photo_gone">Фото не зберігаються в історії</string>
 </resources>

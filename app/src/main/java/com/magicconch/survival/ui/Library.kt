@@ -29,16 +29,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import com.magicconch.survival.kb.pack.PackFormat
 import com.magicconch.survival.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -49,27 +49,45 @@ import androidx.compose.foundation.rememberScrollState as rss
 import androidx.compose.foundation.verticalScroll
 
 private const val BOOKMARKS = "bookmarks"
+private var bookmarkRevision by mutableIntStateOf(0)
+
+@Composable
+internal fun guideBookmarks(): Set<String> {
+    val app = LocalApp.current
+    return remember(app, bookmarkRevision) { app.prefs.getSet(BOOKMARKS) }
+}
+
+@Composable
+internal fun GuideBookmarkButton(id: String) {
+    val app = LocalApp.current
+    val marked = id in guideBookmarks()
+    androidx.compose.material3.IconToggleButton(checked = marked, onCheckedChange = { add ->
+        val current = app.prefs.getSet(BOOKMARKS)
+        app.prefs.putSet(BOOKMARKS, if (add) current + id else current - id)
+        bookmarkRevision++
+    }) { Icon(if (marked) Icons.Default.Star else Icons.Default.StarBorder, stringResource(R.string.hm_lib_fav_cd), tint = Amber) }
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LibraryScreen(onOpen: (String) -> Unit, onNav: (String) -> Unit = onOpen) {
+internal fun BuiltInGuides(onOpen: (String) -> Unit, onNav: (String) -> Unit, onBack: () -> Unit) {
     val app = LocalApp.current
     val kb = app.kb
-    var query by remember { mutableStateOf("") }
-    var cat by remember { mutableStateOf<String?>(null) }
-    var onlyMarks by remember { mutableStateOf(false) }
+    var query by rememberSaveable { mutableStateOf("") }
+    var cat by rememberSaveable { mutableStateOf<String?>(null) }
+    var onlyMarks by rememberSaveable { mutableStateOf(false) }
     var searching by remember { mutableStateOf(false) }
-    val marks = remember { app.prefs.getSet(BOOKMARKS) }
+    val marks = guideBookmarks()
     val lang = remember { com.magicconch.survival.i18n.AppLocale.effectiveCode(app.prefs.language) }
 
-    val list = remember(query, cat, onlyMarks) {
+    val list = remember(query, cat, onlyMarks, marks) {
         kb.searchArticles(query)
             .filter { cat == null || it.category == cat }
             .filter { !onlyMarks || it.id in marks }
     }
 
     Column(Modifier.fillMaxSize()) {
-        Text(stringResource(R.string.hm_lib_title), fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 12.dp, top = 8.dp))
+        GuideBar(stringResource(R.string.gl_builtin), onBack)
         OutlinedTextField(
             value = query, onValueChange = { query = it },
             placeholder = { Text(stringResource(R.string.hm_lib_search)) }, singleLine = true,
@@ -77,7 +95,7 @@ fun LibraryScreen(onOpen: (String) -> Unit, onNav: (String) -> Unit = onOpen) {
             shape = RoundedCornerShape(20.dp),
         )
         // 검색하려는 순간에만 상황 버튼을 내보여, 평소에는 문서 목록이 화면을 다 쓴다.
-        if (searching) Box(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) { SituationBlock(onNav) }
+        if (searching && query.isBlank()) Box(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) { SituationBlock(onNav) }
         Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             FilterChip(selected = onlyMarks, onClick = { onlyMarks = !onlyMarks }, label = { Text(stringResource(R.string.hm_lib_favorites)) })
             FilterChip(selected = cat == null, onClick = { cat = null }, label = { Text(stringResource(R.string.hm_lib_all)) })
@@ -109,47 +127,46 @@ fun LibraryScreen(onOpen: (String) -> Unit, onNav: (String) -> Unit = onOpen) {
 private const val EMERGENCY_AWAKE_MS = 5 * 60_000L
 
 @Composable
-fun ArticleScreen(id: String, onBack: () -> Unit, onAsk: (String) -> Unit) {
-    val app = LocalApp.current
-    // 내장 가이드는 바로 있고, 자료 팩 문서는 파일을 읽어 복원해야 하므로 화면 스레드 밖에서 가져온다.
-    val aState = produceState(initialValue = app.kb.article(id), id) {
-        if (value == null) value = withContext(Dispatchers.IO) { app.packs.library.article(id) }
-    }
-    // 한국어가 아닌 화면에서는 영어 번역이 있는 문서의 제목과 본문을 번역으로 바꿔 보여 준다.
-    val lang = remember { com.magicconch.survival.i18n.AppLocale.effectiveCode(app.prefs.language) }
-    val source = aState.value
-    val a = remember(source, lang) { source?.let { app.guideText.localized(it, lang) } }
-    val ctx = LocalContext.current
-    val em = com.magicconch.survival.tools.rememberEmergency()
-    var marked by remember(id) { mutableStateOf(id in app.prefs.getSet(BOOKMARKS)) }
-
-    // 응급 문서는 두 손으로 처치하면서 읽는다. 5분 동안은 화면이 저절로 꺼지지 않게 하고, 그 뒤에는 배터리를 위해 평소대로 돌린다.
+internal fun KeepGuideAwake(id: String, emergency: Boolean) {
     val view = androidx.compose.ui.platform.LocalView.current
-    val emergency = a?.emergency == true
-    androidx.compose.runtime.LaunchedEffect(id, emergency) {
+    androidx.compose.runtime.LaunchedEffect(view, id, emergency) {
         if (!emergency) return@LaunchedEffect
         view.keepScreenOn = true
         try { kotlinx.coroutines.delay(EMERGENCY_AWAKE_MS) } finally { view.keepScreenOn = false }
     }
+}
+
+@Composable
+internal fun GuideEmergencyCall() {
+    val ctx = LocalContext.current
+    val em = com.magicconch.survival.tools.rememberEmergency()
+    Row(Modifier.fillMaxWidth().clickable { ctx.dial(em.primary) }.padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(com.magicconch.survival.tools.dialLabel(stringResource(R.string.hm_lib_dial), em.primary), color = Sos, fontWeight = FontWeight.Bold)
+    }
+}
+
+@Composable
+fun ArticleScreen(id: String, onBack: () -> Unit, onAsk: (String) -> Unit, initialSection: Int? = null, initialChunk: Long? = null) {
+    if (PackFormat.parseArticleId(id) != null) {
+        PackArticle(id, initialSection, initialChunk, onBack)
+        return
+    }
+    val app = LocalApp.current
+    // 한국어가 아닌 화면에서는 영어 번역이 있는 문서의 제목과 본문을 번역으로 바꿔 보여 준다.
+    val lang = remember { com.magicconch.survival.i18n.AppLocale.effectiveCode(app.prefs.language) }
+    val source = app.kb.article(id)
+    val a = remember(source, lang) { source?.let { app.guideText.localized(it, lang) } }
+    KeepGuideAwake(id, a?.emergency == true)
 
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.common_back)) }
             Text(a?.title ?: stringResource(R.string.hm_lib_not_found), fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-            if (a != null) IconButton(onClick = {
-                val s = app.prefs.getSet(BOOKMARKS).toMutableSet()
-                if (marked) s.remove(id) else s.add(id)
-                app.prefs.putSet(BOOKMARKS, s)
-                marked = !marked
-            }) { Icon(if (marked) Icons.Default.Star else Icons.Default.StarBorder, stringResource(R.string.hm_lib_fav_cd), tint = Amber) }
+            if (a != null) GuideBookmarkButton(id)
         }
         if (a != null) {
             Column(Modifier.fillMaxSize().verticalScroll(rss()).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (a.emergency) {
-                    Row(Modifier.fillMaxWidth().clickable { ctx.dial(em.primary) }.padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(com.magicconch.survival.tools.dialLabel(stringResource(R.string.hm_lib_dial), em.primary), color = Sos, fontWeight = FontWeight.Bold)
-                    }
-                }
+                if (a.emergency) GuideEmergencyCall()
                 SpeakButton(remember(a.id, a.body) { a.title + ".\n" + SpeechText.fromMarkdown(a.body) })
                 MarkdownText(a.body, baseSize = 16)
                 if (lang != com.magicconch.survival.kb.GuideTranslations.SOURCE_LANG && source != null && app.kb.article(source.id) != null) {

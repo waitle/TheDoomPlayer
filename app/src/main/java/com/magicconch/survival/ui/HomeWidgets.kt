@@ -7,10 +7,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -18,6 +20,9 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.draw.clip
+import com.magicconch.survival.tools.SupplyFilter
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccessTime
 import androidx.compose.material.icons.filled.Chat
@@ -67,6 +72,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import com.magicconch.survival.R
 import com.magicconch.survival.location.Geo
 import com.magicconch.survival.mesh.RoomKind
@@ -251,12 +257,15 @@ private fun SuppliesWidget(rows: Int, onNav: (String) -> Unit, modifier: Modifie
                 }
                 return@Column
             }
-            Row(Modifier.fillMaxWidth().then(if (rows >= 2) Modifier else Modifier.fillMaxHeight()), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                SupplyStat(items.size.toString(), stringResource(R.string.hg_sup_total), null, Modifier.weight(1f))
-                SupplyStat(expiring.size.toString(), stringResource(R.string.hg_sup_expiring), if (expiring.isNotEmpty()) Amber else null, Modifier.weight(1f))
-                SupplyStat(low.size.toString(), stringResource(R.string.hg_sup_low), if (low.isNotEmpty()) Sos else null, Modifier.weight(1f))
-                SupplyStat(water?.let { stringResource(R.string.hg_sup_days, it) } ?: "-", stringResource(R.string.hg_sup_water), if (water != null && water < formula.targetDays) Sos else null, Modifier.weight(1f))
-                SupplyStat(food?.let { stringResource(R.string.hg_sup_days, it) } ?: "-", stringResource(R.string.hg_sup_food), if (food != null && food < formula.targetDays) Sos else null, Modifier.weight(1f))
+            // 칸마다 세로로 꽉 채워 누를 자리를 넓힌다. 글자만 눌리면 조금 비껴 눌렀을 때 카드 전체가 눌려 걸러지지 않은 목록이 열린다.
+            Row(Modifier.fillMaxWidth().then(if (rows >= 2) Modifier.height(IntrinsicSize.Min) else Modifier.fillMaxHeight()), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                // 칸마다 누르면 물품 화면을 그 칩(임박·부족·식수·식량)을 고른 채로 연다.
+                fun open(filter: String) = onNav(SupplyFilter.route(filter))
+                SupplyStat(items.size.toString(), stringResource(R.string.hg_sup_total), null, Modifier.weight(1f)) { onNav("tool/supplies") }
+                SupplyStat(expiring.size.toString(), stringResource(R.string.hg_sup_expiring), if (expiring.isNotEmpty()) Amber else null, Modifier.weight(1f)) { open(SupplyFilter.EXPIRING) }
+                SupplyStat(low.size.toString(), stringResource(R.string.hg_sup_low), if (low.isNotEmpty()) Sos else null, Modifier.weight(1f)) { open(SupplyFilter.LOW) }
+                SupplyStat(water?.let { stringResource(R.string.hg_sup_days, it) } ?: "-", stringResource(R.string.hg_sup_water), if (water != null && water < formula.targetDays) Sos else null, Modifier.weight(1f)) { open(SupplyFilter.WATER) }
+                SupplyStat(food?.let { stringResource(R.string.hg_sup_days, it) } ?: "-", stringResource(R.string.hg_sup_food), if (food != null && food < formula.targetDays) Sos else null, Modifier.weight(1f)) { open(SupplyFilter.FOOD) }
             }
             if (rows >= 2) {
                 val problems = (expiring + low).distinctBy { it.id }
@@ -271,8 +280,9 @@ private fun SuppliesWidget(rows: Int, onNav: (String) -> Unit, modifier: Modifie
 }
 
 @Composable
-private fun SupplyStat(value: String, label: String, tint: Color?, modifier: Modifier) {
-    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+private fun SupplyStat(value: String, label: String, tint: Color?, modifier: Modifier, onClick: () -> Unit) {
+    Column(modifier.fillMaxHeight().clip(RoundedCornerShape(8.dp)).clickable(onClick = onClick).padding(vertical = 4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         Text(value, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = tint ?: MaterialTheme.colorScheme.onSurface, maxLines = 1)
         Text(label, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
@@ -292,10 +302,15 @@ private fun TimerWidget(rows: Int, onNav: (String) -> Unit, modifier: Modifier) 
     val res = LocalResources.current
     val timers = Timers.list.filter { !it.countUp }
     var now by remember { mutableLongStateOf(SystemClock.elapsedRealtime()) }
-    LaunchedEffect(timers.size) {
-        while (timers.isNotEmpty()) {
-            now = SystemClock.elapsedRealtime()
-            delay(1_000L)
+    // 알람은 시스템이 울리므로 화면이 안 보이는 동안은 돌지 않고, 다시 보이면 바로 맞춘다.
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(timers.size, lifecycle) {
+        if (timers.isEmpty()) return@LaunchedEffect
+        lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) {
+            while (true) {
+                now = SystemClock.elapsedRealtime()
+                delay(1_000L)
+            }
         }
     }
     fun remaining(t: TimerItem): String {

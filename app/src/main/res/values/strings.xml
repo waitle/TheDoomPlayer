@@ -99,7 +99,7 @@
     <string name="set_about_title">Sources · licenses</string>
     <string name="about_disclaimer">Disclaimer: the content of this app is general reference information and does not replace the judgment of a doctor or rescue services. In an emergency call your local emergency number first. AI answers can be wrong; always double-check figures such as medication doses.</string>
     <string name="about_models">AI models (your choice): Liquid AI LFM3 1.7B, Google Gemma 4 E4B — all LiteRT-LM conversions from litert-community, each under its own license (LFM Open License, Gemma terms).</string>
-    <string name="about_maps">Maps: © OpenStreetMap contributors, ODbL. © OpenMapTiles (CC BY), OSM Liberty (CC BY, BSD), Maki (CC0), Noto Sans (OFL), MapLibre Native (BSD). Elevation: Mapzen Terrain Tiles (SRTM — NASA/USGS, AWS Open Data).</string>
+    <string name="about_maps">Maps: © OpenStreetMap contributors, ODbL. © OpenMapTiles (CC BY), OSM Liberty (CC BY, BSD), Maki (CC0), Noto Sans (OFL), MapLibre Native (BSD), BRouter (MIT). Elevation: Mapzen Terrain Tiles (SRTM — NASA/USGS, AWS Open Data).</string>
     <string name="about_guides">Guides: reference documents written by AI from general knowledge. Only a few items (infant CPR, choking, drowning: 2025 Korean CPR guidelines; boiling, disinfecting and solar disinfection of water: CDC) were checked against official sources; the other figures have not yet been verified against official guidance or reviewed by experts. Details are in docs/SOURCES.md.</string>
     <string name="about_sun">GPS sunrise/sunset uses a simplified NOAA formula and can be off by a few minutes.</string>
     <string name="mm_update_failed">%1$s update failed — the existing map keeps working</string>

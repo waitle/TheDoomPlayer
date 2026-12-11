@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rt_dl_title">Дані маршрутів %1$s</string>
+    <string name="rt_format">Формат карти</string>
+    <string name="rt_format_basic">Звичайна карта</string>
+    <string name="rt_format_routable">Карта з маршрутами</string>
+    <string name="rt_clear_confirm">Видалити дані маршрутів (%1$s)?</string>
+    <string name="rt_data">Дані маршрутів %1$s</string>
+    <string name="rt_data_partial">Дані маршрутів %1$d/%2$d</string>
+    <string name="rt_data_downloading">Дані маршрутів %1$s / %2$s</string>
+    <string name="rt_data_failed">Не вдалося завантажити дані маршрутів</string>
+    <string name="rt_retry">Повторити</string>
+    <string name="rt_directions">Маршрут</string>
+    <string name="rt_walk">Пішки</string>
+    <string name="rt_bike">Велосипед</string>
+    <string name="rt_car">Авто</string>
+    <string name="rt_finding">Пошук маршруту…</string>
+    <string name="rt_no_data">Немає даних маршрутів для цієї місцевості</string>
+    <string name="rt_get_data">Завантажити</string>
+    <string name="rt_not_found">Маршрут не знайдено</string>
+    <string name="rt_no_fix">Визначаємо місцезнаходження</string>
+    <string name="rt_off_route">Зійшли з маршруту · перерахунок</string>
+    <string name="rt_in">Через %1$s</string>
+    <string name="rt_turn_straight">Прямо</string>
+    <string name="rt_turn_left">Ліворуч</string>
+    <string name="rt_turn_slight_left">Плавно ліворуч</string>
+    <string name="rt_turn_sharp_left">Різко ліворуч</string>
+    <string name="rt_turn_right">Праворуч</string>
+    <string name="rt_turn_slight_right">Плавно праворуч</string>
+    <string name="rt_turn_sharp_right">Різко праворуч</string>
+    <string name="rt_turn_keep_left">Тримайтеся лівіше</string>
+    <string name="rt_turn_keep_right">Тримайтеся правіше</string>
+    <string name="rt_turn_u">Розворот</string>
+    <string name="rt_turn_roundabout">Кільце, %1$d-й з’їзд</string>
+    <string name="rt_turn_exit_left">З’їзд ліворуч</string>
+    <string name="rt_turn_exit_right">З’їзд праворуч</string>
+    <string name="rt_turn_arrive">Прибуття</string>
+    <string name="rt_steps">Кроки</string>
+    <string name="rt_end">Завершити</string>
+    <string name="rt_min">%1$d хв</string>
+    <string name="rt_hour_min">%1$d год %2$d хв</string>
+    <string name="rt_eta">Прибуття %1$s</string>
+    <string name="rt_arrived">Ви прибули</string>
+    <string name="rt_then">Потім</string>
+    <string name="rt_follow">Стежити</string>
+</resources>

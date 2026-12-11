@@ -34,4 +34,14 @@
     <string name="mr_credit">Спосіб приймання взято з MorseLightCrypt (© 2026 javimentallab, ліцензія MIT). Натисніть, щоб показати ліцензію.</string>
     <string name="mr_speed_short">Швидкість %1$d WPM</string>
     <string name="mr_mirror">Режим ретранслятора</string>
+    <string name="mr_mode_light">Світло</string>
+    <string name="mr_mode_sound">Звук</string>
+    <string name="mr_mic_permission">Мікрофон потрібен, щоб чути сигнали Морзе. Звук лише вимірюється на цьому телефоні, не записується й не надсилається.</string>
+    <string name="mr_mic_permission_btn">Дозволити мікрофон</string>
+    <string name="mr_sound_paused">Пауза. Піднесіть телефон до сигналу й натисніть «Почати приймання».</string>
+    <string name="mr_sound_listen">Шукаю рівний тон…</string>
+    <string name="mr_sound_found">Тон %1$d Гц знайдено, читаю…</string>
+    <string name="mr_sound_error">Не вдається відкрити мікрофон. Перевірте, чи не використовує його інший застосунок.</string>
+    <string name="mr_sound_relearn">Слухати знову</string>
+    <string name="mr_sound_hint">Читає писк, свисток і радіосигнали CW від 300 до 1500 Гц. Під час приймання приберіть інші звуки.</string>
 </resources>

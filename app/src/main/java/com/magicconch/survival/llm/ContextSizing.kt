@@ -17,9 +17,12 @@ package com.magicconch.survival.llm
 object ContextSizing {
     const val MIN_TOKENS = 4096
     private val STEPS = listOf(MIN_TOKENS, 6144, 8192, 12288, 16384, 24576, 32000)
+
+    /** 고를 수 있는 컨텍스트 크기들. 메모리 배치 화면([MemoryPool])이 같은 단계를 쓴다. */
+    val steps: List<Int> get() = STEPS
     private const val MODEL_BYTES = 3_221_225_472L // 3GiB
     private const val GPU_MODEL_BYTES = 4_200_000_000L
-    private const val BYTES_PER_TOKEN = 120L * 1024L
+    const val BYTES_PER_TOKEN = 120L * 1024L
 
     /**
      * CPU 는 매 턴 입력 전체를 다시 처리하는 속도가 느려(S26 Ultra 도 초당 약 195토큰) 메모리가 남아도 더 키우지 않는다.

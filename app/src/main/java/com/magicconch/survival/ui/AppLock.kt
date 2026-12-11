@@ -260,11 +260,11 @@ private fun LockContent(note: String?, onEmergency: (String) -> Unit) {
 
     // 잠금 화면은 따로 뜨는 전체 화면 창이라 뒤 화면으로 손길이 새지 않는다. 여기서 모든 손길을 먹어 버리면
     // 손가락이 조금만 움직여도 숫자 버튼의 누름이 취소되어 입력이 씹히므로, 아무것도 가로채지 않는다.
-    Box(
+    androidx.compose.foundation.layout.BoxWithConstraints(
         Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
         contentAlignment = Alignment.Center,
     ) {
-        Column(Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        val info: @Composable () -> Unit = {
             Text(stringResource(R.string.lock_title), fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
             if (note != null) Text(note, fontSize = 13.sp, color = MaterialTheme.colorScheme.primary, textAlign = TextAlign.Center)
             Text(
@@ -277,7 +277,8 @@ private fun LockContent(note: String?, onEmergency: (String) -> Unit) {
                 fontSize = 14.sp, textAlign = TextAlign.Center,
             )
             PinDots(pin.length, length)
-            Spacer(Modifier.height(4.dp))
+        }
+        val keypad: @Composable () -> Unit = {
             Keypad(
                 onDigit = {
                     if (!checking && pin.length < AppLock.MAX_LEN && wait == 0) {
@@ -289,15 +290,36 @@ private fun LockContent(note: String?, onEmergency: (String) -> Unit) {
                 onBack = { if (!checking && pin.isNotEmpty()) pin = pin.dropLast(1) },
                 onOk = ::submit,
             )
-            Spacer(Modifier.height(4.dp))
+        }
+        val emergency: @Composable () -> Unit = {
             Text(stringResource(R.string.lock_emergency), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedButton(onClick = { onEmergency("tool/sos") }) { Text(stringResource(R.string.tool_sos), maxLines = 1) }
                 OutlinedButton(onClick = { onEmergency("tool/cpr") }) { Text(stringResource(R.string.tool_cpr), maxLines = 1) }
             }
         }
+        // 낮고 넓은 화면(폰 가로)에서는 위아래로 다 쌓으면 숫자판 아래 줄(⌫ 0 ✓)이 잘리므로 숫자판을 옆에 둔다.
+        if (maxWidth > maxHeight && maxHeight < LOCK_STACK_MIN_HEIGHT) Row(
+            Modifier.padding(24.dp), horizontalArrangement = Arrangement.spacedBy(48.dp), verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                info()
+                Spacer(Modifier.height(4.dp))
+                emergency()
+            }
+            keypad()
+        } else Column(Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            info()
+            Spacer(Modifier.height(4.dp))
+            keypad()
+            Spacer(Modifier.height(4.dp))
+            emergency()
+        }
     }
 }
+
+/** 이보다 낮은 가로 화면에서는 숫자판을 옆에 둔다. 제목·점·숫자판·긴급 버튼을 위아래로 쌓으면 대략 이만큼 든다. */
+private val LOCK_STACK_MIN_HEIGHT = 600.dp
 
 @Composable
 private fun PinDots(filled: Int, total: Int) {

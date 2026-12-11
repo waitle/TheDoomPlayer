@@ -4,4 +4,5 @@
     <string name="sh_displaced">被災者避難所</string>
     <string name="sh_quake">地震避難場所</string>
     <string name="sh_tsunami">津波避難場所</string>
+    <string name="sh_civil_defense">民間防衛避難所</string>
 </resources>

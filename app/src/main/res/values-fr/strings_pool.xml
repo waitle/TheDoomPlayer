@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pool_title">Répartition de la mémoire</string>
+    <string name="pool_size">Taille du pool</string>
+    <string name="pool_used">%1$s / %2$s</string>
+    <string name="pool_free">%s libres</string>
+    <string name="pool_over">%s en trop</string>
+    <string name="pool_tray">Non placés</string>
+    <string name="pool_no_room">Pas assez de place dans le pool</string>
+    <string name="pool_context">Contexte %s</string>
+    <string name="pool_draft">Modèle brouillon</string>
+</resources>

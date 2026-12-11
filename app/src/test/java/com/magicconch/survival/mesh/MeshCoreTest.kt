@@ -11,9 +11,11 @@ import org.junit.Test
 
 private class MemoryStorage : MeshStorage {
     var state: String? = null
+    /** 방 상태를 통째로 다시 쓴 횟수. */
+    var saves = 0
     val logs = HashMap<String, MutableList<String>>()
     override fun loadState() = state
-    override fun saveState(json: String) { state = json }
+    override fun saveState(json: String) { state = json; saves++ }
     override fun readRoomLog(roomId: String) = logs[roomId]?.toList().orEmpty()
     override fun appendRoomLog(roomId: String, line: String) { logs.getOrPut(roomId) { mutableListOf() } += line }
     override fun rewriteRoomLog(roomId: String, lines: List<String>) { logs[roomId] = lines.toMutableList() }
@@ -101,6 +103,14 @@ class MeshCoreTest {
         assertNull(MeshCrypto.open(key, nonce, "other".toByteArray(), sealed))
         val tampered = sealed.clone().also { it[0] = (it[0] + 1).toByte() }
         assertNull(MeshCrypto.open(key, nonce, "aad".toByteArray(), tampered))
+    }
+
+    @Test fun hexIsTwoLowercaseDigitsPerByte() {
+        val all = ByteArray(256) { it.toByte() }
+        assertEquals(all.joinToString("") { "%02x".format(it) }, all.hex())
+        assertEquals("00017f80ff", byteArrayOf(0, 1, 127, -128, -1).hex())
+        assertEquals("", ByteArray(0).hex())
+        assertArrayEquals(all, all.hex().unhex())
     }
 
     @Test fun signatureVerifiesOnlyForExactMessageAndKey() {
@@ -249,6 +259,80 @@ class MeshCoreTest {
         assertEquals(MsgStatus.DELIVERED, a.engine.messages(ac.id).single { it.id == sent.id }.status)
     }
 
+    @Test fun messageHandedToARelayIsForwardedUntilItsReceiptArrives() {
+        val net = Network()
+        val a = net.node("a")
+        val relay = net.node("relay")
+        val c = net.node("c")
+        val (ac, ca) = net.befriend(a, c)
+        net.connect("a", "relay")
+        val sent = a.engine.sendText(ac.id, "넘김")!!
+        net.pump()
+        // 받는 사람은 아직 없지만 이웃이 받아 갔다.
+        assertEquals(MsgStatus.FORWARDED, a.engine.messages(ac.id).single().status)
+        // 이웃이 남의 메시지를 옮기는 것은 이웃 자신의 대화와 상관없다.
+        assertTrue(relay.engine.roomList().all { relay.engine.messages(it.id).isEmpty() })
+        net.connect("relay", "c")
+        assertEquals("넘김", c.engine.messages(ca.id).single().text)
+        assertEquals(MsgStatus.DELIVERED, a.engine.messages(ac.id).single { it.id == sent.id }.status)
+        // 전달된 뒤에 또 넘어가도 상태가 뒤로 가지 않는다.
+        a.engine.onForwarded(sent.id)
+        assertEquals(MsgStatus.DELIVERED, a.engine.messages(ac.id).single().status)
+    }
+
+    @Test fun waitingMessageIsMarkedForwardedOnceEvenAfterRestart() {
+        val net = Network()
+        val a = net.node("a")
+        val b = net.node("b")
+        val (ab, _) = net.befriend(a, b)
+        val sent = a.engine.sendText(ab.id, "대기")!!
+        assertEquals(MsgStatus.WAITING, sent.status)
+        // 앱을 다시 켜도 아직 넘기지 못한 내 메시지를 기억한다.
+        val changed = mutableListOf<String>()
+        val reborn = MeshEngine(a.engine.identity, a.storage, { "a" }, { net.now }, { 0 }, object : MeshEngineListener {
+            override fun onMessagesChanged(roomId: String) { changed += roomId }
+        })
+        assertEquals(MsgStatus.WAITING, reborn.messages(ab.id).single().status)
+        // 남의 패킷이 넘어간 것은 내 메시지와 상관없다.
+        reborn.onForwarded("ff".repeat(MeshPacket.ID_SIZE))
+        assertEquals(MsgStatus.WAITING, reborn.messages(ab.id).single().status)
+        assertTrue(changed.isEmpty())
+        reborn.onForwarded(sent.id)
+        assertEquals(MsgStatus.FORWARDED, reborn.messages(ab.id).single().status)
+        assertEquals(listOf(ab.id), changed)
+        // 같은 메시지가 다른 이웃에게 또 넘어가도 다시 적거나 알리지 않는다.
+        val lines = a.storage.logs.getValue(ab.id).size
+        reborn.onForwarded(sent.id)
+        assertEquals(lines, a.storage.logs.getValue(ab.id).size)
+        assertEquals(listOf(ab.id), changed)
+        val third = MeshEngine(a.engine.identity, a.storage, { "a" }, { net.now }, { 0 }, object : MeshEngineListener {})
+        assertEquals(MsgStatus.FORWARDED, third.messages(ab.id).single().status)
+    }
+
+    @Test fun receiptsDoNotRewriteSavedStateButOwnMessagesDo() {
+        val net = Network()
+        val a = net.node("a")
+        val b = net.node("b")
+        val (ab, ba) = net.befriend(a, b)
+        net.connect("a", "b")
+        val saves = b.storage.saves
+        val state = b.storage.state
+        a.engine.sendText(ab.id, "하나")
+        a.engine.sendText(ab.id, "둘")
+        net.pump()
+        assertEquals(listOf("하나", "둘"), b.engine.messages(ba.id).map { it.text })
+        // 받은 쪽은 수신 확인만 보냈다. 방 상태는 그대로라 통째로 다시 쓰지 않는다.
+        assertEquals(saves, b.storage.saves)
+        assertEquals(state, b.storage.state)
+        // 수신 확인은 그대로 돌아간다.
+        assertTrue(a.engine.messages(ab.id).all { it.status == MsgStatus.DELIVERED })
+        // 내가 보낼 때는 순서 번호를 저장한다. 다시 켜서 보내도 번호가 뒤로 가지 않는다.
+        val mine = b.engine.sendText(ba.id, "답")!!
+        assertEquals(saves + 1, b.storage.saves)
+        val reborn = MeshEngine(b.engine.identity, b.storage, { "b" }, { net.now }, { 0 }, object : MeshEngineListener {})
+        assertTrue(reborn.sendText(ba.id, "다음")!!.seq > mine.seq)
+    }
+
     @Test fun sendWhileIsolatedWaitsThenForwards() {
         val net = Network()
         val a = net.node("a")
@@ -316,6 +400,20 @@ class MeshCoreTest {
         val r = ByteReader(LinkFrame.packet(packets[2].encode()))
         router.onFrame("x", r.u8(), r)
         assertEquals(3, received.size)
+    }
+
+    @Test fun anonymousLinksShareABudgetAndAnAuthenticatedPeerKeepsItsOwnAllowance() {
+        var count = 0
+        val router = MeshRouter({ _, _ -> true }, { 0L }, { count++ },
+            config = MeshRouter.Config(burstPerLink = 1.0), verifiedLink = { it == "friend" })
+        for (id in listOf("stranger1", "stranger2", "friend")) {
+            router.linkUp(id)
+            val frame = ByteReader(LinkFrame.packet(MeshPacket(1, MeshCrypto.random(16),
+                ByteArray(12), ByteArray(16)).encode()))
+            router.onFrame(id, frame.u8(), frame)
+            router.linkDown(id)
+        }
+        assertEquals(2, count)
     }
 
     @Test fun relayStoreSurvivesRestart() {
@@ -596,6 +694,48 @@ class MeshCoreTest {
     }
 
     private fun dmId(a: Network.Node, b: Network.Node) = RoomIds.dm(a.engine.identity.publicKey, b.engine.identity.publicKey)
+
+    @Test fun newlyInvitedMemberCannotOpenPreviousGroupTraffic() {
+        val (_, owner, members) = groupFixture()
+        val room = owner.engine.createGroup("camp")
+        owner.engine.addMember(room.id, dmId(owner, members[0]))
+        val firstKey = owner.engine.room(room.id)!!.key
+        owner.engine.addMember(room.id, dmId(owner, members[1]))
+        assertFalse(firstKey.contentEquals(owner.engine.room(room.id)!!.key))
+    }
+
+    @Test fun durableDirectMessagesSurviveReorderingAndRestartWithoutStoringPairRoot() {
+        val a = Identity.generate()
+        val b = Identity.generate()
+        val root = MeshCrypto.random(32)
+        val outbound = arrayListOf<MeshPacket>()
+        val senderStorage = MemoryStorage()
+        val receiverStorage = MemoryStorage()
+        fun engine(self: Identity, storage: MeshStorage, sink: (MeshPacket) -> Int) =
+            MeshEngine(self, storage, { "user" }, { 10L }, sink, object : MeshEngineListener {})
+        val sender = engine(a, senderStorage) { outbound.add(it); 0 }
+        val receiver = engine(b, receiverStorage) { 0 }
+        val room = sender.addContact(PairResult(PairPeer(b.publicKey, "b", true), root))
+        receiver.addContact(PairResult(PairPeer(a.publicKey, "a", true), root))
+        sender.sendText(room.id, "first")
+        sender.sendText(room.id, "second")
+        assertTrue(room.directChain)
+        assertFalse(senderStorage.state!!.contains(java.util.Base64.getEncoder().encodeToString(root)))
+        val second = outbound[1]
+        assertNull(MeshCrypto.open(room.key, second.nonce, second.aad(), second.ciphertext))
+        val damaged = second.ciphertext.clone().apply { this[0] = (this[0].toInt() xor 1).toByte() }
+        receiver.onPacket(MeshPacket(second.ttl, second.msgId, second.nonce, damaged))
+        assertTrue(receiver.messages(room.id).isEmpty())
+        receiver.onPacket(second)
+        val restored = engine(b, receiverStorage) { 0 }
+        restored.onPacket(outbound[0])
+        restored.onPacket(second)
+        assertEquals(listOf("first", "second"), restored.messages(room.id).map { it.text })
+        val after = engine(a, senderStorage) { outbound.add(it); 0 }
+        after.sendText(room.id, "third")
+        restored.onPacket(outbound.last())
+        assertEquals("third", restored.messages(room.id).last().text)
+    }
 
     @Test fun groupInviteDeliversKeyAndMessagesReachAllMembers() {
         val (net, owner, members) = groupFixture()
@@ -1040,6 +1180,8 @@ class PairingTest {
         assertNotNull(run.hostOut)
         assertNotNull(run.guestOut)
         assertArrayEquals(run.hostOut!!.dmKey, run.guestOut!!.dmKey)
+        assertTrue(run.hostOut.peer.supportsDirectChain)
+        assertTrue(run.guestOut.peer.supportsDirectChain)
         assertArrayEquals(guestId.publicKey, run.hostOut.peer.publicKey)
         assertArrayEquals(hostId.publicKey, run.guestOut.peer.publicKey)
         assertEquals("손님", run.approval!!.nick)
@@ -1300,6 +1442,11 @@ class PairingTest {
         assertFalse(a.engine.sendRangingSignal(a.engine.sosRoomId(), byteArrayOf(1)))
         assertFalse(a.engine.sendRangingSignal(ra.id, ByteArray(MeshEngine.MAX_SIGNAL_BYTES + 1)))
         assertTrue(a.engine.sendRangingSignal(ra.id, ByteArray(MeshEngine.MAX_SIGNAL_BYTES)))
+        val radio = com.magicconch.survival.ranging.RadarSignal.Radio(1, 2, ByteArray(1024)).encode()
+        assertTrue(a.engine.sendRangingSignal(ra.id, radio))
+        assertFalse(a.engine.sendRangingSignal(ra.id, radio + 0))
+        assertFalse(a.engine.sendRangingSignal(ra.id, com.magicconch.survival.ranging.RadarSignal.Radio(1, 0, ByteArray(90)).encode()))
+
     }
 
     @Test fun rangingSignalStopsAfterItsHopLimit() {

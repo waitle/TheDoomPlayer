@@ -34,4 +34,14 @@
     <string name="mr_credit">طريقة الاستقبال مقتبسة من MorseLightCrypt (© 2026 javimentallab، رخصة MIT). اضغط لعرض الرخصة.</string>
     <string name="mr_speed_short">السرعة %1$d WPM</string>
     <string name="mr_mirror">وضع المكرر</string>
+    <string name="mr_mode_light">ضوء</string>
+    <string name="mr_mode_sound">صوت</string>
+    <string name="mr_mic_permission">يلزم الميكروفون لسماع صفارات مورس. يُقاس الصوت على هذا الهاتف فقط ولا يُسجَّل أو يُرسَل.</string>
+    <string name="mr_mic_permission_btn">السماح بالميكروفون</string>
+    <string name="mr_sound_paused">متوقف. قرّب الهاتف من الصفارة واضغط بدء الاستقبال.</string>
+    <string name="mr_sound_listen">جارٍ البحث عن صفارة ثابتة…</string>
+    <string name="mr_sound_found">وُجدت صفارة عند %1$d هرتز، جارٍ القراءة…</string>
+    <string name="mr_sound_error">تعذّر فتح الميكروفون. تحقّق من أن تطبيقًا آخر لا يستخدمه.</string>
+    <string name="mr_sound_relearn">الاستماع من جديد</string>
+    <string name="mr_sound_hint">يقرأ الصفارات والصافرات وإشارات CW اللاسلكية بين 300 و1500 هرتز. خفّف الأصوات الأخرى أثناء الاستقبال.</string>
 </resources>

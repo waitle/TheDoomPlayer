@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rt_dl_title">Datos de rutas %1$s</string>
+    <string name="rt_format">Formato del mapa</string>
+    <string name="rt_format_basic">Mapa básico</string>
+    <string name="rt_format_routable">Mapa con rutas</string>
+    <string name="rt_clear_confirm">¿Borrar los datos de rutas (%1$s)?</string>
+    <string name="rt_data">Datos de rutas %1$s</string>
+    <string name="rt_data_partial">Datos de rutas %1$d/%2$d</string>
+    <string name="rt_data_downloading">Datos de rutas %1$s / %2$s</string>
+    <string name="rt_data_failed">Error al descargar datos de rutas</string>
+    <string name="rt_retry">Reintentar</string>
+    <string name="rt_directions">Cómo llegar</string>
+    <string name="rt_walk">A pie</string>
+    <string name="rt_bike">Bici</string>
+    <string name="rt_car">Coche</string>
+    <string name="rt_finding">Buscando ruta…</string>
+    <string name="rt_no_data">No hay datos de rutas en esta zona</string>
+    <string name="rt_get_data">Descargar datos</string>
+    <string name="rt_not_found">No se encontró ruta</string>
+    <string name="rt_no_fix">Buscando tu ubicación</string>
+    <string name="rt_off_route">Fuera de ruta · recalculando</string>
+    <string name="rt_in">En %1$s</string>
+    <string name="rt_turn_straight">Sigue recto</string>
+    <string name="rt_turn_left">Gira a la izquierda</string>
+    <string name="rt_turn_slight_left">Ligeramente a la izquierda</string>
+    <string name="rt_turn_sharp_left">Giro cerrado a la izquierda</string>
+    <string name="rt_turn_right">Gira a la derecha</string>
+    <string name="rt_turn_slight_right">Ligeramente a la derecha</string>
+    <string name="rt_turn_sharp_right">Giro cerrado a la derecha</string>
+    <string name="rt_turn_keep_left">Mantente a la izquierda</string>
+    <string name="rt_turn_keep_right">Mantente a la derecha</string>
+    <string name="rt_turn_u">Cambio de sentido</string>
+    <string name="rt_turn_roundabout">Rotonda, salida %1$d</string>
+    <string name="rt_turn_exit_left">Salida a la izquierda</string>
+    <string name="rt_turn_exit_right">Salida a la derecha</string>
+    <string name="rt_turn_arrive">Llegada</string>
+    <string name="rt_steps">Indicaciones</string>
+    <string name="rt_end">Terminar</string>
+    <string name="rt_min">%1$d min</string>
+    <string name="rt_hour_min">%1$d h %2$d min</string>
+    <string name="rt_eta">Llegada %1$s</string>
+    <string name="rt_arrived">Has llegado</string>
+    <string name="rt_then">Luego</string>
+    <string name="rt_follow">Seguir</string>
+</resources>

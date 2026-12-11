@@ -77,6 +77,23 @@ class RadarManager(private val app: SurvivalApp) {
     private val _invite = MutableStateFlow<RadarInviteUi?>(null)
     val invite: StateFlow<RadarInviteUi?> = _invite
 
+    internal data class WalkReport(val signal: RadarSignal.Walk, val receivedAt: Long)
+    internal val walks = MutableStateFlow<Map<String, WalkReport>>(emptyMap())
+
+    internal fun shareWalk(signal: RadarSignal.Walk) {
+        if (signal.sessionId != sessionId) return
+        peers.values.filter { it.status == RadarPeerStatus.ACTIVE }.forEach { send(it.roomId, signal) }
+    }
+
+    internal val radioReady = MutableStateFlow<Map<String, Pair<Int, Long>>>(emptyMap())
+    internal var radioReceiver: ((String, RadarSignal.Radio) -> Unit)? = null
+
+    internal fun sendRadio(id: Int, roomId: String, round: Int, frame: ByteArray) {
+        if (id == sessionId && frame.size <= 1024 && peers[roomId]?.status == RadarPeerStatus.ACTIVE) {
+            send(roomId, RadarSignal.Radio(id, round, frame))
+        }
+    }
+
     private var sessionId = 0
     private var initiator = false
     private var myToken = ByteArray(0)
@@ -142,6 +159,9 @@ class RadarManager(private val app: SurvivalApp) {
         answeredRound = 0
         answeredAddr = null
         peers.clear()
+        radioReady.value = emptyMap()
+        walks.value = emptyMap()
+        radioReceiver = null
         app.location.release(LOC_KEY)
         app.beacon.stopExtraAdvert(ADVERT_KEY)
         app.beacon.setRadarActive(false)
@@ -167,6 +187,17 @@ class RadarManager(private val app: SurvivalApp) {
             )
             is RadarSignal.UwbOffer -> onUwbOffer(signal, roomId)
             is RadarSignal.UwbAnswer -> onUwbAnswer(signal, roomId)
+            is RadarSignal.Walk -> if (peerOf(signal, roomId)?.status == RadarPeerStatus.ACTIVE) {
+                val previous = walks.value[roomId]?.signal
+                if (previous == null || previous.origin != signal.origin || previous.tick < signal.tick) {
+                    walks.value = walks.value + (roomId to WalkReport(signal, SystemClock.elapsedRealtime()))
+                }
+            }
+            is RadarSignal.Radio -> if (peerOf(signal, roomId)?.status == RadarPeerStatus.ACTIVE) {
+                if (initiator && signal.frame.isEmpty()) {
+                    radioReady.value = radioReady.value + (roomId to (signal.round to SystemClock.elapsedRealtime()))
+                } else if (signal.frame.isNotEmpty()) radioReceiver?.invoke(roomId, signal)
+            }
             is RadarSignal.End -> onEnd(signal, roomId)
         }
     }

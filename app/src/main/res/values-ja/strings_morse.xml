@@ -34,4 +34,14 @@
     <string name="mr_credit">受信方式は MorseLightCrypt(© 2026 javimentallab、MIT ライセンス)を基にしています。タップでライセンスを表示します。</string>
     <string name="mr_speed_short">速度 %1$d WPM</string>
     <string name="mr_mirror">リピーターモード</string>
+    <string name="mr_mode_light">光</string>
+    <string name="mr_mode_sound">音</string>
+    <string name="mr_mic_permission">モールスのビープ音を聞くにはマイクが必要です。音はこのスマホ内で強さを測るだけで、録音も送信もしません。</string>
+    <string name="mr_mic_permission_btn">マイクを許可</string>
+    <string name="mr_sound_paused">停止中。ビープ音の近くにスマホを置き、受信開始を押してください。</string>
+    <string name="mr_sound_listen">一定のビープ音を探しています…</string>
+    <string name="mr_sound_found">%1$d Hz のビープ音を検出。読み取り中…</string>
+    <string name="mr_sound_error">マイクを開けません。他のアプリが使っていないか確認してください。</string>
+    <string name="mr_sound_relearn">聞き直す</string>
+    <string name="mr_sound_hint">300〜1500 Hz のビープ音、笛、無線の CW 信号を読み取ります。受信中は他の音を控えてください。</string>
 </resources>

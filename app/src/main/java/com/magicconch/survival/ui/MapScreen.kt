@@ -52,7 +52,9 @@ import androidx.compose.material.icons.filled.FileOpen
 import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.LineWeight
 import androidx.compose.material.icons.filled.LocationSearching
+import androidx.compose.material.icons.filled.LocationDisabled
 import androidx.compose.material.icons.filled.Map
+import androidx.compose.material.icons.filled.Directions
 import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.MyLocation
@@ -100,9 +102,13 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
@@ -168,7 +174,12 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
+import com.magicconch.survival.map.TerrainResult
+import com.magicconch.survival.map.analyzeTerrain
 import com.magicconch.survival.map.LatLong
+import com.magicconch.survival.map.Turn
 import com.magicconch.survival.location.viewShowsFile
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -252,15 +263,32 @@ private val RoutePointsSaver = listSaver<SnapshotStateList<LatLong>, Double>(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MapScreen(onOpenSettings: () -> Unit, onOpenCompass: () -> Unit = {}) {
+fun MapScreen(
+    onOpenSettings: () -> Unit,
+    onOpenCompass: () -> Unit = {},
+    startTerrain: Boolean = false,
+    onTerrainCoordinates: (DoubleArray) -> Unit,
+    onTerrainExit: (() -> Unit)? = null,
+    terrainOrigin: LatLong? = null,
+    terrainTarget: LatLong? = null,
+    terrainThreshold: Double = 30.0,
+    onTerrainSeedConsumed: () -> Unit = {},
+) {
     val app = LocalApp.current
     val ctx = LocalContext.current
+    var terrain by rememberSaveable(stateSaver = TerrainSelection.Saver) { mutableStateOf(TerrainSelection(active = startTerrain)) }
+    val nav = LocalNav.current
     val res = LocalResources.current
     val gate = rememberLocGate()
     val granted by gate.granted
     TrackLocation("map", 2_000L, enabled = granted)
 
     val fix by app.location.fix.collectAsStateWithLifecycle()
+    val directions = rememberDirections(fix)
+    // 앱에서 GPS 를 껐거나 기기 위치 설정이 꺼져 있으면 위치가 오지 않는다. 그때 "찾는 중"이라고 하지 않는다.
+    val gpsWanted by app.location.enabled.collectAsStateWithLifecycle()
+    val providerOn = rememberGpsProviderOn()
+    val gpsOff = granted && (!gpsWanted || !providerOn)
     val installed by app.maps.installed.collectAsStateWithLifecycle()
     val waypoints by app.waypoints.items.collectAsStateWithLifecycle()
     val track by app.tracks.points.collectAsStateWithLifecycle()
@@ -375,7 +403,7 @@ fun MapScreen(onOpenSettings: () -> Unit, onOpenCompass: () -> Unit = {}) {
         MapController(ctx, app.power.isActive).also { c ->
             c.setLook(AppLook.black, mapMono())
             // 동선을 그리는 동안 길게 누르면 지점이 저장되고 목표까지 바뀌므로 무시한다.
-            c.onLongPress = { ll -> if (!routeMode && !drawMode) pickAt(ll) }
+            c.onLongPress = { ll -> if (!terrain.active && !routeMode && !drawMode) pickAt(ll) }
             // 동선·그리기 중에는 정보 카드를 열지 않는다(아래 패널이 차지하고 있다).
             c.onTapWaypoint = { id -> if (!routeMode && !drawMode) target = Target.Wp(id) }
             c.onTapDrawing = { id ->
@@ -420,14 +448,18 @@ fun MapScreen(onOpenSettings: () -> Unit, onOpenCompass: () -> Unit = {}) {
     // 화면 모드(완전 검정·단색)가 바뀌면 지도 색도 맞춰 다시 칠한다.
     LaunchedEffect(AppLook.black, AppLook.red, AppLook.green) { controller.setLook(AppLook.black, mapMono()) }
     // 내 방향이 위 모드에서만 방위 센서를 켠다. 그리기·동선 찍기 중에는 지도를 북쪽 위로 고정한다.
-    val heading by rememberDeviceHeading(display.rotation == MapDisplay.HEADING && !drawMode && !routeMode)
-    LaunchedEffect(heading, drawMode, routeMode) { if (!drawMode && !routeMode) controller.setHeading(heading) }
+    // 방위는 1초에 여러 번 바뀌므로 화면 전체를 다시 그리지 않도록 화면에서 읽지 않고 흘려보낸다.
+    val heading = rememberDeviceHeading(display.rotation == MapDisplay.HEADING && !drawMode && !routeMode)
+    LaunchedEffect(heading, drawMode, routeMode) {
+        if (!drawMode && !routeMode) snapshotFlow { heading.value }.collect { controller.setHeading(it) }
+    }
     LaunchedEffect(drawMode, routeMode) {
         controller.setTiltAllowed(!drawMode && !routeMode)
         if (drawMode || routeMode) { controller.resetNorth(); controller.resetTilt() }
     }
     // 손가락으로 돌린 각도는 지도 쪽에서만 알기 때문에 나침반 아이콘이 따라 돌도록 지도가 움직일 때 읽는다(가만히 있을 때는 깨어나지 않는다).
-    val mapRotation by produceState(0f, display.rotation) {
+    // 화면에서는 읽지 않고 나침반 아이콘을 그릴 때와 누를 때만 읽어, 지도가 돌 때 화면 전체가 다시 구성되지 않게 한다.
+    val mapRotation = produceState(0f, display.rotation) {
         value = controller.rotationDegrees()
         cameraMoves.collect {
             val r = controller.rotationDegrees()
@@ -534,6 +566,39 @@ fun MapScreen(onOpenSettings: () -> Unit, onOpenCompass: () -> Unit = {}) {
         controller.onMapTap = if (routeMode) { ll -> routePts.add(ll) } else null
     }
 
+    DisposableEffect(terrain.active, controller) {
+        controller.onTerrainTap = if (terrain.active) { ll ->
+            val next = terrain.select(ll.terrainPoint())
+            if (next == null) ctx.toast(res.getString(R.string.terrain_tap_b)) else {
+                follow = false
+                if (terrain.origin == null && controller.currentZoom() < 13) controller.moveTo(ll, 14)
+                terrain = next
+            }
+        } else null
+        onDispose { controller.onTerrainTap = null }
+    }
+    val hillsVersion by app.maps.hillsVersion.collectAsStateWithLifecycle()
+    val mapVersion by app.maps.mapVersion.collectAsStateWithLifecycle()
+    var terrainResult by remember(terrain.active, terrain.origin, terrain.target, terrain.threshold, hillsVersion, installed, mapVersion) {
+        mutableStateOf<TerrainResult?>(null)
+    }
+    var terrainFailed by remember(terrain.active, terrain.origin, terrain.target, terrain.threshold, hillsVersion, installed, mapVersion) {
+        mutableStateOf(false)
+    }
+    LaunchedEffect(terrain.active, terrain.origin, terrain.target, terrain.threshold, hillsVersion, installed, mapVersion) {
+        val a = terrain.origin ?: return@LaunchedEffect
+        if (!terrain.active) return@LaunchedEffect
+        try {
+            terrainResult = analyzeTerrain(app, a, terrain.target, terrain.threshold)
+        } catch (_: java.io.IOException) {
+            terrainFailed = true
+        }
+    }
+    LaunchedEffect(controller, terrain, terrainResult) {
+        controller.updateTerrain(terrain.origin.takeIf { terrain.active }, terrain.target.takeIf { terrain.active },
+            terrainResult?.area, terrainResult?.profile, terrain.walking)
+    }
+
     val notifLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { TrackService.start(ctx) }
 
     LaunchedEffect(installed) {
@@ -553,10 +618,32 @@ fun MapScreen(onOpenSettings: () -> Unit, onOpenCompass: () -> Unit = {}) {
             centered = true
         }
     }
+    LaunchedEffect(centered, terrainOrigin, terrainTarget, terrainThreshold) {
+        if (!centered || terrainOrigin == null) return@LaunchedEffect
+        terrain = TerrainSelection(active = true, origin = terrainOrigin.terrainPoint(), target = terrainTarget?.terrainPoint(),
+            threshold = terrainThreshold, picking = if (terrainTarget == null) TerrainPick.TARGET else TerrainPick.DONE)
+        follow = false
+        controller.moveTo(terrainOrigin, 14)
+        if (terrainTarget != null && kotlin.math.abs(terrainOrigin.longitude - terrainTarget.longitude) < 180) {
+            val d = Geo.distance(terrainOrigin.latitude, terrainOrigin.longitude, terrainTarget.latitude, terrainTarget.longitude)
+            if (d > 2000) controller.fit(listOf(terrainOrigin, terrainTarget))
+        }
+        onTerrainSeedConsumed()
+    }
     LaunchedEffect(fix, follow) {
         controller.updateMe(fix)
         val f = fix
         if (follow && f != null) controller.moveTo(LatLong(f.lat, f.lon))
+    }
+    val boardRows by app.mesh.boardRecords.collectAsStateWithLifecycle()
+    val boardRoom = remember { app.prefs.getString("situation_map_room") }
+    LaunchedEffect(boardRows, boardRoom, hidden, centered) {
+        val pins = boardRows.filter { it.roomId == boardRoom && it.lat != null && it.expires > System.currentTimeMillis() }
+        controller.updateSituation(if (MapLayerKey.WAYPOINT in hidden) emptyList() else pins)
+        if (centered) pins.find { it.key == app.prefs.getString("situation_map_focus") }?.let {
+            controller.moveTo(LatLong(it.lat!!, it.lon!!), 16)
+            app.prefs.putString("situation_map_focus", "")
+        }
     }
     LaunchedEffect(waypoints, hidden) { controller.updateWaypoints(if (MapLayerKey.WAYPOINT in hidden) emptyList() else waypoints) }
     LaunchedEffect(hidden) { controller.setHiddenPoi(hiddenLegend(hidden)) }
@@ -636,6 +723,51 @@ fun MapScreen(onOpenSettings: () -> Unit, onOpenCompass: () -> Unit = {}) {
         }
         controller.updateTargetLine(fix, to)
     }
+    val dirRoute = directions.route
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val layoutDirection = androidx.compose.ui.platform.LocalLayoutDirection.current
+    // 아래 상태 알약(좌표 등)의 높이와, 위 검색줄·칩이 끝나는 곳과 아래 겹침 영역이 끝나는 곳(화면 기준 px).
+    var bottomPillPx by remember { mutableIntStateOf(0) }
+    var topChromeEnd by remember { mutableIntStateOf(0) }
+    var bottomAreaEnd by remember { mutableIntStateOf(0) }
+    // 오른쪽 위 레이어 버튼이 끝나는 곳, 아래 상태 줄이 끝나는 곳(화면 기준 px)과 확대·내 위치 버튼 묶음의 높이.
+    var layerEnd by remember { mutableIntStateOf(0) }
+    var pillRowBottom by remember { mutableIntStateOf(0) }
+    var zoomColPx by remember { mutableIntStateOf(0) }
+    // 위의 검색줄·분류 칩과 아래의 길찾기 카드에 가리지 않게 경로를 맞춘다.
+    fun fitRoute(points: List<LatLong>) {
+        // 카드가 한쪽에만 있으면(넓은 화면) 카드 위가 아니라 옆으로 비켜 맞추는 편이 지도를 더 넓게 쓴다.
+        val w = controller.mapView.width; val h = controller.mapView.height
+        val pw = directions.panelWidthPx; val ph = directions.panelPx
+        val beside = w > 0 && h > 0 && pw.toFloat() / w < ph.toFloat() / h
+        val rtl = layoutDirection == LayoutDirection.Rtl
+        // 카드가 아래를 다 덮으면 그 위의 좌표 알약도 지도를 가린다. 낮은 화면에서는 알약 줄이 숨는다.
+        val pills = if (compactHeight) 0 else bottomPillPx + with(density) { 8.dp.roundToPx() }
+        controller.fit(points, topPx = with(density) { ROUTE_FIT_TOP.roundToPx() }, bottomPx = if (beside) 0 else ph + pills,
+            leftPx = if (beside && !rtl) pw else 0, rightPx = if (beside && rtl) pw else 0)
+        follow = false
+    }
+    LaunchedEffect(dirRoute) {
+        // 새로 찾은 경로는 한눈에 보이게 맞춘다. 벗어나 다시 찾은 경로는 보던 화면을 그대로 둔다.
+        if (dirRoute != null && directions.fitNext) {
+            directions.fitNext = false
+            // 길을 빨리 찾으면 카드가 아직 자리를 잡기 전이다. 카드 크기를 알고 나서 맞춰야 카드 밑으로 들어가지 않는다.
+            withTimeoutOrNull(500) { snapshotFlow { directions.panelPx }.first { it > 0 } }
+            fitRoute(dirRoute.points)
+        }
+    }
+    // 지나온 길은 지우고 남은 길만 그린다.
+    val passed = directions.progress?.index ?: 0
+    LaunchedEffect(dirRoute, passed) {
+        val pts = dirRoute?.points ?: emptyList()
+        controller.updateRoute(if (passed in 1 until pts.lastIndex) pts.subList(passed, pts.size) else pts)
+        // 앞으로 돌 자리와 도착점을 경로 위에 찍는다.
+        controller.updateRouteMarks(dirRoute?.steps.orEmpty().filter { it.index > passed && it.turn != Turn.STRAIGHT && it.turn != Turn.ARRIVE }.map { it.at }, pts.lastOrNull())
+    }
+    fun startDirections(to: LatLong, label: String) {
+        pending = null; target = Target.None; selDrawing = null; trackSel = false
+        directions.start(to, label)
+    }
 
     fun toggleRecord() {
         if (recording) {
@@ -648,6 +780,10 @@ fun MapScreen(onOpenSettings: () -> Unit, onOpenCompass: () -> Unit = {}) {
         if (Build.VERSION.SDK_INT >= 33 &&
             ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) else TrackService.start(ctx)
+    }
+    fun closeTerrain() {
+        terrain = TerrainSelection()
+        onTerrainExit?.invoke()
     }
     fun clearPicks() { pending = null; selDrawing = null; trackSel = false }
     fun startDraw() { drawPick = false; drawMode = true; clearPicks(); target = Target.None; follow = false; routeMode = false }
@@ -680,8 +816,9 @@ fun MapScreen(onOpenSettings: () -> Unit, onOpenCompass: () -> Unit = {}) {
 
     val selBeacon = beaconSel?.let { id -> beacons.firstOrNull { it.id == id } }
     // 뒤로 가기는 앱을 떠나기 전에 지도 위에 열린 것부터 닫는다.
-    BackHandler(enabled = drawPick || drawMode || routeMode || target != Target.None || selBeacon != null || pending != null || selStroke != null || selTrack || hits.isNotEmpty()) {
+    BackHandler(enabled = terrain.active || drawPick || drawMode || routeMode || directions.active || target != Target.None || selBeacon != null || pending != null || selStroke != null || selTrack || hits.isNotEmpty()) {
         when {
+            terrain.active -> closeTerrain()
             drawPick -> drawPick = false
             drawMode -> drawMode = false
             routeMode -> leaveRouteMode()
@@ -690,6 +827,7 @@ fun MapScreen(onOpenSettings: () -> Unit, onOpenCompass: () -> Unit = {}) {
             selTrack -> trackSel = false
             selBeacon != null -> beaconSel = null
             target != Target.None -> target = Target.None
+            directions.active -> directions.stop()
             else -> clearSearch()
         }
     }
@@ -698,7 +836,8 @@ fun MapScreen(onOpenSettings: () -> Unit, onOpenCompass: () -> Unit = {}) {
         AndroidView(factory = { controller.mapView }, modifier = Modifier.fillMaxSize())
 
         // 위: 찾기 · 빠른 찾기 · 레이어 · 나침반. 그리기 중에는 지도에 집중하도록 숨긴다.
-        if (!drawMode && !routeMode) Column(Modifier.align(Alignment.TopStart).fillMaxWidth().padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (!terrain.active && !drawMode && !routeMode) Column(Modifier.align(Alignment.TopStart).fillMaxWidth().padding(top = 10.dp)
+            .onGloballyPositioned { topChromeEnd = it.boundsInRoot().bottom.toInt() }, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             val pillText = when {
                 searchBusy -> searchHead
                 hits.isNotEmpty() -> res.getString(R.string.lg_found, searchHead.orEmpty(), hits.size)
@@ -713,7 +852,7 @@ fun MapScreen(onOpenSettings: () -> Unit, onOpenCompass: () -> Unit = {}) {
                     onClick = {
                         // 두 손가락으로 기울인 지도는 먼저 위에서 보는 2D 로 되돌린다(입체 건물 설정이 꺼져 있을 때).
                         if (!display.buildings3d && controller.isTilted()) controller.resetTilt(animate = true)
-                        else if (display.rotation == MapDisplay.FREE && kotlin.math.abs(mapRotation) > 1f) controller.resetNorth()
+                        else if (display.rotation == MapDisplay.FREE && kotlin.math.abs(mapRotation.value) > 1f) controller.resetNorth()
                         else {
                             val next = MapDisplay.nextRotation(display.rotation)
                             display = display.copy(rotation = next); display.save(app.prefs)
@@ -725,7 +864,7 @@ fun MapScreen(onOpenSettings: () -> Unit, onOpenCompass: () -> Unit = {}) {
                         }
                     },
                     active = display.rotation == MapDisplay.HEADING,
-                    rotation = mapRotation,
+                    rotation = { mapRotation.value },
                 )
             }
             if (compactHeight) {
@@ -774,14 +913,16 @@ fun MapScreen(onOpenSettings: () -> Unit, onOpenCompass: () -> Unit = {}) {
                     }
                 }
             }
-            if (!compactHeight) Column(Modifier.align(Alignment.End).padding(end = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (!compactHeight) Column(Modifier.align(Alignment.End).padding(end = 10.dp).onGloballyPositioned { layerEnd = it.boundsInRoot().bottom.toInt() },
+                verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 layerButtons()
             }
         }
 
         // 아래: 넛지 · 상태 · 확대/내 위치 · 도크(또는 정보 카드, 그리기 도구)
-        Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().imePadding().padding(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (compassPicking && !drawMode && !routeMode) Surface(
+        Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().imePadding().padding(10.dp)
+            .onGloballyPositioned { bottomAreaEnd = it.boundsInRoot().bottom.toInt() }, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (compassPicking && !terrain.active && !drawMode && !routeMode) Surface(
                 Modifier.fillMaxWidth(), shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp),
                 color = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary,
             ) {
@@ -793,7 +934,7 @@ fun MapScreen(onOpenSettings: () -> Unit, onOpenCompass: () -> Unit = {}) {
                     }
                 }
             }
-            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            if (!terrain.active) Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 when {
                     drawMode -> OnceNudge("map_draw2", stringResource(R.string.ui_hint_draw))
                     routeMode -> OnceNudge("map_route", stringResource(R.string.ui_hint_route))
@@ -801,9 +942,31 @@ fun MapScreen(onOpenSettings: () -> Unit, onOpenCompass: () -> Unit = {}) {
                 }
             }
             // 낮은 화면에서 정보 카드가 열리면 카드의 동작 버튼이 잘리지 않도록 이 줄을 비켜 준다.
-            val cardOpen = !routeMode && !drawMode && (selBeacon != null || target != Target.None || pending != null || selStroke != null || selTrack)
-            if (!(compactHeight && cardOpen)) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            val cardOpen = !routeMode && !drawMode && (selBeacon != null || target != Target.None || pending != null || selStroke != null || selTrack || directions.active)
+            // 길찾기 카드(펼친 안내 목록 포함)가 위의 검색줄·칩까지 올라가 겹치지 않게 높이를 묶는다.
+            val dirMaxHeight = if (topChromeEnd > 0 && bottomAreaEnd > topChromeEnd)
+                with(density) { (bottomAreaEnd - topChromeEnd).toDp() } - 18.dp else androidx.compose.ui.unit.Dp.Unspecified
+            val dirPanel: @Composable () -> Unit = {
+                DirectionsPanel(
+                    directions, fix,
+                    maxHeight = dirMaxHeight,
+                    following = follow,
+                    onFollow = {
+                        val f = fix
+                        if (f == null) ctx.toast(res.getString(R.string.mp_no_fix_yet))
+                        else { controller.moveTo(LatLong(f.lat, f.lon), ROUTE_FOLLOW_ZOOM); follow = true }
+                    },
+                    onFit = { directions.route?.let { fitRoute(it.points) } },
+                    onShowStep = { at -> controller.moveTo(at, ROUTE_FOLLOW_ZOOM); follow = false },
+                    onGetData = onOpenSettings,
+                )
+            }
+            // 넓은 화면에서는 길찾기 카드를 좌표 알약 아래, 확대 버튼 옆에 둔다. 다른 카드가 열리면 그 카드가 먼저다.
+            val dirBeside = !compactHeight && LocalConfiguration.current.screenWidthDp >= 700 && directions.active && !terrain.active && !drawMode && !routeMode &&
+                pending == null && selStroke == null && !selTrack && selBeacon == null && target == Target.None
+            if (!(compactHeight && (cardOpen || terrain.active))) Row(Modifier.fillMaxWidth().onGloballyPositioned { pillRowBottom = it.boundsInRoot().bottom.toInt() },
+                verticalAlignment = Alignment.Bottom) {
+                Column(Modifier.weight(1f).onSizeChanged { bottomPillPx = it.height }, verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     if (recording) MapStatusPill {
                         Text(stringResource(R.string.mp_recording_status, track.size), fontSize = 12.sp, color = Sos, fontWeight = FontWeight.SemiBold)
                         RecordingVerticalLine()
@@ -812,6 +975,13 @@ fun MapScreen(onOpenSettings: () -> Unit, onOpenCompass: () -> Unit = {}) {
                     when {
                         !granted -> MapStatusPill(onClick = gate.request) {
                             Text("${stringResource(R.string.mp_loc_perm)} · ${stringResource(R.string.mp_allow)}", fontSize = 12.sp, color = Amber, fontWeight = FontWeight.SemiBold)
+                        }
+                        !gpsWanted -> MapStatusPill(onClick = { app.location.setEnabled(true) }) {
+                            Text("${stringResource(R.string.mp_gps_off_app)} · ${stringResource(R.string.mp_turn_on)}", fontSize = 12.sp, color = Amber, fontWeight = FontWeight.SemiBold)
+                        }
+                        // 기기의 위치 설정은 앱이 바꿀 수 없어 설정 화면을 연다.
+                        !providerOn -> MapStatusPill(onClick = { openLocationSettings(ctx) }) {
+                            Text("${stringResource(R.string.mp_gps_off_device)} · ${stringResource(R.string.mp_open_settings)}", fontSize = 12.sp, color = Amber, fontWeight = FontWeight.SemiBold)
                         }
                         f == null -> MapStatusPill { Text(stringResource(R.string.mp_gps_searching), fontSize = 12.sp, color = Amber) }
                         else -> {
@@ -822,27 +992,52 @@ fun MapScreen(onOpenSettings: () -> Unit, onOpenCompass: () -> Unit = {}) {
                             }
                         }
                     }
+                    if (dirBeside) dirPanel()
                 }
+                // 아래 카드(펼친 안내 목록 등)가 높아 오른쪽 위 레이어 버튼까지 닿으면 겹치지 않게 확대 버튼부터 뺀다.
+                // 확대·축소는 두 손가락으로도 된다. 남은 높이는 이 줄의 아래 끝으로 재므로 버튼을 빼도 바뀌지 않아 깜빡이지 않는다.
+                val topShown = !terrain.active && !drawMode && !routeMode
+                val gap = with(density) { 8.dp.roundToPx() }
+                val room = if (!compactHeight && topShown && layerEnd > 0 && pillRowBottom > 0) pillRowBottom - layerEnd - gap else Int.MAX_VALUE
+                val showZoom = zoomColPx == 0 || room >= zoomColPx
+                val showLocate = room >= with(density) { 52.dp.roundToPx() }
                 val zoomAndLocate: @Composable () -> Unit = {
-                    MapZoomControl(onIn = { controller.zoomBy(1) }, onOut = { controller.zoomBy(-1) })
-                    if (!drawMode) MapRoundButton(
-                        if (fix == null) Icons.Default.LocationSearching else Icons.Default.MyLocation,
+                    if (showZoom) MapZoomControl(onIn = { controller.zoomBy(1) }, onOut = { controller.zoomBy(-1) })
+                    if (!drawMode && showLocate) MapRoundButton(
+                        if (gpsOff) Icons.Default.LocationDisabled else if (fix == null) Icons.Default.LocationSearching else Icons.Default.MyLocation,
                         stringResource(R.string.mp_my_location),
                         onClick = {
                             val f = fix
-                            if (f == null) { if (!granted) gate.request() else ctx.toast(res.getString(R.string.mp_no_fix_yet)) }
-                            else { controller.moveTo(LatLong(f.lat, f.lon)); follow = !follow }
+                            when {
+                                !granted -> gate.request()
+                                !gpsWanted -> app.location.setEnabled(true)
+                                !providerOn -> openLocationSettings(ctx)
+                                f == null -> ctx.toast(res.getString(R.string.mp_no_fix_yet))
+                                else -> { controller.moveTo(LatLong(f.lat, f.lon)); follow = !follow }
+                            }
                         },
                         size = 52.dp,
                         active = follow,
                     )
                 }
                 if (compactHeight) Row(Modifier.padding(start = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom) { zoomAndLocate() }
-                else Column(Modifier.padding(start = 8.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) { zoomAndLocate() }
+                else Column(Modifier.padding(start = 8.dp).onSizeChanged { if (showZoom && showLocate && !drawMode) zoomColPx = it.height },
+                    horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) { zoomAndLocate() }
             }
 
             val f = fix
             when {
+                terrain.active -> TerrainMapPanel(terrain, terrainResult, terrainFailed, onChange = { terrain = it },
+                    onClose = ::closeTerrain, onCoordinates = {
+                        val a = terrain.origin
+                        val b = terrain.target
+                        val form = when {
+                            a == null -> doubleArrayOf(terrain.threshold)
+                            b == null -> doubleArrayOf(terrain.threshold, a.lat, a.lon)
+                            else -> doubleArrayOf(terrain.threshold, a.lat, a.lon, b.lat, b.lon)
+                        }
+                        onTerrainCoordinates(form)
+                    }, onSettings = onOpenSettings)
                 drawMode -> Surface(Modifier.fillMaxWidth(), shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp), color = MapChrome, contentColor = MaterialTheme.colorScheme.onSurface) {
                     Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
@@ -891,6 +1086,7 @@ fun MapScreen(onOpenSettings: () -> Unit, onOpenCompass: () -> Unit = {}) {
                             MapAction(Icons.Default.Map, stringResource(R.string.mp_view_on_map), { controller.moveTo(pp); follow = false })
                             // 장소 카드의 삭제 자리에 저장을 둔다. 이 버튼을 눌러야만 장소가 생긴다.
                             MapAction(Icons.Default.BookmarkAdd, stringResource(R.string.mp_save), { namingPending = pp })
+                            MapAction(Icons.Default.Directions, stringResource(R.string.rt_directions), { startDirections(pp, "") })
                             MapAction(Icons.Default.Explore, stringResource(R.string.cmp_aim_here), { pending = null; aimCompass(pp.latitude, pp.longitude, "") })
                         }
                     }
@@ -965,6 +1161,7 @@ fun MapScreen(onOpenSettings: () -> Unit, onOpenCompass: () -> Unit = {}) {
                     Text(Geo.formatCoord(tgtWp.lat, tgtWp.lon, app.prefs.coordDms), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, style = coordTextStyle())
                     MapActionRow {
                         MapAction(Icons.Default.Map, stringResource(R.string.mp_view_on_map), { controller.moveTo(LatLong(tgtWp.lat, tgtWp.lon)); follow = false })
+                        MapAction(Icons.Default.Directions, stringResource(R.string.rt_directions), { startDirections(LatLong(tgtWp.lat, tgtWp.lon), tgtWp.name) })
                         MapAction(Icons.Default.Explore, stringResource(R.string.cmp_aim_here), { aimCompass(tgtWp.lat, tgtWp.lon, tgtWp.name) })
                         MapAction(Icons.Default.Edit, stringResource(R.string.mp_rename_type), { renaming = tgtWp.id })
                         MapAction(Icons.Default.Share, stringResource(R.string.mp_share), {
@@ -984,6 +1181,7 @@ fun MapScreen(onOpenSettings: () -> Unit, onOpenCompass: () -> Unit = {}) {
                     PoiDetails(tgtPoi)
                     MapActionRow {
                         MapAction(Icons.Default.Map, stringResource(R.string.mp_view_on_map), { controller.moveTo(LatLong(tgtPoi.lat, tgtPoi.lon)); follow = false })
+                        MapAction(Icons.Default.Directions, stringResource(R.string.rt_directions), { startDirections(LatLong(tgtPoi.lat, tgtPoi.lon), tgtPoi.name) })
                         MapAction(Icons.Default.Explore, stringResource(R.string.cmp_aim_here), { aimCompass(tgtPoi.lat, tgtPoi.lon, tgtPoi.name) })
                         MapAction(Icons.Default.BookmarkAdd, stringResource(R.string.mp_save), {
                             val w = app.waypoints.add(tgtPoi.name, tgtPoi.lat, tgtPoi.lon, 0.0, tgtPoi.item.waypointType())
@@ -993,6 +1191,7 @@ fun MapScreen(onOpenSettings: () -> Unit, onOpenCompass: () -> Unit = {}) {
                         })
                     }
                 }
+                directions.active -> if (!dirBeside) dirPanel()
                 else -> Box {
                     MapDock(listOf(
                         MapDockItem(Icons.Default.Bookmarks, stringResource(R.string.ux3_my_places), onClick = { openList(0) }),
@@ -1046,6 +1245,13 @@ fun MapScreen(onOpenSettings: () -> Unit, onOpenCompass: () -> Unit = {}) {
                     if (track.isNotEmpty() && !recording) add(MapSheetItem(Icons.Default.VisibilityOff, stringResource(R.string.mp_clear_view)) { act { app.tracks.clearView() } })
                 })
                 add(stringResource(R.string.ui_map_data) to listOf(
+                    MapSheetItem(Icons.Default.Layers, stringResource(R.string.terrain_title)) { act {
+                        terrain = TerrainSelection(active = true)
+                        clearPicks()
+                        target = Target.None
+                        beaconSel = null
+                        follow = false
+                    } },
                     MapSheetItem(Icons.Default.Download, stringResource(R.string.ui_offline_maps), installed.size.toString(), chevron = true) { act(onOpenSettings) },
                 ))
             },
@@ -1341,7 +1547,7 @@ fun MapScreen(onOpenSettings: () -> Unit, onOpenCompass: () -> Unit = {}) {
                         } else {
                             if (routeFiles.isEmpty()) item { MapListEmpty(stringResource(R.string.ui_no_routes)) }
                             items(routeFiles, key = { "r" + it.name }) { f ->
-                                val pts = remember(f.name, f.lastModified()) { app.tracks.readFile(f) }
+                                val pts = remember(f.name, f.lastModified()) { app.tracks.readFileCached(f) }
                                 val dist = remember(pts) { pts.zipWithNext().sumOf { (a, b) -> Geo.distance(a.lat, a.lon, b.lat, b.lon) } }
                                 MapListRow(
                                     leading = "🧭",
@@ -1572,3 +1778,33 @@ private fun PoiDetails(hit: PoiHit) {
         }
     }
 }
+
+/** 기기 위치(GPS) 설정이 켜져 있는지. 빠른 설정에서 켜고 끄는 것도 바로 따라간다. */
+@Composable
+private fun rememberGpsProviderOn(): Boolean {
+    val app = LocalApp.current
+    val ctx = LocalContext.current
+    var on by remember { mutableStateOf(app.location.gpsEnabled()) }
+    DisposableEffect(ctx) {
+        val receiver = object : android.content.BroadcastReceiver() {
+            override fun onReceive(c: android.content.Context, i: android.content.Intent) { on = app.location.gpsEnabled() }
+        }
+        androidx.core.content.ContextCompat.registerReceiver(
+            ctx, receiver, android.content.IntentFilter(android.location.LocationManager.PROVIDERS_CHANGED_ACTION),
+            androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED,
+        )
+        on = app.location.gpsEnabled()
+        onDispose { runCatching { ctx.unregisterReceiver(receiver) } }
+    }
+    return on
+}
+
+private fun openLocationSettings(ctx: android.content.Context) {
+    runCatching {
+        ctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_LOCATION_SOURCE_SETTINGS).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+}
+
+/** 경로를 맞출 때 위에서 비워 둘 높이(검색줄과 분류 칩). */
+private val ROUTE_FIT_TOP = 130.dp
+private const val ROUTE_FOLLOW_ZOOM = 18

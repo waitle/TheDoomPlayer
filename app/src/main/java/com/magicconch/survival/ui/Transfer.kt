@@ -181,6 +181,7 @@ private fun IdleContent(transfer: TransferManager, withPermissions: (() -> Unit)
     }
 
     // 받는 휴대폰에 이 앱이 아직 없을 때.
+    SwarmTransferScreen()
     com.magicconch.survival.share.ShareAppSection()
 }
 

@@ -31,22 +31,30 @@ internal class HgtCell(private val buf: ByteBuffer, val lat: Int, val lon: Int) 
     /** 한 변의 표본 수(1초 자료 3601, 3초 자료 1201). */
     val n: Int = Math.sqrt(buf.capacity() / 2.0).toInt()
 
-    private fun at(row: Int, col: Int): Float {
-        val v = buf.getShort((row * n + col) * 2)
-        return if (v == VOID) 0f else v.toFloat()
-    }
+    private fun at(row: Int, col: Int): Short = buf.getShort((row * n + col) * 2)
 
-    /** 칸 안의 한 점의 고도(둘레 네 표본을 섞는다). */
-    fun elevation(latitude: Double, longitude: Double): Float {
+    fun elevation(latitude: Double, longitude: Double): Float =
+        interpolate(latitude, longitude, rejectVoid = false)
+
+    /** 분석에는 결측 표본을 해수면으로 대체하지 않는다. */
+    fun measured(latitude: Double, longitude: Double): Float? =
+        interpolate(latitude, longitude, rejectVoid = true).takeIf { it.isFinite() }
+
+    private fun interpolate(latitude: Double, longitude: Double, rejectVoid: Boolean): Float {
         val fr = ((lat + 1 - latitude) * (n - 1)).coerceIn(0.0, (n - 1).toDouble())
         val fc = ((longitude - lon) * (n - 1)).coerceIn(0.0, (n - 1).toDouble())
-        val r0 = fr.toInt().coerceAtMost(n - 2); val c0 = fc.toInt().coerceAtMost(n - 2)
-        val dr = (fr - r0).toFloat(); val dc = (fc - c0).toFloat()
-        val top = at(r0, c0) * (1 - dc) + at(r0, c0 + 1) * dc
-        val bottom = at(r0 + 1, c0) * (1 - dc) + at(r0 + 1, c0 + 1) * dc
-        return top * (1 - dr) + bottom * dr
+        val r0 = fr.toInt().coerceAtMost(n - 2)
+        val c0 = fc.toInt().coerceAtMost(n - 2)
+        val dr = (fr - r0).toFloat()
+        val dc = (fc - c0).toFloat()
+        fun sample(row: Int, col: Int, weight: Float): Float {
+            if (weight == 0f) return 0f
+            val value = at(row, col)
+            return if (value != VOID) value * weight else if (rejectVoid) Float.NaN else 0f
+        }
+        return sample(r0, c0, (1 - dr) * (1 - dc)) + sample(r0, c0 + 1, (1 - dr) * dc) +
+            sample(r0 + 1, c0, dr * (1 - dc)) + sample(r0 + 1, c0 + 1, dr * dc)
     }
-
     companion object {
         private const val VOID: Short = -32768
         private val NAME = Regex("^([NS])(\\d{2})([EW])(\\d{3})\\.hgt$")
@@ -83,6 +91,8 @@ internal class HgtSet(files: List<File>) : Closeable {
     fun elevation(lat: Double, lon: Double): Float? =
         cells[key(floor(lat).toInt(), floor(lon).toInt())]?.elevation(lat, lon)
 
+    fun measured(lat: Double, lon: Double): Float? =
+        cells[key(floor(lat).toInt(), floor(lon).toInt())]?.measured(lat, lon)
     override fun close() { open.forEach { runCatching { it.close() } } }
 }
 

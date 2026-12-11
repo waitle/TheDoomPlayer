@@ -37,6 +37,7 @@ object WalkieEngine {
     private const val FIRST_SCAN_DELAY_MS = 10_000L
     private const val HELLO_TIMEOUT_MS = 5_000L
     private const val AWAKE_MS = 15_000L
+    private const val AWAKE_RENEW_MS = 1_000L
     private const val ANNOUNCE_DELAY_MS = 2_000L
     private const val AMR_BITRATE = 12_200
     private const val AMR_LOW_BITRATE = 7_950
@@ -284,9 +285,23 @@ object WalkieEngine {
         route?.output = selected
     }
 
-    /** 시한이 있어 음성이 멈추면 저절로 풀린다. */
+    /** WakeLock 시한을 마지막으로 늘린 시각(부팅 후 경과). */
+    private var awakeAt = 0L
+
+    /**
+     * 시한이 있어 음성이 멈추면 저절로 풀린다.
+     * 음성 조각마다 불리는데 시한을 늘리는 일은 매번 시스템 호출이다. 그래서 시한을 [AWAKE_RENEW_MS] 만큼 넉넉히 잡고 그 간격으로만 늘린다.
+     * 마지막 음성 뒤로 깨어 있는 시간은 [AWAKE_MS] 보다 짧아지지 않는다.
+     */
     private fun keepAwake() {
-        wakeLock?.acquire(AWAKE_MS)
+        val lock = wakeLock
+        if (lock != null) {
+            val now = SystemClock.elapsedRealtime()
+            if (now - awakeAt >= AWAKE_RENEW_MS || !lock.isHeld) {
+                awakeAt = now
+                lock.acquire(AWAKE_MS + AWAKE_RENEW_MS)
+            }
+        }
         WalkiePresence.refreshBeacon() // 바뀐 것이 없으면 아무 일도 하지 않는다.
     }
 

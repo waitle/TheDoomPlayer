@@ -1,0 +1,9 @@
+<resources>
+    <string name="terrain_pin_a">A · 출발점</string>
+    <string name="terrain_pin_b">B · 도착점</string>
+    <string name="terrain_enter_coordinates">좌표 입력</string>
+    <string name="terrain_tap_a">지도에서 출발점을 누르세요.</string>
+    <string name="terrain_tap_b">출발점에서 1 m~20 km 떨어진 도착점을 누르세요.</string>
+    <string name="terrain_map_time_key">반경 %1$d km · 초록 10분 이내 · 노랑 20분 이내 · 갈색 30분 이내</string>
+    <string name="terrain_map_sight_key">반경 %1$d km · 초록 보임 · 갈색 가림</string>
+</resources>

@@ -1,0 +1,9 @@
+<resources>
+    <string name="terrain_pin_a">A · نقطة الانطلاق</string>
+    <string name="terrain_pin_b">B · الوجهة</string>
+    <string name="terrain_enter_coordinates">الإحداثيات</string>
+    <string name="terrain_tap_a">اضغط على الخريطة لتحديد نقطة الانطلاق.</string>
+    <string name="terrain_tap_b">اضغط على وجهة تبعد عن A من متر واحد إلى 20 كم.</string>
+    <string name="terrain_map_time_key">ضمن %1$d كم · أخضر ≤10 دقائق · كهرماني ≤20 دقيقة · بني ≤30 دقيقة</string>
+    <string name="terrain_map_sight_key">ضمن %1$d كم · أخضر مرئي · بني محجوب</string>
+</resources>

@@ -190,4 +190,6 @@
     <string name="ms_badge_dm">1:1</string>
     <string name="ms_prompt_ask">지금 켤까요?</string>
     <string name="ms_prompt_on">켜기</string>
+    <string name="ms_direct_chain">보관하는 1:1 메시지마다 키를 교체합니다.</string>
+    <string name="ms_direct_legacy">메시지마다 키를 교체하려면 업데이트한 상대와 다시 페어링하세요.</string>
 </resources>

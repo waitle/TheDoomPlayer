@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gl_builtin">内蔵ガイド</string>
+    <string name="gl_search_packs">パック名またはファイル名で検索</string>
+    <string name="gl_search_pack_docs">ファイル名・タイトル・本文を検索</string>
+    <string name="gl_search_in_doc">この文書内を検索</string>
+    <string name="gl_contents">目次</string>
+    <string name="gl_no_packs">インストール済みのパックはありません</string>
+    <string name="gl_section_unavailable">このセクションを開けません</string>
+    <string name="gl_pack_unavailable">このパックを開けません</string>
+    <string name="gl_files_range">%1$d–%2$d / %3$d</string>
+    <string name="gl_refine_results">最初の%1$d件を表示しています。他の結果を探すには、検索条件を絞り込んでください。</string>
+</resources>

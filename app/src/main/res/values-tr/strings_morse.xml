@@ -34,4 +34,14 @@
     <string name="mr_credit">Alma yöntemi MorseLightCrypt\'ten uyarlanmıştır (© 2026 javimentallab, MIT Lisansı). Lisansı görmek için dokunun.</string>
     <string name="mr_speed_short">Hız %1$d WPM</string>
     <string name="mr_mirror">Tekrarlayıcı modu</string>
+    <string name="mr_mode_light">Işık</string>
+    <string name="mr_mode_sound">Ses</string>
+    <string name="mr_mic_permission">Mors bip seslerini duymak için mikrofon gerekir. Ses yalnızca bu telefonda ölçülür; kaydedilmez veya gönderilmez.</string>
+    <string name="mr_mic_permission_btn">Mikrofona izin ver</string>
+    <string name="mr_sound_paused">Duraklatıldı. Telefonu bip sesine yaklaştırın ve Almaya başla\'ya basın.</string>
+    <string name="mr_sound_listen">Sabit bir bip sesi aranıyor…</string>
+    <string name="mr_sound_found">%1$d Hz bip sesi bulundu, okunuyor…</string>
+    <string name="mr_sound_error">Mikrofon açılamıyor. Başka bir uygulamanın kullanmadığından emin olun.</string>
+    <string name="mr_sound_relearn">Yeniden dinle</string>
+    <string name="mr_sound_hint">300–1500 Hz arasındaki bip, düdük ve telsiz CW seslerini okur. Alırken diğer sesleri azaltın.</string>
 </resources>

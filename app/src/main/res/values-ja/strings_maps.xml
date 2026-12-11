@@ -84,4 +84,8 @@
     <string name="mp_zoom_in">拡大</string>
     <string name="mp_zoom_out">縮小</string>
     <string name="mp_route_rename_fail">ルート名を変更できませんでした</string>
+    <string name="mp_gps_off_app">GPS未使用</string>
+    <string name="mp_gps_off_device">端末の位置情報がオフ</string>
+    <string name="mp_turn_on">オンにする</string>
+    <string name="mp_open_settings">設定</string>
 </resources>

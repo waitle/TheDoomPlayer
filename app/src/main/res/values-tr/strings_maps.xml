@@ -84,4 +84,8 @@
     <string name="mp_zoom_in">Yakınlaştır</string>
     <string name="mp_zoom_out">Uzaklaştır</string>
     <string name="mp_route_rename_fail">Rota yeniden adlandırılamadı</string>
+    <string name="mp_gps_off_app">GPS kullanılmıyor</string>
+    <string name="mp_gps_off_device">Cihaz konumu kapalı</string>
+    <string name="mp_turn_on">Aç</string>
+    <string name="mp_open_settings">Ayarlar</string>
 </resources>

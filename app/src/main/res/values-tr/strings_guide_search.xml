@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gl_builtin">Yerleşik kılavuzlar</string>
+    <string name="gl_search_packs">Paket veya dosya adına göre ara</string>
+    <string name="gl_search_pack_docs">Dosya adlarında, başlıklarda veya metinde ara</string>
+    <string name="gl_search_in_doc">Bu belgede ara</string>
+    <string name="gl_contents">İçindekiler</string>
+    <string name="gl_no_packs">Yüklü paket yok</string>
+    <string name="gl_section_unavailable">Bu bölüm açılamıyor</string>
+    <string name="gl_pack_unavailable">Bu paket açılamıyor</string>
+    <string name="gl_files_range">%1$d–%2$d / %3$d</string>
+    <string name="gl_refine_results">İlk %1$d sonuç gösteriliyor. Diğer sonuçları bulmak için aramanızı daraltın.</string>
+</resources>

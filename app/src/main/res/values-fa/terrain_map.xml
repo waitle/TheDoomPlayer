@@ -1,0 +1,9 @@
+<resources>
+    <string name="terrain_pin_a">A · مبدأ</string>
+    <string name="terrain_pin_b">B · مقصد</string>
+    <string name="terrain_enter_coordinates">مختصات</string>
+    <string name="terrain_tap_a">برای تعیین مبدأ روی نقشه بزنید.</string>
+    <string name="terrain_tap_b">مقصدی در فاصلهٔ ۱ متر تا ۲۰ کیلومتر از A انتخاب کنید.</string>
+    <string name="terrain_map_time_key">در شعاع %1$d کیلومتر · سبز تا ۱۰ دقیقه · زرد تا ۲۰ دقیقه · قهوه‌ای تا ۳۰ دقیقه</string>
+    <string name="terrain_map_sight_key">در شعاع %1$d کیلومتر · سبز قابل دید · قهوه‌ای پنهان</string>
+</resources>

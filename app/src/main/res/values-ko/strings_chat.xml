@@ -59,4 +59,12 @@
     <string name="ch_model_import_failed">가져오기 실패: %1$s</string>
     <string name="ch_llm_load_failed">모델을 불러오지 못했습니다</string>
     <string name="ch_llm_not_loaded">모델이 로드되지 않았습니다</string>
+    <string name="ch_history">대화 기록</string>
+    <string name="ch_history_empty">저장된 대화가 없습니다. 질문하면 대화가 여기에 저장됩니다.</string>
+    <string name="ch_history_delete_all">모두 삭제</string>
+    <string name="ch_history_delete_all_q">저장된 대화를 모두 삭제할까요? 되돌릴 수 없습니다.</string>
+    <string name="ch_history_delete_q">이 대화를 삭제할까요?</string>
+    <string name="ch_history_count">메시지 %1$d개</string>
+    <string name="ch_history_current">지금 대화</string>
+    <string name="ch_history_photo_gone">사진은 기록에 남지 않습니다</string>
 </resources>

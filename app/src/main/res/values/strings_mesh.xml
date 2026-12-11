@@ -191,4 +191,6 @@
     <string name="ms_badge_dm">1:1</string>
     <string name="ms_prompt_ask">Turn it on now?</string>
     <string name="ms_prompt_on">Turn on</string>
+    <string name="ms_direct_chain">Stored direct messages use per-message keys</string>
+    <string name="ms_direct_legacy">Pair again with an updated device to enable per-message keys</string>
 </resources>

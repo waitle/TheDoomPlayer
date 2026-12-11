@@ -1,0 +1,20 @@
+<resources>
+    <string name="ft_board_sub">안부와 현장 소식</string>
+    <string name="ft_ranging_sub">일행과 거리 측정</string>
+    <string name="ft_acoustic_sub">소리로 문자와 위치 보내기</string>
+    <string name="ft_terrain_sub">고도·시야·도보 범위</string>
+    <string name="ft_gnss">위성 신호 점검</string>
+    <string name="ft_gnss_sub">GPS 신호 변화와 보폭 항법</string>
+    <string name="gnss_off">위치 권한과 앱 GPS 설정을 확인하세요.</string>
+    <string name="gnss_unavailable">원시 위성 측정을 시작할 수 없습니다.</string>
+    <string name="gnss_wait">GPS L1 위성 신호 3개 이상을 기다리는 중</string>
+    <string name="gnss_warm">기준 신호 측정 중 · 60회 관측</string>
+    <string name="gnss_drop">신호 세기가 크게 낮아졌습니다. 주변 장애물과 위치를 확인하세요.</string>
+    <string name="gnss_divergent">신호가 강해지고 수신 이득이 낮아졌습니다. 다른 수단으로 위치를 확인하세요.</string>
+    <string name="gnss_steady">최근 관측 구간에서 큰 신호 변화 없음</string>
+    <string name="gnss_allow">위치 권한 허용</string>
+    <string name="gnss_anchor">마지막 안정 구간의 GPS 위치</string>
+    <string name="gnss_age">%1$d초 전 측정</string>
+    <string name="gnss_walk_tip">휴대폰 위쪽을 걷는 방향으로 향하세요. 이 화면을 열고 나침반이 보정된 동안 걸음을 셉니다.</string>
+    <string name="gnss_one_step">한 걸음 입력</string>
+</resources>

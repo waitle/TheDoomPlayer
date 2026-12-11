@@ -40,10 +40,13 @@
 
     <!-- 정밀 찾기·일행 레이더. 없는 기기는 GPS와 블루투스 신호 세기로 안내한다. -->
     <uses-permission android:name="android.permission.UWB_RANGING" />
+    <uses-permission android:name="android.permission.RANGING" />
     <uses-feature android:name="android.hardware.uwb" android:required="false" />
 
     <!-- 모스 수신기. 이 권한을 선언하면 기본 카메라 앱 호출(TakePicture)도 권한이 있어야 하므로 ui/Common.kt 의 rememberCameraGate 를 거친다. -->
     <uses-permission android:name="android.permission.CAMERA" />
+    <!-- 독도법 보폭 추측항법의 걸음 센서 -->
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
 

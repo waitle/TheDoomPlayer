@@ -1,0 +1,9 @@
+<resources>
+    <string name="terrain_pin_a">A · Начало</string>
+    <string name="terrain_pin_b">B · Конец</string>
+    <string name="terrain_enter_coordinates">Координаты</string>
+    <string name="terrain_tap_a">Нажмите на карту, чтобы задать начало.</string>
+    <string name="terrain_tap_b">Выберите на карте точку в 1 м – 20 км от A.</string>
+    <string name="terrain_map_time_key">В радиусе %1$d км · Зелёный ≤10 мин · Жёлтый ≤20 мин · Коричневый ≤30 мин</string>
+    <string name="terrain_map_sight_key">В радиусе %1$d км · Зелёный видно · Коричневый скрыто</string>
+</resources>

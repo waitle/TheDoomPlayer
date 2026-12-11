@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rt_dl_title">Données d’itinéraire %1$s</string>
+    <string name="rt_format">Format de carte</string>
+    <string name="rt_format_basic">Carte de base</string>
+    <string name="rt_format_routable">Carte avec itinéraires</string>
+    <string name="rt_clear_confirm">Supprimer les données d’itinéraire (%1$s) ?</string>
+    <string name="rt_data">Données d’itinéraire %1$s</string>
+    <string name="rt_data_partial">Données d’itinéraire %1$d/%2$d</string>
+    <string name="rt_data_downloading">Données d’itinéraire %1$s / %2$s</string>
+    <string name="rt_data_failed">Échec du téléchargement des itinéraires</string>
+    <string name="rt_retry">Réessayer</string>
+    <string name="rt_directions">Itinéraire</string>
+    <string name="rt_walk">À pied</string>
+    <string name="rt_bike">Vélo</string>
+    <string name="rt_car">Voiture</string>
+    <string name="rt_finding">Recherche d’itinéraire…</string>
+    <string name="rt_no_data">Aucune donnée d’itinéraire pour cette zone</string>
+    <string name="rt_get_data">Télécharger</string>
+    <string name="rt_not_found">Aucun itinéraire trouvé</string>
+    <string name="rt_no_fix">Recherche de votre position</string>
+    <string name="rt_off_route">Hors itinéraire · recalcul</string>
+    <string name="rt_in">Dans %1$s</string>
+    <string name="rt_turn_straight">Continuez tout droit</string>
+    <string name="rt_turn_left">Tournez à gauche</string>
+    <string name="rt_turn_slight_left">Légèrement à gauche</string>
+    <string name="rt_turn_sharp_left">Virage serré à gauche</string>
+    <string name="rt_turn_right">Tournez à droite</string>
+    <string name="rt_turn_slight_right">Légèrement à droite</string>
+    <string name="rt_turn_sharp_right">Virage serré à droite</string>
+    <string name="rt_turn_keep_left">Restez à gauche</string>
+    <string name="rt_turn_keep_right">Restez à droite</string>
+    <string name="rt_turn_u">Faites demi-tour</string>
+    <string name="rt_turn_roundabout">Rond-point, sortie %1$d</string>
+    <string name="rt_turn_exit_left">Sortie à gauche</string>
+    <string name="rt_turn_exit_right">Sortie à droite</string>
+    <string name="rt_turn_arrive">Arrivée</string>
+    <string name="rt_steps">Étapes</string>
+    <string name="rt_end">Terminer</string>
+    <string name="rt_min">%1$d min</string>
+    <string name="rt_hour_min">%1$d h %2$d min</string>
+    <string name="rt_eta">Arrivée %1$s</string>
+    <string name="rt_arrived">Vous êtes arrivé</string>
+    <string name="rt_then">Puis</string>
+    <string name="rt_follow">Suivre</string>
+</resources>

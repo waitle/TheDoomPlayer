@@ -139,7 +139,7 @@ class LlmEngine(private val ctx: Context, private val prefs: Prefs, private val 
      */
     fun judgeSourceNeedsReload(source: Int): Boolean {
         if (_state.value !is State.Ready) return false
-        val wants = JudgeRoute.wantsModel(source, chatJudges())
+        val wants = prefs.decisionPlaced && JudgeRoute.wantsModel(source, chatJudges())
         if (wants == hasDecider) return false
         // 다시 올려도 결정 모델이 올라오지 않는 기기면([attachDecider]) 알릴 것이 없다.
         return !wants || !(prefs.llamaBroken || prefs.decisionBroken(CrashRecovery.LLAMA))
@@ -235,6 +235,8 @@ class LlmEngine(private val ctx: Context, private val prefs: Prefs, private val 
         }
         if (prefs.decisionResident) prefs.decisionResident = false
         val file = models.decisionFile() ?: return
+        // 메모리 배치에서 풀 밖으로 빼 둔 결정 모델은 올리지 않는다.
+        if (!prefs.decisionPlaced) return
         if (!JudgeRoute.wantsModel(prefs.judgeSource, chatJudges())) return
         // llama.cpp 가 이 기기에서 앱을 죽였거나, 결정 모델이 CPU 에서도 앱을 죽였으면(마지막 자리다) 올리지 않는다.
         if (prefs.llamaBroken || prefs.decisionBroken(CrashRecovery.LLAMA)) return
@@ -325,8 +327,10 @@ class LlmEngine(private val ctx: Context, private val prefs: Prefs, private val 
         if (!dynamicContext) return listOf(maxTokens)
         val am = ctx.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
         val mi = ActivityManager.MemoryInfo().also { am.getMemoryInfo(it) }
-        val chosen = if (llamaFileBytes > 0L) ContextSizing.choose(mi.availMem, mi.threshold, maxTokens, prefs.contextCeiling, cpu = true, modelBytes = llamaFileBytes)
-        else ContextSizing.choose(mi.availMem, mi.threshold, maxTokens, prefs.contextCeiling, cpu = backend == "cpu")
+        // 메모리 배치에서 사용자가 정한 크기와 죽은 뒤 걸린 임시 상한 중 작은 쪽을 넘지 않는다.
+        val ceiling = MemoryPool.ceiling(prefs.contextLimit, prefs.contextCeiling)
+        val chosen = if (llamaFileBytes > 0L) ContextSizing.choose(mi.availMem, mi.threshold, maxTokens, ceiling, cpu = true, modelBytes = llamaFileBytes)
+        else ContextSizing.choose(mi.availMem, mi.threshold, maxTokens, ceiling, cpu = backend == "cpu")
         Log.i(TAG, "backend=$backend avail=${mi.availMem / 1_048_576}MB threshold=${mi.threshold / 1_048_576}MB chosen=$chosen")
         return ContextSizing.attempts(chosen)
     }
@@ -341,7 +345,9 @@ class LlmEngine(private val ctx: Context, private val prefs: Prefs, private val 
         val max = minOf(if (info.trainContext > 0) info.trainContext else spec.maxTokens, accel.maxTokens)
         val am = ctx.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
         val mi = ActivityManager.MemoryInfo().also { am.getMemoryInfo(it) }
-        val ceiling = prefs.llamaAccelCeiling(accel.backend)
+        val ceiling = MemoryPool.ceiling(prefs.contextLimit, prefs.llamaAccelCeiling(accel.backend))
+        // 메모리 배치 화면이 대화 기억 블록의 크기를 잴 때 쓴다.
+        if (info.kvBytesPerToken > 0) prefs.setKvPerToken(spec.id, info.kvBytesPerToken)
         val chosen = ContextSizing.chooseAccel(mi.availMem, mi.threshold, max, ceiling, info.kvBytesPerToken)
         Log.i(TAG, "backend=${accel.backend} availAfterLoad=${mi.availMem / 1_048_576}MB threshold=${mi.threshold / 1_048_576}MB kvPerToken=${info.kvBytesPerToken} train=${info.trainContext} ceiling=$ceiling chosen=$chosen")
         return if (chosen == 0) emptyList() else ContextSizing.attempts(chosen)

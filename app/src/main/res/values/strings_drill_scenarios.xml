@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drill_outage">Power outage</string>
+    <string name="drill_quake_scene">Aftershocks continue. Noise makes conversation difficult and your group must regroup.</string>
+    <string name="drill_flood_scene" formatted="false">Floodwater blocks the entrance. Your phone has less than 5% charge left.</string>
+    <string name="drill_lost_scene">You lost the trail after dark. The ground is slippery and charging is unavailable.</string>
+    <string name="drill_need_food">Register drinking water or food with a positive quantity and an unexpired date.</string>
+    <string name="drill_local_waiting">Practice message · Waiting for a connection · %1$s</string>
+    <string name="drill_which_coord">Which coordinates mark your first meeting point?</string>
+    <string name="drill_which_qty">How much of this item is in stock?</string>
+    <string name="drill_which_power">Which tool uses more power in the app estimate?</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="jt_stats">海拔 %1$d–%2$d 米 · 采样最大上坡坡度 %3$.1f%%</string>
+    <string name="jt_legend">竖线为每日分界（%1$d 处），圆点为地图饮水点（%2$d 处）。</string>
+    <string name="jt_incomplete">缺少海拔数据的路段以断线显示。</string>
+    <string name="jt_flats">查看 %1$d 处可能的平地</string>
+    <string name="jt_warning">根据地图和海拔估算。请在现场确认通行条件、露营许可、周边危险和地面状况。</string>
+</resources>

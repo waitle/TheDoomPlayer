@@ -61,7 +61,7 @@
     <string name="hg_sup_low">부족</string>
     <string name="hg_sup_water">식수</string>
     <string name="hg_sup_food">식량</string>
-    <string name="hg_sup_days">%1$d일</string>
+    <string name="hg_sup_days">%1$s일</string>
     <string name="hg_sup_ok">기한 임박·부족한 물품이 없습니다.</string>
     <string name="hg_timer_done">끝</string>
     <string name="hg_timer_label">%1$d분 타이머</string>

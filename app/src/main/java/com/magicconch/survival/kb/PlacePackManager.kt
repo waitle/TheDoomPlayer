@@ -32,8 +32,10 @@ class PlacePackManager(ctx: Context, prefs: Prefs, scope: CoroutineScope) : Drug
         read { it.nearest(lat, lon, kind, limit) }.orEmpty()
 
     /** [nearest] 와 같되 같은 자리의 곳들을 하나로 묶어, 자리 기준으로 가까운 [limit] 곳. */
-    suspend fun nearestSpots(lat: Double, lon: Double, kind: String?, limit: Int = 30, maxKm: Double = 300.0): List<PlaceSpot> =
-        read { it.nearestSpots(lat, lon, kind, limit, maxKm) }.orEmpty()
+    suspend fun nearestSpots(
+        lat: Double, lon: Double, kind: String?, limit: Int = 30, maxKm: Double = 300.0,
+        include: (com.magicconch.survival.kb.place.Place) -> Boolean = { true },
+    ): List<PlaceSpot> = read { it.nearestSpots(lat, lon, kind, limit, maxKm, include) }.orEmpty()
 
     /**
      * ([lat], [lon]) 에서 [km] 안의 [kind] 자리들 가운데 [pick] 이 고른 자리의 이름·주소·설명을, 고른 순서대로. [pick] 은 자리의 좌표만 받는다.

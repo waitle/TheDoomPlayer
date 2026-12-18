@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="gl_builtin">内置指南</string>
-    <string name="gl_search_packs">按资料包名或文件名搜索</string>
+    <string name="gl_search_packs">搜索指南、地点和工具</string>
     <string name="gl_search_pack_docs">搜索文件名、标题或正文</string>
     <string name="gl_search_in_doc">在此文档中搜索</string>
     <string name="gl_contents">目录</string>

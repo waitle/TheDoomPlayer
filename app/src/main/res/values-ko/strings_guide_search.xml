@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="gl_builtin">내장 가이드</string>
-    <string name="gl_search_packs">팩 또는 파일 이름 검색</string>
+    <string name="gl_search_packs">가이드·장소·도구 검색</string>
     <string name="gl_search_pack_docs">파일명·제목·본문 검색</string>
     <string name="gl_search_in_doc">이 문서에서 검색</string>
     <string name="gl_contents">목차</string>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="team_title">Grup özeti</string>
+    <string name="team_sub">Harita, ortak stoklar ve geçmiş</string>
+    <string name="team_map">Grup haritası</string>
+    <string name="team_summary">%1$d kişi paylaştı · %2$d kişi için hesaplandı</string>
+    <string name="team_publish">Stokları paylaş</string>
+    <string name="team_cleared">Paylaşılan stoklar çıkarıldı</string>
+    <string name="team_timeline">Son 72 saat</string>
+    <string name="team_consent">Seçilen adlar, miktarlar, son kullanma tarihleri ve günlük tüketim bu odayla paylaşılır. Yalnızca son liste sayılır. Geçmiş 72 saat saklanır.</string>
+    <string name="team_rate">Kişi başı günlük · %1$s</string>
+    <string name="team_pin">Kayıtlı yer ekle (isteğe bağlı)</string>
+    <string name="team_limit">Daha az ürün seçin.</string>
+    <string name="team_clear">Toplamdan çıkar</string>
+</resources>

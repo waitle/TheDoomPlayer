@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drill_outage">Elektrik kesintisi</string>
+    <string name="drill_quake_scene">Artçı sarsıntılar sürüyor. Gürültü konuşmayı zorlaştırıyor ve grubun yeniden buluşması gerekiyor.</string>
+    <string name="drill_flood_scene" formatted="false">Su girişi kapattı. Telefonun şarjı %5’in altında.</string>
+    <string name="drill_lost_scene">Hava karardıktan sonra dağda kayboldunuz. Zemin kaygan ve telefonu şarj edemiyorsunuz.</string>
+    <string name="drill_need_food">Elinizde bulunan, tarihi geçmemiş içme suyu veya yiyecek kaydedin.</string>
+    <string name="drill_local_waiting">Deneme mesajı · Bağlantı bekleniyor · %1$s</string>
+    <string name="drill_which_coord">İlk buluşma noktasının koordinatları hangisi?</string>
+    <string name="drill_which_qty">Bu üründen ne kadar kaldı?</string>
+    <string name="drill_which_power">Uygulamanın tahminine göre hangi araç daha fazla güç tüketiyor?</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="power_target">电池续航目标</string>
+    <string name="power_target_hint">若预计续航不足，应用会降低 GPS 更新频率、减少蓝牙活动并缩短 AI 答复。关闭目标可恢复原有节电设置。</string>
+    <string name="power_target_budget">截至 %1$s · 每小时耗电目标不超过 %2$.2f%%</string>
+    <string name="power_target_charging">正在充电，充电结束后将重新应用目标。</string>
+    <string name="power_target_learning">测量耗电量时已开启节电模式。</string>
+    <string name="power_target_saving">已开启节电模式。可能需要在目标时间前充电。</string>
+    <string name="power_target_on_track">预计续航时间可达到目标。</string>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="walk_estimate_steps">걸음 수와 방향으로 추정</string>
+    <string name="walk_estimate_uwb">걸음·방향·UWB 거리로 추정</string>
+    <string name="walk_estimate_radio">걸음·방향·블루투스 거리로 추정</string>
+    <string name="walk_estimate_conflict">거리 측정값이 맞지 않아 걸음 수와 방향으로 표시합니다.</string>
+    <string name="battery_profile_title">이 기기의 배터리 사용 시간</string>
+    <string name="battery_profile_screen_on">화면 켬</string>
+    <string name="battery_profile_screen_off">화면 끔</string>
+    <string name="battery_profile_saver">화면 켬 · 절전</string>
+    <string name="battery_profile_learning">%1$s · 방전 기록을 모으는 중</string>
+    <string name="battery_profile_charging">충전이 끝나면 다시 측정합니다.</string>
+    <string name="battery_profile_estimate">%1$s · 현재 잔량으로 약 %2$d시간 %3$d분 (측정 %4$d회)</string>
+    <string name="sat_role_plan">보조 기기 역할 배치</string>
+    <string name="sat_role_plan_stale">%1$s · 최근 상태 없음</string>
+    <string name="sat_role_plan_pending">%1$s · 기기의 확인을 기다리는 중</string>
+    <string name="sat_role_plan_paused">%1$s · 일부 역할 일시 중지</string>
+    <string name="sat_role_plan_confirmed">%1$s · 역할 확인됨</string>
+    <string name="sat_role_plan_suggest">역할 추천</string>
+    <string name="sat_role_plan_empty">최근 기기 상태와 배정된 역할을 확인했습니다. 추가로 맡길 역할이 없습니다.</string>
+    <string name="sat_role_plan_add">%1$s · %2$s 추가</string>
+    <string name="sat_role_plan_note">연결해 둔 기기에 역할을 추가합니다. 기록을 보내려면 백업 전송을 누르세요.</string>
+    <string name="sat_role_plan_apply">역할 배정</string>
+    <string name="device_auto_assign">역할 자동 전환</string>
+    <string name="device_auto_hint">기기별로 허용한 중계·비콘 감시·AI를 분담합니다. 상태를 6분 넘게 받지 못하면 대기 기기가 이어받습니다.</string>
+    <string name="device_standby">대기 · %1$s</string>
+    <string name="walk_corrected">일행 %1$d명의 거리로 위치 보정</string>
+    <string name="walk_uwb_angle">휴대폰 기준 UWB 각도 · %1$.0f°</string>
+</resources>

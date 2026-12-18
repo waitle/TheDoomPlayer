@@ -10,4 +10,6 @@
     <string name="bk_cancel">لغو</string>
     <string name="bk_restore_failed">این فایل نسخه پشتیبان این برنامه نیست یا آسیب دیده است. چیزی تغییر نکرد.</string>
     <string name="bk_busy_checkin">یک بررسی بازگشت در حال اجراست. پیش از بازیابی آن را تمام کنید، چون برنامه دوباره راه‌اندازی می‌شود.</string>
+    <string name="bk_recovery_pending">بازیابی انجام نشد. برنامه برای بازگرداندن سوابق قبلی شما دوباره راه‌اندازی می‌شود.</string>
+    <string name="bk_busy_track">مسیری در حال ثبت یا بازیابی است. پس از پایان دوباره تلاش کنید.</string>
 </resources>

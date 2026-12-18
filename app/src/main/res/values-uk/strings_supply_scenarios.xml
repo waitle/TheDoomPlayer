@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sf_title">Прогноз запасів</string>
+    <string name="sf_assumptions">Розрахунок ґрунтується на запасах і денному споживанні. Зміни діють лише в цьому розрахунку.</string>
+    <string name="sf_days">Приблизно %1$s дн.</string>
+    <string name="sf_hours">Приблизно %1$s год</string>
+    <string name="sf_unknown">Невідомо</string>
+    <string name="sf_stock_result">%1$s · %2$s</string>
+    <string name="sf_missing_rates">Денне споживання не вказано для %1$d позицій</string>
+    <string name="sf_expired">Виключено позицій з простроченою або некоректною датою: %1$d</string>
+    <string name="sf_power_result">Телефон %1$d%% · %2$s</string>
+    <string name="sf_battery_unknown">Заряд телефона невідомий</string>
+    <string name="sf_bank_result">Павербанк · близько %1$s повних заряджань</string>
+    <string name="sf_people">Людей (у перерахунку на дорослих)</string>
+    <string name="sf_activity">Коефіцієнт активності</string>
+    <string name="sf_power_inputs">Умови енергоспоживання</string>
+    <string name="sf_power_assumptions">Змініть приклади значень з урахуванням телефона й часу використання карт або зв’язку.</string>
+    <string name="sf_idle" formatted="false">Розряд в очікуванні (% на годину)</string>
+    <string name="sf_active" formatted="false">Розряд під час роботи (% на годину)</string>
+    <string name="sf_active_hours">Активне використання (годин на день)</string>
+    <string name="sf_bank_wh">Ємність павербанка (Вт·год)</string>
+    <string name="sf_phone_wh">Ємність акумулятора телефона (Вт·год)</string>
+    <string name="sf_efficiency" formatted="false">Ефективність заряджання (%)</string>
+    <string name="sc_title">Додати з фото</string>
+    <string name="sc_hint">Чітко сфотографуйте етикетку корейською або англійською. Перед збереженням звірте назву й дату з пакованням.</string>
+    <string name="sc_working">Читання етикетки…</string>
+    <string name="sc_failed">Не вдалося прочитати фото. Спробуйте інше зображення.</string>
+    <string name="sc_empty">Назву та термін придатності не знайдено.</string>
+    <string name="sc_no_date">Чітко позначений термін придатності не знайдено.</string>
+    <string name="sc_camera">Зробити фото</string>
+    <string name="sc_gallery">Вибрати фото</string>
+    <string name="sc_review">Перевірити позицію</string>
+    <string name="sc_check_before_save">Перед збереженням перевірте назву, кількість і дату.</string>
+    <string name="sf_measured">Застосувати виміряні показники розряду</string>
+</resources>

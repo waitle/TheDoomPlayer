@@ -60,7 +60,7 @@ data class Room(
 /** 대화방 목록·머리에 붙이는 표시. 공개(아무나 읽음), 비공개 그룹(초대받은 사람만), 1:1. */
 enum class RoomVisibility { PUBLIC, PRIVATE_GROUP, DIRECT }
 
-enum class MsgStatus { RECEIVED, WAITING, FORWARDED, DELIVERED }
+enum class MsgStatus { RECEIVED, WAITING, FORWARDED, DELIVERED, NO_LONGER_QUEUED }
 
 data class ChatMessage(
     val id: String,
@@ -187,7 +187,7 @@ class MeshEngine(
      * 아직 이웃에게 넘어가지 않은 내 메시지의 ID. 라우터는 남의 것까지 중계하는 패킷마다 [onForwarded] 를 부르므로,
      * 그때마다 모든 대화를 훑지 않도록 여기에 있는 것만 찾아본다. 지운 메시지의 ID가 남아 있어도 찾지 못할 뿐이다.
      */
-    private val myUnforwarded = HashSet<String>()
+    private val myUnforwarded = HashMap<String, String>()
 
     /** 상대(공개키)별로 가장 최근에 본 표시 이름과 그 시각. 메모리에만 두며 기록에서 다시 만든다. */
     private val latestNicks = object : LinkedHashMap<String, Pair<String, Long>>(16, 0.75f, true) {
@@ -306,6 +306,21 @@ class MeshEngine(
 
     // ---------- 보내기 ----------
 
+    internal fun sendFamilyPlan(roomId: String, plan: FamilyBundle): ChatMessage? {
+        val room = rooms[roomId]?.takeIf { it.supportsBoard } ?: return null
+        val body = plan.encode()
+        val checked = FamilyBundle.decode(body) ?: return null
+        return sendAndRecord(room, MessageKind.FAMILY_PLAN, body, checked.label, null, null, body)
+    }
+
+    internal fun confirmFamilySave(roomId: String, planId: String): ChatMessage? {
+        val room = rooms[roomId]?.takeIf { it.supportsBoard } ?: return null
+        val plan = messages(roomId).firstOrNull { it.id == planId && !it.mine && it.kind == MessageKind.FAMILY_PLAN } ?: return null
+        if (!room.boardMember(plan.senderPub, identity.publicHex)) return null
+        val body = planId.unhex()
+        return sendAndRecord(room, MessageKind.FAMILY_SAVED, body, planId.take(8), null, null, body)
+    }
+
     fun sendText(roomId: String, text: String): ChatMessage? {
         val trimmed = text.trim()
         if (trimmed.isEmpty() || trimmed.toByteArray(Charsets.UTF_8).size > MAX_TEXT_BYTES) return null
@@ -317,6 +332,7 @@ class MeshEngine(
 
     fun sendLocation(roomId: String, lat: Double, lon: Double, note: String = ""): ChatMessage? {
         val room = rooms[roomId]?.takeIf { it.canPost } ?: return null
+        if (lat !in -90.0..90.0 || lon !in -180.0..180.0) return null
         val kind = if (room.kind == RoomKind.SOS) MessageKind.SOS else MessageKind.LOCATION
         return sendAndRecord(room, kind, encodeLocationBody(lat, lon, note), note, lat, lon)
     }
@@ -439,8 +455,8 @@ class MeshEngine(
         val cap = if (ephemeral) MeshPacket.MAX_SIGNAL_TTL else MeshPacket.MAX_TTL
         val (packet, _) = buildPacket(room, MessageKind.SATELLITE, body, type, ttl.coerceIn(1, cap))
         knownIds += packet.idHex
-        publishReady(packet)
-        return true
+        val links = publishReady(packet)
+        return !ephemeral || links > 0
     }
 
     fun sendBoard(roomId: String, body: ByteArray, ephemeral: Boolean): Boolean {
@@ -463,9 +479,9 @@ class MeshEngine(
     }
 
     // Commit all chain steps (including a batch of photo fragments) before transmission.
-    private fun publishReady(packet: MeshPacket) {
+    private fun publishReady(packet: MeshPacket): Int {
         if (chainsChanged) persist()
-        publish(packet)
+        return publish(packet)
     }
 
     private fun buildPacket(
@@ -490,24 +506,32 @@ class MeshEngine(
 
     /** 라우터가 패킷을 인접 기기로 넘겼을 때 호출한다. */
     fun onForwarded(msgIdHex: String) {
-        if (msgIdHex !in myUnforwarded) return
-        updateMyStatus(msgIdHex, MsgStatus.FORWARDED)
+        val roomId = myUnforwarded[msgIdHex] ?: return
+        updateMyStatus(roomId, msgIdHex, MsgStatus.FORWARDED)
     }
 
-    private fun isUnforwarded(m: ChatMessage) = m.mine && m.status.ordinal < MsgStatus.FORWARDED.ordinal
+    internal fun onDiscarded(msgIdHex: String) {
+        val roomId = myUnforwarded[msgIdHex] ?: return
+        updateMyStatus(roomId, msgIdHex, MsgStatus.NO_LONGER_QUEUED)
+    }
 
-    private fun updateMyStatus(msgIdHex: String, status: MsgStatus) {
-        messages.forEach { (roomId, list) ->
-            val index = list.indexOfFirst { it.id == msgIdHex && it.mine }
-            if (index < 0) return@forEach
-            val current = list[index]
-            if (current.status.ordinal >= status.ordinal) return
-            list[index] = current.copy(status = status)
-            myUnforwarded -= msgIdHex
-            storage.appendRoomLog(roomId, JSONObject().put("status", msgIdHex).put("value", status.name).toString())
-            listener.onMessagesChanged(roomId)
-            return
-        }
+    internal fun reconcilePending(isQueued: (String) -> Boolean) {
+        myUnforwarded.keys.filterNot(isQueued).forEach(::onDiscarded)
+    }
+
+    private fun isUnforwarded(m: ChatMessage) = m.mine && m.status == MsgStatus.WAITING
+
+    private fun updateMyStatus(roomId: String, msgIdHex: String, status: MsgStatus) {
+        val list = messages[roomId] ?: return
+        val index = list.indexOfFirst { it.id == msgIdHex && it.mine }
+        if (index < 0) return
+        val current = list[index]
+        if (current.status == status || current.status == MsgStatus.DELIVERED) return
+        if (status != MsgStatus.DELIVERED && current.status != MsgStatus.WAITING) return
+        storage.appendRoomLog(roomId, JSONObject().put("status", msgIdHex).put("value", status.name).toString())
+        list[index] = current.copy(status = status)
+        myUnforwarded -= msgIdHex
+        listener.onMessagesChanged(roomId)
     }
 
     // ---------- 받기 ----------
@@ -579,8 +603,11 @@ class MeshEngine(
             }
             MessageKind.TEXT, MessageKind.LOCATION, MessageKind.SOS,
             MessageKind.PLACE, MessageKind.ROUTE, MessageKind.IMAGE -> onChat(room, packet, inner, senderHex)
+            MessageKind.FAMILY_PLAN, MessageKind.FAMILY_SAVED -> if (room.boardMember(senderHex, identity.publicHex)) {
+                onChat(room, packet, inner, senderHex)
+            }
             MessageKind.RECEIPT -> if (room.kind == RoomKind.DM && inner.body.size == MeshPacket.ID_SIZE) {
-                updateMyStatus(inner.body.hex(), MsgStatus.DELIVERED)
+                updateMyStatus(room.id, inner.body.hex(), MsgStatus.DELIVERED)
             }
             MessageKind.ROSTER -> if (room.kind == RoomKind.GROUP) onRoster(room, inner, senderHex)
             MessageKind.GROUP_KEY -> if (room.kind == RoomKind.DM) onGroupKey(inner, senderHex)
@@ -596,6 +623,18 @@ class MeshEngine(
         if ((inner.kind == MessageKind.SOS) != (room.kind == RoomKind.SOS)) return
         var data: ByteArray? = null
         val parsed = when (inner.kind) {
+            MessageKind.FAMILY_PLAN -> {
+                val plan = FamilyBundle.decode(inner.body) ?: return
+                data = inner.body
+                Triple(plan.label, null, null)
+            }
+            MessageKind.FAMILY_SAVED -> {
+                if (inner.body.size != MeshPacket.ID_SIZE) return
+                val id = inner.body.hex()
+                if (messages(room.id).none { it.id == id && it.kind == MessageKind.FAMILY_PLAN && it.mine }) return
+                data = inner.body
+                Triple(id.take(8), null, null)
+            }
             MessageKind.TEXT -> {
                 if (inner.body.size > MAX_TEXT_BYTES) return
                 Triple<String, Double?, Double?>(inner.body.toString(Charsets.UTF_8), null, null)
@@ -703,7 +742,7 @@ class MeshEngine(
     private fun append(roomId: String, message: ChatMessage) {
         val list = messages.getOrPut(roomId) { mutableListOf() }
         MessageOrder.insert(list, message)
-        if (isUnforwarded(message)) myUnforwarded.add(message.id)
+        if (isUnforwarded(message)) myUnforwarded[message.id] = roomId
         storage.appendRoomLog(roomId, messageToJson(message).toString())
         // 다시 쓰기는 줄마다 Keystore를 거쳐 느리므로 메시지마다 하지 않고 모아서 한다.
         val limit = if (rooms[roomId]?.isOpenToStrangers == true) MAX_MESSAGES_OPEN_ROOM else MAX_MESSAGES_PER_ROOM
@@ -973,7 +1012,7 @@ class MeshEngine(
             }
         }
         messages[roomId] = list
-        list.filter(::isUnforwarded).forEach { myUnforwarded.add(it.id) }
+        list.filter(::isUnforwarded).forEach { myUnforwarded[it.id] = roomId }
     }
 
     private fun roomToJson(r: Room) = JSONObject()

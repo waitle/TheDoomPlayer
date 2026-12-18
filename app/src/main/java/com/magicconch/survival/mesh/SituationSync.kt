@@ -14,7 +14,7 @@ internal class SituationSync(
     private val snapshot = MutableStateFlow<List<SituationRecord>>(emptyList())
     val records = snapshot.asStateFlow()
     private val limited = mutableMapOf<String, Long>()
-    private var lastInventory = Long.MIN_VALUE
+    private var lastInventory: Long? = null
 
     fun load() {
         val bytes = loadBytes() ?: return
@@ -82,13 +82,16 @@ internal class SituationSync(
         return true
     }
 
-    fun announce() {
+    /** Zero after announcing, or the delay until a reconnect can announce again. */
+    fun announce(): Long {
         val now = clock()
-        if (lastInventory != Long.MIN_VALUE && now in lastInventory until lastInventory + 15_000) return
+        val sinceLast = lastInventory?.let { now - it }
+        if (sinceLast != null && sinceLast in 0 until SYNC_INTERVAL_MS) return SYNC_INTERVAL_MS - sinceLast
         lastInventory = now
         ledger.all.groupBy { it.roomId }.forEach { (roomId, rows) ->
             engine().sendBoard(roomId, byteArrayOf(SUMMARY) + summary(rows), true)
         }
+        return 0
     }
 
     fun receive(room: Room, peer: String, bytes: ByteArray) {
@@ -162,6 +165,7 @@ internal class SituationSync(
 
     companion object {
         private const val BUCKETS = 8
+        private const val SYNC_INTERVAL_MS = 15_000L
         private const val HASH = 8
         private const val SUMMARY: Byte = 4
         private const val RANGES: Byte = 5

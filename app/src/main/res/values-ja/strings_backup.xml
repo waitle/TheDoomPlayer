@@ -10,4 +10,6 @@
     <string name="bk_cancel">キャンセル</string>
     <string name="bk_restore_failed">このアプリのバックアップではないか、ファイルが破損しています。変更は行われていません。</string>
     <string name="bk_busy_checkin">帰還チェックが実行中です。アプリが再起動するため、復元の前に終了してください。</string>
+    <string name="bk_recovery_pending">復元に失敗しました。以前の記録を戻すため、アプリを再起動します。</string>
+    <string name="bk_busy_track">経路を記録中または復元中です。完了後にもう一度お試しください。</string>
 </resources>

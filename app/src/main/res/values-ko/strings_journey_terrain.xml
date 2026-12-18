@@ -1,0 +1,7 @@
+<resources>
+    <string name="jt_stats">고도 %1$d~%2$d m · 구간 최대 오르막 경사 %3$.1f%%</string>
+    <string name="jt_legend">세로선은 하루 일정 경계 %1$d곳, 점은 지도상 식수대 %2$d곳입니다.</string>
+    <string name="jt_incomplete">고도 자료가 없는 구간은 선이 끊겨 있습니다.</string>
+    <string name="jt_flats">평탄지 후보 %1$d곳 보기</string>
+    <string name="jt_warning">지도와 고도로 추정한 지점입니다. 접근 가능 여부, 야영 허가, 주변 위험과 지면 상태를 직접 확인하세요.</string>
+</resources>

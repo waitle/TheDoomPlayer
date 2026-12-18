@@ -1,0 +1,16 @@
+<resources>
+    <string name="jp_title">Ekip ve yük dağılımı</string>
+    <string name="jp_add">Kişi ekle</string>
+    <string name="jp_pace">Hız (km/sa)</string>
+    <string name="jp_base">Temel yük (kg)</string>
+    <string name="jp_limit">Sınır (kg)</string>
+    <string name="jp_pick">Temel yüke eklenecekleri seçin. Hesapta en yavaş kişi ve en ağır çanta kullanılır.</string>
+    <string name="jp_clear">Mevcut olmayan %1$d öğeyi kaldır</string>
+    <string name="jp_power">Günlük · bekleme %1$s, yürüyüş %2$s %%/sa · verim %%70</string>
+    <string name="jp_cap">Su kapasitesi aşıldı · %1$s L</string>
+    <string name="jp_check">Hızı, miktarları, ağırlığı ve sınırları kontrol edin.</string>
+    <string name="jp_checklist">Yola çıkmadan önce</string>
+    <string name="jp_water">Su · toplam %1$s L, olası ikmaller arasında en fazla %2$s L</string>
+    <string name="jp_extra">Eksik %1$s</string>
+    <string name="jp_energy">Yol %1$s sa · pil %2$s</string>
+</resources>

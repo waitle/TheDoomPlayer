@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="jr_short">הכי קצר</string>
+    <string name="jr_supply">עדיפות לאספקה</string>
+    <string name="jr_easy">פחות מאמץ</string>
+    <string name="jr_water_unknown">מים · לא ידוע אם ראויים לשתייה</string>
+    <string name="jr_transit">תחבורה</string>
+    <string name="jr_town">יישוב</string>
+    <string name="jr_flat">שטח מישורי · לא אומת</string>
+    <string name="jr_gap">המקטע הארוך ביותר בלי מים %1$s</string>
+    <string name="jr_replan">תכנון מחדש</string>
+    <string name="jr_required">נפח מים לקבוצה בהנחה שניתן למלא · %1$s</string>
+    <string name="jr_return">נקודת החזרה המשוערת ליום הראשון · %1$s מההתחלה</string>
+    <string name="jr_partial">התכנון מסתיים לפני היעד.</string>
+    <string name="jr_dry">ייתכן מחסור במים או במקום לנשיאתם.</string>
+    <string name="jr_late">שעות האור מגבילות את זמן ההליכה.</string>
+    <string name="jr_no_camp">לא נמצאה אפשרות לינה</string>
+    <string name="jr_food">המזון עלול להיגמר לפני ההגעה.</string>
+    <string name="jr_battery">הסוללה עלולה להתרוקן לפני ההגעה.</string>
+    <string name="jr_verify">המפה עשויה להיות ישנה. יש לבדוק גישה, איכות מים ואישור לינה.</string>
+    <string name="jr_water_use">צריכת מים צפויה לקבוצה · %1$s</string>
+    <string name="jr_night">לינה אפשרית</string>
+    <string name="jr_spares">אפשרויות נוספות</string>
+    <string name="jr_refill">אספקה אפשרית</string>
+    <string name="jr_exit">יציאה אפשרית</string>
+    <string name="jr_detour">הלוך ושוב +%1$s</string>
+    <string name="jr_offset">בקו ישר %1$s · הגישה לא אומתה</string>
+    <string name="jr_exclude">להחריג</string>
+    <string name="jr_others">מקומות נוספים במקטע</string>
+    <string name="jr_same">אותו מסלול כמו %1$s</string>
+</resources>

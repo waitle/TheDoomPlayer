@@ -34,6 +34,7 @@ import com.magicconch.survival.R
 import com.magicconch.survival.location.Geo
 import com.magicconch.survival.location.WaypointTypes
 import com.magicconch.survival.mesh.ChatMessage
+import com.magicconch.survival.mesh.LocationStamp
 import com.magicconch.survival.mesh.MeshEngine
 import com.magicconch.survival.mesh.MessageKind
 import com.magicconch.survival.mesh.Room
@@ -83,7 +84,6 @@ fun MessageActionHost(room: Room, message: ChatMessage, onDismiss: () -> Unit) {
     val savedToast = stringResource(R.string.ms_toast_waypoint_saved)
     val photoSavedToast = stringResource(R.string.ms_viewer_saved)
     val photoFailedToast = stringResource(R.string.ms_viewer_save_failed)
-    val forwardedToast = stringResource(R.string.ms_forward_sent)
     val copyLabel = stringResource(R.string.ms_channel_message)
     val placeDefaultName = stringResource(R.string.ms_place_default_name)
 
@@ -153,7 +153,6 @@ fun MessageActionHost(room: Room, message: ChatMessage, onDismiss: () -> Unit) {
                                     .tile(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(10.dp))
                                     .clickable {
                                         forward(app, message, target.id)
-                                        ctx.toast(forwardedToast)
                                         onDismiss()
                                     }
                                     .padding(12.dp),
@@ -183,7 +182,7 @@ fun MessageActionHost(room: Room, message: ChatMessage, onDismiss: () -> Unit) {
         MenuStage.INFO -> {
             val time = remember(message.timestamp) { DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.MEDIUM).format(Date(message.timestamp)) }
             val fingerprint = remember(message.senderPub) { fingerprintOf(message.senderPub.unhex()) }
-            val state = if (message.mine) statusLabel(message.status, room) else stringResource(R.string.ms_status_received)
+            val state = if (message.mine) statusLabel(message.status) else stringResource(R.string.ms_status_received)
             AlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.ms_menu_info)) },
@@ -214,7 +213,7 @@ private fun MenuRow(label: String, danger: Boolean = false, onClick: () -> Unit)
 private fun forward(app: com.magicconch.survival.SurvivalApp, m: ChatMessage, targetRoomId: String) {
     when (m.kind) {
         MessageKind.TEXT -> app.mesh.sendText(targetRoomId, m.text)
-        MessageKind.LOCATION -> app.mesh.sendLocation(targetRoomId, m.lat!!, m.lon!!)
+        MessageKind.LOCATION -> app.mesh.sendLocation(targetRoomId, m.lat!!, m.lon!!, LocationStamp.read(m.text))
         MessageKind.PLACE -> app.mesh.sendPlace(
             targetRoomId, m.text.substringAfter('\n', ""), m.text.substringBefore('\n'), m.lat!!, m.lon!!,
         )

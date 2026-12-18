@@ -1,0 +1,12 @@
+<resources>
+    <string name="diag_title">端末の診断</string>
+    <string name="diag_sub">GPS・気圧・コンパス・カメラ・Bluetooth</string>
+    <string name="diag_missing">センサーなし</string>
+    <string name="diag_no_signal">信号待ち</string>
+    <string name="diag_failed">使用中または検査失敗</string>
+    <string name="diag_received">受信を確認</string>
+    <string name="diag_camera">背面カメラ</string>
+    <string name="diag_camera_hint">画像を保存せず1フレームだけ確認します。</string>
+    <string name="diag_test">検査</string>
+    <string name="diag_gps">±%1$d m · %2$d秒前</string>
+</resources>

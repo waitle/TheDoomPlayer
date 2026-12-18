@@ -215,7 +215,7 @@ fun ToolBarActions(content: @Composable RowScope.() -> Unit) {
  * 그것부터 닫고, 그런 것이 없을 때만 [onBack] 으로 도구 화면을 나간다.
  */
 @Composable
-fun ToolFrame(onBack: () -> Unit, content: @Composable () -> Unit) {
+fun ToolFrame(onBack: () -> Unit, wide: Boolean = false, content: @Composable () -> Unit) {
     val bar = remember { ToolBarState() }
     val dispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
     Column(Modifier.fillMaxSize()) {
@@ -228,7 +228,7 @@ fun ToolFrame(onBack: () -> Unit, content: @Composable () -> Unit) {
         }
         // 태블릿에서는 한 단짜리 도구 화면이 화면 끝까지 늘어지지 않게 읽기 좋은 폭으로 가운데에 둔다.
         CompositionLocalProvider(LocalToolBar provides bar) {
-            Box(Modifier.weight(1f).fillMaxWidth()) { ReadableWidth(content) }
+            Box(Modifier.weight(1f).fillMaxWidth()) { if (wide) content() else ReadableWidth(content) }
         }
     }
 }

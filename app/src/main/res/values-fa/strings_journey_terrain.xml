@@ -1,0 +1,7 @@
+<resources>
+    <string name="jt_stats">ارتفاع %1$d تا %2$d متر · بیشترین شیب سربالایی اندازه‌گیری‌شده %3$.1f%%</string>
+    <string name="jt_legend">خط‌ها پایان روزها (%1$d) و نقطه‌ها آبخوری‌های نقشه (%2$d) را نشان می‌دهند.</string>
+    <string name="jt_incomplete">در بخش‌های خالی دادهٔ ارتفاع وجود ندارد.</string>
+    <string name="jt_flats">نمایش زمین‌های احتمالاً هموار (%1$d)</string>
+    <string name="jt_warning">برآورد بر اساس نقشه و ارتفاع است. دسترسی، مجوز چادر زدن، خطرات و وضعیت زمین را در محل بررسی کنید.</string>
+</resources>

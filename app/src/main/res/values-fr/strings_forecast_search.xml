@@ -1,0 +1,11 @@
+<resources>
+    <string name="fs_outage">Panne de courant</string>
+    <string name="fs_water">Coupure d’eau</string>
+    <string name="fs_flood">Inondation</string>
+    <string name="fs_hike">Randonnée</string>
+    <string name="fs_date_limit">Quantité limitée par la date de péremption pour %1$d articles</string>
+    <string name="fs_other">Autres usages par jour (heures)</string>
+    <string name="fs_time_limit">Le total ne peut pas dépasser 24 heures par jour.</string>
+    <string name="fs_send">Envoyer le calcul à l’IA</string>
+    <string name="fs_prompt">Quelle ressource sera épuisée en premier et comment l’économiser ?</string>
+</resources>

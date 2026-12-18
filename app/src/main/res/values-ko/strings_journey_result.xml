@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="jr_short">최단 거리</string>
+    <string name="jr_supply">보급 우선</string>
+    <string name="jr_easy">체력 절약</string>
+    <string name="jr_water_unknown">물 공급원 · 음용 미확인</string>
+    <string name="jr_transit">대중교통</string>
+    <string name="jr_town">마을</string>
+    <string name="jr_flat">평탄지 · 이용 미확인</string>
+    <string name="jr_gap">식수대 없는 최장 구간 %1$s</string>
+    <string name="jr_replan">다시 계획</string>
+    <string name="jr_required">보충이 가능할 때 필요한 일행 전체 물통 용량 · %1$s</string>
+    <string name="jr_return">첫날 예상 반환점 · 출발지에서 %1$s</string>
+    <string name="jr_partial">일정이 목적지까지 이어지지 않습니다.</string>
+    <string name="jr_dry">식수나 물통 용량이 부족할 수 있습니다.</string>
+    <string name="jr_late">일몰 전에 멈추도록 이동 시간을 줄였습니다.</string>
+    <string name="jr_no_camp">숙박 후보 없음</string>
+    <string name="jr_food">도착 전에 식량이 부족할 수 있습니다.</string>
+    <string name="jr_battery">도착 전에 배터리가 소진될 수 있습니다.</string>
+    <string name="jr_verify">지도 정보는 오래됐을 수 있습니다. 접근 가능 여부, 수질과 숙박 허가를 확인하세요.</string>
+    <string name="jr_water_use">일행 전체 예상 물 사용량 · %1$s</string>
+    <string name="jr_night">숙박 후보</string>
+    <string name="jr_spares">다른 후보</string>
+    <string name="jr_refill">보급 후보</string>
+    <string name="jr_exit">중도 이탈 후보</string>
+    <string name="jr_detour">왕복 +%1$s</string>
+    <string name="jr_offset">직선 %1$s · 접근 미확인</string>
+    <string name="jr_exclude">제외</string>
+    <string name="jr_others">이 구간의 다른 장소</string>
+    <string name="jr_same">%1$s와 같은 길</string>
+</resources>

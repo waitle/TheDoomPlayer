@@ -1,0 +1,7 @@
+<resources>
+    <string name="jt_stats">Yükseklik %1$d–%2$d m · Ölçülen en dik çıkış %3$.1f%%</string>
+    <string name="jt_legend">Çizgiler: %1$d gün geçişi · Noktalar: haritada %2$d içme suyu çeşmesi</string>
+    <string name="jt_incomplete">Boşluklar yükseklik verisi eksik olan yerleri gösterir.</string>
+    <string name="jt_flats">Olası düz alanlar (%1$d)</string>
+    <string name="jt_warning">Harita ve yükseklik verilerine dayalı tahminlerdir. Erişimi, kamp iznini, tehlikeleri ve zemini yerinde kontrol edin.</string>
+</resources>

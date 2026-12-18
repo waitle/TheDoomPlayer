@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_batch_hint">Сфотографуйте назву, кількість і термін придатності кожного товару. Перевірте нерозбірливі дані перед збереженням.</string>
+    <string name="sc_auto">Автоматично зберегти нові товари з чіткими етикетками на цьому фото</string>
+    <string name="sc_duplicate">У запасах уже є схожий товар</string>
+    <string name="sc_saved">Додано позицій: %1$d</string>
+</resources>

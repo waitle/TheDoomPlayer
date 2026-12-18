@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sf_title">남은 사용 시간 계산</string>
+    <string name="sf_assumptions">등록한 물품과 하루 소모량으로 계산합니다. 여기서 바꾼 값은 이번 계산에만 적용됩니다.</string>
+    <string name="sf_days">약 %1$s일</string>
+    <string name="sf_hours">약 %1$s시간</string>
+    <string name="sf_unknown">알 수 없음</string>
+    <string name="sf_stock_result">%1$s · %2$s</string>
+    <string name="sf_missing_rates">하루 소모량 미등록 %1$d개</string>
+    <string name="sf_expired">기한이 지났거나 잘못 입력된 항목 %1$d개 제외</string>
+    <string name="sf_power_result">휴대폰 %1$d%% · %2$s</string>
+    <string name="sf_battery_unknown">휴대폰 배터리 확인 불가</string>
+    <string name="sf_bank_result">보조배터리 · 약 %1$s회 완충분</string>
+    <string name="sf_people">환산 인원(성인 기준)</string>
+    <string name="sf_activity">활동량 배율</string>
+    <string name="sf_power_inputs">전력 사용 조건</string>
+    <string name="sf_power_assumptions">소모율은 예시입니다. 기기와 지도·통신 사용 시간에 맞게 조절하세요.</string>
+    <string name="sf_idle" formatted="false">대기 중 소모율(%/시간)</string>
+    <string name="sf_active" formatted="false">사용 중 소모율(%/시간)</string>
+    <string name="sf_active_hours">하루 사용 시간</string>
+    <string name="sf_bank_wh">보조배터리 용량(Wh)</string>
+    <string name="sf_phone_wh">휴대폰 배터리 용량(Wh)</string>
+    <string name="sf_efficiency" formatted="false">충전 효율(%)</string>
+    <string name="sc_title">사진으로 물품 등록</string>
+    <string name="sc_hint">한글 또는 영문 제품명이 잘 보이게 찍으세요. 저장 전에 이름과 날짜를 포장과 비교하세요.</string>
+    <string name="sc_working">포장 글자 읽는 중…</string>
+    <string name="sc_failed">사진을 읽을 수 없습니다. 다른 사진으로 시도하세요.</string>
+    <string name="sc_empty">제품명이나 날짜를 찾지 못했습니다.</string>
+    <string name="sc_no_date">소비·유통기한으로 표시된 날짜를 찾지 못했습니다.</string>
+    <string name="sc_camera">사진 찍기</string>
+    <string name="sc_gallery">사진 고르기</string>
+    <string name="sc_review">물품 확인</string>
+    <string name="sc_check_before_save">저장하기 전에 이름·수량·기한을 확인하세요.</string>
+    <string name="sf_measured">이 기기에서 잰 소모율 적용</string>
+</resources>

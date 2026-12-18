@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sf_title">Autonomía de recursos</string>
+    <string name="sf_assumptions">Las estimaciones usan tus existencias y el consumo diario. Los cambios aquí solo afectan a esta estimación.</string>
+    <string name="sf_days">Unos %1$s días</string>
+    <string name="sf_hours">Unas %1$s h</string>
+    <string name="sf_unknown">Desconocido</string>
+    <string name="sf_stock_result">%1$s · %2$s</string>
+    <string name="sf_missing_rates">Falta el consumo diario de %1$d artículos</string>
+    <string name="sf_expired">Se excluyeron %1$d artículos con fecha vencida o no válida</string>
+    <string name="sf_power_result">Teléfono %1$d%% · %2$s</string>
+    <string name="sf_battery_unknown">Batería del teléfono desconocida</string>
+    <string name="sf_bank_result">Batería externa · unas %1$s cargas completas</string>
+    <string name="sf_people">Personas (equivalente en adultos)</string>
+    <string name="sf_activity">Factor de actividad</string>
+    <string name="sf_power_inputs">Supuestos de consumo eléctrico</string>
+    <string name="sf_power_assumptions">Ajusta estos valores de ejemplo según tu teléfono y el uso de mapas o comunicaciones.</string>
+    <string name="sf_idle" formatted="false">Consumo en reposo (% por hora)</string>
+    <string name="sf_active" formatted="false">Consumo en uso (% por hora)</string>
+    <string name="sf_active_hours">Uso activo (horas al día)</string>
+    <string name="sf_bank_wh">Capacidad de la batería externa (Wh)</string>
+    <string name="sf_phone_wh">Capacidad de la batería del teléfono (Wh)</string>
+    <string name="sf_efficiency" formatted="false">Eficiencia de carga (%)</string>
+    <string name="sc_title">Añadir desde una foto</string>
+    <string name="sc_hint">Fotografía con claridad la etiqueta en coreano o inglés. Comprueba el nombre y la fecha en el envase antes de guardar.</string>
+    <string name="sc_working">Leyendo la etiqueta…</string>
+    <string name="sc_failed">No se pudo leer la foto. Prueba con otra imagen.</string>
+    <string name="sc_empty">No se encontró ningún nombre ni fecha de caducidad.</string>
+    <string name="sc_no_date">No se encontró una fecha de caducidad identificada con claridad.</string>
+    <string name="sc_camera">Hacer foto</string>
+    <string name="sc_gallery">Elegir foto</string>
+    <string name="sc_review">Revisar artículo</string>
+    <string name="sc_check_before_save">Comprueba el nombre, la cantidad y la fecha antes de guardar.</string>
+    <string name="sf_measured">Usar el consumo medido</string>
+</resources>

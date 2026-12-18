@@ -1,0 +1,13 @@
+<resources>
+    <string name="jy_library">برنامه‌های ذخیره‌شده</string>
+    <string name="jy_empty">برای باز کردن آفلاین، برنامه را ذخیره کنید.</string>
+    <string name="jy_saved">برنامه ذخیره شد.</string>
+    <string name="jy_io_error">باز کردن یا ذخیره برنامه ممکن نیست. فایل و فضای آزاد را بررسی کنید.</string>
+    <string name="jy_import">برنامه پیاده‌روی وارد شود؟</string>
+    <string name="jy_review">تاریخ‌ها، مکان‌ها و دسترسی را بررسی کنید.</string>
+    <string name="jy_scope">این فایل شامل نام و مختصات مبدأ، مقصد و توقف‌ها، همه مسیرها، زمان‌بندی و برآورد منابع گروه است.</string>
+    <string name="jy_file">اشتراک فایل برنامه</string>
+    <string name="jy_export">خروجی فایل</string>
+    <string name="jy_private">ارسال مسیر به گفتگوی خصوصی</string>
+    <string name="jy_mesh_scope">فقط مسیر انتخابی با حداکثر %1$d نقطه فرستاده می‌شود. برای برنامه کامل فایل را به اشتراک بگذارید.</string>
+</resources>

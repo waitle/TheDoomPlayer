@@ -1,0 +1,13 @@
+<resources>
+    <string name="jy_library">Planes guardados</string>
+    <string name="jy_empty">Guarda un plan para abrirlo sin conexión.</string>
+    <string name="jy_saved">Plan guardado.</string>
+    <string name="jy_io_error">No se pudo abrir o guardar el plan. Revisa el archivo y el espacio libre.</string>
+    <string name="jy_import">¿Importar el plan a pie?</string>
+    <string name="jy_review">Comprueba fechas, lugares y disponibilidad.</string>
+    <string name="jy_scope">El archivo incluye nombres y coordenadas de origen, destino y paradas, todas las rutas, horarios y recursos estimados del grupo.</string>
+    <string name="jy_file">Compartir archivo del plan</string>
+    <string name="jy_export">Exportar a un archivo</string>
+    <string name="jy_private">Enviar ruta al chat privado</string>
+    <string name="jy_mesh_scope">Solo se envía el trazado elegido con hasta %1$d puntos. Comparte el archivo para enviar todo el plan.</string>
+</resources>

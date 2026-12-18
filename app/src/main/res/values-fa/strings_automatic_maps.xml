@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tf_auto_maps">همگام‌سازی خودکار نقشه</string>
+    <string name="tf_auto_maps_hint">در هر دو دستگاه فعال کنید. هنگام اتصال دوباره شبکه مش، Wi-Fi Direct نقشه‌های فهرست و فایل‌های مسیریابیِ موجود در یک طرف را به طرف دیگر کپی می‌کند. شاید چند گیگابایت فضا لازم باشد. فایل‌های موجود حفظ می‌شوند.</string>
+</resources>

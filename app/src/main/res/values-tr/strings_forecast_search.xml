@@ -1,0 +1,11 @@
+<resources>
+    <string name="fs_outage">Elektrik kesintisi</string>
+    <string name="fs_water">Su kesintisi</string>
+    <string name="fs_flood">Sel</string>
+    <string name="fs_hike">Doğa yürüyüşü</string>
+    <string name="fs_date_limit">Son kullanma tarihine göre miktarı sınırlanan ürün sayısı: %1$d</string>
+    <string name="fs_other">Günlük diğer kullanım (saat)</string>
+    <string name="fs_time_limit">Toplam günlük kullanım 24 saati aşamaz.</string>
+    <string name="fs_send">Hesabı yapay zekâya gönder</string>
+    <string name="fs_prompt">Önce ne tükenecek ve nasıl tasarruf edebilirim?</string>
+</resources>

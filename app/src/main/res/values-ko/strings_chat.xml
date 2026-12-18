@@ -19,7 +19,7 @@
     <string name="ch_quick_6">불을 피우는 방법</string>
     <string name="ch_quick_7">지진이 났어요</string>
     <string name="ch_quick_8">구조 신호 보내는 법</string>
-    <string name="ch_banner_not_installed">AI 모델이 설치되지 않았습니다. 지금은 가이드 검색 모드입니다.</string>
+    <string name="ch_banner_not_installed">AI 모델이 설치되지 않았습니다. 가이드 검색과 등록 재고 조회는 사용할 수 있습니다.</string>
     <string name="ch_banner_loading">AI 모델을 불러오는 중… (처음엔 수십 초 걸릴 수 있어요)</string>
     <string name="ch_banner_error">모델 로딩 오류: %1$s</string>
     <string name="ch_banner_off">AI가 꺼져 있습니다.</string>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="team_title">Resumen del grupo</string>
+    <string name="team_sub">Mapa, existencias compartidas e historial</string>
+    <string name="team_map">Mapa del grupo</string>
+    <string name="team_summary">%1$d han compartido · Cálculo para %2$d personas</string>
+    <string name="team_publish">Compartir existencias</string>
+    <string name="team_cleared">Existencias compartidas retiradas</string>
+    <string name="team_timeline">Últimas 72 horas</string>
+    <string name="team_consent">Se compartirán nombres, cantidades, fechas de caducidad y consumo diario con este grupo. Solo cuenta la última lista. El historial dura 72 horas.</string>
+    <string name="team_rate">Por persona al día · %1$s</string>
+    <string name="team_pin">Adjuntar lugar guardado (opcional)</string>
+    <string name="team_limit">Selecciona menos productos.</string>
+    <string name="team_clear">Quitar del total</string>
+</resources>

@@ -1,0 +1,16 @@
+<resources>
+    <string name="jp_title">קבוצה וחלוקת ציוד</string>
+    <string name="jp_add">הוספת חבר</string>
+    <string name="jp_pace">קצב (קמ״ש)</string>
+    <string name="jp_base">בסיס (ק״ג)</string>
+    <string name="jp_limit">מגבלה (ק״ג)</string>
+    <string name="jp_pick">בחרו פריטים להוספה למשקל הבסיס. החישוב לפי ההולך האיטי ביותר והתיק הכבד ביותר.</string>
+    <string name="jp_clear">הסרת %1$d פריטים לא זמינים</string>
+    <string name="jp_power">ביום · המתנה %1$s, הליכה %2$s %% לשעה · יעילות טעינה 70%%</string>
+    <string name="jp_cap">חריגה מקיבולת המים · %1$s ל׳</string>
+    <string name="jp_check">בדקו את הקצב, הכמויות, המשקלים והמגבלות.</string>
+    <string name="jp_checklist">לפני היציאה</string>
+    <string name="jp_water">מים · סה״כ %1$s ל׳, עד %2$s ל׳ בין נקודות מילוי אפשריות</string>
+    <string name="jp_extra">חסרים %1$s</string>
+    <string name="jp_energy">מסלול %1$s שעות · סוללה %2$s</string>
+</resources>

@@ -5,11 +5,18 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.BatteryManager
+import android.os.PowerManager
+import android.os.SystemClock
 import com.magicconch.survival.data.Prefs
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
 
-data class BatteryState(val percent: Int, val charging: Boolean, val remainingMin: Int?) {
+data class BatteryState(
+    val percent: Int, val charging: Boolean, val remainingMin: Int?,
+    val normalMinutes: Int? = remainingMin,
+) {
     /** "약 5시간 20분 남음" 같은 표시. 계산 전이면 null. 화면에서 [BatteryText.resolve] 로 문자열로 바꾼다. */
     val remainingText: BatteryText? get() = BatteryEstimator.format(remainingMin, charging)
 
@@ -23,21 +30,45 @@ class BatteryTracker(private val ctx: Context, private val prefs: Prefs) {
     private val estimator = BatteryEstimator()
     private val _state = MutableStateFlow(BatteryState.UNKNOWN)
     val state: StateFlow<BatteryState> = _state
+    private val profile = BatteryUsage()
+    private val _usage = MutableStateFlow<Map<BatteryUse, BatteryEstimate>>(emptyMap())
+    internal val usage: StateFlow<Map<BatteryUse, BatteryEstimate>> = _usage
 
     private val bm = ctx.getSystemService(Context.BATTERY_SERVICE) as? BatteryManager
+    private val pm = ctx.getSystemService(PowerManager::class.java)
+    private var started = false
+    private var recentEstimate = BatteryState.UNKNOWN
+    private var saverActive = false
 
     /** 마지막으로 저장한 표본. 같은 내용을 다시 쓰지 않으려고 둔다. */
     private var saved: String? = null
 
-    fun start() {
+    fun start(scope: CoroutineScope, saver: StateFlow<Boolean>) {
+        if (started) return
+        started = true
+        saverActive = saver.value
         saved = prefs.getString(KEY)
         estimator.restore(saved, System.currentTimeMillis())
+        profile.restore(prefs.getString(PROFILE_KEY))
         val receiver = object : BroadcastReceiver() {
             override fun onReceive(c: Context, intent: Intent) = update(intent)
         }
         // 앱 전체 수명 동안 쓰는 수신기라 해제하지 않는다.
         val sticky = ctx.registerReceiver(receiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
         if (sticky != null) update(sticky)
+        ctx.registerReceiver(object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) = recordUsage(recentEstimate)
+        }, IntentFilter().apply {
+            addAction(Intent.ACTION_SCREEN_ON)
+            addAction(Intent.ACTION_SCREEN_OFF)
+            addAction(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED)
+        })
+        scope.launch {
+            saver.collect {
+                saverActive = it
+                recordUsage(recentEstimate)
+            }
+        }
     }
 
     private fun update(intent: Intent) {
@@ -57,7 +88,29 @@ class BatteryTracker(private val ctx: Context, private val prefs: Prefs) {
         var remaining = if (charging) chargeTimeRemaining(pct) else null
         if (remaining == null) remaining = estimator.remainingMinutes(now, pct, charging)
         if (remaining == null && pct >= 0) remaining = fromCurrentNow(pct, charging)
-        _state.value = BatteryState(pct, charging, remaining)
+        val current = BatteryState(pct, charging, remaining)
+        recentEstimate = current
+        recordUsage(current)
+    }
+
+    private fun recordUsage(state: BatteryState) {
+        val saver = pm.isPowerSaveMode || saverActive
+        val mode = when {
+            !pm.isInteractive -> BatteryUse.SCREEN_OFF
+            saver -> BatteryUse.SAVER
+            else -> BatteryUse.SCREEN_ON
+        }
+        val wall = System.currentTimeMillis()
+        if (profile.add(mode, state.percent, state.charging, SystemClock.elapsedRealtime(), wall)) {
+            prefs.putString(PROFILE_KEY, profile.dump())
+        }
+        val estimates = profile.estimates(state.percent, wall)
+        _usage.value = estimates
+        val learned = estimates[mode]?.minutes
+        _state.value = if (state.charging) state else state.copy(
+            remainingMin = learned ?: state.remainingMin,
+            normalMinutes = estimates[BatteryUse.SCREEN_ON]?.minutes ?: state.remainingMin,
+        )
     }
 
     /** 충전 중이면 시스템이 계산한 완충까지 남은 시간을 먼저 쓴다. 기기가 모르면 null. */
@@ -81,5 +134,6 @@ class BatteryTracker(private val ctx: Context, private val prefs: Prefs) {
 
     private companion object {
         const val KEY = "battery_samples"
+        const val PROFILE_KEY = "battery_usage_profiles"
     }
 }

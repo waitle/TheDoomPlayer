@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="detour_unavailable">Маршруту в обхід вибраної ділянки не знайдено</string>
+    <string name="detour_clear">Скасувати обхід ділянки</string>
+    <string name="detour_reports">Повідомлення про перешкоди на маршруті · %1$d</string>
+    <string name="detour_author_time">%1$s · Час повідомлення %2$s</string>
+    <string name="detour_pick_report">Повідомлення про перешкоди</string>
+    <string name="detour_preview">Порівняти маршрути</string>
+    <string name="detour_radius">Ділянка для обходу · Радіус %1$d м</string>
+    <string name="detour_report_changed">Повідомлення змінено, відкликано або термін його дії минув.</string>
+    <string name="detour_result_only">Обхідний маршрут %1$s</string>
+    <string name="detour_compare">Початковий маршрут %1$s · Обхід %2$s</string>
+    <string name="detour_caution">Маршрут розраховано за завантаженою картою. Перевіряйте стан дороги під час руху.</string>
+    <string name="detour_apply">Вибрати обхід</string>
+    <string name="detour_avoid_here">Обійти цю точку</string>
+    <string name="detour_report_here">Повідомити про перешкоду</string>
+    <string name="detour_readiness_title">Перевірити піший маршрут без інтернету</string>
+    <string name="detour_readiness_save_place">Збережіть пункт призначення на карті, щоб перевірити маршрут.</string>
+    <string name="detour_readiness_map">Відкрити карту</string>
+    <string name="detour_origin">Звідки · %1$s</string>
+    <string name="detour_my_location">Моє місцезнаходження</string>
+    <string name="detour_goal">Куди · %1$s</string>
+    <string name="detour_pick_goal">Вибрати пункт призначення</string>
+    <string name="detour_check_route">Розрахувати без інтернету</string>
+    <string name="detour_readiness_no_fix">Оновіть своє місцезнаходження або виберіть збережену точку старту.</string>
+    <string name="detour_readiness_no_map">Завантажені карти не покривають увесь піший маршрут.</string>
+    <string name="detour_readiness_tiles">Бракує файлів для розрахунку маршруту · %1$s</string>
+    <string name="detour_readiness_ready">Маршрут розраховано без інтернету · %1$s пішки</string>
+    <string name="obstruction_window">Об’їзд пропонується протягом %1$d год після першого повідомлення.</string>
+    <string name="obstruction_until">Об’їзд пропонується до %1$s</string>
+    <string name="obstruction_archive">В архіві · об’їзд більше не пропонується</string>
+    <string name="obstruction_recheck">Повідомлення змінено або застаріло. Перевірте об’їзд.</string>
+</resources>

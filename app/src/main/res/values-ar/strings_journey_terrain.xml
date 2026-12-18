@@ -1,0 +1,7 @@
+<resources>
+    <string name="jt_stats">الارتفاع %1$d–%2$d م · أقصى ميل صعود مقاس %3$.1f%%</string>
+    <string name="jt_legend">الخطوط لنهايات الأيام (%1$d) والنقاط لنوافير الشرب على الخريطة (%2$d)</string>
+    <string name="jt_incomplete">الفجوات تدل على غياب بيانات الارتفاع.</string>
+    <string name="jt_flats">عرض الأراضي المحتمل استواؤها (%1$d)</string>
+    <string name="jt_warning">تقدير حسب الخريطة والارتفاع. تحقّق في الموقع من إمكانية الوصول وتصريح التخييم والمخاطر وحالة الأرض.</string>
+</resources>

@@ -202,7 +202,7 @@ fun AttachFlow(roomId: String, action: AttachAction, onDismiss: () -> Unit) {
 
         AttachStep.PLACES -> {
             val places by app.waypoints.items.collectAsStateWithLifecycle()
-            val placeSent = stringResource(R.string.ms_toast_place_sent)
+            val queueFailed = stringResource(R.string.ms_queue_failed)
             AlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.ms_places_title)) },
@@ -214,8 +214,9 @@ fun AttachFlow(roomId: String, action: AttachAction, onDismiss: () -> Unit) {
                                 Modifier.fillMaxWidth()
                                     .tile(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(10.dp))
                                     .clickable {
-                                        app.mesh.sendPlace(roomId, w.name, w.type, w.lat, w.lon)
-                                        ctx.toast(placeSent)
+                                        app.mesh.sendPlace(roomId, w.name, w.type, w.lat, w.lon) { queued ->
+                                            if (!queued) ctx.toast(queueFailed)
+                                        }
                                         onDismiss()
                                     }
                                     .padding(12.dp),
@@ -233,7 +234,7 @@ fun AttachFlow(roomId: String, action: AttachAction, onDismiss: () -> Unit) {
 
         AttachStep.ROUTES -> {
             val files = remember { app.tracks.saved() }
-            val routeSent = stringResource(R.string.ms_toast_route_sent)
+            val queueFailed = stringResource(R.string.ms_queue_failed)
             AlertDialog(
                 onDismissRequest = onDismiss,
                 title = { Text(stringResource(R.string.ms_routes_title)) },
@@ -246,8 +247,9 @@ fun AttachFlow(roomId: String, action: AttachAction, onDismiss: () -> Unit) {
                                 Modifier.fillMaxWidth()
                                     .tile(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(10.dp))
                                     .clickable(enabled = pts.size >= 2) {
-                                        app.mesh.sendRoute(roomId, f.nameWithoutExtension, pts.map { it.lat to it.lon })
-                                        ctx.toast(routeSent)
+                                        app.mesh.sendRoute(roomId, f.nameWithoutExtension, pts.map { it.lat to it.lon }) { queued ->
+                                            if (!queued) ctx.toast(queueFailed)
+                                        }
                                         onDismiss()
                                     }
                                     .padding(12.dp),

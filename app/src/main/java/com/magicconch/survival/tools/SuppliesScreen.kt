@@ -134,7 +134,7 @@ import java.util.Date
 import java.util.Locale
 
 /** 편집 시트를 여는 이유: 새로 넣기(추천 물품에서 왔으면 [preset]), 또는 [item] 고치기. */
-private data class EditTarget(val item: Supply?, val preset: SupplyPreset? = null)
+private data class EditTarget(val item: Supply?, val preset: SupplyPreset? = null, val draft: SupplyDraft? = null)
 
 private enum class AmountMode { USE, REFILL, SET }
 
@@ -160,7 +160,12 @@ private data class ItemRow(val item: Supply, val nested: Boolean) : ListRow { ov
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SuppliesScreen(onOpenFormula: () -> Unit = {}, initialCategory: String? = null, initialStatus: SupplyStatus = SupplyStatus.ALL) {
+fun SuppliesScreen(
+    onOpenFormula: () -> Unit = {},
+    initialCategory: String? = null,
+    initialStatus: SupplyStatus = SupplyStatus.ALL,
+    initialQuery: String = "",
+) {
     val app = LocalApp.current
     val ctx = LocalContext.current
     val res = LocalResources.current
@@ -170,8 +175,8 @@ fun SuppliesScreen(onOpenFormula: () -> Unit = {}, initialCategory: String? = nu
     // 홈 위젯의 물품 현황판에서 식수·식량·임박·부족을 눌러 들어오면 그 칩을 고른 채로 연다.
     var cat by rememberSaveable { mutableStateOf(initialCategory) }
     var status by rememberSaveable { mutableStateOf(initialStatus) }
-    var query by rememberSaveable { mutableStateOf("") }
-    var searching by rememberSaveable { mutableStateOf(false) }
+    var query by rememberSaveable { mutableStateOf(initialQuery) }
+    var searching by rememberSaveable { mutableStateOf(initialQuery.isNotBlank()) }
     var sort by rememberSaveable { mutableStateOf(SupplySort.ADDED) }
     var byLocation by remember { mutableStateOf(app.prefs.supplyByLocation) }
     var groupSame by remember { mutableStateOf(app.prefs.supplyGroupSame) }
@@ -187,6 +192,8 @@ fun SuppliesScreen(onOpenFormula: () -> Unit = {}, initialCategory: String? = nu
     var importing by remember { mutableStateOf<SupplyCsv.Decoded?>(null) }
     val snack = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    var showForecast by rememberSaveable { mutableStateOf(false) }
+    var showCapture by rememberSaveable { mutableStateOf(false) }
 
     // 임박으로 보는 날수. 알림 시트에서 바꾸면 목록의 임박 표시도 바로 따라간다.
     var leadDays by remember { mutableIntStateOf(app.prefs.supplyExpiryDays) }
@@ -256,6 +263,8 @@ fun SuppliesScreen(onOpenFormula: () -> Unit = {}, initialCategory: String? = nu
         Box {
             IconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, stringResource(R.string.tl_sup_more)) }
             DropdownMenu(menu, { menu = false }) {
+                DropdownMenuItem(text = { Text(stringResource(R.string.sc_title)) }, onClick = { menu = false; showCapture = true })
+                DropdownMenuItem(text = { Text(stringResource(R.string.sf_title)) }, onClick = { menu = false; showForecast = true })
                 DropdownMenuItem(text = { Text(stringResource(R.string.tl_sup_kit)) }, onClick = { menu = false; sheet = SupplySheet.KIT })
                 DropdownMenuItem(text = { Text(stringResource(R.string.tl_sup_history)) }, onClick = { menu = false; historyOf = null; sheet = SupplySheet.HISTORY })
                 DropdownMenuItem(text = { Text(stringResource(R.string.tl_sup_alert_chip)) }, onClick = { menu = false; sheet = SupplySheet.ALERTS })
@@ -305,6 +314,9 @@ fun SuppliesScreen(onOpenFormula: () -> Unit = {}, initialCategory: String? = nu
             } else if (items.isNotEmpty()) {
                 InfoCard {
                     SurvivalSummary(items, formula, onOpenFormula)
+                    TextButton(onClick = { showForecast = true }, contentPadding = PaddingValues(0.dp)) {
+                        Text(stringResource(R.string.sf_title))
+                    }
                     if (restock.isNotEmpty()) RestockRow(restock.size) { sheet = SupplySheet.RESTOCK }
                 }
                 if (searching || query.isNotEmpty()) SearchField(query, autoFocus = searching && query.isEmpty(),
@@ -336,6 +348,7 @@ fun SuppliesScreen(onOpenFormula: () -> Unit = {}, initialCategory: String? = nu
                     if (items.isEmpty()) Button(onClick = { sheet = SupplySheet.KIT }) {
                         Icon(Icons.Default.Checklist, null, Modifier.size(18.dp)); Spacer(Modifier.size(6.dp)); Text(stringResource(R.string.tl_sup_kit))
                     }
+                    if (items.isEmpty()) TextButton(onClick = { showCapture = true }) { Text(stringResource(R.string.sc_title)) }
                 }
             }
             LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(bottom = 96.dp)) {
@@ -383,6 +396,29 @@ fun SuppliesScreen(onOpenFormula: () -> Unit = {}, initialCategory: String? = nu
         SnackbarHost(snack, Modifier.align(Alignment.BottomCenter).padding(bottom = 80.dp))
     }
 
+    if (showForecast) ResourceForecastSheet(onDismiss = { showForecast = false }, onFormula = onOpenFormula)
+    if (showCapture) SupplyCaptureDialog(onDismiss = { showCapture = false }, onUse = {
+        showCapture = false
+        editor = EditTarget(null, draft = it)
+    }, onBatch = { batch ->
+        if (!showCapture) return@SupplyCaptureDialog
+        showCapture = false
+        val added = app.supplies.addAll(batch, SupplyEventKind.ADD)
+        cat = null
+        status = SupplyStatus.ALL
+        query = ""
+        scope.launch {
+            snack.currentSnackbarData?.dismiss()
+            val action = snack.showSnackbar(
+                res.getString(R.string.sc_saved, added.size), res.getString(R.string.tl_sup_undo),
+                withDismissAction = true, duration = SnackbarDuration.Long,
+            )
+            if (action == SnackbarResult.ActionPerformed) {
+                val unchanged = added.filter { it in app.supplies.items.value }
+                app.supplies.removeAll(unchanged.map { it.id }.toSet())
+            }
+        }
+    })
     editor?.let { t ->
         SupplyEditor(t, items,
             onDismiss = { editor = null },
@@ -676,17 +712,18 @@ private fun SupplyEditor(target: EditTarget, all: List<Supply>, onDismiss: () ->
     var round by remember { mutableIntStateOf(0) }
     var savedName by remember { mutableStateOf<String?>(null) }
     val p = target.preset.takeIf { round == 0 }
-    var name by remember(round) { mutableStateOf(item?.name ?: p?.let { res.getString(it.name) } ?: "") }
-    var cat by remember(round) { mutableStateOf(item?.category ?: p?.category ?: SupplyCategories.all[0]) }
+    val draft = target.draft.takeIf { round == 0 }
+    var name by remember(round) { mutableStateOf(item?.name ?: draft?.name ?: p?.let { res.getString(it.name) } ?: "") }
+    var cat by remember(round) { mutableStateOf(item?.category ?: p?.category ?: draft?.category ?: SupplyCategories.all[0]) }
     var unit by remember(round) { mutableStateOf((item?.unit ?: p?.unit)?.takeIf { it != DEFAULT_UNIT }?.let { SupplyUnits.canonical(it) } ?: defaultUnit) }
     // 한 병 용량은 작은 단위(ml·g)로 들고 있어 단위 칸을 L↔ml 로 바꿔도 그대로다.
     var packSmall by remember(round) { mutableDoubleStateOf(item?.takeIf { it.pack > 0 }?.let { it.pack * (SupplyUnits.factor(it.unit) ?: 0.0) } ?: 0.0) }
     var packDim by remember(round) { mutableStateOf(item?.takeIf { it.pack > 0 }?.let { SupplyUnits.dim(it.unit) }) }
     // 한 병 용량이 있으면 병 수, 없으면 전체 양.
-    var qty by remember(round) { mutableStateOf(item?.let { editQty(SupplyUnits.packs(it) ?: it.qty) } ?: "") }
+    var qty by remember(round) { mutableStateOf(item?.let { editQty(SupplyUnits.packs(it) ?: it.qty) } ?: draft?.count?.toString().orEmpty()) }
     var min by remember(round) { mutableStateOf(item?.minQty?.takeIf { it > 0 }?.let { editQty(it) } ?: "") }
-    var exp by remember(round) { mutableStateOf(item?.expiry ?: "") }
-    var perDay by remember(round) { mutableStateOf((item?.perDay ?: p?.perDay)?.takeIf { it > 0 }?.let { editQty(it) } ?: "") }
+    var exp by remember(round) { mutableStateOf(item?.expiry ?: draft?.expiry ?: "") }
+    var perDay by remember(round) { mutableStateOf((item?.perDay ?: p?.perDay ?: draft?.perDay)?.takeIf { it > 0 }?.let { editQty(it) } ?: "") }
     var loc by remember(round) { mutableStateOf(item?.location ?: "") }
     var note by remember(round) { mutableStateOf(item?.note ?: "") }
     // 사용자가 단위나 용량을 직접 고르기 전에는 이름의 '500ml'·'2L' 을 읽어 채운다.
@@ -695,13 +732,13 @@ private fun SupplyEditor(target: EditTarget, all: List<Supply>, onDismiss: () ->
     var details by remember { mutableStateOf(item != null && (item.minQty > 0 || item.perDay > 0 || item.location.isNotBlank() || item.note.isNotBlank())) }
     var pickDate by remember { mutableStateOf(false) }
     val nameFocus = remember { FocusRequester() }
-    LaunchedEffect(round) { if (item == null && p == null) runCatching { nameFocus.requestFocus() } }
+    LaunchedEffect(round) { if (item == null && p == null && draft?.name.isNullOrBlank()) runCatching { nameFocus.requestFocus() } }
 
     val dim = SupplyUnits.dim(unit)
     /** 지금 단위로 센 한 병 용량. 없거나 단위 종류가 다르면 0. */
     val pack = if (dim != null && dim == packDim && packSmall > 0) SupplyLogic.round(packSmall / SupplyUnits.factor(unit)!!) else 0.0
     val q = SupplyLogic.parseNum(qty) ?: if (qty.isBlank()) 0.0 else null
-    val ok = name.isNotBlank() && q != null
+    val ok = name.isNotBlank() && q != null && (draft == null || qty.isNotBlank())
 
     fun setPack(small: Double, d: SupplyUnits.Dim?) {
         val before = pack
@@ -764,6 +801,7 @@ private fun SupplyEditor(target: EditTarget, all: List<Supply>, onDismiss: () ->
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(stringResource(if (item == null) R.string.tl_sup_dialog_add else R.string.tl_sup_dialog_edit), fontSize = 20.sp, fontWeight = FontWeight.Bold)
             savedName?.let { Text(stringResource(R.string.tl_sup_saved, it), color = Moss, fontSize = 13.sp) }
+            if (draft != null) Text(stringResource(R.string.sc_check_before_save), style = MaterialTheme.typography.bodySmall)
 
             OutlinedTextField(name, { name = it.take(40) }, Modifier.fillMaxWidth().focusRequester(nameFocus), singleLine = true,
                 label = { Text(stringResource(R.string.tl_sup_name_label)) },

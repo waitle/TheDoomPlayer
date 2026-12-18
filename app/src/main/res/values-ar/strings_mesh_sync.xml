@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_stale_fix_title">آخر موقع معروف</string>
+    <string name="ms_stale_fix_hint">مرّت أكثر من دقيقة على تحديد هذا الموقع. ألغِ الإجراء وحاول مجددًا لمشاركة موقع حديث.</string>
+    <string name="ms_send_stale_fix">مشاركة آخر موقع</string>
+    <string name="ms_fix_time">وقت القياس %1$s</string>
+    <string name="ms_fix_time_unknown">وقت القياس غير معروف</string>
+    <string name="ms_fix_accuracy">الدقة المقدّرة ±%1$d م</string>
+    <string name="ms_link_queued">طُلب الترحيل</string>
+    <string name="ms_recipient_confirmed">تأكّد الاستلام</string>
+    <string name="ms_local_queue_ended">أُزيلت من قائمة الانتظار</string>
+    <string name="ms_queue_failed">تعذّرت إضافة المرفق إلى قائمة الانتظار</string>
+    <string name="tf_maps_only">مشاركة الخرائط فقط</string>
+    <string name="tf_sync_missing">البحث عن الخرائط الناقصة</string>
+    <string name="tf_sync_missing_note">يعرض الخرائط التي لا توجد على هذا الهاتف فقط. يُستأنف النقل عند إعادة اتصال الجهاز نفسه.</string>
+    <string name="tf_sync_none">لا يقدم هذا الجهاز أي خرائط ناقصة</string>
+    <string name="tf_resume_reconnecting">إعادة الاتصال لاستئناف النقل</string>
+    <string name="tf_send_maps_note">مشاركة %1$d من الخرائط بلا اتصال (%2$s). يختار الهاتف الآخر ما يريد استلامه.</string>
+</resources>

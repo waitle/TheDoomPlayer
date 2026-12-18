@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drill_outage">Panne de courant</string>
+    <string name="drill_quake_scene">Les répliques continuent. Le bruit empêche de parler et votre groupe doit se retrouver.</string>
+    <string name="drill_flood_scene" formatted="false">L’eau bloque l’entrée. Il reste moins de 5 % de batterie.</string>
+    <string name="drill_lost_scene">Vous avez perdu le sentier à la nuit tombée. Le sol glisse et la recharge est impossible.</string>
+    <string name="drill_need_food">Enregistrez de l’eau ou des aliments non périmés en quantité positive.</string>
+    <string name="drill_local_waiting">Message d’exercice · En attente de connexion · %1$s</string>
+    <string name="drill_which_coord">Quelles sont les coordonnées du premier point de rencontre ?</string>
+    <string name="drill_which_qty">Quelle quantité reste-t-il de cet article ?</string>
+    <string name="drill_which_power">Quel outil consomme le plus selon les estimations ?</string>
+</resources>

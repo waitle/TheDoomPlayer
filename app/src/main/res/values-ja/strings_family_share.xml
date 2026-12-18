@@ -1,0 +1,8 @@
+<resources>
+    <string name="family_assign">役割と持ち物を割り当てる</string>
+    <string name="family_person">担当者</string>
+    <string name="family_role">役割</string>
+    <string name="family_saved">計画を保存しました</string>
+    <string name="family_bundle_hint">集合場所2か所、分担、メモ、保存済みの徒歩経路を非公開チャットに送ります。受信側もアプリの更新が必要です。</string>
+    <string name="family_replace">現在の計画を置き換えますか？保存するとこのチャットに確認を送信します。</string>
+</resources>

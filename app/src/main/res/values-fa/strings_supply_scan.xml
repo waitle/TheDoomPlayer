@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_batch_hint">از نام، تعداد و تاریخ انقضای هر کالا عکس بگیرید. موارد ناخوانا را پیش از ذخیره بررسی کنید.</string>
+    <string name="sc_auto">ذخیره خودکار اقلام جدید و خوانا در این اسکن</string>
+    <string name="sc_duplicate">کالای مشابهی در موجودی هست</string>
+    <string name="sc_saved">%1$d قلم اضافه شد</string>
+</resources>

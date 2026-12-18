@@ -1,0 +1,11 @@
+<resources>
+    <string name="fs_outage">Отключение электричества</string>
+    <string name="fs_water">Отключение воды</string>
+    <string name="fs_flood">Наводнение</string>
+    <string name="fs_hike">Поход</string>
+    <string name="fs_date_limit">Срок годности ограничивает количество для %1$d позиций</string>
+    <string name="fs_other">Прочее использование (ч в сутки)</string>
+    <string name="fs_time_limit">Общее время не может превышать 24 часа в сутки.</string>
+    <string name="fs_send">Передать расчёт ИИ</string>
+    <string name="fs_prompt">Что закончится первым и как это сэкономить?</string>
+</resources>

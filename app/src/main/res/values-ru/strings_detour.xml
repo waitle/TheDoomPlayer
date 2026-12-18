@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="detour_unavailable">Не найден маршрут в обход выбранной зоны</string>
+    <string name="detour_clear">Отменить обход зоны</string>
+    <string name="detour_reports">Сообщения о препятствиях на маршруте · %1$d</string>
+    <string name="detour_author_time">%1$s · Время сообщения %2$s</string>
+    <string name="detour_pick_report">Сообщения о препятствиях</string>
+    <string name="detour_preview">Сравнить маршруты</string>
+    <string name="detour_radius">Зона обхода · Радиус %1$d м</string>
+    <string name="detour_report_changed">Сообщение изменено, отозвано или просрочено.</string>
+    <string name="detour_result_only">Обходной маршрут %1$s</string>
+    <string name="detour_compare">Исходный маршрут %1$s · Обход %2$s</string>
+    <string name="detour_caution">Маршрут рассчитан по скачанной карте. Проверяйте состояние дороги по пути.</string>
+    <string name="detour_apply">Выбрать обход</string>
+    <string name="detour_avoid_here">Обойти эту точку</string>
+    <string name="detour_report_here">Сообщить о препятствии</string>
+    <string name="detour_readiness_title">Проверить пеший маршрут без интернета</string>
+    <string name="detour_readiness_save_place">Сохраните пункт назначения на карте, чтобы проверить маршрут.</string>
+    <string name="detour_readiness_map">Открыть карту</string>
+    <string name="detour_origin">Откуда · %1$s</string>
+    <string name="detour_my_location">Моё местоположение</string>
+    <string name="detour_goal">Куда · %1$s</string>
+    <string name="detour_pick_goal">Выбрать пункт назначения</string>
+    <string name="detour_check_route">Рассчитать без интернета</string>
+    <string name="detour_readiness_no_fix">Обновите своё местоположение или выберите сохранённую точку отправления.</string>
+    <string name="detour_readiness_no_map">Скачанные карты не покрывают весь пеший маршрут.</string>
+    <string name="detour_readiness_tiles">Не хватает файлов для расчёта маршрута · %1$s</string>
+    <string name="detour_readiness_ready">Маршрут рассчитан без интернета · %1$s пешком</string>
+    <string name="obstruction_window">Объезд предлагается в течение %1$d ч после первого сообщения.</string>
+    <string name="obstruction_until">Объезд предлагается до %1$s</string>
+    <string name="obstruction_archive">В архиве · объезд больше не предлагается</string>
+    <string name="obstruction_recheck">Сообщение изменено или устарело. Проверьте объезд.</string>
+</resources>

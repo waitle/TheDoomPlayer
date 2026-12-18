@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
 import android.graphics.Paint
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.view.KeyEvent
@@ -21,7 +22,6 @@ import com.magicconch.survival.data.Prefs
 import com.magicconch.survival.i18n.AppLocale
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -30,7 +30,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Sos
@@ -284,7 +290,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        // Android 15부터는 시스템이 화면을 가장자리까지 그린다. 이전 버전도 같은 인셋을 받는다.
+        if (Build.VERSION.SDK_INT < 35) WindowCompat.setDecorFitsSystemWindows(window, false)
         val app = application as SurvivalApp
         com.magicconch.survival.ui.AppLock.onCreate(app.prefs)
         // 기압 모니터링을 켜 둔 채 프로세스가 죽었다면 앱을 열 때 서비스를 다시 올린다.
@@ -418,6 +425,7 @@ private fun TerrainAwareMap(entry: androidx.navigation.NavBackStackEntry, startT
     val target = values?.takeIf { it.size == 5 }?.let { com.magicconch.survival.map.LatLong(it[3], it[4]) }
     MapScreen(
         onOpenSettings = { go("settings/data/maps") }, onOpenCompass = { go("tool/compass") },
+        teamRoomId = entry.arguments?.getString("room"),
         startTerrain = startTerrain, onTerrainExit = onExit, terrainOrigin = origin, terrainTarget = target,
         terrainThreshold = values?.firstOrNull() ?: 30.0,
         onTerrainCoordinates = { form ->
@@ -490,11 +498,16 @@ private fun Root(app: SurvivalApp) {
     val twoPane = isTwoPaneScreen()
     val showRail = wide && !Tablet.hidesRail(route) && !isUrgentRoute(route)
     com.magicconch.survival.ui.DisasterTypeDialog()
+    val drawingInsets = WindowInsets.systemBars.union(WindowInsets.displayCutout)
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
+        contentWindowInsets = drawingInsets,
         bottomBar = {
             if (!wide && tabs.any { it.route == route }) {
-                NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
+                NavigationBar(
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    windowInsets = drawingInsets.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
+                ) {
                     tabs.forEach { t ->
                         NavigationBarItem(
                             selected = route == t.route, onClick = { go(t.route) },
@@ -520,7 +533,9 @@ private fun Root(app: SurvivalApp) {
         // None 으로 두면 NavHost 가 전환을 마칠 때까지 떠나는 화면을 그대로 그려 두 화면이 잠깐 겹쳐 보인다.
         // 그래서 절전 중에는 snap 으로 떠나는 화면을 첫 프레임에 바로 투명하게 만든다.
         // 길을 따로 받지 않는 도구 화면도 다른 화면(외부 데이터 등)으로 갈 수 있게 한다.
-        CompositionLocalProvider(com.magicconch.survival.ui.LocalNav provides { r: String -> go(r) }) {
+        val journeyModel: com.magicconch.survival.journey.JourneyModel = androidx.lifecycle.viewmodel.compose.viewModel()
+        CompositionLocalProvider(com.magicconch.survival.ui.LocalNav provides { r: String -> go(r) },
+            com.magicconch.survival.journey.LocalJourney provides journeyModel) {
         NavHost(
             nav, startDestination = "home",
             enterTransition = { if (reduceMotion || tabSwitch(initialState.destination.route, targetState.destination.route)) fadeIn(snap()) else fadeIn(tween(150)) },
@@ -542,7 +557,11 @@ private fun Root(app: SurvivalApp) {
             composable("locate") {
                 ReadableWidth { com.magicconch.survival.ui.LocateScreen(onOpenArticle = { a -> go("article/$a") }, onBack = { nav.popBackStack() }) }
             }
-            composable("chat") { ReadableWidth { ChatScreen(onOpenArticle = { go("article/$it") }, onOpenSettings = { go("settings/ai/model") }) } }
+            composable("chat") {
+                ReadableWidth {
+                    ChatScreen(onOpenArticle = { go("article/$it") }, onOpenSettings = { go("settings/ai/model") }, onOpenSupplies = { go("tool/supplies") })
+                }
+            }
             composable("library") {
                 // 넓은 화면에서는 목록 옆에 문서를 바로 펼친다.
                 if (twoPane) LibrarySplit(onNav = { go(it) }) else ReadableWidth {
@@ -583,8 +602,58 @@ private fun Root(app: SurvivalApp) {
             composable("tool/sky") { ToolFrame(back) { com.magicconch.survival.tools.SkyScreen(onOpenArticle = { go("article/$it") }) } }
             composable("tool/calc") { ToolFrame(back) { com.magicconch.survival.tools.CalculatorsScreen() } }
             composable("tool/phrases") { ToolFrame(back) { com.magicconch.survival.tools.PhrasesScreen() } }
-            composable("tool/training") { ToolFrame(back) { com.magicconch.survival.tools.TrainingScreen(onOpenArticle = { go("article/$it") }) } }
+            composable("tool/training") {
+                ToolFrame(back) { com.magicconch.survival.tools.TrainingScreen(onOpenArticle = { go("article/$it") }, onOpenDrill = { go("tool/drill") }) }
+            }
+            composable("tool/family") { ToolFrame(back) { com.magicconch.survival.tools.FamilyPlanScreen(onNav = ::go) } }
+            composable("tool/family/map") {
+                ToolFrame(back) {
+                    com.magicconch.survival.ui.ToolTitle(stringResource(R.string.tool_family))
+                    TerrainAwareMap(it, false, ::go)
+                }
+            }
+            composable("tool/drill") { ToolFrame(back) { com.magicconch.survival.tools.DisasterDrillScreen(onNav = ::go) } }
+            composable("tool/drill/map") {
+                ToolFrame(back) {
+                    com.magicconch.survival.ui.ToolTitle(stringResource(R.string.tool_drill))
+                    TerrainAwareMap(it, false, ::go)
+                }
+            }
             composable("tool/compass") { ToolFrame(back) { CompassScreen(onPickOnMap = { go("map") }, onOpenLandNav = { go("tool/landnav") }) } }
+            composable("tool/journey") {
+                ToolFrame(back, wide = true) {
+                    Box(
+                        Modifier.fillMaxSize(),
+                        contentAlignment = androidx.compose.ui.Alignment.TopCenter,
+                    ) {
+                        val width = if (journeyModel.editing) 760.dp else 1120.dp
+                        Box(Modifier.widthIn(max = width)) {
+                            com.magicconch.survival.journey.JourneyScreen(journeyModel, ::go)
+                        }
+                    }
+                }
+            }
+            composable("tool/journey/map") { e ->
+                ToolFrame(back, wide = true) {
+                    com.magicconch.survival.ui.ToolTitle(stringResource(R.string.jy_title))
+                    MapScreen(onOpenSettings = { go("settings/data/maps") }, onOpenCompass = { go("tool/compass") },
+                        onTerrainCoordinates = { form ->
+                            e.savedStateHandle[TERRAIN_FORM] = form
+                            go("tool/terrain/coordinates")
+                        }, journeyBack = back)
+                }
+            }
+            composable("tool/network") { ToolFrame(back) { com.magicconch.survival.mesh.NetworkScreen() } }
+            composable("tool/diagnostics") { ToolFrame(back) { com.magicconch.survival.tools.DeviceChecks(::go) } }
+            composable("tool/team") { ToolFrame(back) { com.magicconch.survival.tools.TeamScreen(onNav = ::go) } }
+            composable("tool/team/map?room={room}", arguments = listOf(
+                navArgument("room") { type = NavType.StringType; nullable = true; defaultValue = null }
+            )) { e ->
+                ToolFrame(back) {
+                    com.magicconch.survival.ui.ToolTitle(stringResource(R.string.team_title))
+                    TerrainAwareMap(e, false, ::go)
+                }
+            }
             composable("tool/board") { ToolFrame(back) { com.magicconch.survival.tools.SituationBoardScreen() } }
             composable("tool/ranging") { ToolFrame(back) { com.magicconch.survival.ranging.CooperativeRangingScreen() } }
             composable("tool/acoustic") { ToolFrame(back) { com.magicconch.survival.tools.AcousticModemScreen() } }
@@ -615,18 +684,28 @@ private fun Root(app: SurvivalApp) {
                 arguments = listOf(navArgument("auto") { type = NavType.BoolType; defaultValue = false }),
             ) { ToolFrame(back) { CprScreen(autoStart = it.arguments?.getBoolean("auto") == true) } }
             composable("tool/pulse") { ToolFrame(back) { com.magicconch.survival.tools.PulseScreen() } }
-            composable("tool/checklist") { ToolFrame(back) { ChecklistScreen() } }
+            composable("tool/checklist") { ToolFrame(back) { ChecklistScreen(onOpenFamily = { go("tool/family") }) } }
             composable("tool/timer") { ToolFrame(back) { TimerScreen() } }
             composable("tool/altimeter") { ToolFrame(back) { AltimeterScreen() } }
             composable("tool/radio") { ToolFrame(back) { RadioScreen() } }
-            composable("tool/supplies") { ToolFrame(back) { com.magicconch.survival.tools.SuppliesScreen(onOpenFormula = { go("tool/supplies/formula") }) } }
+            composable("tool/supplies?query={query}", arguments = listOf(navArgument("query") { type = NavType.StringType; nullable = true; defaultValue = null })) {
+                ToolFrame(back) {
+                    com.magicconch.survival.tools.SuppliesScreen(
+                        onOpenFormula = { go("tool/supplies/formula") }, initialQuery = it.arguments?.getString("query").orEmpty(),
+                    )
+                }
+            }
             composable("tool/supplies/view/{filter}", arguments = listOf(navArgument("filter") { type = NavType.StringType })) {
                 val (cat, status) = com.magicconch.survival.tools.SupplyFilter.parse(it.arguments?.getString("filter"))
                 ToolFrame(back) { com.magicconch.survival.tools.SuppliesScreen(onOpenFormula = { go("tool/supplies/formula") }, initialCategory = cat, initialStatus = status) }
             }
             composable("tool/supplies/formula") { ToolFrame(back) { com.magicconch.survival.tools.SupplyFormulaScreen() } }
-            composable("tool/drugs") { ToolFrame(back) { com.magicconch.survival.tools.DrugSearchScreen() } }
-            composable("tool/fieldguide") { ToolFrame(back) { com.magicconch.survival.tools.FieldGuideScreen() } }
+            composable("tool/drugs?id={id}", arguments = listOf(navArgument("id") { type = NavType.StringType; nullable = true; defaultValue = null })) {
+                ToolFrame(back) { com.magicconch.survival.tools.DrugSearchScreen(initialDrugId = it.arguments?.getString("id")) }
+            }
+            composable("tool/fieldguide?id={id}", arguments = listOf(navArgument("id") { type = NavType.StringType; nullable = true; defaultValue = null })) {
+                ToolFrame(back) { com.magicconch.survival.tools.FieldGuideScreen(initialSpeciesKey = it.arguments?.getString("id")) }
+            }
             composable("tool/medical") { ToolFrame(back) { com.magicconch.survival.tools.MedicalScreen(onOpenDrugs = { go("tool/drugs") }) } }
             composable("tool/checkin") { ToolFrame(back) { com.magicconch.survival.safety.CheckInScreen(onOpenBeacon = { go("tool/beacon") }) } }
             composable("tool/readiness") { ToolFrame(back) { com.magicconch.survival.tools.ReadinessScreen(onNav = { go(it) }) } }

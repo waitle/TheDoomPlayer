@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_title">Red de malla</string>
+    <string name="network_sub">Dispositivos cercanos, retransmisión y entrega</string>
+    <string name="network_me">Este dispositivo</string>
+    <string name="network_unknown">Dispositivo sin verificar</string>
+    <string name="network_seen">Última trama hace %1$d s</string>
+    <string name="network_relay">Paquetes en cola para retransmitir en los enlaces actuales</string>
+    <string name="network_receipts">Recepción de mensajes directos guardados</string>
+    <string name="network_wait">%1$s · Solicitando estado</string>
+    <string name="network_timeout">%1$s · Sin respuesta</string>
+    <string name="network_direct">Enlace verificado</string>
+    <string name="network_no_direct">Sin enlace directo verificado</string>
+</resources>

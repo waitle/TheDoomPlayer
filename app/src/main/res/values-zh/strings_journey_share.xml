@@ -1,0 +1,13 @@
+<resources>
+    <string name="jy_library">已保存的计划</string>
+    <string name="jy_empty">保存后可离线查看计划。</string>
+    <string name="jy_saved">计划已保存。</string>
+    <string name="jy_io_error">无法打开或保存计划。请检查文件和存储空间。</string>
+    <string name="jy_import">导入徒步计划？</string>
+    <string name="jy_review">请核实日期、地点和可用性。</string>
+    <string name="jy_scope">文件包含起点、终点和途经点的名称及坐标、所有路线、日程和团队物资估算。</string>
+    <string name="jy_file">分享计划文件</string>
+    <string name="jy_export">导出到文件</string>
+    <string name="jy_private">将路线发送到私聊</string>
+    <string name="jy_mesh_scope">仅发送所选路线，简化为最多 %1$d 个点。完整计划请通过文件分享。</string>
+</resources>

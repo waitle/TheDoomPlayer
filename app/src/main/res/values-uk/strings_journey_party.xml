@@ -1,0 +1,16 @@
+<resources>
+    <string name="jp_title">Група і вантаж</string>
+    <string name="jp_add">Додати учасника</string>
+    <string name="jp_pace">Швидкість (км/год)</string>
+    <string name="jp_base">Базова вага (кг)</string>
+    <string name="jp_limit">Межа (кг)</string>
+    <string name="jp_pick">Виберіть речі понад базову вагу. Розрахунок за найповільнішим учасником і найважчим рюкзаком.</string>
+    <string name="jp_clear">Вилучити недоступні позиції (%1$d)</string>
+    <string name="jp_power">За добу · очікування %1$s, ходьба %2$s %%/год · ККД 70%%</string>
+    <string name="jp_cap">Перевищено місткість для води · %1$s л</string>
+    <string name="jp_check">Перевірте швидкість, кількість, вагу й обмеження.</string>
+    <string name="jp_checklist">Перед виходом</string>
+    <string name="jp_water">Вода · разом %1$s л, до %2$s л між можливими поповненнями</string>
+    <string name="jp_extra">Бракує %1$s</string>
+    <string name="jp_energy">Дорога %1$s год · батарея %2$s</string>
+</resources>

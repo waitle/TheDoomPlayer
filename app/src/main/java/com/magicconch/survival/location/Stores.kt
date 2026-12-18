@@ -53,13 +53,33 @@ class WaypointStore(ctx: Context) {
         }
     }
 
-    private fun save() {
+    private fun save(items: List<Waypoint> = _items.value) {
         val arr = JSONArray()
-        _items.value.forEach {
+        items.forEach {
             arr.put(JSONObject().put("id", it.id).put("name", it.name).put("lat", it.lat).put("lon", it.lon)
                 .put("alt", it.alt).put("type", it.type).put("time", it.time))
         }
         SafeFile.writeAtomic(file, arr.toString())
+    }
+
+    /** Insert both meeting places in one write. Repeat imports reuse matching pins. */
+    fun importMeetingPoints(near: Waypoint, alternate: Waypoint, savePlan: (Waypoint, Waypoint) -> Unit) {
+        val before = _items.value
+        fun existing(point: Waypoint) = before.find {
+            it.name == point.name && kotlin.math.abs(it.lat - point.lat) < 0.0000005 &&
+                kotlin.math.abs(it.lon - point.lon) < 0.0000005
+        } ?: point
+        val result = existing(near) to existing(alternate)
+        val added = listOf(result.first, result.second).filterNot { it in before }
+        val next = before + added
+        if (added.isNotEmpty()) save(next)
+        try {
+            savePlan(result.first, result.second)
+        } catch (failure: Exception) {
+            if (added.isNotEmpty()) save(before)
+            throw failure
+        }
+        _items.value = next
     }
 
     fun add(name: String, lat: Double, lon: Double, alt: Double, type: String): Waypoint {
@@ -130,6 +150,7 @@ class TrackStore(private val ctx: Context) {
     val points: StateFlow<List<TrackPoint>> = _points
     private val _recording = MutableStateFlow(false)
     val recording: StateFlow<Boolean> = _recording
+    private var restoring = false
     private var out: File? = null
     /** 기록 중인 파일에 이어 쓰는 통로. 점마다 파일을 열고 닫지 않도록 열어 둔다. 버퍼가 없어 쓴 줄은 바로 파일에 넘어간다. */
     private var sink: java.io.FileOutputStream? = null
@@ -169,7 +190,8 @@ class TrackStore(private val ctx: Context) {
     private fun read(f: File): List<TrackPoint> = runCatching { f.readLines().mapNotNull(::parseTrackLine) }.getOrDefault(emptyList())
 
     @Synchronized
-    fun startNew() {
+    fun startNew(): Boolean {
+        if (restoring) return false
         closeSink()
         val name = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date()) + ".csv"
         out = File(dir, name).also { it.createNewFile() }
@@ -178,7 +200,19 @@ class TrackStore(private val ctx: Context) {
         ground.reset()
         _vertical.value = null
         _recording.value = true
+        return true
     }
+
+    /** 기록 파일을 교체하는 동안에는 새 기록도 시작할 수 없다. */
+    @Synchronized
+    fun beginRestore(): Boolean {
+        if (_recording.value || restoring) return false
+        restoring = true
+        return true
+    }
+
+    @Synchronized
+    fun releaseRestore() { restoring = false }
 
     @Synchronized
     fun append(p: TrackPoint) {

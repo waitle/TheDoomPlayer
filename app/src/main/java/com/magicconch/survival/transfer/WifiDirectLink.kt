@@ -29,7 +29,7 @@ import kotlin.coroutines.resume
  * 권한은 화면에서 먼저 받는다.
  */
 @SuppressLint("MissingPermission")
-class WifiDirectLink(private val ctx: Context) : Closeable {
+class WifiDirectLink(private val ctx: Context, private val automatic: Boolean = false) : Closeable {
     private val manager = ctx.getSystemService(WifiP2pManager::class.java)
         ?: throw TransferFailure(TransferFailure.Reason.UNSUPPORTED)
     private val channel = manager.initialize(ctx, ctx.mainLooper, null)
@@ -104,6 +104,7 @@ class WifiDirectLink(private val ctx: Context) : Closeable {
     private suspend fun leaveOtherGroup(spec: TransferLinkSpec) {
         val group = suspendCancellableCoroutine<WifiP2pGroup?> { c -> manager.requestGroupInfo(channel) { c.resume(it) } }
         if (group == null || group.networkName == spec.networkName) return
+        if (automatic) throw TransferFailure(TransferFailure.Reason.GROUP_FAILED)
         Log.w(TAG, "leaving group '${group.networkName}'")
         call { manager.removeGroup(channel, it) }
         withTimeoutOrNull(LEAVE_TIMEOUT_MS) { info.first { it?.groupFormed == false } }

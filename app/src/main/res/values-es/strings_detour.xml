@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="detour_unavailable">No hay ninguna ruta que evite la zona seleccionada</string>
+    <string name="detour_clear">Dejar de evitar la zona</string>
+    <string name="detour_reports">Avisos de obstáculos en esta ruta · %1$d</string>
+    <string name="detour_author_time">%1$s · Aviso del %2$s</string>
+    <string name="detour_pick_report">Avisos de obstáculos</string>
+    <string name="detour_preview">Comparar rutas</string>
+    <string name="detour_radius">Zona que se evitará · Radio de %1$d m</string>
+    <string name="detour_report_changed">El aviso se modificó, caducó o se retiró.</string>
+    <string name="detour_result_only">Ruta alternativa de %1$s</string>
+    <string name="detour_compare">Ruta original %1$s · Alternativa %2$s</string>
+    <string name="detour_caution">Esta ruta se basa en el mapa descargado. Comprueba el estado del camino.</string>
+    <string name="detour_apply">Usar ruta alternativa</string>
+    <string name="detour_avoid_here">Evitar este punto</string>
+    <string name="detour_report_here">Avisar de un obstáculo</string>
+    <string name="detour_readiness_title">Probar una ruta a pie sin conexión</string>
+    <string name="detour_readiness_save_place">Guarda un destino en el mapa para probar una ruta.</string>
+    <string name="detour_readiness_map">Abrir mapa</string>
+    <string name="detour_origin">Origen · %1$s</string>
+    <string name="detour_my_location">Mi ubicación</string>
+    <string name="detour_goal">Destino · %1$s</string>
+    <string name="detour_pick_goal">Elegir destino</string>
+    <string name="detour_check_route">Calcular sin conexión</string>
+    <string name="detour_readiness_no_fix">Actualiza tu ubicación o elige un punto de partida guardado.</string>
+    <string name="detour_readiness_no_map">Los mapas descargados no cubren todo el trayecto a pie.</string>
+    <string name="detour_readiness_tiles">Archivos de rutas que faltan · %1$s</string>
+    <string name="detour_readiness_ready">Ruta calculada sin conexión · %1$s a pie</string>
+    <string name="obstruction_window">Se sugieren desvíos durante %1$d h desde el primer aviso.</string>
+    <string name="obstruction_until">Desvíos hasta %1$s</string>
+    <string name="obstruction_archive">Archivado · sin sugerencias de desvío</string>
+    <string name="obstruction_recheck">El aviso cambió o caducó. Revisa el desvío.</string>
+</resources>

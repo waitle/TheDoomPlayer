@@ -1,0 +1,12 @@
+<resources>
+    <string name="diag_title">기기 진단</string>
+    <string name="diag_sub">GPS·기압·나침반·카메라·블루투스 확인</string>
+    <string name="diag_missing">센서 없음</string>
+    <string name="diag_no_signal">아직 신호가 없습니다</string>
+    <string name="diag_failed">기기 사용 중 또는 검사 실패</string>
+    <string name="diag_received">신호 수신 확인</string>
+    <string name="diag_camera">후면 카메라</string>
+    <string name="diag_camera_hint">화면 한 장을 받아 확인하고 저장하지 않습니다.</string>
+    <string name="diag_test">검사하기</string>
+    <string name="diag_gps">±%1$d m · %2$d초 전</string>
+</resources>

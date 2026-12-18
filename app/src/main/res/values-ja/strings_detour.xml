@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="detour_unavailable">選択したエリアを避けるルートが見つかりません</string>
+    <string name="detour_clear">回避エリアを解除</string>
+    <string name="detour_reports">ルート上の通行障害の報告 · %1$d件</string>
+    <string name="detour_author_time">%1$s · 報告日時 %2$s</string>
+    <string name="detour_pick_report">通行障害の報告</string>
+    <string name="detour_preview">ルートを比較</string>
+    <string name="detour_radius">回避エリア · 半径%1$d m</string>
+    <string name="detour_report_changed">報告は更新、削除されたか、有効期限が切れています。</string>
+    <string name="detour_result_only">迂回ルート %1$s</string>
+    <string name="detour_compare">元のルート %1$s · 迂回ルート %2$s</string>
+    <string name="detour_caution">ダウンロード済みの地図から算出したルートです。現地の通行状況を確認してください。</string>
+    <string name="detour_apply">迂回ルートを使う</string>
+    <string name="detour_avoid_here">この地点を避ける</string>
+    <string name="detour_report_here">通行障害を報告</string>
+    <string name="detour_readiness_title">徒歩ルートをオフラインで確認</string>
+    <string name="detour_readiness_save_place">ルートを確認するには、地図上で目的地を保存してください。</string>
+    <string name="detour_readiness_map">地図を開く</string>
+    <string name="detour_origin">出発地 · %1$s</string>
+    <string name="detour_my_location">現在地</string>
+    <string name="detour_goal">目的地 · %1$s</string>
+    <string name="detour_pick_goal">目的地を選ぶ</string>
+    <string name="detour_check_route">オフラインでルートを検索</string>
+    <string name="detour_readiness_no_fix">現在地を更新するか、保存済みの出発地を選んでください。</string>
+    <string name="detour_readiness_no_map">ダウンロード済みの地図では徒歩ルート全体をカバーできません。</string>
+    <string name="detour_readiness_tiles">不足している経路データ · %1$s</string>
+    <string name="detour_readiness_ready">オフラインでルートを検索しました · 徒歩%1$s</string>
+    <string name="obstruction_window">最初の報告から%1$d時間、迂回路を提案します。</string>
+    <string name="obstruction_until">迂回提案の期限 · %1$s</string>
+    <string name="obstruction_archive">保管中 · 迂回提案終了</string>
+    <string name="obstruction_recheck">報告が変更されたか期限切れです。迂回路を確認してください。</string>
+</resources>

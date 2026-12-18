@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="gl_builtin">راهنماهای داخلی</string>
-    <string name="gl_search_packs">جست‌وجو بر اساس نام بسته یا فایل</string>
+    <string name="gl_search_packs">جست‌وجوی راهنماها، مکان‌ها و ابزارها</string>
     <string name="gl_search_pack_docs">جست‌وجو در نام فایل‌ها، عنوان‌ها یا متن</string>
     <string name="gl_search_in_doc">جست‌وجو در این سند</string>
     <string name="gl_contents">فهرست مطالب</string>

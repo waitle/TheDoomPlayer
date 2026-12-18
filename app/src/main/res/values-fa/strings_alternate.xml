@@ -1,0 +1,6 @@
+<resources>
+    <string name="route_alternate">مسیر جایگزین</string>
+    <string name="route_alternate_result">مسیر جایگزین · %1$s · %2$d%% مشترک</string>
+    <string name="route_no_alternate">مسیر جایگزین با تفاوت کافی پیدا نشد.</string>
+    <string name="route_move_retry">موقعیت تغییر کرد. مسیر جایگزین را دوباره باز کنید.</string>
+</resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="gl_builtin">内蔵ガイド</string>
-    <string name="gl_search_packs">パック名またはファイル名で検索</string>
+    <string name="gl_search_packs">ガイド・場所・ツールを検索</string>
     <string name="gl_search_pack_docs">ファイル名・タイトル・本文を検索</string>
     <string name="gl_search_in_doc">この文書内を検索</string>
     <string name="gl_contents">目次</string>

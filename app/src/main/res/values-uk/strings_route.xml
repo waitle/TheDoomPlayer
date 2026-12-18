@@ -43,4 +43,15 @@
     <string name="rt_arrived">Ви прибули</string>
     <string name="rt_then">Потім</string>
     <string name="rt_follow">Стежити</string>
+    <string name="rt_from">Звідки</string>
+    <string name="rt_to">Куди</string>
+    <string name="rt_choose_destination">Виберіть пункт призначення</string>
+    <string name="rt_swap">Поміняти місцями початок і кінець маршруту</string>
+    <string name="rt_search_place">Пошук місць</string>
+    <string name="rt_pick_on_map">Вибрати на карті</string>
+    <string name="rt_use_map_point">Вибрати це місце</string>
+    <string name="rt_start_guidance">Почати навігацію</string>
+    <string name="rt_details">Кроки маршруту</string>
+    <string name="rt_hide_steps">Сховати кроки</string>
+    <string name="rt_search_again">Шукати знову</string>
 </resources>

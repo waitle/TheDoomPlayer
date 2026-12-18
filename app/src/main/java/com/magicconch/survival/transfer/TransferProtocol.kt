@@ -71,8 +71,11 @@ class TransferLinkSpec(code: String) {
  * 보낼 수 있는 파일 하나. 지도([Kind.MAP])는 그 지역의 고도 칸 이름을 [cells] 에 싣고,
  * 고도 칸 파일은 [Kind.DEM] 항목으로 따로 내놓는다(이웃 지역과 같이 쓰는 칸은 한 번만).
  */
-data class TransferItem(val kind: Kind, val id: String, val bytes: Long, val stamp: Long, val cells: List<String> = emptyList()) {
-    enum class Kind { MODEL, MAP, DEM }
+data class TransferItem(
+    val kind: Kind, val id: String, val bytes: Long, val stamp: Long, val cells: List<String> = emptyList(),
+    val routes: List<String> = emptyList(),
+) {
+    enum class Kind { MODEL, MAP, DEM, ROUTING }
 
     /** 같은 파일에서만 이어받도록 임시 파일 이름에 넣는다. */
     val fingerprint: String
@@ -109,6 +112,7 @@ object TransferProtocol {
         items.forEach { i ->
             val o = JSONObject().put("k", i.kind.name).put("i", i.id).put("b", i.bytes).put("t", i.stamp)
             if (i.cells.isNotEmpty()) o.put("d", JSONArray(i.cells))
+            if (i.routes.isNotEmpty()) o.put("r", JSONArray(i.routes))
             put(o)
         }
     }.toString().toByteArray()
@@ -127,12 +131,16 @@ object TransferProtocol {
             val bytes = o.optLong("b", -1)
             if (bytes <= 0 || id.isEmpty() || (kind == TransferItem.Kind.MAP && !isSafeMapName(id))) continue
             if (kind == TransferItem.Kind.DEM && !isCell(id, bytes)) continue
+            if (kind == TransferItem.Kind.ROUTING && (!RoutingSegment.validName(id) || !RoutingSegment.validSize(bytes))) continue
             // 고도 칸 목록이 이상하면 지도만 받을 수 있게 목록을 버린다.
             val cells = o.optJSONArray("d")?.takeIf { kind == TransferItem.Kind.MAP && it.length() in 1..MAX_CELLS }
                 ?.let { d -> List(d.length()) { d.optString(it) } }
                 ?.takeIf { l -> l.all { HgtCell.corner(it) != null } && l.toSet().size == l.size }
                 .orEmpty()
-            out[TransferItem(kind, id, bytes, o.optLong("t"), cells)] = n
+            val routes = o.optJSONArray("r")?.takeIf { kind == TransferItem.Kind.MAP && it.length() in 1..MAX_CELLS }
+                ?.let { list -> List(list.length()) { list.optString(it) } }
+                ?.filter(RoutingSegment::validName)?.distinct().orEmpty()
+            out[TransferItem(kind, id, bytes, o.optLong("t"), cells, routes)] = n
         }
         return out
     }

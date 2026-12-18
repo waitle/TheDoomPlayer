@@ -12,6 +12,7 @@ import androidx.compose.material.icons.filled.Save
 import com.magicconch.survival.ui.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -19,15 +20,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import com.magicconch.survival.R
 import com.magicconch.survival.SurvivalApp
 import com.magicconch.survival.data.BackupLogic
-import com.magicconch.survival.safety.CheckInPhase
+import com.magicconch.survival.data.restoreBlockMessage
+import com.magicconch.survival.data.restoreRecords
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -43,19 +45,8 @@ private fun backup(app: SurvivalApp, uri: Uri): Int? = try {
     null
 }
 
-private fun restore(app: SurvivalApp, uri: Uri): Boolean = try {
-    val staging = File(app.cacheDir, "restore")
-    val x = app.contentResolver.openInputStream(uri)!!.use { BackupLogic.extract(it, staging) }
-    BackupLogic.apply(staging, app.filesDir, x.files)
-    app.prefs.restore(x.prefs)
-    true
-} catch (t: Exception) {
-    Log.w(TAG, "restore failed", t)
-    false
-}
-
 /** 메모리에 올라 있는 예전 기록이 되돌린 파일을 덮어쓰지 않도록 앱을 처음부터 다시 띄운다. */
-private fun restart(ctx: Context) {
+internal fun restartAfterRestore(ctx: Context) {
     val launch = ctx.packageManager.getLaunchIntentForPackage(ctx.packageName)
     launch?.component?.let { ctx.startActivity(Intent.makeRestartActivityTask(it)) }
     Runtime.getRuntime().exit(0)
@@ -66,12 +57,12 @@ private fun restart(ctx: Context) {
 fun BackupRows() {
     val app = LocalApp.current
     val ctx = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     var pending by remember { mutableStateOf<Uri?>(null) }
+    var restoring by remember { mutableStateOf(false) }
     val done = stringResource(R.string.bk_done)
     val failed = stringResource(R.string.bk_failed)
-    val restoreFailed = stringResource(R.string.bk_restore_failed)
-    val busy = stringResource(R.string.bk_busy_checkin)
 
     val saver = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(BackupLogic.MIME)) { uri ->
         if (uri != null) scope.launch {
@@ -79,31 +70,51 @@ fun BackupRows() {
             ctx.toast(if (n != null) done.format(n) else failed)
         }
     }
-    val opener = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> pending = uri }
+    val opener = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (!restoring) pending = uri }
 
     SettingNavRow(stringResource(R.string.bk_backup), stringResource(R.string.bk_backup_sub), Icons.Default.Save) {
-        saver.launch("magicconch-backup-" + SimpleDateFormat("yyyyMMdd-HHmm", Locale.US).format(Date()) + ".zip")
+        if (!restoring) saver.launch("magicconch-backup-" + SimpleDateFormat("yyyyMMdd-HHmm", Locale.US).format(Date()) + ".zip")
     }
     SettingNavRow(stringResource(R.string.bk_restore), icon = Icons.Default.Restore) {
         // 복원은 앱을 다시 띄우므로, 귀환 확인이 걸려 있으면 그 감시가 끊긴다.
-        if (app.checkIn.state.value.phase != CheckInPhase.OFF) ctx.toast(busy) else opener.launch(arrayOf(BackupLogic.MIME, "application/octet-stream", "*/*"))
+        if (!restoring) {
+            val blocked = restoreBlockMessage(app)
+            if (blocked != null) ctx.toast(resources.getString(blocked))
+            else opener.launch(arrayOf(BackupLogic.MIME, "application/octet-stream", "*/*"))
+        }
     }
 
     pending?.let { uri ->
         AlertDialog(
-            onDismissRequest = { pending = null },
+            onDismissRequest = { if (!restoring) pending = null },
+            properties = androidx.compose.ui.window.DialogProperties(
+                dismissOnBackPress = !restoring, dismissOnClickOutside = !restoring,
+            ),
             title = { Text(stringResource(R.string.bk_restore)) },
-            text = { Text(stringResource(R.string.bk_restore_confirm)) },
+            text = { if (restoring) LinearProgressIndicator() else Text(stringResource(R.string.bk_restore_confirm)) },
             confirmButton = {
-                TextButton(onClick = {
-                    pending = null
-                    scope.launch {
-                        val ok = withContext(Dispatchers.IO) { restore(app, uri) }
-                        if (ok) restart(ctx) else ctx.toast(restoreFailed)
+                TextButton(enabled = !restoring, onClick = {
+                    val blocked = restoreBlockMessage(app)
+                    if (blocked != null) {
+                        ctx.toast(resources.getString(blocked))
+                        return@TextButton
+                    }
+                    restoring = true
+                    app.appScope.launch {
+                        val error = withContext(Dispatchers.IO) {
+                            restoreRecords(app) { requireNotNull(app.contentResolver.openInputStream(uri)) }
+                        }
+                        restoring = false
+                        pending = null
+                        if (error == null) restartAfterRestore(ctx)
+                        else {
+                            ctx.toast(resources.getString(error))
+                            if (error == R.string.bk_recovery_pending) restartAfterRestore(ctx)
+                        }
                     }
                 }) { Text(stringResource(R.string.bk_restore_go)) }
             },
-            dismissButton = { TextButton(onClick = { pending = null }) { Text(stringResource(R.string.bk_cancel)) } },
+            dismissButton = { TextButton(enabled = !restoring, onClick = { pending = null }) { Text(stringResource(R.string.bk_cancel)) } },
         )
     }
 }

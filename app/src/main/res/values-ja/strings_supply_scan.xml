@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_batch_hint">品名・数量・期限を写してください。不明な項目は保存前に確認してください。</string>
+    <string name="sc_auto">今回、明確に読めた新品目を自動保存</string>
+    <string name="sc_duplicate">類似の品目が登録済みです</string>
+    <string name="sc_saved">%1$d 品目を追加しました</string>
+</resources>

@@ -43,4 +43,15 @@
     <string name="rt_arrived">لقد وصلت</string>
     <string name="rt_then">ثم</string>
     <string name="rt_follow">تتبّع</string>
+    <string name="rt_from">نقطة الانطلاق</string>
+    <string name="rt_to">الوجهة</string>
+    <string name="rt_choose_destination">اختر وجهة</string>
+    <string name="rt_swap">بدّل نقطة الانطلاق والوجهة</string>
+    <string name="rt_search_place">البحث عن أماكن</string>
+    <string name="rt_pick_on_map">اختيار من الخريطة</string>
+    <string name="rt_use_map_point">استخدم هذا الموقع</string>
+    <string name="rt_start_guidance">بدء الإرشاد</string>
+    <string name="rt_details">خطوات المسار</string>
+    <string name="rt_hide_steps">إخفاء الخطوات</string>
+    <string name="rt_search_again">إعادة البحث</string>
 </resources>

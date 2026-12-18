@@ -270,6 +270,15 @@ class MapFileTest {
         }
     }
 
+    @Test fun blockDistanceFindsNearbyTilesAcrossTheAntimeridian() {
+        val z = 14
+        val y = TileMath.y(0.0, z)
+        val block = intArrayOf(0, y, 3, y + 3)
+        val distance = PoiSearch.blockDistance(LatLong(0.0, 179.99), block, z)
+        assertEquals(1111.949, distance, 1.0)
+        assertEquals(distance, PoiSearch.blockDistance(LatLong(0.0, 539.99), block, z), 1.0e-6)
+    }
+
     @Test fun searchReadsPlacesFromInstalledMapFile() {
         val z = 14; val x = TileMath.x(127.0, z); val y = TileMath.y(37.5, z)
         val here = mvtLayer("poi", listOf(
@@ -445,6 +454,38 @@ class MapFileTest {
         assertEquals(0.0, moved.hits.first().meters, 1.0)
         PoiSearch.trimCache()
         assertEquals(search(there).hits, moved.hits)
+    }
+
+    @Test fun wholeMapSearchPublishesNearbyHitsBeforeFinishing() {
+        PoiSearch.trimCache()
+        val z = 14
+        val x = TileMath.x(here.longitude, z)
+        val y = TileMath.y(here.latitude, z)
+        val farTile = mvtLayer("poi", listOf(Triple(mapOf("class" to "fuel", "subclass" to "fuel", "name" to "Other map"), 2048, 2048)))
+        val farMap = pmtiles(mapOf(PmTiles.tileId(z, x + 55, y - 20) to farTile), 0, z,
+            bounds = doubleArrayOf(128.0, 37.0, 130.0, 38.0))
+        val partials = ArrayList<PoiSearch.Result>()
+        val final = PoiSearch.wholeMap(listOf(farMap, fuelMap()), here, "ko", LegendItem.FUEL, null, label, onPartial = { partials += it })
+        assertFalse(partials.first().complete)
+        assertEquals("가까운 주유소", partials.first().hits.first().name)
+        assertTrue(final.complete)
+        assertEquals(listOf("가까운 주유소", "Next", "Far", "Other map"), final.hits.map { it.name })
+    }
+
+    @Test fun destinationSearchPrefersTheNearestExactNameWithinRange() {
+        val z = 14
+        val x = TileMath.x(here.longitude, z)
+        val y = TileMath.y(here.latitude, z)
+        val center = LatLong(TileMath.lat(y, 0.5, z), TileMath.lon(x, 0.5, z))
+        val shop = mvtLayer("poi", listOf(Triple(mapOf("name" to "서울역 앞 편의점"), 2048, 2048)))
+        val station = mvtLayer("poi", listOf(Triple(mapOf("name" to "서울역"), 2048, 2048)))
+        val tiles = mapOf(PmTiles.tileId(z, x, y) to shop, PmTiles.tileId(z, x + 4, y) to station)
+        val bounds = doubleArrayOf(TileMath.lon(x, 0.0, z), TileMath.lat(y, 1.0, z), TileMath.lon(x + 4, 1.0, z), TileMath.lat(y, 0.0, z))
+        val file = pmtiles(tiles, z, z, leaf = true, bounds = bounds)
+        fun result(radius: Double) = PoiSearch.wholeMap(listOf(file), center, "ko", null, "서울역", label,
+            limit = 1, exactNameWithinMeters = radius).hits.single().name
+        assertEquals("서울역 앞 편의점", result(500.0))
+        assertEquals("서울역", result(10_000.0))
     }
 
     @Test fun wholeMapSearchDoesNotReadRememberedBlocksAgain() {

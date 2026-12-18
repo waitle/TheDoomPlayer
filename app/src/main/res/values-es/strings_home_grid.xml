@@ -61,7 +61,7 @@
     <string name="hg_sup_low">Escasos</string>
     <string name="hg_sup_water">Agua</string>
     <string name="hg_sup_food">Comida</string>
-    <string name="hg_sup_days">%1$d d</string>
+    <string name="hg_sup_days">%1$s d</string>
     <string name="hg_sup_ok">Nada caduca ni escasea.</string>
     <string name="hg_timer_done">Fin</string>
     <string name="hg_timer_label">Temporizador de %1$d min</string>

@@ -20,14 +20,17 @@
 |---|---|
 | 위치(GPS) | 지도의 내 위치, 경로 기록, 일출·일몰, 비콘, 내 위치 알리기 |
 | AI 대화, 일지, 생존 물품, 의료 카드, 체크리스트, 저장한 장소·경로 | 각 기능의 기록과 AI 답의 근거 |
-| 카메라 영상 | 모스 수신기, 심박 측정, 사진 첨부. 모스 수신기와 심박 측정은 영상을 저장하지 않습니다 |
+| 카메라 영상 | 모스 수신기, 심박 측정, 사진 첨부, 물품 이름·기한 읽기. 모스 수신기와 심박 측정은 영상을 저장하지 않습니다 |
 | 마이크 음성 | 무전기, 메신저 음성 메모, AI 음성 입력 |
 | 기압·나침반 등 센서 값 | 기압계·강우 예측, 나침반, 높이 추정 |
 | 내 자료 폴더의 파일 | 사용자가 고른 폴더의 글을 AI 근거로 쓰기 |
 
 - AI 모델은 휴대폰 안에서 돌아가며, 질문과 답이 밖으로 나가지 않습니다.
+- 물품 포장 사진은 휴대폰에서 읽고, 앱에서 촬영한 임시 파일은 인식 후 지웁니다. 촬영 화면에서 자동 저장을 선택하면 조건을 충족한 새 품목의 이름·분류·수량·기한이 즉시 기록됩니다. 저장 후 되돌릴 수 있습니다.
 - 앱은 안드로이드 자동 백업을 쓰지 않습니다. 앱을 삭제하면 기록이 모두 지워집니다.
 - 사용자가 직접 만든 백업 파일은 사용자가 고른 곳에 저장됩니다.
+
+도보 생존 경로는 기기에 저장된 보행 기록에서 이동 속도를 추정합니다. 저장한 계획과 적용한 일행·짐 설정은 기기에 보관합니다. 사용자가 내보내거나 공유하는 .mcjourney 파일에는 출발지와 목적지, 경유지 이름과 좌표, 경로, 일정, 인원과 예상 물자량이 포함됩니다. 파일 자체에는 암호가 없습니다. 내보낸 파일은 앱을 지워도 남을 수 있습니다. 비공개 대화에서 동선 전송을 선택하면 선택한 경로를 간추려 보냅니다.
 
 ## 3. 근처 기기와 주고받는 정보
 
@@ -41,9 +44,15 @@
 | 메신저 공개 채널·SOS | 메시지 | **채널 이름을 아는 누구나** |
 | 일행 레이더 | 위치, 신호 세기 측정값 | 요청을 수락한 친구 |
 | 기기 간 전송, 앱 나눠 주기 | AI 모델·지도 파일, 설치 파일 | 사용자가 연결한 기기 |
+| 지도 자동 동기화 | 재연결 시 기본 목록의 지도 및 길찾기 파일 | 양쪽에서 자동 동기화를 허용한 상대 |
+| 가족·일행 약속 | 선택한 집결지, 경로, 메모, 역할과 물품, 저장 확인 | 선택한 비공개 대화방 |
+| 일행 상황판 | 안부, 배터리, 통행 제한 등 작성한 내용과 선택한 위치 | 비공개 대화방의 구성원 |
+| 일행 종합 현황 | 사용자가 고른 식수·식량의 이름, 수량, 단위, 기한, 하루 소모량과 선택한 위치 | 선택한 비공개 대화방의 구성원 |
 | 위성(남는 휴대폰) | 카메라 실시간 보기, 소리·진동·움직임 감지, 기기 상태, 암호화된 백업 | 사용자가 주인으로 등록한 기기 |
 
 비콘과 공개 채널·SOS에 담은 정보는 근처의 모르는 사람도 받을 수 있으니, 원하지 않는 정보는 넣지 마세요.
+
+공동 재고는 구성원별 최신 공유 목록을 합산합니다. 이전 상황판 기록은 게시 후 최대 72시간 남습니다. 기기 진단은 후면 카메라 검사 시 프레임 수신 여부만 확인하고 이미지를 저장하지 않습니다.
 
 ## 4. 인터넷으로 연결하는 곳
 
@@ -71,7 +80,7 @@
 |---|---|
 | 위치 | 내 위치, 경로 기록, 비콘, 근처 기기 찾기(Android 11 이하) |
 | 근처 기기(블루투스·Wi-Fi·UWB) | 메신저, 무전기, 비콘, 일행 레이더, 기기 간 전송 |
-| 카메라 | 모스 수신기, 심박 측정, 손전등, 사진 첨부, QR |
+| 카메라 | 모스 수신기, 심박 측정, 손전등, 사진 첨부, 물품 포장 읽기, QR |
 | 마이크 | 무전기, 음성 메모, 음성 입력 |
 | 알림 | 구조 신호·경로 기록 진행, 물품 알림, 새 메시지 |
 | 정확한 알람, 부팅 후 실행 | 타이머, 물품 점검 알림 |
@@ -111,7 +120,15 @@ Effective: November 25, 2026
 
 Location, AI conversations, diary, supplies, medical card, checklists, saved places and tracks, camera frames (Morse receiver and heart rate do not save video), microphone audio (walkie-talkie, voice memos, voice input), sensor readings, and files in a folder you choose. The AI model runs on the phone; questions and answers never leave it. Android auto backup is off, so uninstalling the app deletes everything.
 
+The app reads supply labels on your phone and removes temporary camera photos after recognition. If you enable automatic saving for the scan, eligible new items are added with their names, categories, quantities and expiry dates. You can undo the import.
+
+The walking planner estimates pace from saved tracks on the device. Saved plans and applied group and packing settings stay on the device. If you export or share a .mcjourney file, it includes start, destination and stop names and coordinates, routes, schedules, party size and supply estimates. The file is unencrypted and exported copies may remain after uninstalling the app. Sending a path in a private conversation shares a simplified version of the selected path.
+
 ## Data shared with nearby devices
+
+Team overview shares only the food and water entries you select, including names, quantities, units, expiry dates, daily rates and an optional location, with the selected private room. Totals use the latest list per person. Earlier board records can remain for up to 72 hours. Device diagnostics checks for a camera frame without storing the image.
+
+If both devices approve map sync, they exchange missing catalogue maps and routing files when they reconnect. Turn this off for a peer in Device Transfer. Sharing a family plan sends meeting points, the saved route, notes and assignments to a private conversation. Saving a received plan sends a confirmation. Check-ins include battery information and an optional location. Nearby devices can exchange walking offsets, height differences and distance readings during an accepted ranging session.
 
 Messenger, walkie-talkie, beacon, group radar, device transfer and the satellite (spare phone) feature talk **directly to nearby devices** over Bluetooth, Wi-Fi Direct and UWB, never through the developer's servers. **Beacons (name, status, location, battery) and public or SOS channels can be received by anyone nearby using the app.** Do not put anything there you do not want strangers to see.
 

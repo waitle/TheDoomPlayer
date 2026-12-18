@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sf_title">備蓄と電池の残り時間</string>
+    <string name="sf_assumptions">登録した備蓄と一日の消費量から推定します。変更は今回の計算のみに適用されます。</string>
+    <string name="sf_days">約%1$s日</string>
+    <string name="sf_hours">約%1$s時間</string>
+    <string name="sf_unknown">不明</string>
+    <string name="sf_stock_result">%1$s · %2$s</string>
+    <string name="sf_missing_rates">一日の消費量が未登録の品目が%1$d件</string>
+    <string name="sf_expired">期限切れまたは日付が無効な%1$d件を除外</string>
+    <string name="sf_power_result">スマートフォン %1$d%% · %2$s</string>
+    <string name="sf_battery_unknown">スマートフォンの電池残量は不明</string>
+    <string name="sf_bank_result">モバイルバッテリー · 約%1$s回分の満充電</string>
+    <string name="sf_people">人数（成人換算）</string>
+    <string name="sf_activity">活動量の倍率</string>
+    <string name="sf_power_inputs">電池消費の想定</string>
+    <string name="sf_power_assumptions">消費率は例です。端末や地図・通信の利用時間に合わせて変更してください。</string>
+    <string name="sf_idle" formatted="false">待機時の消費率（%/時）</string>
+    <string name="sf_active" formatted="false">使用時の消費率（%/時）</string>
+    <string name="sf_active_hours">一日の使用時間</string>
+    <string name="sf_bank_wh">モバイルバッテリーの容量（Wh）</string>
+    <string name="sf_phone_wh">スマートフォンの電池容量（Wh）</string>
+    <string name="sf_efficiency" formatted="false">充電効率（%）</string>
+    <string name="sc_title">写真から品目を追加</string>
+    <string name="sc_hint">韓国語または英語のラベルを読み取ります。保存前に製品名と日付を包装と照合してください。</string>
+    <string name="sc_working">ラベルを読み取り中…</string>
+    <string name="sc_failed">写真を読み取れませんでした。別の画像をお試しください。</string>
+    <string name="sc_empty">製品名と期限を読み取れませんでした。</string>
+    <string name="sc_no_date">明記された期限が見つかりませんでした。</string>
+    <string name="sc_camera">撮影</string>
+    <string name="sc_gallery">写真を選択</string>
+    <string name="sc_review">品目を確認</string>
+    <string name="sc_check_before_save">保存前に名前、数量、期限を確認してください。</string>
+    <string name="sf_measured">測定した消費率を使う</string>
+</resources>

@@ -11,6 +11,17 @@
     <string name="rt_data_failed">길찾기 데이터 받기 실패</string>
     <string name="rt_retry">다시 받기</string>
     <string name="rt_directions">길찾기</string>
+    <string name="rt_from">출발지</string>
+    <string name="rt_to">도착지</string>
+    <string name="rt_choose_destination">도착지를 선택하세요</string>
+    <string name="rt_swap">출발지와 도착지 바꾸기</string>
+    <string name="rt_search_place">장소 이름 검색</string>
+    <string name="rt_pick_on_map">지도에서 선택</string>
+    <string name="rt_use_map_point">이 위치로 설정</string>
+    <string name="rt_start_guidance">안내 시작</string>
+    <string name="rt_details">상세 경로</string>
+    <string name="rt_hide_steps">상세 경로 닫기</string>
+    <string name="rt_search_again">다시 찾기</string>
     <string name="rt_walk">도보</string>
     <string name="rt_bike">자전거</string>
     <string name="rt_car">자동차</string>

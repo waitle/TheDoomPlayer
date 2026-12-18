@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="jr_short">Au plus court</string>
+    <string name="jr_supply">Ravitaillement</string>
+    <string name="jr_easy">Moindre effort</string>
+    <string name="jr_water_unknown">Eau · potabilité inconnue</string>
+    <string name="jr_transit">Transports</string>
+    <string name="jr_town">Localité</string>
+    <string name="jr_flat">Terrain plat · non vérifié</string>
+    <string name="jr_gap">Plus long tronçon sans eau %1$s</string>
+    <string name="jr_replan">Replanifier</string>
+    <string name="jr_required">Capacité pour le groupe avec ravitaillement en eau · %1$s</string>
+    <string name="jr_return">Demi-tour estimé le premier jour · à %1$s du départ</string>
+    <string name="jr_partial">Le plan s’arrête avant la destination.</string>
+    <string name="jr_dry">L’eau ou la capacité de transport peut manquer.</string>
+    <string name="jr_late">Le jour limite la durée de marche.</string>
+    <string name="jr_no_camp">Aucune étape pour la nuit</string>
+    <string name="jr_food">La nourriture risque de manquer avant l’arrivée.</string>
+    <string name="jr_battery">La batterie risque de se vider avant l’arrivée.</string>
+    <string name="jr_verify">La carte peut dater. Vérifiez l’accès, la qualité de l’eau et l’autorisation de passer la nuit.</string>
+    <string name="jr_water_use">Eau prévue pour le groupe · %1$s</string>
+    <string name="jr_night">Nuitée possible</string>
+    <string name="jr_spares">Autres options</string>
+    <string name="jr_refill">Ravitaillement possible</string>
+    <string name="jr_exit">Sortie possible</string>
+    <string name="jr_detour">Aller-retour +%1$s</string>
+    <string name="jr_offset">À vol d’oiseau %1$s · accès non vérifié</string>
+    <string name="jr_exclude">Exclure</string>
+    <string name="jr_others">Autres lieux sur cette étape</string>
+    <string name="jr_same">Même itinéraire que « %1$s »</string>
+</resources>

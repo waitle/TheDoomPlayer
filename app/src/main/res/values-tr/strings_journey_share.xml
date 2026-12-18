@@ -1,0 +1,13 @@
+<resources>
+    <string name="jy_library">Kayıtlı planlar</string>
+    <string name="jy_empty">Çevrimdışı açmak için planı kaydedin.</string>
+    <string name="jy_saved">Plan kaydedildi.</string>
+    <string name="jy_io_error">Plan açılamadı veya kaydedilemedi. Dosyayı ve boş alanı kontrol edin.</string>
+    <string name="jy_import">Yürüyüş planı içe aktarılsın mı?</string>
+    <string name="jy_review">Tarihleri, yerleri ve erişimi kontrol edin.</string>
+    <string name="jy_scope">Dosya kalkış, varış ve durakların adlarını ve koordinatlarını, tüm rotaları, programı ve grubun tahmini kaynaklarını içerir.</string>
+    <string name="jy_file">Plan dosyasını paylaş</string>
+    <string name="jy_export">Dosyaya aktar</string>
+    <string name="jy_private">Rotayı özel sohbete gönder</string>
+    <string name="jy_mesh_scope">Yalnızca seçilen iz en fazla %1$d noktayla gönderilir. Tam plan için dosyayı paylaşın.</string>
+</resources>

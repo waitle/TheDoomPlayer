@@ -1,0 +1,8 @@
+<resources>
+    <string name="family_assign">Asignar tareas y suministros</string>
+    <string name="family_person">Persona</string>
+    <string name="family_role">Tarea</string>
+    <string name="family_saved">Plan guardado</string>
+    <string name="family_bundle_hint">Envía los dos puntos de encuentro, el reparto de tareas, las notas y la ruta a pie guardada al chat privado. Los destinatarios necesitan la aplicación actualizada.</string>
+    <string name="family_replace">¿Reemplazar el plan actual? Al guardar se enviará una confirmación a este chat.</string>
+</resources>

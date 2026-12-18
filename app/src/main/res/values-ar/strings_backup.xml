@@ -10,4 +10,6 @@
     <string name="bk_cancel">إلغاء</string>
     <string name="bk_restore_failed">هذا الملف ليس نسخة احتياطية من هذا التطبيق أو أنه تالف. لم يتم تغيير أي شيء.</string>
     <string name="bk_busy_checkin">فحص العودة قيد التشغيل. أنهِه قبل الاستعادة لأن التطبيق سيُعاد تشغيله.</string>
+    <string name="bk_recovery_pending">تعذرت الاستعادة. سيُعاد تشغيل التطبيق لاسترجاع سجلاتك السابقة.</string>
+    <string name="bk_busy_track">يجري تسجيل مسار أو استعادته. حاول مجددًا بعد الانتهاء.</string>
 </resources>

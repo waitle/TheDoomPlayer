@@ -1,0 +1,8 @@
+<resources>
+    <string name="family_assign">Assign roles and supplies</string>
+    <string name="family_person">Person</string>
+    <string name="family_role">Role</string>
+    <string name="family_saved">Plan saved</string>
+    <string name="family_bundle_hint">Send both meeting points, assignments, notes and any saved walking route to a private chat. Recipients need the updated app.</string>
+    <string name="family_replace">Replace your current plan with these places and assignments? Saving sends confirmation to this chat.</string>
+</resources>

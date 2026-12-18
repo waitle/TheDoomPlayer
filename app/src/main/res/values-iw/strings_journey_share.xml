@@ -1,0 +1,13 @@
+<resources>
+    <string name="jy_library">תוכניות שמורות</string>
+    <string name="jy_empty">שמרו תוכנית כדי לפתוח אותה ללא חיבור.</string>
+    <string name="jy_saved">התוכנית נשמרה.</string>
+    <string name="jy_io_error">לא ניתן לפתוח או לשמור את התוכנית. בדקו את הקובץ ואת המקום הפנוי.</string>
+    <string name="jy_import">לייבא תוכנית הליכה?</string>
+    <string name="jy_review">בדקו תאריכים, מקומות וזמינות.</string>
+    <string name="jy_scope">הקובץ מכיל את השמות והמיקומים של נקודת המוצא, היעד והעצירות, את כל המסלולים, לוח הזמנים והערכות המלאי של הקבוצה.</string>
+    <string name="jy_file">שיתוף קובץ התוכנית</string>
+    <string name="jy_export">ייצוא לקובץ</string>
+    <string name="jy_private">שליחת מסלול בצ׳אט פרטי</string>
+    <string name="jy_mesh_scope">יישלח רק המסלול הנבחר, עד %1$d נקודות. לשליחת התוכנית המלאה שתפו את הקובץ.</string>
+</resources>

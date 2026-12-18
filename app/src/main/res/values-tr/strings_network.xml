@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_title">Örgü ağ</string>
+    <string name="network_sub">Yakındaki cihazlar, aktarma ve teslimat</string>
+    <string name="network_me">Bu cihaz</string>
+    <string name="network_unknown">Doğrulanmamış cihaz</string>
+    <string name="network_seen">Son veri %1$d sn önce</string>
+    <string name="network_relay">Geçerli bağlantılarda aktarıma alınan paketler</string>
+    <string name="network_receipts">Kayıtlı özel mesajların alınma oranı</string>
+    <string name="network_wait">%1$s · Durum isteniyor</string>
+    <string name="network_timeout">%1$s · Yanıt yok</string>
+    <string name="network_direct">Bağlantı doğrulandı</string>
+    <string name="network_no_direct">Doğrulanmış doğrudan bağlantı yok</string>
+</resources>

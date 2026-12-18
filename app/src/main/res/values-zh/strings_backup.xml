@@ -10,4 +10,6 @@
     <string name="bk_cancel">取消</string>
     <string name="bk_restore_failed">该文件不是本应用的备份，或已损坏。未做任何更改。</string>
     <string name="bk_busy_checkin">平安报到正在进行。请先结束它再恢复，因为应用会重新启动。</string>
+    <string name="bk_recovery_pending">恢复失败。应用将重新启动以找回原有记录。</string>
+    <string name="bk_busy_track">正在记录或恢复轨迹。完成后请重试。</string>
 </resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="gl_builtin">الأدلة المضمّنة</string>
-    <string name="gl_search_packs">البحث باسم الحزمة أو الملف</string>
+    <string name="gl_search_packs">البحث في الأدلة والأماكن والأدوات</string>
     <string name="gl_search_pack_docs">البحث في أسماء الملفات أو العناوين أو النص</string>
     <string name="gl_search_in_doc">البحث في هذا المستند</string>
     <string name="gl_contents">جدول المحتويات</string>

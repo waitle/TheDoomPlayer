@@ -61,7 +61,7 @@
     <string name="hg_sup_low">Low</string>
     <string name="hg_sup_water">Water</string>
     <string name="hg_sup_food">Food</string>
-    <string name="hg_sup_days">%1$dd</string>
+    <string name="hg_sup_days">%1$sd</string>
     <string name="hg_sup_ok">Nothing expiring or running low.</string>
     <string name="hg_timer_done">Done</string>
     <string name="hg_timer_label">%1$d-min timer</string>

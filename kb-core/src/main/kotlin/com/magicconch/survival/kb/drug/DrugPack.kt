@@ -298,6 +298,13 @@ class DrugStore(private val conn: SQLiteConnection) : AutoCloseable {
         ) { DrugMatch.TEXT }.map { it.drug }
     }
 
+    /** 검색 결과에서 누른 품목을 현재 설치한 팩에서 연다. */
+    fun byItemSeq(itemSeq: String): Drug? = synchronized(lock) {
+        select("SELECT $COLUMNS FROM drugs d WHERE d.item_seq = ?1 ORDER BY d.id LIMIT 1", listOf(itemSeq)) {
+            DrugMatch.TEXT
+        }.firstOrNull()?.drug
+    }
+
     /** 필터 값은 앱이 정한 목록에서만 오지만, 그래도 글자 그대로 넣을 수 있게 따옴표를 푼다. */
     private fun where(f: DrugFilter): String {
         val parts = arrayListOf("1=1")

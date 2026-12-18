@@ -13,6 +13,7 @@ import com.magicconch.survival.SurvivalApp
 import com.magicconch.survival.beacon.BeaconCodec
 import com.magicconch.survival.beacon.BeaconType
 import com.magicconch.survival.data.BackupLogic
+import com.magicconch.survival.data.restoreRecords
 import com.magicconch.survival.i18n.localized
 import com.magicconch.survival.mesh.MeshCrypto
 import com.magicconch.survival.ui.AppLock
@@ -30,6 +31,8 @@ import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 import java.io.File
 
+enum class StatusRequest { IDLE, WAITING, TIMEOUT }
+
 /** 주인 화면에 보이는 위성 하나. */
 data class SatelliteInfo(
     val roomId: String,
@@ -38,6 +41,9 @@ data class SatelliteInfo(
     val roles: Int,
     val status: SatMsg.Status? = null,
     val statusAt: Long = 0L,
+    /** Roles allowed on this device remain editable while a subset is actually delegated. */
+    val assigned: Int = roles,
+    val request: StatusRequest = StatusRequest.IDLE,
 )
 
 data class SatLogEntry(val at: Long, val roomId: String, val name: String, val type: Int, val value: Int, val text: String)
@@ -97,6 +103,8 @@ class SatelliteManager(private val app: SurvivalApp) {
     // ---------- 주인 쪽 ----------
     private val _satellites = MutableStateFlow<List<SatelliteInfo>>(emptyList())
     val satellites: StateFlow<List<SatelliteInfo>> = _satellites
+    private val _autoAssign = MutableStateFlow(prefs.getLong("sat_auto_assign", 0L) == 1L)
+    val autoAssign: StateFlow<Boolean> = _autoAssign
     private val _log = MutableStateFlow<List<SatLogEntry>>(emptyList())
     val log: StateFlow<List<SatLogEntry>> = _log
     private val _located = MutableStateFlow<Map<Int, Located>>(emptyMap())
@@ -130,6 +138,7 @@ class SatelliteManager(private val app: SurvivalApp) {
     private class Heard(val lat: Double, val lon: Double, val rssi: Int, val at: Long)
     private val heard = HashMap<Int, HashMap<String, Heard>>()
     private val statusSentAt = HashMap<String, Long>()
+    private val pendingStatus = mutableMapOf<String, Job>()
     private var nextQueryId = (System.currentTimeMillis() and 0xFFFFFF).toInt()
     private val restoreParts = HashMap<Int, Array<ByteArray?>>()
     private var restoreAt = 0L
@@ -186,7 +195,7 @@ class SatelliteManager(private val app: SurvivalApp) {
         // 주인: 위성 상태가 낡으면 가장자리 방송을 접도록 가끔 다시 따진다.
         scope.launch(Dispatchers.Main) {
             while (true) {
-                delay(EDGE_STATUS_FRESH_MS / 4)
+                delay(if (_autoAssign.value && _satellites.value.isNotEmpty()) 30_000L else EDGE_STATUS_FRESH_MS / 4)
                 if (_satellites.value.isNotEmpty()) applyRoles()
             }
         }
@@ -206,6 +215,7 @@ class SatelliteManager(private val app: SurvivalApp) {
         val room = app.mesh.anyRoom(roomId) ?: return false
         val peer = room.peerPub ?: return false
         val roles = SatRole.DEFAULT
+        prefs.putLong(assignmentKey(roomId), roles.toLong())
         prefs.putSet(KEY_OWNED, prefs.getSet(KEY_OWNED) + roomId)
         prefs.putLong(rolesKey(roomId), roles.toLong())
         _satellites.value = _satellites.value.filter { it.roomId != roomId } + SatelliteInfo(roomId, peer, room.displayName, roles)
@@ -222,6 +232,8 @@ class SatelliteManager(private val app: SurvivalApp) {
 
     /** 보조 디바이스에서 뺀다. 보조 디바이스 연결로만 맺은 방이면 그 연결도 지운다(친구 방이면 친구로 남는다). */
     fun removeSatellite(roomId: String) {
+        pendingStatus.remove(roomId)?.cancel()
+        statusSentAt.remove(roomId)
         if (_live.value?.roomId == roomId) stopLive()
         send(roomId, SatMsg.Config(0))
         prefs.putSet(KEY_OWNED, prefs.getSet(KEY_OWNED) - roomId)
@@ -231,14 +243,69 @@ class SatelliteManager(private val app: SurvivalApp) {
     }
 
     fun setRoles(roomId: String, roles: Int) {
+        val old = _satellites.value.firstOrNull { it.roomId == roomId } ?: return
         prefs.putLong(rolesKey(roomId), roles.toLong())
-        _satellites.value = _satellites.value.map { if (it.roomId == roomId) it.copy(roles = roles) else it }
-        send(roomId, SatMsg.Config(roles))
+        val assigned = (old.assigned and roles) or (roles and old.roles.inv())
+        prefs.putLong(assignmentKey(roomId), assigned.toLong())
+        _satellites.value = _satellites.value.map { if (it.roomId == roomId) it.copy(roles = roles, assigned = assigned) else it }
+        send(roomId, SatMsg.Config(assigned))
         if (roles and SatRole.BEACON_PROXY != 0) pushMirror(app.beacon.lastPayload.value, app.beacon.tx.value == BeaconType.SOS, force = true)
         applyRoles()
     }
 
-    fun command(roomId: String, cmd: Int) = send(roomId, SatMsg.Command(cmd))
+    fun setAutoAssign(enabled: Boolean) {
+        prefs.putLong("sat_auto_assign", if (enabled) 1L else 0L)
+        _autoAssign.value = enabled
+        applyRoles()
+    }
+
+    private fun reconcileAssignments(now: Long) {
+        val devices = _satellites.value
+        if (devices.isEmpty()) return
+        val automatic = if (_autoAssign.value) DeviceRoles.assignments(devices, now) else emptyMap()
+        _satellites.value = devices.map { device ->
+            val assigned = automatic[device.roomId] ?: device.roles
+            if (assigned == device.assigned) device else {
+                prefs.putLong(assignmentKey(device.roomId), assigned.toLong())
+                send(device.roomId, SatMsg.Config(assigned))
+                device.copy(assigned = assigned)
+            }
+        }
+    }
+
+    /** Only a proof tied to both current HELLO challenges can initiate a direct refresh. */
+    internal fun peerConnected(roomId: String, peer: String?) {
+        if (peer == null || app.mesh.anyRoom(roomId)?.peerPub != peer) return
+        if (roomId == _self.value.ownerRoom && prefs.getString(KEY_OWNER_PUB) == peer) {
+            if (!_self.value.lockMissing) sendStatus()
+        } else if (_satellites.value.any { it.roomId == roomId && it.peerPub == peer }) {
+            requestStatus(roomId)
+        }
+    }
+
+    private fun markRequest(roomId: String, state: StatusRequest) {
+        _satellites.value = _satellites.value.map { if (it.roomId == roomId) it.copy(request = state) else it }
+    }
+
+    fun requestStatus(roomId: String) {
+        if (pendingStatus[roomId]?.isActive == true) return
+        markRequest(roomId, StatusRequest.WAITING)
+        pendingStatus[roomId] = scope.launch {
+            for (pause in listOf(2_000L, 4_000L, 8_000L)) {
+                if (!app.mesh.status.value.enabled || _satellites.value.none { it.roomId == roomId }) break
+                Log.i("ConchLink", "requesting status")
+                send(roomId, SatMsg.Command(SatCmd.PING))
+                delay(pause)
+            }
+            pendingStatus.remove(roomId)
+            markRequest(roomId, StatusRequest.TIMEOUT)
+            Log.i("ConchLink", "status timed out")
+        }
+    }
+
+    fun command(roomId: String, cmd: Int) {
+        if (cmd == SatCmd.PING) requestStatus(roomId) else send(roomId, SatMsg.Command(cmd))
+    }
 
     /**
      * 실시간 보기를 연다. 이번에만 쓸 키를 메시 암호 메시지로 보내고, 보조 디바이스가 채널 번호를 알려 오면 붙는다.
@@ -346,21 +413,12 @@ class SatelliteManager(private val app: SurvivalApp) {
         if (_backup.value !is SatBackupUi.Sending) _backup.value = SatBackupUi.Idle
     }
 
-    /** 받은 백업을 풀어 지금 기록을 덮어쓴다. 성공하면 true 이고 호출한 쪽이 앱을 다시 띄운다. */
-    suspend fun applyRestore(): Boolean = withContext(Dispatchers.IO) {
+    /** 성공하면 null을 돌려준다. 기록 중이라면 같은 백업으로 다시 시도할 수 있다. */
+    suspend fun applyRestore(): Int? = withContext(Dispatchers.IO) {
         val file = File(app.cacheDir, "sat_restore.zip")
-        try {
-            val staging = File(app.cacheDir, "restore")
-            val x = file.inputStream().use { BackupLogic.extract(it, staging) }
-            BackupLogic.apply(staging, app.filesDir, x.files)
-            app.prefs.restore(x.prefs)
-            true
-        } catch (t: Exception) {
-            Log.w(TAG, "restore failed", t)
-            false
-        } finally {
-            file.delete()
-        }
+        val error = restoreRecords(app) { file.inputStream() }
+        if (error != R.string.bk_busy_track && error != R.string.bk_busy_checkin) file.delete()
+        error
     }
 
     private fun backupKey(): ByteArray? = app.mesh.deriveKey(BACKUP_KEY_INFO)
@@ -510,7 +568,10 @@ class SatelliteManager(private val app: SurvivalApp) {
             if ((msg is SatMsg.Config || msg is SatMsg.Hello) && app.mesh.anyRoom(roomId)?.device == true) early[roomId] = msg is SatMsg.Config
             return
         }
-        if (!fresh(roomId, timestamp, msg)) return
+        if (!fresh(roomId, timestamp, msg)) {
+            Log.d("ConchLink", "stale satellite packet")
+            return
+        }
         // 설정은 주인만 보내고 인사는 보조 디바이스만 보낸다. 내 보조 디바이스가 설정을 보냈으면 둘 다 기기 등록으로,
         // 내 주인이 인사를 보냈으면 둘 다 보조 디바이스로 연결한 것이다. 양쪽 모두 같은 것을 받으므로 각자 되돌린다.
         if (sat != null && msg is SatMsg.Config) return undoBothOwners(roomId, sat.name)
@@ -570,8 +631,10 @@ class SatelliteManager(private val app: SurvivalApp) {
             is SatMsg.Status -> {
                 // 늦게 도착한 옛 상태가 새 상태를 덮지 않게 보낸 시각으로 비교한다.
                 if (sentAt < (statusSentAt[sat.roomId] ?: 0L)) return
+                pendingStatus.remove(sat.roomId)?.cancel()
+                Log.i("ConchLink", "status received")
                 statusSentAt[sat.roomId] = sentAt
-                _satellites.value = _satellites.value.map { if (it.roomId == sat.roomId) it.copy(status = msg, statusAt = now) else it }
+                _satellites.value = _satellites.value.map { if (it.roomId == sat.roomId) it.copy(status = msg, statusAt = now, request = StatusRequest.IDLE) else it }
                 applyRoles()
             }
             is SatMsg.Event -> {
@@ -605,7 +668,7 @@ class SatelliteManager(private val app: SurvivalApp) {
             SatMsg.LiveStop -> if (_live.value?.roomId == sat.roomId && liveKey != null && viewer == null) endLive(R.string.sat_live_ended)
             is SatMsg.Hello -> {
                 // 위성 쪽에서 나를 주인으로 정했다. 지금 설정을 다시 보낸다.
-                send(sat.roomId, SatMsg.Config(sat.roles))
+                send(sat.roomId, SatMsg.Config(sat.assigned))
                 pushMirror(app.beacon.lastPayload.value, app.beacon.tx.value == BeaconType.SOS, force = true)
             }
             else -> Unit
@@ -735,7 +798,10 @@ class SatelliteManager(private val app: SurvivalApp) {
 
     private fun runCommand(roomId: String, c: SatMsg.Command) {
         when (c.cmd) {
-            SatCmd.PING -> sendStatus()
+            SatCmd.PING -> {
+                Log.i("ConchLink", "status requested by owner")
+                sendStatus()
+            }
             SatCmd.SNAPSHOT -> sendSnapshot(roomId, R.string.sat_snapshot_caption, quiet = false)
             SatCmd.TORCH_SOS -> com.magicconch.survival.tools.SosSignal.setTorch(app, com.magicconch.survival.tools.SOS_PATTERN)
             SatCmd.SCREEN_SOS -> com.magicconch.survival.tools.SosSignal.updateScreen(com.magicconch.survival.tools.SOS_PATTERN)
@@ -871,6 +937,7 @@ class SatelliteManager(private val app: SurvivalApp) {
             val st = it.status
             it.roles and SatRole.EDGE != 0 && st != null && st.active and SatRole.EDGE != 0 && now - it.statusAt < EDGE_STATUS_FRESH_MS
         }
+        reconcileAssignments(now)
         val satEdge = active and SatRole.EDGE != 0
         app.mesh.setSatelliteRadio(
             boost = active and SatRole.RELAY != 0 && battery.charging,
@@ -941,7 +1008,7 @@ class SatelliteManager(private val app: SurvivalApp) {
                 battery = b.percent, charging = b.charging, roles = _self.value.roles, active = _self.value.active,
                 links = mesh.links, relayed = mesh.relaying, edgeDecoded = edge.decoded,
                 lat = anchor?.first ?: fix?.lat, lon = anchor?.second ?: fix?.lon,
-                aiReady = app.llm.isReady, backupBytes = _self.value.backupBytes, backupAt = _self.value.backupAt,
+                aiReady = app.llm.isReady || app.models.isInstalled, backupBytes = _self.value.backupBytes, backupAt = _self.value.backupAt,
             ),
         )
     }
@@ -1012,7 +1079,10 @@ class SatelliteManager(private val app: SurvivalApp) {
     private fun loadOwned() {
         _satellites.value = prefs.getSet(KEY_OWNED).map { id ->
             val r = app.mesh.anyRoom(id)
-            SatelliteInfo(id, r?.peerPub ?: prefs.getString(peerKey(id)).orEmpty(), r?.displayName ?: id.take(6), prefs.getLong(rolesKey(id), SatRole.DEFAULT.toLong()).toInt())
+            val roles = prefs.getLong(rolesKey(id), SatRole.DEFAULT.toLong()).toInt()
+            val assigned = prefs.getLong(assignmentKey(id), roles.toLong()).toInt()
+            SatelliteInfo(id, r?.peerPub ?: prefs.getString(peerKey(id)).orEmpty(), r?.displayName ?: id.take(6), roles,
+                assigned = (roles and AUTO_BITS.inv()) or (assigned and roles and AUTO_BITS))
         }
         // 메시가 아직 방을 불러오지 못했을 수 있어, 방 목록이 오면 이름·공개키를 채운다.
         scope.launch(Dispatchers.Main) {
@@ -1078,6 +1148,7 @@ class SatelliteManager(private val app: SurvivalApp) {
     }
 
     private fun rolesKey(roomId: String) = "sat_roles_$roomId"
+    private fun assignmentKey(roomId: String) = "sat_assigned_$roomId"
     private fun peerKey(roomId: String) = "sat_peer_$roomId"
     private fun seenKey(roomId: String) = "sat_seen_$roomId"
     private fun keptKey(roomId: String) = "sat_kept_$roomId"
@@ -1087,6 +1158,7 @@ class SatelliteManager(private val app: SurvivalApp) {
         private const val TAG = "Satellite"
         const val ROUTE = "tool/satellite"
         private const val KEY_OWNED = "sat_owned"
+        private const val AUTO_BITS = SatRole.RELAY or SatRole.BEACON_WATCH or SatRole.AI_HOST
         private const val KEY_OWNER = "sat_owner"
         private const val KEY_OWNER_NAME = "sat_owner_name"
         private const val KEY_OWNER_PUB = "sat_owner_pub"

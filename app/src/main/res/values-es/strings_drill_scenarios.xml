@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drill_outage">Apagón</string>
+    <string name="drill_quake_scene">Siguen las réplicas. El ruido impide hablar y el grupo debe volver a reunirse.</string>
+    <string name="drill_flood_scene" formatted="false">El agua bloquea la entrada. Al teléfono le queda menos del 5 % de batería.</string>
+    <string name="drill_lost_scene">Te perdiste en la montaña tras anochecer. El suelo resbala y no puedes cargar el teléfono.</string>
+    <string name="drill_need_food">Registra agua potable o alimentos sin caducar con existencias disponibles.</string>
+    <string name="drill_local_waiting">Mensaje de práctica · Esperando conexión · %1$s</string>
+    <string name="drill_which_coord">¿Qué coordenadas corresponden al primer punto de encuentro?</string>
+    <string name="drill_which_qty">¿Cuánto queda de este artículo?</string>
+    <string name="drill_which_power">¿Qué herramienta consume más según la estimación de la aplicación?</string>
+</resources>

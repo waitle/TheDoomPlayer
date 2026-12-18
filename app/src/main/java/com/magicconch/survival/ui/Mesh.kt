@@ -120,6 +120,7 @@ import com.magicconch.survival.R
 import com.magicconch.survival.walkie.RoomChannel
 import com.magicconch.survival.walkie.RoomWalkiePanel
 import com.magicconch.survival.mesh.ChatMessage
+import com.magicconch.survival.mesh.LocationStamp
 import com.magicconch.survival.mesh.MeshEngine
 import com.magicconch.survival.mesh.MessageKind
 import com.magicconch.survival.mesh.MessageSearch
@@ -139,6 +140,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -255,6 +257,7 @@ fun MeshHomeScreen(onOpenRoom: (String) -> Unit, onOpenPair: () -> Unit, onOpenF
     val ctx = LocalContext.current
     val res = LocalResources.current
     val status by app.mesh.status.collectAsStateWithLifecycle()
+    val networkNav = LocalNav.current
     val rooms by app.mesh.rooms.collectAsStateWithLifecycle()
     var dialog by remember { mutableStateOf<String?>(null) }
     var input by remember { mutableStateOf("") }
@@ -274,7 +277,9 @@ fun MeshHomeScreen(onOpenRoom: (String) -> Unit, onOpenPair: () -> Unit, onOpenF
     }
 
     Column(Modifier.fillMaxSize()) {
-        MeshTopBar(stringResource(R.string.ms_title), onBack)
+        MeshTopBar(stringResource(R.string.ms_title), onBack) {
+            TextButton(onClick = { networkNav("tool/network") }) { Text(stringResource(R.string.network_title)) }
+        }
         LazyColumn(
             Modifier.weight(1f).padding(horizontal = 14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -437,6 +442,8 @@ private fun roomKindLabel(room: Room) = when (room.kind) {
 
 @Composable
 private fun previewOf(m: ChatMessage): String = when {
+    m.kind == MessageKind.FAMILY_PLAN -> stringResource(R.string.tool_family)
+    m.kind == MessageKind.FAMILY_SAVED -> stringResource(R.string.family_saved)
     m.kind == MessageKind.IMAGE -> if (m.text.isBlank()) stringResource(R.string.ms_preview_photo) else "🖼 " + m.text
     m.kind == MessageKind.VOICE -> stringResource(R.string.vm_preview, m.text)
     m.lat != null && m.text.isBlank() -> stringResource(R.string.ms_preview_location)
@@ -678,6 +685,7 @@ fun MeshRoomScreen(roomId: String, onBack: () -> Unit, onOpenWalkie: () -> Unit 
     var walkieOpen by rememberSaveable { mutableStateOf(false) }
     val listState = rememberLazyListState()
     val locGate = rememberLocGate()
+    var staleLocation by remember(roomId) { mutableStateOf<com.magicconch.survival.location.Fix?>(null) }
     val focusManager = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
     MeshUiActive(roomId)
@@ -839,13 +847,37 @@ fun MeshRoomScreen(roomId: String, onBack: () -> Unit, onOpenWalkie: () -> Unit 
                     when {
                         !locGate.granted.value -> locGate.request()
                         f == null -> ctx.toast(noLocation)
-                        else -> app.mesh.sendLocation(roomId, f.lat, f.lon)
+                        f.ageMs() >= LocationStamp.FRESH_MS -> staleLocation = f
+                        else -> app.mesh.sendLocation(roomId, f.lat, f.lon, f.locationStamp())
                     }
                     attachOpen = false
                 },
                 onVoice = { voiceOpen = true; attachOpen = false },
             )
         }
+    }
+
+    staleLocation?.let { fix ->
+        val stamp = remember(fix) { fix.locationStamp() }
+        AlertDialog(
+            onDismissRequest = { staleLocation = null },
+            title = { Text(stringResource(R.string.ms_stale_fix_title)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FixDetails(stamp)
+                    Text(stringResource(R.string.ms_stale_fix_hint))
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    if (locGate.granted.value) app.mesh.sendLocation(roomId, fix.lat, fix.lon, stamp)
+                    staleLocation = null
+                }) { Text(stringResource(R.string.ms_send_stale_fix)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { staleLocation = null }) { Text(stringResource(R.string.common_cancel)) }
+            },
+        )
     }
 
     if (showInfo) RoomInfoDialog(room, rooms) { showInfo = false }
@@ -1000,13 +1032,16 @@ private fun MessageBubble(
     val time = remember(message.timestamp) { SimpleDateFormat("M/d HH:mm", Locale.KOREA).format(Date(message.timestamp)) }
     val shape = RoundedCornerShape(14.dp)
     // 카카오톡처럼 보낸 시각(내 글이면 전달 상태도)은 말풍선 밖 아래쪽 옆에 둔다. 내 글은 왼쪽, 받은 글은 오른쪽.
-    val state = if (message.mine) statusLabel(message.status, room) else ""
+    val state = if (message.mine) statusLabel(message.status) else ""
+    val fix = remember(message.text, message.kind) {
+        if (message.kind == MessageKind.LOCATION || message.kind == MessageKind.SOS) LocationStamp.read(message.text) else null
+    }
     val meta: @Composable () -> Unit = {
         Column(
             Modifier.padding(horizontal = 4.dp),
             horizontalAlignment = if (message.mine) Alignment.End else Alignment.Start,
         ) {
-            if (state.isNotEmpty()) Text(state, fontSize = 10.sp, color = if (message.status == MsgStatus.WAITING) Amber else Sky, maxLines = 1)
+            if (state.isNotEmpty()) Text(state, fontSize = 10.sp, color = if (message.status == MsgStatus.DELIVERED) Sky else Amber, maxLines = 1)
             Text(time, fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
         }
     }
@@ -1039,7 +1074,11 @@ private fun MessageBubble(
             val attachment = message.kind == MessageKind.PLACE || message.kind == MessageKind.ROUTE || message.kind == MessageKind.IMAGE ||
                 message.kind == MessageKind.VOICE
             if (attachment) AttachmentContent(message, onOpenImage = onOpenImage, onLongPress = onLongPress)
-            if (message.text.isNotBlank() && message.kind != MessageKind.PLACE && message.kind != MessageKind.ROUTE && message.kind != MessageKind.VOICE) {
+            if (message.kind == MessageKind.FAMILY_PLAN) {
+                com.magicconch.survival.tools.FamilyMessage(room, message)
+            } else if (message.kind == MessageKind.FAMILY_SAVED) {
+                Text(stringResource(R.string.family_saved) + " · " + message.text)
+            } else if (fix == null && message.text.isNotBlank() && message.kind != MessageKind.PLACE && message.kind != MessageKind.ROUTE && message.kind != MessageKind.VOICE) {
                 val shown = if (message.kind == MessageKind.TEXT) com.magicconch.survival.game.nest.Invite.strip(message.text) else message.text
                 Text(highlighted(shown, highlight, isCurrentMatch))
             }
@@ -1057,6 +1096,7 @@ private fun MessageBubble(
             }
             if (!attachment && message.lat != null && message.lon != null) {
                 Text("📍 %.5f, %.5f".format(java.util.Locale.US, message.lat, message.lon), fontFamily = FontFamily.Monospace, fontSize = 13.sp)
+                FixDetails(fix)
                 if (!message.mine) {
                     TextButton(
                         onClick = { onSavePoint(message.lat, message.lon) },
@@ -1081,9 +1121,26 @@ private fun highlighted(text: String, query: String, isCurrent: Boolean): Annota
 }
 
 @Composable
-internal fun statusLabel(status: MsgStatus, room: Room): String = when (status) {
+internal fun statusLabel(status: MsgStatus): String = when (status) {
     MsgStatus.WAITING -> stringResource(R.string.ms_status_waiting)
-    MsgStatus.FORWARDED -> stringResource(if (room.kind == RoomKind.DM) R.string.ms_status_relayed else R.string.ms_status_sent)
-    MsgStatus.DELIVERED -> stringResource(R.string.ms_status_delivered)
+    MsgStatus.FORWARDED -> stringResource(R.string.ms_link_queued)
+    MsgStatus.DELIVERED -> stringResource(R.string.ms_recipient_confirmed)
+    MsgStatus.NO_LONGER_QUEUED -> stringResource(R.string.ms_local_queue_ended)
     MsgStatus.RECEIVED -> ""
+}
+
+private fun com.magicconch.survival.location.Fix.locationStamp() =
+    LocationStamp.fromAge(System.currentTimeMillis(), ageMs(), accuracy)
+
+@Composable
+private fun FixDetails(fix: LocationStamp?) {
+    val time = remember(fix) {
+        fix?.let { DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(it.measuredAt)) }
+    }
+    val color = MaterialTheme.colorScheme.onSurfaceVariant
+    Text(
+        if (time == null) stringResource(R.string.ms_fix_time_unknown) else stringResource(R.string.ms_fix_time, time),
+        fontSize = 12.sp, color = color,
+    )
+    fix?.accuracyMeters?.let { Text(stringResource(R.string.ms_fix_accuracy, it), fontSize = 12.sp, color = color) }
 }

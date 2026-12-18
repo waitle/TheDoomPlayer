@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="walk_estimate_steps">Оценка по шагам и направлению движения</string>
+    <string name="walk_estimate_uwb">Оценка по шагам, направлению и расстоянию, измеренному по UWB</string>
+    <string name="walk_estimate_radio">Оценка по шагам, направлению и расстоянию, измеренному по Bluetooth</string>
+    <string name="walk_estimate_conflict">Измерения расстояния расходятся. Показана оценка по шагам и направлению.</string>
+    <string name="battery_profile_title">Время работы от батареи на этом телефоне</string>
+    <string name="battery_profile_screen_on">Экран включён</string>
+    <string name="battery_profile_screen_off">Экран выключен</string>
+    <string name="battery_profile_saver">Экран включён в режиме энергосбережения</string>
+    <string name="battery_profile_learning">%1$s · Сбор данных о разряде батареи</string>
+    <string name="battery_profile_charging">Измерения продолжатся после зарядки.</string>
+    <string name="battery_profile_estimate">%1$s · Около %2$d ч %3$d мин при текущем заряде (замеров: %4$d)</string>
+    <string name="sat_role_plan">Назначение ролей</string>
+    <string name="sat_role_plan_stale">%1$s · Нет свежих данных о состоянии</string>
+    <string name="sat_role_plan_pending">%1$s · Ожидание подтверждения ролей</string>
+    <string name="sat_role_plan_paused">%1$s · Часть ролей приостановлена</string>
+    <string name="sat_role_plan_confirmed">%1$s · Роли подтверждены</string>
+    <string name="sat_role_plan_suggest">Предложить роли</string>
+    <string name="sat_role_plan_empty">С учётом назначенных ролей и последних данных об устройствах дополнительные роли не требуются.</string>
+    <string name="sat_role_plan_add">%1$s · Добавить %2$s</string>
+    <string name="sat_role_plan_note">Роли добавляются сопряжённым устройствам. Чтобы отправить резервную копию, нажмите кнопку резервного копирования.</string>
+    <string name="sat_role_plan_apply">Применить назначения</string>
+    <string name="device_auto_assign">Автопередача ролей</string>
+    <string name="device_auto_hint">Ретрансляция, наблюдение за маяками и ИИ распределяются между разрешёнными устройствами. Через 6 минут без обновлений роль может перейти к резервному устройству.</string>
+    <string name="device_standby">В резерве · %1$s</string>
+    <string name="walk_corrected">Положение уточнено по данным %1$d устройств</string>
+    <string name="walk_uwb_angle">Угол UWB относительно телефона · %1$.0f°</string>
+</resources>

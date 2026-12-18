@@ -1,0 +1,11 @@
+<resources>
+    <string name="fs_outage">停电</string>
+    <string name="fs_water">停水</string>
+    <string name="fs_flood">洪水</string>
+    <string name="fs_hike">徒步</string>
+    <string name="fs_date_limit">有 %1$d 项仅计入到期前可用的量</string>
+    <string name="fs_other">每日其他使用时间（小时）</string>
+    <string name="fs_time_limit">每日总使用时间不能超过24小时。</string>
+    <string name="fs_send">将估算结果发送给AI</string>
+    <string name="fs_prompt">什么最先耗尽？该如何节约？</string>
+</resources>

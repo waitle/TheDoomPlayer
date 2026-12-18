@@ -61,7 +61,7 @@
     <string name="hg_sup_low">不足</string>
     <string name="hg_sup_water">饮水</string>
     <string name="hg_sup_food">食物</string>
-    <string name="hg_sup_days">%1$d天</string>
+    <string name="hg_sup_days">%1$s天</string>
     <string name="hg_sup_ok">没有临期或不足的物资。</string>
     <string name="hg_timer_done">结束</string>
     <string name="hg_timer_label">%1$d 分钟计时</string>

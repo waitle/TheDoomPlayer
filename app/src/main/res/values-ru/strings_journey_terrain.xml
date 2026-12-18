@@ -1,0 +1,7 @@
+<resources>
+    <string name="jt_stats">Высота %1$d–%2$d м · Наибольший уклон подъёма по замерам %3$.1f%%</string>
+    <string name="jt_legend">Линии — границы дней (%1$d), точки — питьевые фонтанчики на карте (%2$d).</string>
+    <string name="jt_incomplete">Разрывы обозначают участки без данных о высоте.</string>
+    <string name="jt_flats">Возможные ровные участки (%1$d)</string>
+    <string name="jt_warning">Оценка по карте и высоте. На месте проверьте доступ, разрешение на ночёвку, опасности и состояние почвы.</string>
+</resources>

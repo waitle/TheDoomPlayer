@@ -43,4 +43,15 @@
     <string name="rt_arrived">Vardınız</string>
     <string name="rt_then">Sonra</string>
     <string name="rt_follow">Takip et</string>
+    <string name="rt_from">Başlangıç</string>
+    <string name="rt_to">Varış noktası</string>
+    <string name="rt_choose_destination">Varış noktası seçin</string>
+    <string name="rt_swap">Başlangıç ve varış noktalarını değiştir</string>
+    <string name="rt_search_place">Yer ara</string>
+    <string name="rt_pick_on_map">Haritadan seç</string>
+    <string name="rt_use_map_point">Bu konumu kullan</string>
+    <string name="rt_start_guidance">Navigasyonu başlat</string>
+    <string name="rt_details">Rota adımları</string>
+    <string name="rt_hide_steps">Adımları gizle</string>
+    <string name="rt_search_again">Yeniden ara</string>
 </resources>

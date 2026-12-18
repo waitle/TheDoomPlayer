@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="jr_short">Найкоротший</string>
+    <string name="jr_supply">Поповнення запасів</string>
+    <string name="jr_easy">Менше зусиль</string>
+    <string name="jr_water_unknown">Вода · питна якість невідома</string>
+    <string name="jr_transit">Транспорт</string>
+    <string name="jr_town">Поселення</string>
+    <string name="jr_flat">Рівна ділянка · не перевірено</string>
+    <string name="jr_gap">Найдовша ділянка без води %1$s</string>
+    <string name="jr_replan">Перепланувати</string>
+    <string name="jr_required">Об’єм ємностей групи за умови поповнення води · %1$s</string>
+    <string name="jr_return">Орієнтовна точка повернення першого дня · %1$s від старту</string>
+    <string name="jr_partial">План не доходить до місця призначення.</string>
+    <string name="jr_dry">Може забракнути води або ємностей.</string>
+    <string name="jr_late">Час ходьби обмежує світловий день.</string>
+    <string name="jr_no_camp">Місце для ночівлі не знайдено</string>
+    <string name="jr_food">Їжа може закінчитися до прибуття.</string>
+    <string name="jr_battery">Заряд може вичерпатися до прибуття.</string>
+    <string name="jr_verify">Карта може застаріти. Перевірте доступ, якість води та дозвіл на ночівлю.</string>
+    <string name="jr_water_use">Очікувані витрати води групи · %1$s</string>
+    <string name="jr_night">Варіант ночівлі</string>
+    <string name="jr_spares">Інші варіанти</string>
+    <string name="jr_refill">Поповнення запасів</string>
+    <string name="jr_exit">Можливий вихід</string>
+    <string name="jr_detour">Туди й назад +%1$s</string>
+    <string name="jr_offset">Навпростець %1$s · доступ не перевірено</string>
+    <string name="jr_exclude">Виключити</string>
+    <string name="jr_others">Інші місця на ділянці</string>
+    <string name="jr_same">Той самий шлях, що й «%1$s»</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_title">网状网络</string>
+    <string name="network_sub">附近设备、中继路径和送达率</string>
+    <string name="network_me">本机</string>
+    <string name="network_unknown">未验证的设备</string>
+    <string name="network_seen">上次接收于 %1$d 秒前</string>
+    <string name="network_relay">当前连接中请求中继的数据包数</string>
+    <string name="network_receipts">已保存私信的设备接收率</string>
+    <string name="network_wait">%1$s · 正在请求状态</string>
+    <string name="network_timeout">%1$s · 未收到状态响应</string>
+    <string name="network_direct">已验证直连</string>
+    <string name="network_no_direct">未验证直连</string>
+</resources>

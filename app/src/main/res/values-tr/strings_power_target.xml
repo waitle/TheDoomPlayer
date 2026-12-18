@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="power_target">Pil ömrü hedefi</string>
+    <string name="power_target_hint">Şarj yetmeyecekse uygulama GPS güncellemelerini ve Bluetooth kullanımını azaltır, yapay zekâ yanıtlarını kısaltır. Hedefi kapatırsanız önceki ayarlar geri gelir.</string>
+    <string name="power_target_budget">%1$s tarihine kadar · saatte en fazla %2$.2f%% tüketim hedefi</string>
+    <string name="power_target_charging">Şarj oluyor. Şarj tamamlanınca hedef yeniden uygulanır.</string>
+    <string name="power_target_learning">Tüketim ölçülürken pil tasarrufu açık.</string>
+    <string name="power_target_saving">Pil tasarrufu açık. Hedeflenen süreden önce şarj gerekebilir.</string>
+    <string name="power_target_on_track">Tahmini pil süresi hedefi karşılıyor.</string>
+</resources>

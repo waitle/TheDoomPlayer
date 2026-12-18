@@ -1,0 +1,8 @@
+<resources>
+    <string name="family_assign">Распределить обязанности и припасы</string>
+    <string name="family_person">Ответственный</string>
+    <string name="family_role">Роль</string>
+    <string name="family_saved">План сохранён</string>
+    <string name="family_bundle_hint">В закрытый чат отправятся две точки встречи, обязанности, заметки и сохранённый пеший маршрут. Получателям тоже нужно обновить приложение.</string>
+    <string name="family_replace">Заменить текущий план? После сохранения в этот чат будет отправлено подтверждение.</string>
+</resources>

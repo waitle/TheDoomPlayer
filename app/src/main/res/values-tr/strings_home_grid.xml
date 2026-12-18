@@ -61,7 +61,7 @@
     <string name="hg_sup_low">Az</string>
     <string name="hg_sup_water">Su</string>
     <string name="hg_sup_food">Yiyecek</string>
-    <string name="hg_sup_days">%1$d g</string>
+    <string name="hg_sup_days">%1$s g</string>
     <string name="hg_sup_ok">Süresi yaklaşan ya da azalan yok.</string>
     <string name="hg_timer_done">Bitti</string>
     <string name="hg_timer_label">%1$d dk zamanlayıcı</string>

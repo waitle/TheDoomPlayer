@@ -43,4 +43,15 @@
     <string name="rt_arrived">رسیدید</string>
     <string name="rt_then">سپس</string>
     <string name="rt_follow">دنبال کردن</string>
+    <string name="rt_from">مبدأ</string>
+    <string name="rt_to">مقصد</string>
+    <string name="rt_choose_destination">مقصدی انتخاب کنید</string>
+    <string name="rt_swap">جابه‌جایی مبدأ و مقصد</string>
+    <string name="rt_search_place">جستجوی مکان‌ها</string>
+    <string name="rt_pick_on_map">انتخاب روی نقشه</string>
+    <string name="rt_use_map_point">استفاده از این مکان</string>
+    <string name="rt_start_guidance">شروع راهنمایی</string>
+    <string name="rt_details">مراحل مسیر</string>
+    <string name="rt_hide_steps">پنهان کردن مراحل</string>
+    <string name="rt_search_again">جستجوی دوباره</string>
 </resources>

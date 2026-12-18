@@ -43,4 +43,15 @@
     <string name="rt_arrived">到着しました</string>
     <string name="rt_then">次に</string>
     <string name="rt_follow">追従</string>
+    <string name="rt_from">出発地</string>
+    <string name="rt_to">目的地</string>
+    <string name="rt_choose_destination">目的地を選択</string>
+    <string name="rt_swap">出発地と目的地を入れ替え</string>
+    <string name="rt_search_place">場所を検索</string>
+    <string name="rt_pick_on_map">地図で選択</string>
+    <string name="rt_use_map_point">この場所を使う</string>
+    <string name="rt_start_guidance">案内開始</string>
+    <string name="rt_details">経路の詳細</string>
+    <string name="rt_hide_steps">詳細を閉じる</string>
+    <string name="rt_search_again">再検索</string>
 </resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tf_auto_maps">مزامنة الخرائط تلقائيًا</string>
+    <string name="tf_auto_maps_hint">فعّلها على الجهازين. عند عودة الاتصال بالشبكة المتداخلة، ينسخ Wi-Fi Direct خرائط الدليل وملفات التوجيه الناقصة في الاتجاهين. قد تتطلب عدة غيغابايت. تُحفظ الملفات الحالية.</string>
+</resources>

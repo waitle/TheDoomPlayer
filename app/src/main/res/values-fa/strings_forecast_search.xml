@@ -1,0 +1,11 @@
+<resources>
+    <string name="fs_outage">قطع برق</string>
+    <string name="fs_water">قطع آب</string>
+    <string name="fs_flood">سیل</string>
+    <string name="fs_hike">کوهنوردی</string>
+    <string name="fs_date_limit">مقدار قابل مصرف تا تاریخ انقضا برای %1$d مورد محدود شد</string>
+    <string name="fs_other">سایر استفاده‌های روزانه (ساعت)</string>
+    <string name="fs_time_limit">مجموع استفادهٔ روزانه نمی‌تواند بیشتر از ۲۴ ساعت باشد.</string>
+    <string name="fs_send">ارسال برآورد به هوش مصنوعی</string>
+    <string name="fs_prompt">کدام منبع زودتر تمام می‌شود و چگونه در مصرف آن صرفه‌جویی کنم؟</string>
+</resources>

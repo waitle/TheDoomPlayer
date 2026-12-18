@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="walk_estimate_steps">تقدير يستند إلى عدد الخطوات واتجاه السير</string>
+    <string name="walk_estimate_uwb">تقدير يستند إلى الخطوات واتجاه السير والمسافة المقاسة عبر UWB</string>
+    <string name="walk_estimate_radio">تقدير يستند إلى الخطوات واتجاه السير والمسافة المقاسة عبر البلوتوث</string>
+    <string name="walk_estimate_conflict">قراءات المسافة غير متطابقة. يُعرض التقدير المستند إلى المشي.</string>
+    <string name="battery_profile_title">مدة تشغيل بطارية هذا الهاتف</string>
+    <string name="battery_profile_screen_on">الشاشة قيد التشغيل</string>
+    <string name="battery_profile_screen_off">الشاشة مطفأة</string>
+    <string name="battery_profile_saver">الشاشة قيد التشغيل مع توفير البطارية</string>
+    <string name="battery_profile_learning">%1$s · جارٍ جمع قراءات استهلاك البطارية</string>
+    <string name="battery_profile_charging">يُستأنف القياس بعد انتهاء الشحن.</string>
+    <string name="battery_profile_estimate">%1$s · نحو %2$d ساعة و%3$d دقيقة بالشحن الحالي (%4$d قراءة)</string>
+    <string name="sat_role_plan">توزيع الأدوار</string>
+    <string name="sat_role_plan_stale">%1$s · لا معلومات حديثة عن الحالة</string>
+    <string name="sat_role_plan_pending">%1$s · في انتظار تأكيد الأدوار</string>
+    <string name="sat_role_plan_paused">%1$s · بعض الأدوار متوقفة مؤقتًا</string>
+    <string name="sat_role_plan_confirmed">%1$s · تم تأكيد الأدوار</string>
+    <string name="sat_role_plan_suggest">اقتراح أدوار</string>
+    <string name="sat_role_plan_empty">لا توجد أدوار إضافية مقترحة بناءً على الأدوار الحالية وآخر حالة للأجهزة.</string>
+    <string name="sat_role_plan_add">%1$s · إضافة %2$s</string>
+    <string name="sat_role_plan_note">يضيف هذا أدوارًا إلى الأجهزة المقترنة. لإرسال نسخة احتياطية، استخدم زر النسخ الاحتياطي.</string>
+    <string name="sat_role_plan_apply">تطبيق توزيع الأدوار</string>
+    <string name="device_auto_assign">تبديل الأدوار تلقائيًا</string>
+    <string name="device_auto_hint">توزَّع مهام الترحيل ومراقبة المنارات والذكاء الاصطناعي بين الأجهزة المصرح لها. بعد 6 دقائق دون تحديث قد يتولى جهاز احتياطي المهمة.</string>
+    <string name="device_standby">في الانتظار · %1$s</string>
+    <string name="walk_corrected">تم تصحيح الموقع باستخدام %1$d من الأجهزة</string>
+    <string name="walk_uwb_angle">زاوية UWB بالنسبة للهاتف · %1$.0f°</string>
+</resources>

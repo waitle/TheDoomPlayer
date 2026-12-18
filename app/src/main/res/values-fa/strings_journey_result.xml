@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="jr_short">کوتاه‌ترین</string>
+    <string name="jr_supply">اولویت تدارکات</string>
+    <string name="jr_easy">تلاش کمتر</string>
+    <string name="jr_water_unknown">آب · آشامیدنی بودن نامعلوم</string>
+    <string name="jr_transit">حمل‌ونقل</string>
+    <string name="jr_town">آبادی</string>
+    <string name="jr_flat">زمین هموار · تأیید نشده</string>
+    <string name="jr_gap">طولانی‌ترین مسیر بدون آب %1$s</string>
+    <string name="jr_replan">برنامه‌ریزی مجدد</string>
+    <string name="jr_required">گنجایش آب گروه در صورت تأمین دوباره · %1$s</string>
+    <string name="jr_return">نقطه بازگشت تخمینی روز اول · %1$s از ابتدا</string>
+    <string name="jr_partial">برنامه پیش از مقصد پایان می‌یابد.</string>
+    <string name="jr_dry">ممکن است آب یا ظرفیت حمل آن کافی نباشد.</string>
+    <string name="jr_late">زمان پیاده‌روی به روشنایی روز محدود است.</string>
+    <string name="jr_no_camp">جایی برای شب‌مانی یافت نشد</string>
+    <string name="jr_food">ممکن است غذا پیش از رسیدن تمام شود.</string>
+    <string name="jr_battery">ممکن است باتری پیش از رسیدن تمام شود.</string>
+    <string name="jr_verify">شاید نقشه قدیمی باشد. دسترسی، کیفیت آب و مجوز شب‌مانی را بررسی کنید.</string>
+    <string name="jr_water_use">مصرف آب پیش‌بینی‌شده گروه · %1$s</string>
+    <string name="jr_night">گزینه شب‌مانی</string>
+    <string name="jr_spares">گزینه‌های دیگر</string>
+    <string name="jr_refill">تأمین تدارکات</string>
+    <string name="jr_exit">خروج احتمالی</string>
+    <string name="jr_detour">رفت و برگشت +%1$s</string>
+    <string name="jr_offset">خط مستقیم %1$s · دسترسی نامعلوم</string>
+    <string name="jr_exclude">حذف از مسیر</string>
+    <string name="jr_others">مکان‌های دیگر این بخش</string>
+    <string name="jr_same">مسیر یکسان با %1$s</string>
+</resources>

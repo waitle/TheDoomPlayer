@@ -1,0 +1,11 @@
+<resources>
+    <string name="fs_outage">Outage</string>
+    <string name="fs_water">Water outage</string>
+    <string name="fs_flood">Flood</string>
+    <string name="fs_hike">Hiking</string>
+    <string name="fs_date_limit">Limited by expiry dates · %1$d items</string>
+    <string name="fs_other">Other daily use (hours)</string>
+    <string name="fs_time_limit">Total daily use cannot exceed 24 hours.</string>
+    <string name="fs_send">Send estimate to AI</string>
+    <string name="fs_prompt">Which resource will run out first and how can I conserve it?</string>
+</resources>

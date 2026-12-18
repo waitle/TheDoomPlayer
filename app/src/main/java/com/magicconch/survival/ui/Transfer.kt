@@ -50,9 +50,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.magicconch.survival.R
 import com.magicconch.survival.transfer.TransferCode
 import com.magicconch.survival.transfer.TransferFailure
+import com.magicconch.survival.transfer.TransferItem
 import com.magicconch.survival.transfer.TransferManager
 import com.magicconch.survival.transfer.TransferManager.Offer
 import com.magicconch.survival.transfer.TransferManager.State
+import com.magicconch.survival.transfer.MapSync
 
 /** Android 12 이하의 Wi-Fi Direct 는 위치 권한을, 13 이상은 근처 Wi-Fi 기기 권한을 요구한다. 알림 권한은 없어도 전송된다. */
 private fun requiredPermissions(): List<String> =
@@ -95,16 +97,17 @@ fun TransferScreen(onBack: () -> Unit) {
             when (val s = state) {
                 is State.Idle -> IdleContent(transfer, ::withPermissions)
                 is State.Hosting -> HostingContent(s, transfer)
-                is State.Joining -> InfoCard {
+                State.Joining, State.Reconnecting -> InfoCard {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         BusyIndicator(Modifier.padding(4.dp))
-                        Text(stringResource(R.string.tf_joining), Modifier.weight(1f))
+                        Text(stringResource(if (s == State.Reconnecting) R.string.tf_resume_reconnecting else R.string.tf_joining), Modifier.weight(1f))
                     }
                     OutlinedButton(onClick = { transfer.stop() }) { Text(stringResource(R.string.tf_stop)) }
                 }
                 is State.Choosing -> ChoosingContent(s, transfer)
                 is State.Receiving -> InfoCard {
                     Text(stringResource(R.string.tf_receiving, s.index + 1, s.count, s.title), fontWeight = FontWeight.SemiBold)
+                    if (s.reconnecting) Text(stringResource(R.string.tf_resume_reconnecting), fontSize = 13.sp)
                     LinearProgressIndicator(
                         progress = { if (s.total > 0) (s.done.toFloat() / s.total).coerceIn(0f, 1f) else 0f },
                         modifier = Modifier.fillMaxWidth(),
@@ -130,7 +133,11 @@ fun TransferScreen(onBack: () -> Unit) {
 private fun IdleContent(transfer: TransferManager, withPermissions: (() -> Unit) -> Unit) {
     var code by remember { mutableStateOf("") }
     var fast by remember { mutableStateOf(true) }
+    var mapsOnly by remember { mutableStateOf(false) }
     val shareable = remember { transfer.shareable() }
+    val available = shareable.filter {
+        it.item.kind == TransferItem.Kind.MAP || !mapsOnly && it.item.kind == TransferItem.Kind.MODEL
+    }
     var leftover by remember { mutableStateOf(transfer.leftoverBytes()) }
 
     SectionTitle(stringResource(R.string.tf_send))
@@ -138,14 +145,29 @@ private fun IdleContent(transfer: TransferManager, withPermissions: (() -> Unit)
         if (shareable.isEmpty()) {
             Text(stringResource(R.string.tf_nothing), fontSize = 13.sp)
         } else {
-            Text(stringResource(R.string.tf_send_note, shareable.size, formatBytes(shareable.sumOf { it.item.bytes })), fontSize = 13.sp)
+            Text(
+                stringResource(
+                    if (mapsOnly) R.string.tf_send_maps_note else R.string.tf_send_note,
+                    available.size, formatBytes(available.sumOf { it.item.bytes }),
+                ),
+                fontSize = 13.sp,
+            )
+            Row(
+                Modifier.fillMaxWidth().toggleable(
+                    value = mapsOnly, role = androidx.compose.ui.semantics.Role.Switch, onValueChange = { mapsOnly = it },
+                ),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(stringResource(R.string.tf_maps_only), Modifier.weight(1f), fontSize = 15.sp)
+                Switch(checked = mapsOnly, onCheckedChange = null)
+            }
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(R.string.tf_fast), fontSize = 15.sp)
                 }
                 Switch(checked = fast, onCheckedChange = { fast = it })
             }
-            Button(onClick = { withPermissions { transfer.startSending(fast) } }, modifier = Modifier.fillMaxWidth()) {
+            Button(enabled = available.isNotEmpty(), onClick = { withPermissions { transfer.startSending(fast, mapsOnly) } }, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.tf_send))
             }
         }
@@ -172,6 +194,11 @@ private fun IdleContent(transfer: TransferManager, withPermissions: (() -> Unit)
             onClick = { withPermissions { transfer.startReceiving(code) } },
             modifier = Modifier.fillMaxWidth(),
         ) { Text(stringResource(R.string.tf_receive)) }
+        OutlinedButton(
+            enabled = TransferCode.isValid(code),
+            onClick = { withPermissions { transfer.startReceiving(code, missingMapsOnly = true) } },
+            modifier = Modifier.fillMaxWidth(),
+        ) { Text(stringResource(R.string.tf_sync_missing)) }
     }
 
     if (leftover > 0) {
@@ -180,9 +207,40 @@ private fun IdleContent(transfer: TransferManager, withPermissions: (() -> Unit)
         }
     }
 
+    TrustedMapSettings(transfer, withPermissions)
     // 받는 휴대폰에 이 앱이 아직 없을 때.
     SwarmTransferScreen()
     com.magicconch.survival.share.ShareAppSection()
+}
+
+@Composable
+private fun TrustedMapSettings(transfer: TransferManager, withPermissions: (() -> Unit) -> Unit) {
+    val mesh = LocalApp.current.mesh
+    val rooms by mesh.rooms.collectAsStateWithLifecycle()
+    val devices by mesh.deviceRooms.collectAsStateWithLifecycle()
+    val trusted by transfer.trustedMaps.collectAsStateWithLifecycle()
+    val peers = (rooms.map { it.room } + devices).filter { MapSync.token(it) != null }
+    SectionTitle(stringResource(R.string.tf_auto_maps))
+    InfoCard {
+        Text(stringResource(R.string.tf_auto_maps_hint), fontSize = 13.sp)
+        if (peers.isEmpty()) {
+            val nav = LocalNav.current
+            TextButton(onClick = { nav("tool/mesh") }) { Text(stringResource(R.string.tool_mesh)) }
+        }
+        peers.forEach { room ->
+            val checked = MapSync.token(room)?.let { it in trusted } == true
+            Row(
+                Modifier.fillMaxWidth().toggleable(checked, role = androidx.compose.ui.semantics.Role.Switch) { enable ->
+                    if (enable) withPermissions { transfer.approveMaps(room, true) }
+                    else transfer.approveMaps(room, false)
+                },
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(room.displayName, Modifier.weight(1f))
+                Switch(checked, onCheckedChange = null)
+            }
+        }
+    }
 }
 
 @Composable
@@ -193,6 +251,9 @@ private fun HostingContent(s: State.Hosting, transfer: TransferManager) {
                 BusyIndicator(Modifier.padding(4.dp))
                 Text(stringResource(R.string.tf_starting), Modifier.weight(1f))
             }
+        } else if (s.code.isEmpty()) {
+            Text(stringResource(R.string.tf_auto_maps))
+            Text(stringResource(R.string.tf_clients, s.connections, formatBytes(s.sent)), fontSize = 13.sp)
         } else {
             Text(stringResource(R.string.tf_show_code), fontSize = 14.sp)
             Text(
@@ -209,14 +270,26 @@ private fun HostingContent(s: State.Hosting, transfer: TransferManager) {
 
 @Composable
 private fun ChoosingContent(s: State.Choosing, transfer: TransferManager) {
-    var selected by remember { mutableStateOf(emptySet<Offer>()) }
+    var selected by remember(s.offers, s.missingMapsOnly) {
+        mutableStateOf(if (s.missingMapsOnly) s.offers.toSet() else emptySet())
+    }
     var withHills by remember { mutableStateOf(true) }
-    // 고른 지도의 지역 고도(이웃 지역과 겹치는 칸은 한 번만 센다).
-    val hillsBytes = selected.flatMap { it.hills }.distinct().sumOf { it.bytes }
-    val need = selected.sumOf { it.item.bytes - it.partial } + if (withHills) hillsBytes else 0L
+    var withRouting by remember { mutableStateOf(false) }
+    // 이웃 지역과 겹치는 데이터는 한 번만 받는다.
+    val base = selected.filter { !s.missingMapsOnly || it.status == Offer.Status.NEW }
+    val hills = base.flatMap { it.hills }.distinct()
+    val routes = selected.flatMap { it.routing }.distinct()
+    val hillsBytes = hills.sumOf(transfer::remainingBytes)
+    val routingBytes = routes.sumOf(transfer::remainingBytes)
+    val need = base.sumOf { it.item.bytes - it.partial } + (if (withHills) hillsBytes else 0L) +
+        (if (withRouting) routingBytes else 0L)
     InfoCard {
-        Text(stringResource(R.string.tf_choose), fontWeight = FontWeight.SemiBold)
-        if (s.offers.isEmpty()) Text(stringResource(R.string.tf_none_offered), fontSize = 13.sp)
+        Text(stringResource(if (s.missingMapsOnly) R.string.tf_sync_missing else R.string.tf_choose), fontWeight = FontWeight.SemiBold)
+        if (s.offers.isEmpty()) {
+            Text(stringResource(if (s.missingMapsOnly) R.string.tf_sync_none else R.string.tf_none_offered), fontSize = 13.sp)
+        } else if (s.missingMapsOnly) {
+            Text(stringResource(R.string.tf_sync_missing_note), fontSize = 13.sp)
+        }
         s.offers.forEach { offer ->
             val isBusy = offer.status == Offer.Status.BUSY
             Row(
@@ -238,6 +311,12 @@ private fun ChoosingContent(s: State.Choosing, transfer: TransferManager) {
                         } + (if (offer.partial > 0) stringResource(R.string.tf_resume, formatBytes(offer.partial)) else ""),
                         fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    if (offer.routing.isNotEmpty()) {
+                        Text(
+                            stringResource(R.string.rt_data, formatBytes(offer.routing.sumOf(transfer::remainingBytes))),
+                            fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                     if (offer.lowRam) Text(stringResource(R.string.tf_low_ram), fontSize = 12.sp, color = Amber)
                 }
             }
@@ -251,9 +330,23 @@ private fun ChoosingContent(s: State.Choosing, transfer: TransferManager) {
                 Switch(checked = withHills, onCheckedChange = null)
             }
         }
+        if (routes.isNotEmpty()) {
+            Row(
+                Modifier.fillMaxWidth().toggleable(
+                    value = withRouting, role = androidx.compose.ui.semantics.Role.Switch, onValueChange = { withRouting = it },
+                ),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(stringResource(R.string.rt_data, formatBytes(routingBytes)), Modifier.weight(1f), fontSize = 14.sp)
+                Switch(checked = withRouting, onCheckedChange = null)
+            }
+        }
         Text(stringResource(R.string.tf_selected, formatBytes(need), formatBytes(s.freeBytes)), fontSize = 13.sp)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(enabled = selected.isNotEmpty(), onClick = { transfer.choose(s.offers.filter { it in selected }, withHills) }) {
+            Button(
+                enabled = base.isNotEmpty() || withRouting && routes.isNotEmpty(),
+                onClick = { transfer.choose(s.offers.filter { it in selected }, withHills, withRouting) },
+            ) {
                 Text(stringResource(R.string.tf_start))
             }
             OutlinedButton(onClick = { transfer.stop() }) { Text(stringResource(R.string.tf_stop)) }

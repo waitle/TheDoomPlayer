@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="walk_estimate_steps">Estimation d’après les pas et le cap</string>
+    <string name="walk_estimate_uwb">Estimation d’après les pas, le cap et la distance mesurée par UWB</string>
+    <string name="walk_estimate_radio">Estimation d’après les pas, le cap et la distance mesurée par Bluetooth</string>
+    <string name="walk_estimate_conflict">Les mesures de distance divergent. L’estimation fondée sur les pas est affichée.</string>
+    <string name="battery_profile_title">Autonomie de ce téléphone</string>
+    <string name="battery_profile_screen_on">Écran allumé</string>
+    <string name="battery_profile_screen_off">Écran éteint</string>
+    <string name="battery_profile_saver">Écran allumé avec l’économiseur de batterie</string>
+    <string name="battery_profile_learning">%1$s · Collecte des mesures de décharge</string>
+    <string name="battery_profile_charging">La mesure reprendra à la fin de la recharge.</string>
+    <string name="battery_profile_estimate">%1$s · Environ %2$d h %3$d min avec la charge actuelle (%4$d mesures)</string>
+    <string name="sat_role_plan">Attribution des rôles</string>
+    <string name="sat_role_plan_stale">%1$s · Aucun état récent</string>
+    <string name="sat_role_plan_pending">%1$s · En attente de la confirmation des rôles</string>
+    <string name="sat_role_plan_paused">%1$s · Certains rôles sont en pause</string>
+    <string name="sat_role_plan_confirmed">%1$s · Rôles confirmés</string>
+    <string name="sat_role_plan_suggest">Suggérer des rôles</string>
+    <string name="sat_role_plan_empty">Les rôles attribués et l’état récent des appareils n’indiquent aucun rôle à ajouter.</string>
+    <string name="sat_role_plan_add">%1$s · Ajouter %2$s</string>
+    <string name="sat_role_plan_note">Cette action ajoute des rôles aux appareils associés. Pour envoyer une sauvegarde, utilisez le bouton de sauvegarde.</string>
+    <string name="sat_role_plan_apply">Appliquer les attributions</string>
+    <string name="device_auto_assign">Relais automatique</string>
+    <string name="device_auto_hint">Répartit le relais, la surveillance des balises et l’IA entre appareils autorisés. Après 6 min sans mise à jour, un appareil de secours peut prendre le relais.</string>
+    <string name="device_standby">En attente · %1$s</string>
+    <string name="walk_corrected">Position corrigée grâce à %1$d appareils</string>
+    <string name="walk_uwb_angle">Angle UWB par rapport au téléphone · %1$.0f°</string>
+</resources>

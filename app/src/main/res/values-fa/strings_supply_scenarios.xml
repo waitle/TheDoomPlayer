@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sf_title">برآورد مدت استفاده از منابع</string>
+    <string name="sf_assumptions">برآورد با موجودی ثبت‌شده و مصرف روزانه انجام می‌شود. تغییرات فقط در همین محاسبه اثر دارند.</string>
+    <string name="sf_days">حدود %1$s روز</string>
+    <string name="sf_hours">حدود %1$s ساعت</string>
+    <string name="sf_unknown">نامشخص</string>
+    <string name="sf_stock_result">%1$s · %2$s</string>
+    <string name="sf_missing_rates">مصرف روزانه برای %1$d قلم وارد نشده است</string>
+    <string name="sf_expired">%1$d قلم با تاریخ گذشته یا نامعتبر کنار گذاشته شد</string>
+    <string name="sf_power_result">تلفن %1$d%% · %2$s</string>
+    <string name="sf_battery_unknown">شارژ باتری تلفن نامشخص است</string>
+    <string name="sf_bank_result">پاوربانک · حدود %1$s بار شارژ کامل</string>
+    <string name="sf_people">تعداد نفرات (معادل بزرگسال)</string>
+    <string name="sf_activity">ضریب فعالیت</string>
+    <string name="sf_power_inputs">فرض‌های مصرف برق</string>
+    <string name="sf_power_assumptions">نرخ‌های نمونه را بر اساس گوشی و مدت استفاده از نقشه یا ارتباطات تنظیم کنید.</string>
+    <string name="sf_idle" formatted="false">مصرف آماده‌به‌کار (% در ساعت)</string>
+    <string name="sf_active" formatted="false">مصرف هنگام استفاده (% در ساعت)</string>
+    <string name="sf_active_hours">استفاده فعال (ساعت در روز)</string>
+    <string name="sf_bank_wh">ظرفیت پاوربانک (وات‌ساعت)</string>
+    <string name="sf_phone_wh">ظرفیت باتری تلفن (وات‌ساعت)</string>
+    <string name="sf_efficiency" formatted="false">بازده شارژ (%)</string>
+    <string name="sc_title">افزودن از روی عکس</string>
+    <string name="sc_hint">از برچسب کره‌ای یا انگلیسی محصول عکس واضح بگیرید. نام و تاریخ را پیش از ذخیره با بسته‌بندی مقایسه کنید.</string>
+    <string name="sc_working">در حال خواندن برچسب…</string>
+    <string name="sc_failed">عکس خوانده نشد. تصویر دیگری امتحان کنید.</string>
+    <string name="sc_empty">نام محصول یا تاریخ انقضا پیدا نشد.</string>
+    <string name="sc_no_date">تاریخ انقضای مشخصی پیدا نشد.</string>
+    <string name="sc_camera">گرفتن عکس</string>
+    <string name="sc_gallery">انتخاب عکس</string>
+    <string name="sc_review">بررسی کالا</string>
+    <string name="sc_check_before_save">پیش از ذخیره نام، مقدار و تاریخ را بررسی کنید.</string>
+    <string name="sf_measured">استفاده از نرخ‌های مصرف اندازه‌گیری‌شده</string>
+</resources>

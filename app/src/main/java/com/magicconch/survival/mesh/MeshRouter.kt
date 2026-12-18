@@ -18,6 +18,8 @@ class MeshRouter(
     /** 처음 본(또는 내가 만든) 패킷의 shortId. 방송 수신기가 이미 아는 세대를 그만 모으게 한다. */
     private val onSeen: (shortId: String) -> Unit = {},
     private val verifiedLink: (String) -> Boolean = { false },
+    private val onDiscarded: (msgIdHex: String) -> Unit = {},
+    private val onRelay: (source: String, destination: String) -> Unit = { _, _ -> },
 ) {
     data class Config(
         val retentionMs: Long = 24 * 60 * 60 * 1000L,
@@ -43,6 +45,8 @@ class MeshRouter(
 
     val linkCount: Int get() = links.size
     val storedCount: Int get() = store.size
+
+    internal fun storedMessageIds(): Set<String> = store.values.mapTo(hashSetOf()) { it.packet.idHex }
 
     fun linkUp(linkId: String) {
         val now = clock()
@@ -159,11 +163,19 @@ class MeshRouter(
     private fun flood(packet: MeshPacket, exclude: String?): Int {
         if (packet.type == MeshPacket.TYPE_CARRIER) {
             val stored = store[packet.shortId] ?: return 0
-            return links.keys.count { it != exclude && linkCarries(it, packet.type) && sendCarrier(it, stored) }
+            return links.keys.count { id ->
+                val queued = id != exclude && linkCarries(id, packet.type) && sendCarrier(id, stored)
+                if (queued && exclude != null) onRelay(exclude, id)
+                queued
+            }
         }
         val frame = LinkFrame.packet(packet.encode())
         var sent = 0
-        links.keys.forEach { id -> if (id != exclude && linkCarries(id, packet.type) && send(id, frame)) sent++ }
+        for (id in links.keys) {
+            if (id == exclude || !linkCarries(id, packet.type) || !send(id, frame)) continue
+            sent++
+            if (exclude != null) onRelay(exclude, id)
+        }
         if (sent > 0) onForwarded(packet.idHex)
         return sent
     }
@@ -188,6 +200,7 @@ class MeshRouter(
             val eldest = store.entries.first()
             storedBytes -= eldest.value.packet.ciphertext.size
             store.remove(eldest.key)
+            onDiscarded(eldest.value.packet.idHex)
         }
         onStoreChanged()
     }
@@ -201,6 +214,7 @@ class MeshRouter(
                 storedBytes -= entry.value.packet.ciphertext.size
                 iterator.remove()
                 removed = true
+                onDiscarded(entry.value.packet.idHex)
             }
         }
         if (removed) onStoreChanged()

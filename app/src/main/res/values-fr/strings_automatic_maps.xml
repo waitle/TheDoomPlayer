@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tf_auto_maps">Synchronisation automatique des cartes</string>
+    <string name="tf_auto_maps_hint">Activez-la sur les deux appareils. À la reconnexion du réseau maillé, Wi-Fi Direct copie dans les deux sens les cartes et itinéraires manquants du catalogue. Plusieurs Go peuvent être nécessaires. Les fichiers existants sont conservés.</string>
+</resources>

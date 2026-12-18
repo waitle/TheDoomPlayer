@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_title">Réseau maillé</string>
+    <string name="network_sub">Appareils à proximité, relais et réception</string>
+    <string name="network_me">Cet appareil</string>
+    <string name="network_unknown">Appareil non vérifié</string>
+    <string name="network_seen">Dernière trame il y a %1$d s</string>
+    <string name="network_relay">Paquets en attente de relais sur les liaisons actuelles</string>
+    <string name="network_receipts">Réception des messages directs enregistrés</string>
+    <string name="network_wait">%1$s · Demande en cours</string>
+    <string name="network_timeout">%1$s · Aucune réponse</string>
+    <string name="network_direct">Liaison vérifiée</string>
+    <string name="network_no_direct">Aucune liaison directe vérifiée</string>
+</resources>

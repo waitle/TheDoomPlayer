@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="team_title">团队概览</string>
+    <string name="team_sub">地图、共享物资和时间线</string>
+    <string name="team_map">团队地图</string>
+    <string name="team_summary">%1$d 人已分享 · 按 %2$d 人计算</string>
+    <string name="team_publish">分享物资</string>
+    <string name="team_cleared">已移除共享物资</string>
+    <string name="team_timeline">最近72小时</string>
+    <string name="team_consent">在本群分享所选物品名称、数量、保质期和每日用量。只统计最新清单，历史记录保留72小时。</string>
+    <string name="team_rate">人均每日用量 · %1$s</string>
+    <string name="team_pin">附上已保存的位置（可选）</string>
+    <string name="team_limit">请减少物品数量。</string>
+    <string name="team_clear">从合计中移除</string>
+</resources>

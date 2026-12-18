@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_stale_fix_title">上次已知位置</string>
+    <string name="ms_stale_fix_hint">此位置已超过一分钟。若要分享最新位置，请取消后重试。</string>
+    <string name="ms_send_stale_fix">分享上次位置</string>
+    <string name="ms_fix_time">测量时间 %1$s</string>
+    <string name="ms_fix_time_unknown">测量时间未知</string>
+    <string name="ms_fix_accuracy">估计精度 ±%1$d 米</string>
+    <string name="ms_link_queued">已请求转发</string>
+    <string name="ms_recipient_confirmed">接收方已确认</string>
+    <string name="ms_local_queue_ended">已离开队列</string>
+    <string name="ms_queue_failed">无法将附件加入队列</string>
+    <string name="tf_maps_only">仅分享地图</string>
+    <string name="tf_sync_missing">查找缺少的地图</string>
+    <string name="tf_sync_missing_note">仅显示本机缺少的地图。同一设备重新连接后，将继续未完成的传输。</string>
+    <string name="tf_sync_none">此设备没有可补充的地图</string>
+    <string name="tf_resume_reconnecting">正在重新连接以继续传输</string>
+    <string name="tf_send_maps_note">分享 %1$d 张离线地图（%2$s）。接收设备可以选择所需的地图。</string>
+</resources>

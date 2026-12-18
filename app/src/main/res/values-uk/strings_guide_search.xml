@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="gl_builtin">Вбудовані посібники</string>
-    <string name="gl_search_packs">Пошук за назвою пакета або файлу</string>
+    <string name="gl_search_packs">Пошук посібників, місць та інструментів</string>
     <string name="gl_search_pack_docs">Пошук за назвами файлів, заголовками або текстом</string>
     <string name="gl_search_in_doc">Пошук у цьому документі</string>
     <string name="gl_contents">Зміст</string>

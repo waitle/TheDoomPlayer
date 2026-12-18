@@ -1,0 +1,8 @@
+<resources>
+    <string name="family_assign">역할·물품 배정</string>
+    <string name="family_person">담당자</string>
+    <string name="family_role">역할</string>
+    <string name="family_saved">약속 저장 완료</string>
+    <string name="family_bundle_hint">두 집결지와 담당자, 메모, 저장한 도보 경로를 비공개 대화에 보냅니다. 받는 사람도 앱을 업데이트해야 합니다.</string>
+    <string name="family_replace">기존 약속을 이 계획으로 바꿀까요? 저장하면 이 대화에 저장 확인을 보냅니다.</string>
+</resources>

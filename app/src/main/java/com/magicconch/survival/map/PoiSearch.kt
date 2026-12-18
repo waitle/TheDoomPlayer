@@ -2,6 +2,17 @@ package com.magicconch.survival.map
 
 import com.magicconch.survival.location.Geo
 import java.io.File
+import java.util.PriorityQueue
+import kotlin.math.abs
+import kotlin.math.atan2
+import kotlin.math.cos
+import kotlin.math.sin
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.channelFlow
+import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.withContext
 
 /** 위치 팩에서 온 곳 하나의 설명. [note] 는 건물 안 설치 위치 같은 덧붙임이다. */
 data class PoiDetail(val name: String, val address: String, val note: String)
@@ -93,10 +104,10 @@ object PoiSearch {
      * 타일 한 칸에 든 장소를 [out] 에 더한다. 옆 칸과 겹치게 들어 있는 가장자리 밖의 점은 뺀다.
      * 읽다가 오류가 났으면 false. 그 자리에 타일이 없는 것은 오류가 아니다.
      */
-    private fun readTile(pm: PmTiles, z: Int, x: Int, y: Int, out: MutableList<RawPoi>): Boolean {
+    private fun readTile(pm: PmTiles, z: Int, x: Int, y: Int, out: MutableList<RawPoi>, nameQuery: String? = null): Boolean {
         val read = runCatching { pm.tile(z, x, y) }
         val bytes = read.getOrNull() ?: return read.isSuccess
-        for ((layer, points) in Mvt.points(bytes, PoiClasses.LAYERS)) {
+        for ((layer, points) in Mvt.points(bytes, PoiClasses.LAYERS, nameQuery)) {
             for (p in points) {
                 if (p.fx < 0.0 || p.fx >= 1.0 || p.fy < 0.0 || p.fy >= 1.0) continue
                 val tags = if (layer == PoiClasses.POI) p.tags else p.tags + (PoiClasses.LAYER_KEY to layer)
@@ -174,15 +185,19 @@ object PoiSearch {
 
     /** 구역 [b] 에서 조건에 맞은 곳. 전에 찾아 둔 구역이면 지도 파일을 다시 읽지 않는다. */
     private fun blockMatches(
-        pm: PmTiles, file: String, z: Int, b: IntArray, lang: String, item: LegendItem?, q: String?, search: Any,
+        source: SearchMap, b: IntArray, lang: String, item: LegendItem?, q: String?, search: Any, alive: () -> Boolean,
     ): List<PoiMatch> {
         // 범례로 찾을 때는 이름 검색어를 보지 않으므로 열쇠에도 넣지 않는다.
-        val key = BlockKey(file, z, b[0], b[1], b[2], b[3], lang, item, if (item == null) q else null)
+        val nameQuery = if (item == null) q else null
+        val key = BlockKey(source.file, source.zoom, b[0], b[1], b[2], b[3], lang, item, nameQuery)
         cache.get(key, search)?.let { return it }
         val raws = ArrayList<RawPoi>()
         var complete = true
-        for (y in b[1]..b[3]) for (x in b[0]..b[2]) if (!readTile(pm, z, x, y, raws)) complete = false
-        val found = matches(raws, lang, item, q)
+        for (y in b[1]..b[3]) for (x in b[0]..b[2]) {
+            if (!alive()) return emptyList()
+            if (!readTile(source.pm, source.zoom, x, y, raws, nameQuery)) complete = false
+        }
+        val found = matches(raws, lang, item, nameQuery)
         // 읽다가 오류가 난 구역은 담아 두지 않는다. 다음에 다시 읽으면 나올 수 있다.
         if (complete) cache.put(key, found, search)
         return found
@@ -205,62 +220,133 @@ object PoiSearch {
     }
 
     /** 한 번에 읽는 타일 변 길이(칸). 이만큼씩 끊어 읽으며, 더 가까운 곳이 나올 수 없으면 거기서 멈춘다. */
-    private const val BLOCK = 8
+    private const val BLOCK = 4
+    private const val PROGRESS_INTERVAL_NANOS = 120_000_000L
+
+    private class SearchMap(val pm: PmTiles, val file: String, val zoom: Int)
+    private class Region(val source: SearchMap, val bounds: IntArray, val meters: Double)
 
     /** [center] 에서 타일 구역 [b](x0, y0, x1, y1)의 가장 가까운 자리까지 거리(미터)의 하한. 안에 있으면 0. */
     internal fun blockDistance(center: LatLong, b: IntArray, z: Int): Double {
-        val lat = center.latitude.coerceIn(TileMath.lat(b[3], 1.0, z), TileMath.lat(b[1], 0.0, z))
-        val lon = center.longitude.coerceIn(TileMath.lon(b[0], 0.0, z), TileMath.lon(b[2], 1.0, z))
-        // 경선 위의 가장 가까운 자리는 같은 위도보다 조금 더 가까울 수 있어 여유를 둔다.
-        return Geo.distance(center.latitude, center.longitude, lat, lon) * 0.95
+        val south = TileMath.lat(b[3], 1.0, z)
+        val north = TileMath.lat(b[1], 0.0, z)
+        val west = TileMath.lon(b[0], 0.0, z)
+        val east = TileMath.lon(b[2], 1.0, z)
+        val centerLon = if (center.longitude in -180.0..180.0) center.longitude
+            else ((center.longitude % 360.0 + 540.0) % 360.0) - 180.0
+        if (centerLon in west..east) {
+            return Geo.distance(center.latitude, centerLon, center.latitude.coerceIn(south, north), centerLon)
+        }
+        fun longitudeGap(lon: Double): Double = abs(lon - centerLon).let { minOf(it, 360.0 - it) }
+        val lon = if (longitudeGap(west) <= longitudeGap(east)) west else east
+        val latitude = Math.toRadians(center.latitude)
+        // 같은 경선에서 가장 가까운 위도는 구역 안에 있거나 남·북쪽 경계 중 하나다.
+        val closestLat = Math.toDegrees(atan2(sin(latitude), cos(latitude) * cos(Math.toRadians(longitudeGap(lon)))))
+        fun distanceAt(lat: Double): Double = Geo.distance(center.latitude, centerLon, lat, lon)
+        val distance = if (closestLat in south..north) distanceAt(closestLat) else minOf(distanceAt(south), distanceAt(north))
+        if (distance.isNaN()) return 0.0
+        return (distance - 0.001).coerceAtLeast(0.0)
     }
+
+    /** 읽는 동안 가까운 검색 결과를 보여 주고 마지막에 설치된 지도 전체의 결과를 보낸다. */
+    fun updates(
+        files: List<File>, center: LatLong, lang: String, item: LegendItem?, nameQuery: String?,
+        labelOf: (LegendItem) -> String, limit: Int = 60, maxMeters: Double = Double.POSITIVE_INFINITY,
+        exactNameWithinMeters: Double = 0.0,
+    ): Flow<Result> = channelFlow {
+        val result = withContext(Dispatchers.IO) {
+            wholeMap(files, center, lang, item, nameQuery, labelOf, limit, { isActive }, maxMeters, exactNameWithinMeters) {
+                trySend(it)
+            }
+        }
+        send(result)
+    }.conflate()
 
     /**
      * 설치된 지도 파일 전체에서 찾는다(반경 제한 없음). 중심에 가까운 구역부터 [BLOCK]×[BLOCK] 칸씩 읽어
      * 결과를 모으고, 중심에서 가까운 순으로 [limit] 곳을 남긴다. [limit] 곳이 찼고 남은 구역이 모두 그보다
      * 멀면 더 읽지 않는다(드문 이름처럼 결과가 적을 때만 끝까지 읽는다). [alive] 가 false 가 되면 멈춘다.
+     * [exactNameWithinMeters] 안에 이름이 일치하는 곳이 있으면 그중 가장 가까운 곳을 맨 앞에 둔다.
      * [Result.covered] 는 지도 파일이 하나라도 있었는지, [Result.rings] 는 -1(전체)이다.
      */
     fun wholeMap(
         files: List<File>, center: LatLong, lang: String, item: LegendItem?, nameQuery: String?,
         labelOf: (LegendItem) -> String, limit: Int = 60, alive: () -> Boolean = { true },
         maxMeters: Double = Double.POSITIVE_INFINITY,
+        exactNameWithinMeters: Double = 0.0,
+        onPartial: (Result) -> Unit = {},
     ): Result {
-        var any = false
         var all = emptyList<PoiHit>()
         val q = queryOf(nameQuery)
+        val exactRadius = if (q != null && item == null) minOf(exactNameWithinMeters, maxMeters) else 0.0
+        var exact: PoiHit? = null
+        fun searchBoundary(): Double = if (all.size < limit) maxMeters else maxOf(all.last().meters, exact?.meters ?: exactRadius)
+        fun rankedHits(): List<PoiHit> {
+            val first = exact ?: return all
+            return listOf(first) + all.asSequence().filterNot { samePlace(first, it) }.take(limit - 1)
+        }
         // 이번 검색이 쓴 구역을 알아보는 표. 기억해 둔 것 가운데 이번에 쓴(가까운) 구역은 내보내지 않게 한다.
         val search = Any()
-        for (f in files) {
-            if (!alive()) break
-            val pm = PmTiles.open(f) ?: continue
-            pm.use {
-                any = true
-                val h = pm.header
-                val z = zoomOf(pm)
-                val x0 = TileMath.x(h.minLon, z); val x1 = TileMath.x(h.maxLon, z)
-                val y0 = TileMath.y(h.maxLat, z); val y1 = TileMath.y(h.minLat, z)
-                val blocks = ArrayList<IntArray>()
-                var by = y0
-                while (by <= y1) {
-                    var bx = x0
-                    while (bx <= x1) { blocks += intArrayOf(bx, by, minOf(bx + BLOCK - 1, x1), minOf(by + BLOCK - 1, y1)); bx += BLOCK }
-                    by += BLOCK
-                }
-                // 중심에 가까운 구역부터 읽는다.
-                val near = blocks.map { it to blockDistance(center, it, z) }.sortedBy { it.second }
-                val file = fileKey(f)
-                for ((b, d) in near) {
-                    if (!alive()) break
-                    if (all.size >= limit && d > all.last().meters) break
-                    // 이미 더 가까운 곳으로 채울 수 있는 거리 밖은 읽지 않는다. 드문 기호는 이게 없으면 지도 전체를 읽는다.
-                    if (d > maxMeters) break
-                    val part = hitsOf(blockMatches(pm, file, z, b, lang, item, q, search), center, labelOf, limit)
-                    if (part.isNotEmpty()) all = pick0(all + part, limit)
-                }
+        val opened = ArrayList<PmTiles>()
+        val pending = PriorityQueue(compareBy<Region> { it.meters })
+        fun queue(source: SearchMap, x0: Int, y0: Int, x1: Int, y1: Int) {
+            if (x0 > x1 || y0 > y1) return
+            val bounds = intArrayOf(x0, y0, x1, y1)
+            val meters = blockDistance(center, bounds, source.zoom)
+            if (meters <= searchBoundary()) {
+                pending.add(Region(source, bounds, meters))
             }
         }
-        return Result(all, -1, any)
+        var nextPublishAt = System.nanoTime()
+        try {
+            for (f in files) {
+                if (!alive()) break
+                val pm = PmTiles.open(f) ?: continue
+                opened += pm
+                val h = pm.header
+                val z = zoomOf(pm)
+                if (limit > 0 && (item != null || q != null)) {
+                    queue(SearchMap(pm, fileKey(f), z), TileMath.x(h.minLon, z), TileMath.y(h.maxLat, z), TileMath.x(h.maxLon, z), TileMath.y(h.minLat, z))
+                }
+            }
+            // Split the closest regions first across all installed maps, keeping final block boundaries fixed for the cache.
+            while (pending.isNotEmpty() && alive()) {
+                val region = pending.remove()
+                if (region.meters > searchBoundary()) break
+                val source = region.source
+                val (x0, y0, x1, y1) = region.bounds
+                val blocksX = (x1 - x0) / BLOCK + 1
+                val blocksY = (y1 - y0) / BLOCK + 1
+                if (blocksX >= blocksY && blocksX > 1) {
+                    val x = x0 + blocksX / 2 * BLOCK
+                    queue(source, x0, y0, x - 1, y1)
+                    queue(source, x, y0, x1, y1)
+                    continue
+                }
+                if (blocksY > 1) {
+                    val y = y0 + blocksY / 2 * BLOCK
+                    queue(source, x0, y0, x1, y - 1)
+                    queue(source, x0, y, x1, y1)
+                    continue
+                }
+                val matched = blockMatches(source, region.bounds, lang, item, q, search, alive)
+                if (exactRadius > 0 && region.meters <= (exact?.meters ?: exactRadius)) {
+                    val candidate = hitsOf(matched.filter { it.name.equals(q, ignoreCase = true) }, center, labelOf, 1).firstOrNull()
+                    if (candidate != null && candidate.meters <= (exact?.meters ?: exactRadius)) exact = candidate
+                }
+                val part = hitsOf(matched, center, labelOf, limit)
+                if (part.isEmpty() || !alive()) continue
+                all = pick0(all + part.takeWhile { it.meters <= maxMeters }, limit)
+                val now = System.nanoTime()
+                if (all.isNotEmpty() && now - nextPublishAt >= 0L) {
+                    onPartial(Result(rankedHits(), -1, true, complete = false))
+                    nextPublishAt = now + PROGRESS_INTERVAL_NANOS
+                }
+            }
+            return Result(rankedHits(), -1, opened.isNotEmpty())
+        } finally {
+            opened.forEach { it.close() }
+        }
     }
 
     /** [hits] 를 가까운 순으로 정렬하고 같은 곳을 합쳐 [limit] 곳만 남긴다. */
@@ -268,13 +354,16 @@ object PoiSearch {
         val kept = ArrayList<PoiHit>()
         for (h in hits.sortedBy { it.meters }) {
             if (kept.size >= limit) break
-            if (kept.none { it.name == h.name && Math.abs(it.meters - h.meters) < 60 && Geo.distance(it.lat, it.lon, h.lat, h.lon) < 60 }) kept += h
+            if (kept.none { samePlace(it, h) }) kept += h
         }
         return kept
     }
 
+    private fun samePlace(a: PoiHit, b: PoiHit) =
+        a.name == b.name && abs(a.meters - b.meters) < 60 && Geo.distance(a.lat, a.lon, b.lat, b.lon) < 60
+
     /** [rings] 는 마지막으로 훑은 범위, [covered] 가 false 면 설치된 지도가 이 자리를 덮지 않는다. */
-    class Result(val hits: List<PoiHit>, val rings: Int, val covered: Boolean)
+    class Result(val hits: List<PoiHit>, val rings: Int, val covered: Boolean, val complete: Boolean = true)
 
     /** 훑은 범위의 대략적인 반지름(미터). 14레벨 한 칸 ≈ 위도에 따른 가로 길이. */
     fun radiusMeters(rings: Int, lat: Double): Double =

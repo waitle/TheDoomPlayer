@@ -1,0 +1,13 @@
+<resources>
+    <string name="jy_library">Plans enregistrés</string>
+    <string name="jy_empty">Enregistrez un plan pour le consulter hors ligne.</string>
+    <string name="jy_saved">Plan enregistré.</string>
+    <string name="jy_io_error">Impossible d’ouvrir ou de sauvegarder le plan. Vérifiez le fichier et l’espace libre.</string>
+    <string name="jy_import">Importer ce plan de marche ?</string>
+    <string name="jy_review">Vérifiez les dates, les lieux et les disponibilités.</string>
+    <string name="jy_scope">Le fichier contient les noms et coordonnées du départ, de la destination et des arrêts, les parcours, les horaires et les réserves estimées du groupe.</string>
+    <string name="jy_file">Partager le fichier du plan</string>
+    <string name="jy_export">Exporter vers un fichier</string>
+    <string name="jy_private">Envoyer le tracé en privé</string>
+    <string name="jy_mesh_scope">Seul le tracé choisi est envoyé, avec au plus %1$d points. Partagez le fichier pour transmettre tout le plan.</string>
+</resources>

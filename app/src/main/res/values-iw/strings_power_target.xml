@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="power_target">יעד לזמן הסוללה</string>
+    <string name="power_target_hint">אם זמן הסוללה קצר מדי, היישום מפחית את תדירות עדכוני GPS ואת פעילות Bluetooth ומקצר תשובות AI. כיבוי היעד מחזיר את ההגדרות הקודמות.</string>
+    <string name="power_target_budget">עד %1$s · יעד צריכה של עד %2$.2f%% לשעה</string>
+    <string name="power_target_charging">הסוללה בטעינה. היעד יחול שוב עם ניתוק המטען.</string>
+    <string name="power_target_learning">חיסכון בסוללה פעיל בזמן מדידת הצריכה.</string>
+    <string name="power_target_saving">חיסכון בסוללה פעיל. ייתכן שיידרש טעינה לפני שעת היעד.</string>
+    <string name="power_target_on_track">זמן הסוללה המשוער מספיק לעמידה ביעד.</string>
+</resources>

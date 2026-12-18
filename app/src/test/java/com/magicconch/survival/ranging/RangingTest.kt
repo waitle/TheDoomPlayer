@@ -13,6 +13,34 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class RangingTest {
+    @Test fun walkCorrectionNeedsConsistentIndependentRanges() {
+        val anchors = listOf(
+            WalkAnchor(WalkOffset(5.0, 2.0, 0.0), 4.0),
+            WalkAnchor(WalkOffset(1.0, 5.0, 4.0), 5.0),
+            WalkAnchor(WalkOffset(-2.0, 2.0, 4.0), 5.0),
+        )
+        val correction = checkNotNull(walkCorrection(anchors))
+        assertEquals(1.0, correction.east, 0.0001)
+        assertEquals(2.0, correction.north, 0.0001)
+        assertNull(walkCorrection(anchors.take(2)))
+        assertNull(walkCorrection(anchors.map { it.copy(offset = it.offset.copy(north = 2.0)) }))
+        assertNull(walkCorrection(anchors + WalkAnchor(WalkOffset(5.0, 2.0, 0.0), 18.0)))
+        assertNull(walkCorrection(anchors.map { it.copy(offset = it.offset.copy(up = null)) }))
+    }
+
+    @Test fun `relative offset uses a radio distance only with compatible measurements`() {
+        val offset = WalkOffset(0.0, 10.0, 0.0)
+        val uwb = offset.estimate(5.0, 6.0)
+        assertEquals(6.0, uwb.offset.north, 0.001)
+        assertEquals(WalkRange.UWB, uwb.source)
+        val disagree = offset.estimate(5.0, 20.0)
+        assertTrue(disagree.conflict)
+        assertEquals(offset, disagree.offset)
+        val unknownFloor = offset.copy(up = null)
+        assertEquals(7.0, unknownFloor.estimate(6.0, null).offset.north, 0.001)
+        assertEquals(unknownFloor, unknownFloor.estimate(20.0, null).offset)
+        assertEquals(WalkOffset(0.0, 0.0, null), WalkOffset(0.0, 0.0, null).estimate(20.0, null).offset)
+    }
     private val params = UwbParams(0x12345678, 9, 11, ByteArray(8) { (it + 1).toByte() }, 0xBEEF)
 
     private fun beacon(uwb: BeaconUwb?) = BeaconPayload(BeaconType.SOS, 7, 37.5, 127.0, 80, 120, 1, 10, 3, uwb)

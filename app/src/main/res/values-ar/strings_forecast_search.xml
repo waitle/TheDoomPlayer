@@ -1,0 +1,11 @@
+<resources>
+    <string name="fs_outage">انقطاع الكهرباء</string>
+    <string name="fs_water">انقطاع المياه</string>
+    <string name="fs_flood">فيضان</string>
+    <string name="fs_hike">المشي الجبلي</string>
+    <string name="fs_date_limit">تم تقييد الكمية حسب تاريخ انتهاء الصلاحية لعدد %1$d من العناصر</string>
+    <string name="fs_other">الاستخدامات اليومية الأخرى (بالساعات)</string>
+    <string name="fs_time_limit">يجب ألا يتجاوز إجمالي الاستخدام اليومي 24 ساعة.</string>
+    <string name="fs_send">إرسال التقدير إلى الذكاء الاصطناعي</string>
+    <string name="fs_prompt">ما الذي سينفد أولاً وكيف أوفّر في استهلاكه؟</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_stale_fix_title">Dernière position connue</string>
+    <string name="ms_stale_fix_hint">Cette position date de plus d’une minute. Annulez et réessayez pour partager une position récente.</string>
+    <string name="ms_send_stale_fix">Partager la dernière position</string>
+    <string name="ms_fix_time">Mesurée le %1$s</string>
+    <string name="ms_fix_time_unknown">Heure de mesure inconnue</string>
+    <string name="ms_fix_accuracy">Précision estimée ±%1$d m</string>
+    <string name="ms_link_queued">Relais demandé</string>
+    <string name="ms_recipient_confirmed">Réception confirmée</string>
+    <string name="ms_local_queue_ended">Hors de la file</string>
+    <string name="ms_queue_failed">Impossible de mettre la pièce jointe en attente</string>
+    <string name="tf_maps_only">Partager uniquement les cartes</string>
+    <string name="tf_sync_missing">Chercher les cartes manquantes</string>
+    <string name="tf_sync_missing_note">Affiche uniquement les cartes absentes de ce téléphone. Le transfert reprend quand le même appareil se reconnecte.</string>
+    <string name="tf_sync_none">Cet appareil ne propose aucune carte manquante</string>
+    <string name="tf_resume_reconnecting">Reconnexion pour reprendre le transfert</string>
+    <string name="tf_send_maps_note">Partage %1$d cartes hors ligne (%2$s). L’autre téléphone choisit les cartes à recevoir.</string>
+</resources>

@@ -52,6 +52,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -64,6 +65,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -74,6 +76,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -90,6 +93,7 @@ import com.magicconch.survival.tools.MorseCamera
 import com.magicconch.survival.tools.SosSignal
 import com.magicconch.survival.tools.loadLensHardware
 import com.magicconch.survival.ui.LocalApp
+import com.magicconch.survival.ui.restartAfterRestore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -221,6 +225,7 @@ private fun OwnerPane(onOpenPair: () -> Unit) {
             if (selfRoom == null) Text(stringResource(R.string.sat_none), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         } else {
             Text(stringResource(R.string.sat_list_title, sats.size), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+            DeviceRolePlan(sats)
             sats.forEach { SatelliteCard(it) }
             EdgeCard(edge)
         }
@@ -258,6 +263,88 @@ private fun OwnerPane(onOpenPair: () -> Unit) {
 }
 
 @Composable
+private fun DeviceRolePlan(devices: List<SatelliteInfo>) {
+    val manager = LocalApp.current.satellite
+    val automatic by manager.autoAssign.collectAsStateWithLifecycle()
+    val network by LocalApp.current.mesh.network.collectAsStateWithLifecycle()
+    var proposed by remember { mutableStateOf<Map<String, Int>?>(null) }
+    var noChanges by remember { mutableStateOf(false) }
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            kotlinx.coroutines.delay(15_000L)
+            now = System.currentTimeMillis()
+        }
+    }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(stringResource(R.string.sat_role_plan), fontWeight = FontWeight.SemiBold)
+            FilterChip(
+                selected = automatic, onClick = { manager.setAutoAssign(!automatic) },
+                label = { Text(stringResource(R.string.device_auto_assign)) },
+                leadingIcon = if (automatic) ({ Icon(Icons.Default.Check, null, Modifier.size(16.dp)) }) else null,
+            )
+            Text(stringResource(R.string.device_auto_hint), style = MaterialTheme.typography.bodySmall)
+            devices.forEach { device ->
+                val state = device.status
+                val description = when {
+                    device.request == StatusRequest.WAITING -> R.string.network_wait
+                    device.request == StatusRequest.TIMEOUT -> R.string.network_timeout
+                    state == null || !DeviceRoles.isRecent(device, now) -> R.string.sat_role_plan_stale
+                    state.roles != device.assigned -> R.string.sat_role_plan_pending
+                    state.active != state.roles -> R.string.sat_role_plan_paused
+                    else -> R.string.sat_role_plan_confirmed
+                }
+                val verified = network.peers.any { it.roomId == device.roomId }
+                val link = if (verified) R.string.network_direct else R.string.network_no_direct
+                Text(stringResource(description, device.name) + " · " + stringResource(link), style = MaterialTheme.typography.bodySmall)
+                if (automatic && device.roles != device.assigned) {
+                    val standby = ROLE_LABELS.filter { (bit, _) -> device.roles and bit != 0 && device.assigned and bit == 0 }
+                        .map { stringResource(it.second) }
+                    Text(stringResource(R.string.device_standby, standby.joinToString(", ")), style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            OutlinedButton(onClick = {
+                val plan = DeviceRoles.suggest(devices, System.currentTimeMillis())
+                noChanges = plan.isEmpty()
+                proposed = plan.takeIf { it.isNotEmpty() }
+            }) { Text(stringResource(R.string.sat_role_plan_suggest)) }
+            if (noChanges) Text(stringResource(R.string.sat_role_plan_empty), style = MaterialTheme.typography.bodySmall)
+        }
+    }
+    val plan = proposed ?: return
+    AlertDialog(
+        onDismissRequest = { proposed = null },
+        title = { Text(stringResource(R.string.sat_role_plan)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                devices.forEach { device ->
+                    val bits = plan[device.roomId] ?: return@forEach
+                    val roles = ROLE_LABELS.filter { bits and it.first != 0 }.map { stringResource(it.second) }
+                    val name = device.name
+                    Text(stringResource(R.string.sat_role_plan_add, name, roles.joinToString(", ")))
+                }
+                Text(stringResource(R.string.sat_role_plan_note), style = MaterialTheme.typography.bodySmall)
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = {
+                val live = manager.satellites.value
+                val current = DeviceRoles.suggest(live, System.currentTimeMillis())
+                if (current != plan) {
+                    proposed = current.takeIf { it.isNotEmpty() }
+                    noChanges = current.isEmpty()
+                } else {
+                    live.forEach { device -> plan[device.roomId]?.let { manager.setRoles(device.roomId, device.roles or it) } }
+                    proposed = null
+                }
+            }) { Text(stringResource(R.string.sat_role_plan_apply)) }
+        },
+        dismissButton = { TextButton(onClick = { proposed = null }) { Text(stringResource(R.string.common_cancel)) } },
+    )
+}
+
+@Composable
 private fun EdgeCard(edge: com.magicconch.survival.mesh.EdgeStats) {
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -283,7 +370,7 @@ private fun EdgeCard(edge: com.magicconch.survival.mesh.EdgeStats) {
 private fun BackupBanner(state: SatBackupUi) {
     val app = LocalApp.current
     val ctx = LocalContext.current
-    val scope = rememberCoroutineScope()
+    val resources = LocalResources.current
     when (state) {
         SatBackupUi.Idle -> Unit
         is SatBackupUi.Sending -> Text(stringResource(R.string.sat_backup_sending, state.done, state.total))
@@ -297,26 +384,34 @@ private fun BackupBanner(state: SatBackupUi) {
             TextButton(onClick = { app.satellite.dismissBackup() }) { Text(stringResource(R.string.sat_close)) }
         }
         is SatBackupUi.ReadyToRestore -> {
-            val failed = stringResource(R.string.sat_backup_bad)
+            var restoring by remember(state.at) { mutableStateOf(false) }
             AlertDialog(
-                onDismissRequest = { app.satellite.dismissBackup() },
+                onDismissRequest = { if (!restoring) app.satellite.dismissBackup() },
+                properties = androidx.compose.ui.window.DialogProperties(
+                    dismissOnBackPress = !restoring, dismissOnClickOutside = !restoring,
+                ),
                 title = { Text(stringResource(R.string.sat_restore)) },
-                text = { Text(stringResource(R.string.sat_restore_confirm, time(state.at))) },
+                text = { if (restoring) LinearProgressIndicator()
+                    else Text(stringResource(R.string.sat_restore_confirm, time(state.at))) },
                 confirmButton = {
-                    TextButton(onClick = {
-                        scope.launch {
-                            if (app.satellite.applyRestore()) {
-                                val launch = ctx.packageManager.getLaunchIntentForPackage(ctx.packageName)
-                                launch?.component?.let { ctx.startActivity(android.content.Intent.makeRestartActivityTask(it)) }
-                                Runtime.getRuntime().exit(0)
-                            } else {
-                                android.widget.Toast.makeText(ctx, failed, android.widget.Toast.LENGTH_SHORT).show()
-                                app.satellite.dismissBackup()
+                    TextButton(enabled = !restoring, onClick = {
+                        restoring = true
+                        app.appScope.launch {
+                            val error = app.satellite.applyRestore()
+                            restoring = false
+                            if (error == null) restartAfterRestore(ctx)
+                            else {
+                                android.widget.Toast.makeText(ctx, resources.getString(error), android.widget.Toast.LENGTH_SHORT).show()
+                                when (error) {
+                                    R.string.bk_recovery_pending -> restartAfterRestore(ctx)
+                                    R.string.bk_busy_track, R.string.bk_busy_checkin -> Unit
+                                    else -> app.satellite.dismissBackup()
+                                }
                             }
                         }
                     }) { Text(stringResource(R.string.sat_restore_go)) }
                 },
-                dismissButton = { TextButton(onClick = { app.satellite.dismissBackup() }) { Text(stringResource(R.string.sat_close)) } },
+                dismissButton = { TextButton(enabled = !restoring, onClick = { app.satellite.dismissBackup() }) { Text(stringResource(R.string.sat_close)) } },
             )
         }
     }
@@ -412,7 +507,7 @@ private fun SatelliteCard(s: SatelliteInfo) {
             Text(stringResource(R.string.sat_roles_hint), style = MaterialTheme.typography.bodySmall)
             Text(stringResource(R.string.sat_actions), fontWeight = FontWeight.SemiBold)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                OutlinedButton(onClick = { app.satellite.command(s.roomId, SatCmd.PING) }) { Text(stringResource(R.string.sat_cmd_ping)) }
+                OutlinedButton(enabled = s.request != StatusRequest.WAITING, onClick = { app.satellite.requestStatus(s.roomId) }) { Text(stringResource(R.string.sat_cmd_ping)) }
                 OutlinedButton(onClick = { app.satellite.command(s.roomId, SatCmd.SNAPSHOT) }) { Text(stringResource(R.string.sat_cmd_snapshot)) }
                 OutlinedButton(onClick = { app.satellite.startLive(s.roomId) }) { Text(stringResource(R.string.sat_live)) }
                 OutlinedButton(onClick = { app.satellite.command(s.roomId, SatCmd.TORCH_SOS) }) { Text(stringResource(R.string.sat_cmd_torch)) }
@@ -448,7 +543,7 @@ private fun SatelliteCard(s: SatelliteInfo) {
                 }
             }
             Text(stringResource(R.string.sat_backup_scope), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            if (s.roles and SatRole.AI_HOST != 0) {
+            if (s.assigned and SatRole.AI_HOST != 0) {
                 Text(stringResource(R.string.sat_ai_title), fontWeight = FontWeight.SemiBold)
                 OutlinedTextField(
                     value = question, onValueChange = { question = it.take(800) },

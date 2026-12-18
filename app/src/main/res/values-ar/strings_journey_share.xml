@@ -1,0 +1,13 @@
+<resources>
+    <string name="jy_library">الخطط المحفوظة</string>
+    <string name="jy_empty">احفظ الخطة لفتحها دون اتصال.</string>
+    <string name="jy_saved">تم حفظ الخطة.</string>
+    <string name="jy_io_error">تعذر فتح الخطة أو حفظها. تحقق من الملف والمساحة المتاحة.</string>
+    <string name="jy_import">استيراد خطة المشي؟</string>
+    <string name="jy_review">تحقق من التواريخ والأماكن وإمكانية الوصول إليها.</string>
+    <string name="jy_scope">يضم الملف أسماء وإحداثيات البداية والوجهة والتوقفات وكل المسارات والجدول وتقديرات موارد المجموعة.</string>
+    <string name="jy_file">مشاركة ملف الخطة</string>
+    <string name="jy_export">تصدير إلى ملف</string>
+    <string name="jy_private">إرسال المسار إلى محادثة خاصة</string>
+    <string name="jy_mesh_scope">سيُرسل المسار المحدد فقط بحد أقصى %1$d نقطة. شارك الملف لإرسال الخطة الكاملة.</string>
+</resources>

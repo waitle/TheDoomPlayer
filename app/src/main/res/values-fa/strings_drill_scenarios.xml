@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drill_outage">قطع برق</string>
+    <string name="drill_quake_scene">پس‌لرزه‌ها ادامه دارند. سروصدا صحبت را دشوار کرده و گروه باید دوباره جمع شود.</string>
+    <string name="drill_flood_scene">آب ورودی را بسته است. کمتر از ۵٪ شارژ گوشی باقی مانده است.</string>
+    <string name="drill_lost_scene">پس از تاریکی در کوه گم شده‌اید. زمین لغزنده است و امکان شارژ ندارید.</string>
+    <string name="drill_need_food">آب آشامیدنی یا غذای موجود و تاریخ‌دار معتبر را ثبت کنید.</string>
+    <string name="drill_local_waiting">پیام تمرینی · در انتظار اتصال · %1$s</string>
+    <string name="drill_which_coord">مختصات محل اول قرار کدام است؟</string>
+    <string name="drill_which_qty">چه مقدار از این کالا باقی مانده است؟</string>
+    <string name="drill_which_power">طبق برآورد برنامه مصرف برق کدام ابزار بیشتر است؟</string>
+</resources>

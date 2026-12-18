@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="team_title">Vue du groupe</string>
+    <string name="team_sub">Carte, stocks partagés et historique</string>
+    <string name="team_map">Carte du groupe</string>
+    <string name="team_summary">%1$d contributions · %2$d personnes</string>
+    <string name="team_publish">Partager mes stocks</string>
+    <string name="team_cleared">Stocks partagés retirés</string>
+    <string name="team_timeline">Dernières 72 heures</string>
+    <string name="team_consent">Le groupe reçoit les noms, quantités, dates limites et consommations quotidiennes sélectionnés. Seule la dernière liste compte. Historique conservé 72 h.</string>
+    <string name="team_rate">Par personne et par jour · %1$s</string>
+    <string name="team_pin">Joindre un lieu enregistré (facultatif)</string>
+    <string name="team_limit">Sélectionnez moins de produits.</string>
+    <string name="team_clear">Retirer du total</string>
+</resources>

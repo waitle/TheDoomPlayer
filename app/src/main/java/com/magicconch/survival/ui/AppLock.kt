@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
@@ -261,7 +262,7 @@ private fun LockContent(note: String?, onEmergency: (String) -> Unit) {
     // 잠금 화면은 따로 뜨는 전체 화면 창이라 뒤 화면으로 손길이 새지 않는다. 여기서 모든 손길을 먹어 버리면
     // 손가락이 조금만 움직여도 숫자 버튼의 누름이 취소되어 입력이 씹히므로, 아무것도 가로채지 않는다.
     androidx.compose.foundation.layout.BoxWithConstraints(
-        Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
+        Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).safeDrawingPadding(),
         contentAlignment = Alignment.Center,
     ) {
         val info: @Composable () -> Unit = {

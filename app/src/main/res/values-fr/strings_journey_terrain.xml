@@ -1,0 +1,7 @@
+<resources>
+    <string name="jt_stats">Altitude %1$d–%2$d m · Pente ascendante maximale estimée %3$.1f%%</string>
+    <string name="jt_legend">Traits : %1$d fins d’étape · Points : %2$d fontaines sur la carte</string>
+    <string name="jt_incomplete">Les coupures indiquent une altitude inconnue.</string>
+    <string name="jt_flats">Voir les terrains plats possibles (%1$d)</string>
+    <string name="jt_warning">Estimation selon la carte et l’altitude. Vérifiez sur place l’accès, les règles de camping, les risques et l’état du sol.</string>
+</resources>

@@ -1,0 +1,13 @@
+<resources>
+    <string name="jy_library">Сохранённые планы</string>
+    <string name="jy_empty">Сохраните план, чтобы открыть его без сети.</string>
+    <string name="jy_saved">План сохранён.</string>
+    <string name="jy_io_error">Не удалось открыть или сохранить план. Проверьте файл и свободное место.</string>
+    <string name="jy_import">Импортировать план похода?</string>
+    <string name="jy_review">Проверьте даты, места и доступность.</string>
+    <string name="jy_scope">В файле указаны названия и координаты старта, цели и остановок, все маршруты, расписание и оценка запасов группы.</string>
+    <string name="jy_file">Поделиться файлом плана</string>
+    <string name="jy_export">Экспорт в файл</string>
+    <string name="jy_private">Отправить трек в закрытый чат</string>
+    <string name="jy_mesh_scope">Отправляется только выбранный трек, до %1$d точек. Чтобы передать весь план, поделитесь файлом.</string>
+</resources>

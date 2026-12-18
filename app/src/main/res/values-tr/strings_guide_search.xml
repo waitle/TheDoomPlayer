@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="gl_builtin">Yerleşik kılavuzlar</string>
-    <string name="gl_search_packs">Paket veya dosya adına göre ara</string>
+    <string name="gl_search_packs">Kılavuz, yer ve araç ara</string>
     <string name="gl_search_pack_docs">Dosya adlarında, başlıklarda veya metinde ara</string>
     <string name="gl_search_in_doc">Bu belgede ara</string>
     <string name="gl_contents">İçindekiler</string>

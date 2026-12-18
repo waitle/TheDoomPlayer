@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="power_target">バッテリー持続時間の目標</string>
+    <string name="power_target_hint">残り時間が不足すると、GPSの更新とBluetoothの使用を減らし、AIの回答を短くします。目標をオフにすると元の設定に戻ります。</string>
+    <string name="power_target_budget">%1$s まで · 消費目標は毎時 %2$.2f%% 以下</string>
+    <string name="power_target_charging">充電中です。充電が終わると目標を再適用します。</string>
+    <string name="power_target_learning">使用量を測定する間、省電力モードをオンにします。</string>
+    <string name="power_target_saving">省電力モードをオンにしました。目標時刻までに充電が必要になる場合があります。</string>
+    <string name="power_target_on_track">現在の推定持続時間で目標に届きます。</string>
+</resources>

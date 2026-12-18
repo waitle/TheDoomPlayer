@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drill_outage">הפסקת חשמל</string>
+    <string name="drill_quake_scene">רעידות המשנה נמשכות. הרעש מקשה על הדיבור ועל הקבוצה להתאסף שוב.</string>
+    <string name="drill_flood_scene" formatted="false">הכניסה הוצפה. נותרו פחות מ־5% סוללה בטלפון.</string>
+    <string name="drill_lost_scene">איבדתם את השביל אחרי החשכה. הקרקע חלקה ואין אפשרות לטעון את הטלפון.</string>
+    <string name="drill_need_food">יש לרשום מי שתייה או מזון בתוקף בכמות חיובית.</string>
+    <string name="drill_local_waiting">הודעת תרגול · המתנה לחיבור · %1$s</string>
+    <string name="drill_which_coord">מהן הקואורדינטות של נקודת המפגש הראשונה?</string>
+    <string name="drill_which_qty">כמה נשאר מהפריט הזה?</string>
+    <string name="drill_which_power">איזה כלי צורך יותר חשמל לפי הערכת היישומון?</string>
+</resources>

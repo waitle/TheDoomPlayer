@@ -1,0 +1,16 @@
+<resources>
+    <string name="jp_title">同行者と荷物の分担</string>
+    <string name="jp_add">同行者を追加</string>
+    <string name="jp_pace">歩行速度（km/h）</string>
+    <string name="jp_base">基本の荷物（kg）</string>
+    <string name="jp_limit">上限（kg）</string>
+    <string name="jp_pick">基本の荷物に加える品を選びます。最も遅い人の速度と最も重い荷物で日程を計算します。</string>
+    <string name="jp_clear">使用できない品を%1$d件除く</string>
+    <string name="jp_power">1日あたり · 待機 %1$s、移動 %2$s %%/時 · 充電効率70%%</string>
+    <string name="jp_cap">水の容量超過 · 上限%1$s L</string>
+    <string name="jp_check">速度、数量、重量、上限を確認してください。</string>
+    <string name="jp_checklist">出発前の準備</string>
+    <string name="jp_water">水 · 合計%1$s L、補給候補間で最大%2$s L</string>
+    <string name="jp_extra">%1$s 不足</string>
+    <string name="jp_energy">予定%1$s時間 · 電池%2$s</string>
+</resources>

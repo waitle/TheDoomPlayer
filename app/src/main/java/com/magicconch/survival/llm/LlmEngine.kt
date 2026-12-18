@@ -579,11 +579,11 @@ class LlmEngine(private val ctx: Context, private val prefs: Prefs, private val 
      */
     fun generate(
         system: String, history: List<Turn>, prompt: String, image: ByteArray? = null, temperature: Double = 0.3, estimatedInputTokens: Int = 0,
-        stable: String = "",
+        stable: String = "", outputLimit: Int = Int.MAX_VALUE,
     ): Flow<String> = flow {
         // 절전 중에는 답변 길이를 제한하고 생각하기를 끈다. 생성하는 토큰 수가 곧 추론 시간(전력)이다.
         val saver = powerSaver()
-        val maxOut = PowerPolicy.maxOutputTokens(prefs.maxOutputTokens, saver)
+        val maxOut = minOf(outputLimit, PowerPolicy.maxOutputTokens(prefs.maxOutputTokens, saver))
         val thinking = PowerPolicy.thinking(prefs.thinking, saver)
         // 대화를 만들 때도 메모리를 잡으므로 그 전에 표시한다. SM-G975N 의 Gemma GPU 12K 에서 질문 직후 죽었을 때 표시가 남지 않아 같은 크기로 다시 올렸다.
         prefs.llmAnsweringTokens = contextTokens

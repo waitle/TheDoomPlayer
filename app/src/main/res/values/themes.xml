@@ -1,7 +1,12 @@
 <resources>
-    <style name="Theme.MagicConch" parent="android:Theme.Material.NoActionBar">
+    <style name="Base.Theme.MagicConch" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bg_dark</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+    </style>
+
+    <style name="Theme.MagicConch" parent="Base.Theme.MagicConch">
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
-        <item name="android:windowBackground">@color/bg_dark</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
     </style>
 </resources>

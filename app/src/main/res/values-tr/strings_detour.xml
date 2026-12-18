@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="detour_unavailable">Seçilen bölgeden geçmeyen bir rota bulunamadı</string>
+    <string name="detour_clear">Bölgeden kaçınmayı kaldır</string>
+    <string name="detour_reports">Bu rotadaki engel bildirimleri · %1$d</string>
+    <string name="detour_author_time">%1$s · Bildirim zamanı %2$s</string>
+    <string name="detour_pick_report">Engel bildirimleri</string>
+    <string name="detour_preview">Rotaları karşılaştır</string>
+    <string name="detour_radius">Kaçınılacak bölge · %1$d m yarıçap</string>
+    <string name="detour_report_changed">Bildirim değiştirildi, süresi doldu veya geri çekildi.</string>
+    <string name="detour_result_only">Alternatif rota %1$s</string>
+    <string name="detour_compare">İlk rota %1$s · Alternatif rota %2$s</string>
+    <string name="detour_caution">Bu rota indirilen haritaya göre hesaplandı. Güzergâh üzerindeki yol durumunu kontrol edin.</string>
+    <string name="detour_apply">Alternatif rotayı kullan</string>
+    <string name="detour_avoid_here">Bu noktadan geçme</string>
+    <string name="detour_report_here">Engel bildir</string>
+    <string name="detour_readiness_title">Çevrimdışı yürüyüş rotasını dene</string>
+    <string name="detour_readiness_save_place">Rotayı denemek için haritada bir varış noktası kaydedin.</string>
+    <string name="detour_readiness_map">Haritayı aç</string>
+    <string name="detour_origin">Başlangıç · %1$s</string>
+    <string name="detour_my_location">Konumum</string>
+    <string name="detour_goal">Varış · %1$s</string>
+    <string name="detour_pick_goal">Varış noktası seç</string>
+    <string name="detour_check_route">Çevrimdışı hesapla</string>
+    <string name="detour_readiness_no_fix">Konumunuzu güncelleyin veya kayıtlı bir başlangıç noktası seçin.</string>
+    <string name="detour_readiness_no_map">İndirilen haritalar yürüyüş rotasının tamamını kapsamıyor.</string>
+    <string name="detour_readiness_tiles">Eksik rota dosyaları · %1$s</string>
+    <string name="detour_readiness_ready">Rota çevrimdışı hesaplandı · Yürüyerek %1$s</string>
+    <string name="obstruction_window">İlk bildirimden sonra %1$d saat boyunca alternatif yol önerilir.</string>
+    <string name="obstruction_until">Alternatif yol önerisi bitişi · %1$s</string>
+    <string name="obstruction_archive">Arşivlendi · öneri sona erdi</string>
+    <string name="obstruction_recheck">Bildirim değişti veya süresi doldu. Alternatif yolu kontrol edin.</string>
+</resources>

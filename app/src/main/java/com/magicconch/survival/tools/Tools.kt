@@ -28,6 +28,11 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Hiking
+import androidx.compose.material.icons.filled.DeviceHub
+import androidx.compose.material.icons.filled.HealthAndSafety
+import androidx.compose.material.icons.filled.Groups
+import androidx.compose.material.icons.filled.Group
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Hub
 import androidx.compose.material.icons.filled.TravelExplore
@@ -117,6 +122,7 @@ fun toolTiles(ctx: Context): List<ToolTile> = buildList {
     add(ToolTile("tool/satellite", R.string.tool_satellite, R.string.tool_satellite_sub, Icons.Default.Hub, Color(0xFF26A69A)))
     add(ToolTile("tool/walkie", R.string.tool_walkie, R.string.tool_walkie_sub, ToolIcons.Walkie, Color(0xFF26A69A)))
     add(ToolTile("tool/compass", R.string.tool_compass, R.string.tool_compass_sub, Icons.Default.Explore, Color(0xFF42A5F5)))
+    add(ToolTile("tool/journey", R.string.jy_title, R.string.jy_sub, Icons.Default.Hiking, Color(0xFF26A69A)))
     add(ToolTile("tool/landnav", R.string.tool_landnav, R.string.tool_landnav_sub, Icons.Default.TravelExplore, Color(0xFF5C9CE6)))
     add(ToolTile("tool/sos", R.string.tool_sos, R.string.tool_sos_sub, Icons.Default.Sos, Color(0xFFE53935)))
     if (ctx.packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_CAMERA_ANY)) {
@@ -138,12 +144,17 @@ fun toolTiles(ctx: Context): List<ToolTile> = buildList {
     add(ToolTile("tool/fieldguide", R.string.tool_fieldguide, R.string.tool_fieldguide_sub, Icons.Default.Eco, Color(0xFF8BC34A)))
     add(ToolTile("tool/checkin", R.string.tool_checkin, R.string.tool_checkin_sub, Icons.Default.Alarm, Color(0xFFFF7043)))
     add(ToolTile("tool/readiness", R.string.tool_readiness, R.string.tool_readiness_sub, Icons.Default.FactCheck, Color(0xFF26C6DA)))
+    add(ToolTile("tool/family", R.string.tool_family, R.string.tool_family_sub, Icons.Default.Group, Color(0xFF66BB6A)))
+    add(ToolTile("tool/drill", R.string.tool_drill, R.string.tool_drill_sub, Icons.Default.School, Color(0xFFBA68C8)))
     add(ToolTile("tool/diary", R.string.tool_diary, R.string.tool_diary_sub, Icons.Default.EditNote, Color(0xFFFF8A65)))
     add(ToolTile("tool/games", R.string.tool_games, R.string.tool_games_sub, Icons.Default.SportsEsports, Color(0xFF9CCC65)))
     add(ToolTile("tool/optimize", R.string.tool_optimize, R.string.tool_optimize_sub, Icons.Default.BatteryChargingFull, Color(0xFF7BC47F)))
     add(ToolTile("tool/sky", R.string.tool_sky, R.string.tool_sky_sub, Icons.Default.NightsStay, Color(0xFF7986CB)))
     add(ToolTile("tool/calc", R.string.tool_calc, R.string.tool_calc_sub, Icons.Default.Calculate, Color(0xFF4DB6AC)))
     add(ToolTile("tool/phrases", R.string.tool_phrases, R.string.tool_phrases_sub, Icons.Default.Translate, Color(0xFFFFB74D)))
+    add(ToolTile("tool/team", R.string.team_title, R.string.team_sub, Icons.Default.Groups, Color(0xFF26A69A)))
+    add(ToolTile("tool/network", R.string.network_title, R.string.network_sub, Icons.Default.DeviceHub, Color(0xFF42A5F5)))
+    add(ToolTile("tool/diagnostics", R.string.diag_title, R.string.diag_sub, Icons.Default.HealthAndSafety, Color(0xFF66BB6A)))
     add(ToolTile("tool/board", R.string.sit_title, R.string.ft_board_sub, Icons.Default.Forum, Color(0xFF5C6BC0)))
     add(ToolTile("tool/ranging", R.string.acdist_title, R.string.ft_ranging_sub, Icons.Default.Radar, Color(0xFF00ACC1)))
     add(ToolTile("tool/acoustic", R.string.acoustic_title, R.string.ft_acoustic_sub, Icons.Default.Radio, Color(0xFF26A69A)))
@@ -155,10 +166,10 @@ fun toolTiles(ctx: Context): List<ToolTile> = buildList {
 /** 도구 탭에서 도구를 묶는 종류. 순서대로 보인다. */
 enum class ToolGroup(@StringRes val title: Int, val routes: Set<String>) {
     SIGNAL(R.string.tg_signal, setOf("tool/sos", "tool/morse", "tool/beacon", "tool/radar", "tool/checkin")),
-    COMMS(R.string.tg_comms, setOf("tool/radio", "tool/mesh", "tool/satellite", "tool/walkie", "tool/phrases", "tool/board", "tool/acoustic")),
-    NAV(R.string.tg_nav, setOf("tool/compass", "tool/landnav", "tool/altimeter", "tool/sky", "tool/gnss", "tool/terrain", "tool/ranging")),
+    COMMS(R.string.tg_comms, setOf("tool/radio", "tool/mesh", "tool/satellite", "tool/walkie", "tool/phrases", "tool/board", "tool/team", "tool/network", "tool/acoustic")),
+    NAV(R.string.tg_nav, setOf("tool/compass", "tool/journey", "tool/landnav", "tool/altimeter", "tool/sky", "tool/gnss", "tool/terrain", "tool/ranging")),
     AID(R.string.tg_aid, setOf("tool/cpr", "tool/pulse", "tool/drugs", "tool/medical", "tool/fieldguide")),
-    PREP(R.string.tg_prep, setOf("tool/supplies", "tool/checklist", "tool/readiness", "tool/timer", "tool/optimize", "tool/calc", "tool/training")),
+    PREP(R.string.tg_prep, setOf("tool/supplies", "tool/checklist", "tool/readiness", "tool/diagnostics", "tool/family", "tool/drill", "tool/timer", "tool/optimize", "tool/calc", "tool/training")),
     MORE(R.string.tg_more, emptySet());
 
     companion object {
@@ -280,7 +291,7 @@ private val BASE_LISTS: List<CheckList> = listOf(
 )
 
 @Composable
-fun ChecklistScreen() {
+fun ChecklistScreen(onOpenFamily: (() -> Unit)? = null) {
     val app = LocalApp.current
     var custom by remember { mutableStateOf(CustomChecklists.decode(app.prefs.getString(CustomChecklists.PREF))) }
     fun saveCustom(next: List<UserCheckList>) {
@@ -303,7 +314,11 @@ fun ChecklistScreen() {
         if (userList != null) {
             CustomChecklistBody(userList, custom, ::saveCustom, onDeleted = { currentKey = LISTS.first().key })
         } else {
-            BuiltInChecklist(LISTS.firstOrNull { it.key == currentKey } ?: LISTS.first())
+            val list = LISTS.firstOrNull { it.key == currentKey } ?: LISTS.first()
+            if (list.titleRes == R.string.ck_list_family && onOpenFamily != null) {
+                OutlinedButton(onClick = onOpenFamily) { Text(stringResource(R.string.tool_family)) }
+            }
+            BuiltInChecklist(list)
         }
     }
     if (creating) ChecklistTextDialog(R.string.ck_custom_new, R.string.ck_custom_title, "", CustomChecklists.MAX_TITLE, onDismiss = { creating = false }) { title ->

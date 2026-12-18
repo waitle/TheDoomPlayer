@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_title">Mesh connections</string>
+    <string name="network_sub">Nearby devices, relays and delivery</string>
+    <string name="network_me">This device</string>
+    <string name="network_unknown">Unverified device</string>
+    <string name="network_seen">Last frame %1$d s ago</string>
+    <string name="network_relay">Relay packets queued on current links</string>
+    <string name="network_receipts">Device receipts for saved direct messages</string>
+    <string name="network_wait">%1$s · Requesting status</string>
+    <string name="network_timeout">%1$s · No status response</string>
+    <string name="network_direct">Verified link</string>
+    <string name="network_no_direct">No verified direct link</string>
+</resources>

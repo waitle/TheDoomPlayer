@@ -426,10 +426,13 @@ class MapManager(private val ctx: Context, private val prefs: Prefs, private val
         catalog.any { it.fileName == fileName && _downloads.value[it.id]?.failed == false }
 
     /** 다른 기기에서 받은 [part] 를 설치한다. 지도 파일이 아니면 지운다. 쓰던 같은 이름의 지도는 교체된다. */
-    fun installReceived(fileName: String, part: File): Boolean {
+    fun installReceived(fileName: String, part: File, replaceExisting: Boolean = true): Boolean {
         if (isBusy(fileName)) return false
         if (!isValid(part)) { part.delete(); return false }
-        val ok = part.renameTo(File(dir, fileName))
+        val destination = File(dir, fileName)
+        val ok = if (replaceExisting) part.renameTo(destination) else runCatching {
+            java.nio.file.Files.move(part.toPath(), destination.toPath())
+        }.isSuccess
         refresh()
         return ok
     }

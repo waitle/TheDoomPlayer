@@ -54,7 +54,12 @@ fun CooperativeRangingScreen() {
                 InfoCard {
                     Text(peer.name)
                     val guidance = peer.guidance
-                    guidance.uwb?.let { Text(stringResource(R.string.acdist_uwb, it.distanceM.toDouble())) }
+                    guidance.uwb?.let { reading ->
+                        Text(stringResource(R.string.acdist_uwb, reading.distanceM.toDouble()))
+                        reading.azimuthDeg?.takeIf { it.isFinite() && it in -180f..180f }?.let { angle ->
+                            Text(stringResource(R.string.walk_uwb_angle, angle))
+                        }
+                    }
                     guidance.gpsDistanceM?.let {
                         Text(stringResource(
                             R.string.acdist_gps, it, guidance.errorRadiusM?.toDouble() ?: 0.0, guidance.fixAgeMin ?: 0,

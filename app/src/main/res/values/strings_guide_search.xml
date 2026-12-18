@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="gl_builtin">Built-in guides</string>
-    <string name="gl_search_packs">Search pack or file names</string>
+    <string name="gl_search_packs">Search guides, places and tools</string>
     <string name="gl_search_pack_docs">Search filenames, titles, or text</string>
     <string name="gl_search_in_doc">Search this document</string>
     <string name="gl_contents">Contents</string>

@@ -1,0 +1,8 @@
+<resources>
+    <string name="family_assign">Розподілити обов’язки й запаси</string>
+    <string name="family_person">Відповідальний</string>
+    <string name="family_role">Роль</string>
+    <string name="family_saved">План збережено</string>
+    <string name="family_bundle_hint">Надіслати дві точки зустрічі, обов’язки, нотатки й збережений піший маршрут у приватний чат. Отримувачам також потрібно оновити застосунок.</string>
+    <string name="family_replace">Замінити поточний план? Після збереження в цей чат надійде підтвердження.</string>
+</resources>

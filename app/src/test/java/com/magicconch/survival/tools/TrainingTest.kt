@@ -23,6 +23,33 @@ class TrainingTest {
         assertTrue("ko" in banks)
     }
 
+    @Test
+    fun scenariosUseAvailableQuestionsAndKeepScoresIndependentOfStepOrder() {
+        assertEquals(DrillScenario.entries.size, DrillScenario.entries.map { it.resultKey }.distinct().size)
+        assertEquals(DrillResult.KEY, DrillScenario.OUTAGE.resultKey)
+        for (scenario in DrillScenario.entries) {
+            assertEquals(scenario.steps.size, scenario.steps.distinct().size)
+            assertEquals(scenario.questionId != null, DrillStep.DECISION in scenario.steps)
+            if (scenario.questionId != null) banks.forEach { (lang, modules) ->
+                assertEquals(lang, 1, modules.flatMap { it.questions }.count { it.id == scenario.questionId })
+            }
+            for ((i, step) in scenario.steps.withIndex()) {
+                val result = DrillResult(scenario.correctStepMask(i), 10L)
+                assertTrue(result.did(step))
+                assertEquals(1, result.count)
+            }
+        }
+    }
+
+    @Test
+    fun nonFoodOrDepletedOrExpiredStockCannotCompleteDrinkAndFoodCheck() {
+        val food = Supply("a", "Rice", "식량", 4.0, "개", 0.0, "")
+        val missing = listOf(food.copy(category = "장비"), food.copy(qty = 0.0), food.copy(expiry = "2001-01-01"))
+        val now = 1_800_000_000_000L
+        assertNull(drillStock(missing, now))
+        assertEquals(food, drillStock(missing + food, now))
+    }
+
     /** 언어마다 같은 문제·같은 정답 번호여야 번역이 뜻을 바꾸지 않았음을 확인할 수 있다. */
     @Test
     fun everyLanguageHasSameStructureAsEnglish() {

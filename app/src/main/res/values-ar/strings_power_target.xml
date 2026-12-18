@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="power_target">المدة المستهدفة للبطارية</string>
+    <string name="power_target_hint">إذا لم يكفِ الشحن، يقلّل التطبيق تحديثات GPS ونشاط البلوتوث ويختصر إجابات الذكاء الاصطناعي. أوقف الهدف لاستعادة الإعدادات السابقة.</string>
+    <string name="power_target_budget">حتى %1$s · الاستهلاك المستهدف لا يتجاوز %2$.2f%% في الساعة</string>
+    <string name="power_target_charging">جارٍ الشحن. يستأنف الهدف بعد فصل الشاحن.</string>
+    <string name="power_target_learning">توفير البطارية مفعّل أثناء قياس الاستهلاك.</string>
+    <string name="power_target_saving">توفير البطارية مفعّل. قد تحتاج إلى الشحن قبل الموعد المحدد.</string>
+    <string name="power_target_on_track">مدة البطارية المقدّرة تكفي لتحقيق الهدف.</string>
+</resources>

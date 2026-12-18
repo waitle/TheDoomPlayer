@@ -1,0 +1,8 @@
+<resources>
+    <string name="family_assign">חלוקת תפקידים וציוד</string>
+    <string name="family_person">אחראי</string>
+    <string name="family_role">תפקיד</string>
+    <string name="family_saved">התוכנית נשמרה</string>
+    <string name="family_bundle_hint">שתי נקודות המפגש, המשימות, ההערות ומסלול ההליכה השמור יישלחו לשיחה פרטית. גם הנמענים צריכים לעדכן את האפליקציה.</string>
+    <string name="family_replace">להחליף את התוכנית הנוכחית? לאחר השמירה יישלח אישור לשיחה הזו.</string>
+</resources>

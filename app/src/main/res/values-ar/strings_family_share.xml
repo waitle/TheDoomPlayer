@@ -1,0 +1,8 @@
+<resources>
+    <string name="family_assign">توزيع المهام والمؤن</string>
+    <string name="family_person">المسؤول</string>
+    <string name="family_role">الدور</string>
+    <string name="family_saved">تم حفظ الخطة</string>
+    <string name="family_bundle_hint">تُرسل نقطتا التجمع والمهام والملاحظات ومسار المشي المحفوظ إلى محادثة خاصة. يجب أن يحدّث المستلمون التطبيق أيضًا.</string>
+    <string name="family_replace">هل تريد استبدال الخطة الحالية؟ سيُرسل تأكيد إلى هذه المحادثة عند الحفظ.</string>
+</resources>

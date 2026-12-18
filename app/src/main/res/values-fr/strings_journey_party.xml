@@ -1,0 +1,16 @@
+<resources>
+    <string name="jp_title">Groupe et répartition</string>
+    <string name="jp_add">Ajouter une personne</string>
+    <string name="jp_pace">Allure (km/h)</string>
+    <string name="jp_base">Base (kg)</string>
+    <string name="jp_limit">Limite (kg)</string>
+    <string name="jp_pick">Choisissez les articles à ajouter au poids de base. Le calcul retient la personne la plus lente et le sac le plus lourd.</string>
+    <string name="jp_clear">Exclure %1$d articles indisponibles</string>
+    <string name="jp_power">Par jour · veille %1$s, marche %2$s %%/h · rendement 70%%</string>
+    <string name="jp_cap">Eau · capacité dépassée (%1$s L)</string>
+    <string name="jp_check">Vérifiez allure, quantités, poids et limites.</string>
+    <string name="jp_checklist">Avant le départ</string>
+    <string name="jp_water">Eau · %1$s L en tout, jusqu’à %2$s L entre ravitaillements possibles</string>
+    <string name="jp_extra">Il manque %1$s</string>
+    <string name="jp_energy">Trajet %1$s h · batterie %2$s</string>
+</resources>

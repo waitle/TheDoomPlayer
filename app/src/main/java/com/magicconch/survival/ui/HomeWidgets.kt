@@ -244,10 +244,9 @@ private fun SuppliesWidget(rows: Int, onNav: (String) -> Unit, modifier: Modifie
     val expiring = items.filter { SupplyLogic.isExpiring(it, days = days) }
     val low = items.filter { SupplyLogic.isLow(it) }
     // 하루 소모량을 적어 둔 식수·식량만 며칠 버틸지 셀 수 있다.
-    fun daysOf(category: String): Int? = items.filter { it.category == category }.mapNotNull { com.magicconch.survival.tools.SupplyMath.daysOfSupply(it, formula) }
-        .takeIf { it.isNotEmpty() }?.sum()?.toInt()
-    val water = daysOf("식수")
-    val food = daysOf("식량")
+    val duration = com.magicconch.survival.tools.SupplyMath.categoryDays(items, formula).toMap()
+    val water = duration["식수"]
+    val food = duration["식량"]
     WidgetCard(modifier, onClick = { onNav("tool/supplies") }) {
         Column(Modifier.padding(horizontal = 10.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             if (rows >= 2) WidgetHeader(HomeWidget.SUPPLIES)
@@ -264,8 +263,8 @@ private fun SuppliesWidget(rows: Int, onNav: (String) -> Unit, modifier: Modifie
                 SupplyStat(items.size.toString(), stringResource(R.string.hg_sup_total), null, Modifier.weight(1f)) { onNav("tool/supplies") }
                 SupplyStat(expiring.size.toString(), stringResource(R.string.hg_sup_expiring), if (expiring.isNotEmpty()) Amber else null, Modifier.weight(1f)) { open(SupplyFilter.EXPIRING) }
                 SupplyStat(low.size.toString(), stringResource(R.string.hg_sup_low), if (low.isNotEmpty()) Sos else null, Modifier.weight(1f)) { open(SupplyFilter.LOW) }
-                SupplyStat(water?.let { stringResource(R.string.hg_sup_days, it) } ?: "-", stringResource(R.string.hg_sup_water), if (water != null && water < formula.targetDays) Sos else null, Modifier.weight(1f)) { open(SupplyFilter.WATER) }
-                SupplyStat(food?.let { stringResource(R.string.hg_sup_days, it) } ?: "-", stringResource(R.string.hg_sup_food), if (food != null && food < formula.targetDays) Sos else null, Modifier.weight(1f)) { open(SupplyFilter.FOOD) }
+                SupplyStat(water?.let { stringResource(R.string.hg_sup_days, com.magicconch.survival.tools.fmtDays(it)) } ?: "-", stringResource(R.string.hg_sup_water), if (water != null && water < formula.targetDays) Sos else null, Modifier.weight(1f)) { open(SupplyFilter.WATER) }
+                SupplyStat(food?.let { stringResource(R.string.hg_sup_days, com.magicconch.survival.tools.fmtDays(it)) } ?: "-", stringResource(R.string.hg_sup_food), if (food != null && food < formula.targetDays) Sos else null, Modifier.weight(1f)) { open(SupplyFilter.FOOD) }
             }
             if (rows >= 2) {
                 val problems = (expiring + low).distinctBy { it.id }

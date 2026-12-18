@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sf_title">Прогноз запасов</string>
+    <string name="sf_assumptions">Расчёт основан на запасах и дневном расходе. Изменения действуют только для этого расчёта.</string>
+    <string name="sf_days">Около %1$s дн.</string>
+    <string name="sf_hours">Около %1$s ч</string>
+    <string name="sf_unknown">Неизвестно</string>
+    <string name="sf_stock_result">%1$s · %2$s</string>
+    <string name="sf_missing_rates">Дневной расход не указан для %1$d позиций</string>
+    <string name="sf_expired">Исключено позиций с истёкшим сроком или неверной датой: %1$d</string>
+    <string name="sf_power_result">Телефон %1$d%% · %2$s</string>
+    <string name="sf_battery_unknown">Заряд телефона неизвестен</string>
+    <string name="sf_bank_result">Внешний аккумулятор · около %1$s полных зарядок</string>
+    <string name="sf_people">Людей (в пересчёте на взрослых)</string>
+    <string name="sf_activity">Коэффициент активности</string>
+    <string name="sf_power_inputs">Параметры расхода энергии</string>
+    <string name="sf_power_assumptions">Измените примерные значения с учётом телефона и времени использования карт или связи.</string>
+    <string name="sf_idle" formatted="false">Разряд в ожидании (% в час)</string>
+    <string name="sf_active" formatted="false">Разряд при работе (% в час)</string>
+    <string name="sf_active_hours">Активное использование (часов в день)</string>
+    <string name="sf_bank_wh">Ёмкость внешнего аккумулятора (Вт·ч)</string>
+    <string name="sf_phone_wh">Ёмкость аккумулятора телефона (Вт·ч)</string>
+    <string name="sf_efficiency" formatted="false">Эффективность зарядки (%)</string>
+    <string name="sc_title">Добавить по фотографии</string>
+    <string name="sc_hint">Чётко сфотографируйте этикетку на корейском или английском. Перед сохранением сверьте название и дату с упаковкой.</string>
+    <string name="sc_working">Чтение этикетки…</string>
+    <string name="sc_failed">Не удалось прочитать фото. Попробуйте другое изображение.</string>
+    <string name="sc_empty">Название и срок годности не найдены.</string>
+    <string name="sc_no_date">Явно обозначенный срок годности не найден.</string>
+    <string name="sc_camera">Сделать фото</string>
+    <string name="sc_gallery">Выбрать фото</string>
+    <string name="sc_review">Проверить позицию</string>
+    <string name="sc_check_before_save">Перед сохранением проверьте название, количество и дату.</string>
+    <string name="sf_measured">Применить измеренный расход</string>
+</resources>

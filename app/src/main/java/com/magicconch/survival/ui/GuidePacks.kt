@@ -40,6 +40,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -57,11 +58,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
-private const val BUILT_IN = ":builtin"
+internal const val BUILT_IN = ":builtin"
 private const val BOOKMARKED = ":bookmarks"
 private const val FIELD_GUIDE = ":fieldguide"
 private const val PAGE_SIZE = 20
-private const val NAME_LIMIT = 30
 internal const val GUIDE_SEARCH_LIMIT = 40
 internal data class GuideTarget(val id: String, val section: Int? = null, val chunk: Long? = null)
 
@@ -73,7 +73,7 @@ internal sealed interface GuideRead<out T> {
 
 /** Replaced packs and previous queries must never contribute an old clickable result. */
 @Composable
-internal fun <T> readGuides(vararg inputs: Any?, debounce: Boolean = false, read: () -> T): GuideRead<T> =
+internal fun <T> readGuides(vararg inputs: Any?, debounce: Boolean = false, read: suspend () -> T): GuideRead<T> =
     key(inputs.asList()) {
         val result by produceState<GuideRead<T>>(GuideRead.Loading) {
             if (debounce) delay(250)
@@ -113,7 +113,7 @@ internal fun GuideQuery(query: String, label: String, onChange: (String) -> Unit
 
 @Composable
 internal fun GuideRow(title: String, subtitle: String = "", preview: String = "", onOpen: () -> Unit) {
-    InfoCard(Modifier.clickable(onClick = onOpen)) {
+    InfoCard(Modifier.clickable(role = Role.Button, onClick = onOpen)) {
         Text(title, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
         if (subtitle.isNotBlank()) Text(subtitle, fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -166,7 +166,12 @@ internal fun LibraryScreen(
                 }
             }
             GuideQuery(query, stringResource(R.string.gl_search_packs)) { query = it }
-            PackShelf(packs, installed, query.trim(), ::changeScope, open)
+            val term = query.trim()
+            if (term.isEmpty()) PackShelf(packs, ::changeScope)
+            else UnifiedGuideSearch(term, packs, installed, ::changeScope, open) { route ->
+                focus.clearFocus()
+                onNav(route)
+            }
         }
         BUILT_IN -> BuiltInGuides(onOpen = { open(GuideTarget(it)) }, onNav = onNav, onBack = { changeScope(null) })
         // 도감(버섯·식물·뱀·위험 동물·매듭)을 가이드 탭 안에서 연다. 도구 › 도감과 같은 화면이다.
@@ -187,57 +192,15 @@ internal fun LibraryScreen(
 }
 
 @Composable
-private fun PackShelf(
-    packs: List<PackSummary>, installed: List<PackInfo>, query: String,
-    choose: (String) -> Unit, open: (GuideTarget) -> Unit,
-) {
-    val app = LocalApp.current
-    val builtin = stringResource(R.string.gl_builtin)
-    val fieldGuide = stringResource(R.string.tool_fieldguide)
-    val fieldGuideSub = stringResource(R.string.tool_fieldguide_sub)
-    val matching = remember(query, packs) {
-        packs.filter { it.title.contains(query, ignoreCase = true) || it.id.contains(query, ignoreCase = true) }
-    }
-    val lang = AppLocale.effectiveCode(app.prefs.language)
-    val names = if (query.isBlank()) null else readGuides(installed, query, lang, debounce = true) {
-        val files = app.packs.library.searchDocumentNames(query, NAME_LIMIT + 1)
-        val remaining = (NAME_LIMIT - files.size).coerceAtLeast(0)
-        val guides = app.kb.articles.asSequence().map { article -> article to app.guideText.localized(article, lang).title }
-            .filter { (article, title) -> title.contains(query, true) || article.title.contains(query, true) }
-            .take(remaining + 1).toList()
-        files to guides
-    }
-    key(query) {
-        LazyColumn(contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (query.isBlank() || builtin.contains(query, true)) item("builtin") { GuideRow(builtin) { choose(BUILT_IN) } }
-            if (query.isBlank() || fieldGuide.contains(query, true) || fieldGuideSub.contains(query, true)) {
-                item("fieldguide") { GuideRow(fieldGuide, fieldGuideSub) { choose(FIELD_GUIDE) } }
-            }
-            if (matching.isNotEmpty() || query.isBlank()) item("installed") { Text(stringResource(R.string.pk_installed), fontWeight = FontWeight.SemiBold) }
-            items(matching, key = { "pack:${it.id}" }) { pack ->
-                GuideRow(pack.title, pack.description) { choose(pack.id) }
-            }
-            if (query.isBlank() && packs.isEmpty()) item { GuideMessage(stringResource(R.string.gl_no_packs)) }
-            when (names) {
-                GuideRead.Loading -> item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
-                GuideRead.Failed -> item { GuideMessage(stringResource(R.string.gl_pack_unavailable)) }
-                is GuideRead.Ready -> {
-                    val (files, guides) = names.data
-                    items(files.take(NAME_LIMIT), key = { it.doc.articleId }) { hit ->
-                        val packId = PackFormat.parseArticleId(hit.doc.articleId)?.first
-                        FileMatch(hit, packs.firstOrNull { it.id == packId }?.title.orEmpty(), open)
-                    }
-                    items(guides.take((NAME_LIMIT - files.size).coerceAtLeast(0)), key = { "guide:${it.first.id}" }) { (article, title) ->
-                        GuideRow(title, builtin) { open(GuideTarget(article.id)) }
-                    }
-                    if (files.size + guides.size > NAME_LIMIT) item { GuideMessage(stringResource(R.string.gl_refine_results, NAME_LIMIT)) }
-                    if (matching.isEmpty() && files.isEmpty() && guides.isEmpty() && !builtin.contains(query, true) && !fieldGuide.contains(query, true) && !fieldGuideSub.contains(query, true)) {
-                        item { GuideMessage(stringResource(R.string.hm_lib_empty)) }
-                    }
-                }
-                null -> Unit
-            }
+private fun PackShelf(packs: List<PackSummary>, choose: (String) -> Unit) {
+    LazyColumn(contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        item("builtin") { GuideRow(stringResource(R.string.gl_builtin)) { choose(BUILT_IN) } }
+        item("fieldguide") {
+            GuideRow(stringResource(R.string.tool_fieldguide), stringResource(R.string.tool_fieldguide_sub)) { choose(FIELD_GUIDE) }
         }
+        item("installed") { Text(stringResource(R.string.pk_installed), fontWeight = FontWeight.SemiBold) }
+        items(packs, key = { it.id }) { pack -> GuideRow(pack.title, pack.description) { choose(pack.id) } }
+        if (packs.isEmpty()) item { GuideMessage(stringResource(R.string.gl_no_packs)) }
     }
 }
 

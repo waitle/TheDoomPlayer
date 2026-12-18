@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_batch_hint">صوّر اسم كل صنف وكميته وتاريخ صلاحيته. تحقّق من البيانات غير الواضحة قبل الحفظ.</string>
+    <string name="sc_auto">حفظ الأصناف الجديدة الواضحة تلقائيًا في هذه الصورة</string>
+    <string name="sc_duplicate">يوجد صنف مشابه في المخزون</string>
+    <string name="sc_saved">عدد الأصناف المضافة %1$d</string>
+</resources>

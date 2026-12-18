@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="team_title">نمای گروه</string>
+    <string name="team_sub">نقشه، موجودی مشترک و سابقه</string>
+    <string name="team_map">نقشه گروه</string>
+    <string name="team_summary">%1$d نفر به اشتراک گذاشتند · محاسبه برای %2$d نفر</string>
+    <string name="team_publish">اشتراک موجودی</string>
+    <string name="team_cleared">موجودی مشترک از مجموع حذف شد</string>
+    <string name="team_timeline">۷۲ ساعت گذشته</string>
+    <string name="team_consent">نام، تعداد، تاریخ انقضا و مصرف روزانه اقلام انتخابی با این گروه به اشتراک گذاشته می‌شود. فقط فهرست تازه در مجموع لحاظ می‌شود. سابقه تا ۷۲ ساعت می‌ماند.</string>
+    <string name="team_rate">روزانه برای هر نفر · %1$s</string>
+    <string name="team_pin">افزودن مکان ذخیره‌شده (اختیاری)</string>
+    <string name="team_limit">اقلام کمتری انتخاب کنید.</string>
+    <string name="team_clear">حذف از مجموع</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ms_stale_fix_title">Bilinen son konum</string>
+    <string name="ms_stale_fix_hint">Bu konum bir dakikadan eski. Güncel konumu paylaşmak için iptal edip tekrar deneyin.</string>
+    <string name="ms_send_stale_fix">Son konumu paylaş</string>
+    <string name="ms_fix_time">Ölçüm zamanı: %1$s</string>
+    <string name="ms_fix_time_unknown">Ölçüm zamanı bilinmiyor</string>
+    <string name="ms_fix_accuracy">Tahmini doğruluk ±%1$d m</string>
+    <string name="ms_link_queued">Aktarım istendi</string>
+    <string name="ms_recipient_confirmed">Alındığı doğrulandı</string>
+    <string name="ms_local_queue_ended">Kuyruktan çıkarıldı</string>
+    <string name="ms_queue_failed">Ek sıraya alınamadı</string>
+    <string name="tf_maps_only">Yalnızca haritaları paylaş</string>
+    <string name="tf_sync_missing">Eksik haritaları bul</string>
+    <string name="tf_sync_missing_note">Yalnızca bu telefonda eksik olan haritaları gösterir. Aynı cihaz yeniden bağlandığında aktarım devam eder.</string>
+    <string name="tf_sync_none">Bu cihazda alınabilecek yeni harita yok</string>
+    <string name="tf_resume_reconnecting">Aktarımı sürdürmek için yeniden bağlanılıyor</string>
+    <string name="tf_send_maps_note">%1$d çevrimdışı harita (%2$s) paylaşılır. Diğer telefon hangilerini alacağını seçer.</string>
+</resources>

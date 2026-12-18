@@ -128,13 +128,15 @@ fun homeAlerts(s: HomeSnapshot, limit: Int = 2): List<HomeAlert> = buildList {
         else -> null
     }
     if (missing != null) {
-        // 모델은 AI 설정, 지도는 외부 데이터에서 받는다. 하나만 빠졌으면 그 항목을 짚고, 둘 다면 설정 첫 화면으로 간다.
+        // 하나만 빠졌으면 해당 다운로드를 열고, 둘 다면 출발 전 점검에서 준비할 항목을 고른다.
         val route = when (missing) {
             R.string.hm_alert_missing_model -> "settings/ai/model"
             R.string.hm_alert_missing_map -> "settings/data/maps"
-            else -> "settings"
+            else -> "tool/readiness"
         }
-        add(HomeAlert(AlertLevel.INFO, missing, route, null, R.string.hm_alert_missing_detail))
+        val detail = if (missing == R.string.hm_alert_missing_both) R.string.tool_readiness_sub
+            else R.string.hm_alert_missing_detail
+        add(HomeAlert(AlertLevel.INFO, missing, route, null, detail))
     }
     // 한 칸만 쓴다. 임박이 없을 때만 부족을 알린다. 누르면 알린 쪽(임박·부족)만 걸러 보여 준다.
     if (s.expiringSupplies > 0) {

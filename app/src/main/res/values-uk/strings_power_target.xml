@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="power_target">Цільовий час роботи</string>
+    <string name="power_target_hint">Якщо заряду бракує, застосунок рідше оновлює GPS, зменшує активність Bluetooth і скорочує відповіді ШІ. Вимкніть ціль, щоб повернути попередні налаштування.</string>
+    <string name="power_target_budget">До %1$s · витрата не більше %2$.2f%% за годину</string>
+    <string name="power_target_charging">Триває заряджання. Після від’єднання живлення ціль знову діятиме.</string>
+    <string name="power_target_learning">Під час вимірювання витрат увімкнено енергоощадження.</string>
+    <string name="power_target_saving">Увімкнено енергоощадження. Заряджання може знадобитися раніше.</string>
+    <string name="power_target_on_track">За поточною оцінкою заряду вистачить до вказаного часу.</string>
+</resources>

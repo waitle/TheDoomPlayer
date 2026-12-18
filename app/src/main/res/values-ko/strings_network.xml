@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_title">통신망</string>
+    <string name="network_sub">주변 기기, 중계 경로와 전달률</string>
+    <string name="network_me">내 기기</string>
+    <string name="network_unknown">미확인 기기</string>
+    <string name="network_seen">마지막 수신 %1$d초 전</string>
+    <string name="network_relay">현재 연결에서 중계 요청한 패킷 수</string>
+    <string name="network_receipts">저장된 1:1 메시지의 상대 기기 수신율</string>
+    <string name="network_wait">%1$s · 상태 요청 중</string>
+    <string name="network_timeout">%1$s · 상태 응답 없음</string>
+    <string name="network_direct">직접 연결 확인</string>
+    <string name="network_no_direct">직접 연결 미확인</string>
+</resources>

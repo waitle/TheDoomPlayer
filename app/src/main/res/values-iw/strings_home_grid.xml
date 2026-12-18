@@ -61,7 +61,7 @@
     <string name="hg_sup_low">חסר</string>
     <string name="hg_sup_water">מים</string>
     <string name="hg_sup_food">מזון</string>
-    <string name="hg_sup_days">%1$d י׳</string>
+    <string name="hg_sup_days">%1$s י׳</string>
     <string name="hg_sup_ok">אין פריטים שפגים או חסרים.</string>
     <string name="hg_timer_done">הסתיים</string>
     <string name="hg_timer_label">טיימר %1$d דק׳</string>

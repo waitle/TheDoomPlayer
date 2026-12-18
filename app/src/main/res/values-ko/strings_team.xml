@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="team_title">일행 종합 현황</string>
+    <string name="team_sub">지도·공동 재고·시간순 기록</string>
+    <string name="team_map">일행 지도</string>
+    <string name="team_summary">재고 공유 %1$d명 · 전체 %2$d명 기준</string>
+    <string name="team_publish">재고 공유</string>
+    <string name="team_cleared">공유 재고 해제</string>
+    <string name="team_timeline">최근 72시간 기록</string>
+    <string name="team_consent">선택한 품목의 이름·수량·기한·하루 소모량을 이 방에 공유합니다. 새로 올린 목록만 합산하며 이전 기록은 72시간 동안 남습니다.</string>
+    <string name="team_rate">1인 하루 소모량 · %1$s</string>
+    <string name="team_pin">저장한 위치 첨부(선택)</string>
+    <string name="team_limit">한 번에 게시할 수 있도록 품목 수를 줄여 주세요.</string>
+    <string name="team_clear">공유 합계에서 빼기</string>
+</resources>

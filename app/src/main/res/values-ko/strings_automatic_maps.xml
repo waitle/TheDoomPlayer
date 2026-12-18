@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tf_auto_maps">지도 자동 동기화</string>
+    <string name="tf_auto_maps_hint">두 기기에서 서로를 켜세요. 메시가 다시 연결되면 Wi-Fi Direct로 목록에 있는 지도와 길찾기 자료 중 없는 파일을 서로 복사합니다. 수 GB가 필요할 수 있고 기존 파일은 유지됩니다.</string>
+</resources>

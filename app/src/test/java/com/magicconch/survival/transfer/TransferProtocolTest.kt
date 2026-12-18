@@ -14,6 +14,7 @@ import java.io.IOException
 import java.net.InetAddress
 import java.net.ServerSocket
 import java.net.Socket
+import java.nio.ByteBuffer
 import java.security.SecureRandom
 import java.util.concurrent.atomic.AtomicLong
 import kotlin.concurrent.thread
@@ -94,6 +95,60 @@ class TransferProtocolTest {
         assertTrue(TransferProtocol.isSafeMapName("대한민국 2026.pmtiles"))
         listOf("../evil.pmtiles", "a/b.pmtiles", "a\\b.pmtiles", ".pmtiles", ".hidden.pmtiles", "x.litertlm", "a\u0000.pmtiles", "c:x.pmtiles", "a".repeat(200) + ".pmtiles", "가".repeat(100) + ".pmtiles")
             .forEach { assertFalse(it, TransferProtocol.isSafeMapName(it)) }
+    }
+
+    @Test fun nearbySyncSelectsOnlyMapsNotAlreadyInstalledOrBusy() {
+        val map = TransferItem(TransferItem.Kind.MAP, "seoul.pmtiles", 1024, 1)
+        val pending = TransferManager.Offer(map, "Seoul", TransferManager.Offer.Status.NEW, false, partial = 8)
+        assertTrue(pending.missingMap)
+        for (state in TransferManager.Offer.Status.entries - TransferManager.Offer.Status.NEW) {
+            assertFalse(state.name, pending.copy(status = state).missingMap)
+        }
+        assertFalse(pending.copy(item = map.copy(kind = TransferItem.Kind.MODEL)).missingMap)
+        val route = TransferItem(TransferItem.Kind.ROUTING, "E125_N35.rd5", 350, 1)
+        assertTrue(pending.copy(status = TransferManager.Offer.Status.HAVE, routing = listOf(route)).missingMap)
+        assertFalse(pending.copy(status = TransferManager.Offer.Status.BUSY, routing = listOf(route)).missingMap)
+    }
+
+    @Test fun manifestKeepsMapRoutesAndRejectsInvalidSegmentNames() {
+        val valid = TransferItem(TransferItem.Kind.ROUTING, "E125_N35.rd5", 1000, 1)
+        val json = """[
+            {"k":"ROUTING","i":"../E125_N35.rd5","b":1000,"t":1},
+            {"k":"ROUTING","i":"E124_N35.rd5","b":1000,"t":1},
+            {"k":"ROUTING","i":"E125_N35.rd5","b":1000,"t":1},
+            {"k":"MAP","i":"south-korea.pmtiles","b":1000,"t":1,"r":["E125_N35.rd5","W0_N35.rd5","E125_N35.rd5"]}
+        ]"""
+        val decoded = TransferProtocol.decodeManifest(json.toByteArray())
+        assertEquals(2, decoded[valid])
+        assertEquals(3, decoded[TransferItem(TransferItem.Kind.MAP, "south-korea.pmtiles", 1000, 1, routes = listOf(valid.id))])
+        assertEquals(2, decoded.size)
+    }
+
+    @Test fun validatesRoutingDataChecksumsBeforeItCanBeInstalled() {
+        val version = 11
+        val payload = byteArrayOf(1, 2, 3)
+        val cellBytes = payload.size + Int.SIZE_BYTES
+        val indexBytes = 32 * 32 * Int.SIZE_BYTES
+        val wholeArea = indexBytes + cellBytes
+        val header = ByteBuffer.allocate(200).apply {
+            repeat(25) { index -> putLong(200L + wholeArea + if (index == 0) version.toLong().shl(48) else 0) }
+        }.array()
+        val areaIndex = ByteBuffer.allocate(indexBytes).apply { repeat(32 * 32) { putInt(wholeArea) } }.array()
+        val checksums = ByteBuffer.allocate(112).apply {
+            putLong(1)
+            putInt(btools.util.Crc32.crc(header, 0, header.size) xor 2)
+            putInt(btools.util.Crc32.crc(areaIndex, 0, areaIndex.size))
+        }.array()
+        val crc = ByteBuffer.allocate(4).putInt(btools.util.Crc32.crc(payload, 0, payload.size) xor 2).array()
+        val bytes = header + areaIndex + payload + crc + checksums
+        val part = tmp.newFile().apply { writeBytes(bytes) }
+        assertTrue(RoutingSegment.validFile(part, version))
+        assertFalse(RoutingSegment.validFile(part, version + 1))
+        part.writeBytes(bytes.copyOf(bytes.size - 1))
+        assertFalse(RoutingSegment.validFile(part, version))
+        bytes[header.size + areaIndex.size] = 0
+        part.writeBytes(bytes)
+        assertFalse(RoutingSegment.validFile(part, version))
     }
 
     @Test fun manifestSkipsUnsafeAndUnknownEntriesButKeepsSenderIndexes() {

@@ -1,0 +1,16 @@
+<resources>
+    <string name="jp_title">同行人员与负重</string>
+    <string name="jp_add">添加同行者</string>
+    <string name="jp_pace">步速（公里/小时）</string>
+    <string name="jp_base">基础重量（公斤）</string>
+    <string name="jp_limit">上限（公斤）</string>
+    <string name="jp_pick">选择基础行李之外的物品。按最慢步速和最重背包计算行程。</string>
+    <string name="jp_clear">移除 %1$d 件不可用物品</string>
+    <string name="jp_power">每日估算 · 待机 %1$s、行走 %2$s %%/小时 · 充电效率 70%%</string>
+    <string name="jp_cap">水量超过容量上限 %1$s L</string>
+    <string name="jp_check">请检查速度、数量、重量和负重上限。</string>
+    <string name="jp_checklist">出发前准备</string>
+    <string name="jp_water">饮水合计 %1$s L，候选补水点间最多 %2$s L</string>
+    <string name="jp_extra">还缺 %1$s</string>
+    <string name="jp_energy">行程 %1$s 小时 · 电量可用 %2$s</string>
+</resources>

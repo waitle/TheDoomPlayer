@@ -1,0 +1,11 @@
+<resources>
+    <string name="fs_outage">정전</string>
+    <string name="fs_water">단수</string>
+    <string name="fs_flood">홍수</string>
+    <string name="fs_hike">등산</string>
+    <string name="fs_date_limit">기한 내 소진 가능한 양만 반영한 품목 %1$d개</string>
+    <string name="fs_other">기타 하루 사용 시간</string>
+    <string name="fs_time_limit">하루 사용 시간의 합은 24시간 이하여야 합니다.</string>
+    <string name="fs_send">계산 결과를 AI에게 보내기</string>
+    <string name="fs_prompt">무엇이 먼저 부족해지고 어떻게 아낄 수 있을까?</string>
+</resources>

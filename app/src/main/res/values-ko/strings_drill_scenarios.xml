@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drill_outage">정전</string>
+    <string name="drill_quake_scene">여진이 이어집니다. 소음 때문에 대화가 어려워 일행과 다시 만날 준비가 필요합니다.</string>
+    <string name="drill_flood_scene" formatted="false">침수로 출입구가 막혔습니다. 휴대폰 배터리는 5%도 남지 않았습니다.</string>
+    <string name="drill_lost_scene">해가 진 뒤 산에서 길을 잃었습니다. 바닥이 미끄럽고 충전할 곳이 없습니다.</string>
+    <string name="drill_need_food">남은 수량이 있고 기한이 지나지 않은 식수나 식량을 등록하세요.</string>
+    <string name="drill_local_waiting">연습용 안부 · 연결 대기 · %1$s</string>
+    <string name="drill_which_coord">첫 집결지의 좌표는 무엇인가요?</string>
+    <string name="drill_which_qty">이 물품이 얼마나 남았나요?</string>
+    <string name="drill_which_power">앱의 예상 소비전력이 더 큰 도구는 무엇인가요?</string>
+</resources>

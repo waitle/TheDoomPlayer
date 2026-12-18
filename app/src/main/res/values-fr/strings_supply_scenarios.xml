@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sf_title">Autonomie des ressources</string>
+    <string name="sf_assumptions">Estimation fondée sur les stocks et la consommation quotidienne. Les modifications valent pour ce calcul uniquement.</string>
+    <string name="sf_days">Environ %1$s jours</string>
+    <string name="sf_hours">Environ %1$s h</string>
+    <string name="sf_unknown">Inconnu</string>
+    <string name="sf_stock_result">%1$s · %2$s</string>
+    <string name="sf_missing_rates">Consommation quotidienne manquante pour %1$d articles</string>
+    <string name="sf_expired">%1$d articles périmés ou dont la date est invalide sont exclus</string>
+    <string name="sf_power_result">Téléphone %1$d%% · %2$s</string>
+    <string name="sf_battery_unknown">Batterie du téléphone inconnue</string>
+    <string name="sf_bank_result">Batterie externe · environ %1$s charges complètes</string>
+    <string name="sf_people">Personnes (équivalent adulte)</string>
+    <string name="sf_activity">Facteur d’activité</string>
+    <string name="sf_power_inputs">Hypothèses de consommation électrique</string>
+    <string name="sf_power_assumptions">Adaptez ces valeurs à votre téléphone et au temps passé sur les cartes ou à communiquer.</string>
+    <string name="sf_idle" formatted="false">Décharge en veille (% par heure)</string>
+    <string name="sf_active" formatted="false">Décharge en utilisation (% par heure)</string>
+    <string name="sf_active_hours">Utilisation active (heures par jour)</string>
+    <string name="sf_bank_wh">Capacité de la batterie externe (Wh)</string>
+    <string name="sf_phone_wh">Capacité de la batterie du téléphone (Wh)</string>
+    <string name="sf_efficiency" formatted="false">Rendement de charge (%)</string>
+    <string name="sc_title">Ajouter depuis une photo</string>
+    <string name="sc_hint">Photographiez de façon lisible l’étiquette en coréen ou en anglais. Vérifiez le nom et la date sur l’emballage avant d’enregistrer.</string>
+    <string name="sc_working">Lecture de l’étiquette…</string>
+    <string name="sc_failed">Impossible de lire cette photo. Essayez une autre image.</string>
+    <string name="sc_empty">Aucun nom ou date limite trouvé.</string>
+    <string name="sc_no_date">Aucune date limite clairement indiquée.</string>
+    <string name="sc_camera">Prendre une photo</string>
+    <string name="sc_gallery">Choisir une photo</string>
+    <string name="sc_review">Vérifier l’article</string>
+    <string name="sc_check_before_save">Vérifiez le nom, la quantité et la date avant d’enregistrer.</string>
+    <string name="sf_measured">Utiliser les taux de décharge mesurés</string>
+</resources>

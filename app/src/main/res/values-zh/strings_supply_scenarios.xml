@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sf_title">资源可用时间</string>
+    <string name="sf_assumptions">根据已登记的物资和每日用量估算。此处的修改仅用于本次计算。</string>
+    <string name="sf_days">约 %1$s 天</string>
+    <string name="sf_hours">约 %1$s 小时</string>
+    <string name="sf_unknown">未知</string>
+    <string name="sf_stock_result">%1$s · %2$s</string>
+    <string name="sf_missing_rates">%1$d 件物资未填写每日用量</string>
+    <string name="sf_expired">已排除 %1$d 件过期或日期无效的物资</string>
+    <string name="sf_power_result">手机 %1$d%% · %2$s</string>
+    <string name="sf_battery_unknown">无法获取手机电量</string>
+    <string name="sf_bank_result">充电宝 · 约可充满 %1$s 次</string>
+    <string name="sf_people">人数（折合成人）</string>
+    <string name="sf_activity">活动量系数</string>
+    <string name="sf_power_inputs">用电条件</string>
+    <string name="sf_power_assumptions">耗电率是示例值，请根据设备、地图和通信的使用时间调整。</string>
+    <string name="sf_idle" formatted="false">待机耗电率（%/小时）</string>
+    <string name="sf_active" formatted="false">使用时耗电率（%/小时）</string>
+    <string name="sf_active_hours">每天使用时间（小时）</string>
+    <string name="sf_bank_wh">充电宝容量（Wh）</string>
+    <string name="sf_phone_wh">手机电池容量（Wh）</string>
+    <string name="sf_efficiency" formatted="false">充电效率（%）</string>
+    <string name="sc_title">从照片添加物资</string>
+    <string name="sc_hint">请拍清韩语或英语标签，保存前与包装核对产品名称和日期。</string>
+    <string name="sc_working">正在识别标签…</string>
+    <string name="sc_failed">无法读取此照片，请换一张。</string>
+    <string name="sc_empty">未找到产品名或到期日期。</string>
+    <string name="sc_no_date">未找到明确标注的到期日期。</string>
+    <string name="sc_camera">拍照</string>
+    <string name="sc_gallery">选择照片</string>
+    <string name="sc_review">核对物资</string>
+    <string name="sc_check_before_save">保存前请核对名称、数量和日期。</string>
+    <string name="sf_measured">使用实测耗电率</string>
+</resources>

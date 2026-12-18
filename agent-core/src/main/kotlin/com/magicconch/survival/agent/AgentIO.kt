@@ -171,6 +171,7 @@ data class AgentOutput(
     val lead: Lead? = null,
     /** 결정 엔진이 이 턴에 읽은 것과 정한 것. 낱말 규칙 엔진([AgentTurn])의 턴에는 없다. 모델에게는 가지 않는다. */
     val decision: DecisionTrace? = null,
+    val outputLimit: Int = Int.MAX_VALUE,
 ) {
     /**
      * 답의 앞머리([HEAD_CHARS]자)에 [said]가 없으면 [line]을 첫 문장으로 붙인다. [said]는 모델이 제 말로 쓴 것도 알아보도록 넓게 잡는다.
@@ -179,7 +180,14 @@ data class AgentOutput(
     class Lead(val said: Regex, val line: String, val wrong: Regex? = null)
 
     /** 만드는 중인 답 [partial]에서 화면에 보일 부분. 메모를 쓰는 동안은 빈 글이다. */
-    fun shown(partial: String): String = if (memo) withoutMemo(partial, done = false) else partial
+    fun shown(partial: String): String = clean(if (memo) withoutMemo(partial, done = false) else partial)
+
+    private fun clean(text: String): String {
+        if ("</think>" !in text) return text
+        val before = text.substringBefore("</think>").trim()
+        val after = text.substringAfter("</think>").trim().replace("</think>", "")
+        return if (before == after || after.isEmpty()) before else (before + " " + after).trim()
+    }
 
     /**
      * 번호(또는 글머리표)로 쓴 첫 줄부터 뒤를 모두 떼고 [end]를 끝줄로 붙인다. 번호가 없는 답은 그대로 두고,
@@ -204,7 +212,7 @@ data class AgentOutput(
      * 고칠 것이 없으면 [answer] 그대로다. 물음([closing])은 맨 끝에 둔다. 다음 말이 그 물음의 답으로 읽혀야 한다.
      */
     fun finish(answer: String): String {
-        var body = (if (memo) withoutMemo(answer, done = true) else answer).trimEnd()
+        var body = clean(if (memo) withoutMemo(answer, done = true) else answer).trimEnd()
         // 결정 엔진은 첫 문장을 따옴표에 넣어 준다([이번 답]). 모델이 따옴표째 옮겨 쓴 첫 줄은 따옴표를 뗀다.
         if (decision != null) {
             body = QUOTED_HEAD.replaceFirst(body, "\$1")

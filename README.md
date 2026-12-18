@@ -197,6 +197,7 @@ $PT eval out/sample.kbpack --tsv queries.tsv   # 줄마다 "질문<TAB>기대 �
 | AI 모델 Google Gemma 4 E4B (APK에 넣지 않고 사용자가 받음) | Gemma 이용 약관 |
 | llama.cpp (ggml-org) | MIT |
 | Google AI Edge LiteRT-LM | Apache-2.0 |
+| [Tesseract4Android](https://github.com/adaptech-cz/Tesseract4Android) 및 [tessdata_fast 한국어·영어 모델](https://github.com/tesseract-ocr/tessdata_fast/tree/4.1.0) | Apache-2.0 |
 | 지도 데이터 © OpenStreetMap contributors | ODbL |
 | 타일 스키마 OpenMapTiles | CC BY 4.0 |
 | 타일 생성 Planetiler | Apache-2.0 |

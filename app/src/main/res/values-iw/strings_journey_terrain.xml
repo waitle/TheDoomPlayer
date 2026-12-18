@@ -1,0 +1,7 @@
+<resources>
+    <string name="jt_stats">גובה %1$d–%2$d מ׳ · שיפוע העלייה המרבי שנמדד %3$.1f%%</string>
+    <string name="jt_legend">קווים לסיום ימי הליכה (%1$d) ונקודות לברזיות במפה (%2$d)</string>
+    <string name="jt_incomplete">פערים מסמנים נתוני גובה חסרים.</string>
+    <string name="jt_flats">הצגת שטחים שעשויים להיות מישוריים (%1$d)</string>
+    <string name="jt_warning">הערכה לפי המפה והגובה. יש לבדוק בשטח את הגישה, היתר הלינה, הסכנות ומצב הקרקע.</string>
+</resources>

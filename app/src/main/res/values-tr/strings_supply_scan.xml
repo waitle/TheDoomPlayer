@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_batch_hint">Her ürünün adını, miktarını ve son kullanma tarihini çekin. Belirsiz alanları kaydetmeden önce kontrol edin.</string>
+    <string name="sc_auto">Bu taramada net okunan yeni ürünleri otomatik kaydet</string>
+    <string name="sc_duplicate">Stokta benzer bir ürün var</string>
+    <string name="sc_saved">%1$d ürün eklendi</string>
+</resources>

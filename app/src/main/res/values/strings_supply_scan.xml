@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_batch_hint">For each item, include its name, quantity and expiry. Check unclear labels before saving.</string>
+    <string name="sc_auto">Auto-save clear new labels on this scan</string>
+    <string name="sc_duplicate">Similar item already in stock</string>
+    <string name="sc_saved">Added %1$d items</string>
+</resources>

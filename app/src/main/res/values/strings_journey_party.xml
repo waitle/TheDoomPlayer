@@ -1,0 +1,16 @@
+<resources>
+    <string name="jp_title">Party and packs</string>
+    <string name="jp_add">Add walker</string>
+    <string name="jp_pace">Pace (km/h)</string>
+    <string name="jp_base">Base (kg)</string>
+    <string name="jp_limit">Limit (kg)</string>
+    <string name="jp_pick">Select items to add to the base load. The slowest pace and heaviest pack set the schedule.</string>
+    <string name="jp_clear">Remove %1$d unavailable items</string>
+    <string name="jp_power">Daily estimate · idle %1$s, walking %2$s %%/h · charging efficiency 70%%</string>
+    <string name="jp_cap">Water capacity exceeded · %1$s L</string>
+    <string name="jp_check">Check pace, quantities, weights and carrying limits.</string>
+    <string name="jp_checklist">Before departure</string>
+    <string name="jp_water">Water · %1$s L total, %2$s L between possible refills</string>
+    <string name="jp_extra">Short by %1$s</string>
+    <string name="jp_energy">Travel %1$s h · battery %2$s</string>
+</resources>

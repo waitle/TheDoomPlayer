@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="walk_estimate_steps">Adım sayısı ve yürüyüş yönüne göre tahmin</string>
+    <string name="walk_estimate_uwb">Adımlar, yürüyüş yönü ve UWB ile ölçülen mesafeye göre tahmin</string>
+    <string name="walk_estimate_radio">Adımlar, yürüyüş yönü ve Bluetooth ile ölçülen mesafeye göre tahmin</string>
+    <string name="walk_estimate_conflict">Mesafe ölçümleri uyuşmuyor. Yürüyüşe dayalı tahmin gösteriliyor.</string>
+    <string name="battery_profile_title">Bu telefonun pil ömrü</string>
+    <string name="battery_profile_screen_on">Ekran açık</string>
+    <string name="battery_profile_screen_off">Ekran kapalı</string>
+    <string name="battery_profile_saver">Ekran açık ve pil tasarrufu etkin</string>
+    <string name="battery_profile_learning">%1$s · Pil tüketimi verileri toplanıyor</string>
+    <string name="battery_profile_charging">Şarj tamamlandıktan sonra ölçüm devam edecek.</string>
+    <string name="battery_profile_estimate">%1$s · Şu anki şarjla yaklaşık %2$d sa. %3$d dk. (%4$d ölçüm)</string>
+    <string name="sat_role_plan">Rol atamaları</string>
+    <string name="sat_role_plan_stale">%1$s · Güncel durum bilgisi yok</string>
+    <string name="sat_role_plan_pending">%1$s · Roller için onay bekleniyor</string>
+    <string name="sat_role_plan_paused">%1$s · Bazı roller duraklatıldı</string>
+    <string name="sat_role_plan_confirmed">%1$s · Roller onaylandı</string>
+    <string name="sat_role_plan_suggest">Rol öner</string>
+    <string name="sat_role_plan_empty">Mevcut atamalar ve cihazların son durumuna göre ek rol önerilmiyor.</string>
+    <string name="sat_role_plan_add">%1$s · %2$s ekle</string>
+    <string name="sat_role_plan_note">Eşleştirilmiş cihazlara rol eklenir. Yedek göndermek için yedekleme düğmesini kullanın.</string>
+    <string name="sat_role_plan_apply">Atamaları uygula</string>
+    <string name="device_auto_assign">Otomatik görev devri</string>
+    <string name="device_auto_hint">Aktarma, işaret takibi ve yapay zekâ görevlerini izin verilen cihazlara dağıtır. 6 dakika durum bilgisi gelmezse yedek cihaz devralabilir.</string>
+    <string name="device_standby">Beklemede · %1$s</string>
+    <string name="walk_corrected">Konum %1$d cihazla düzeltildi</string>
+    <string name="walk_uwb_angle">Telefona göre UWB açısı · %1$.0f°</string>
+</resources>

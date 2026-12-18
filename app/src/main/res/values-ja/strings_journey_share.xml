@@ -1,0 +1,13 @@
+<resources>
+    <string name="jy_library">保存した計画</string>
+    <string name="jy_empty">計画を保存するとオフラインで開けます。</string>
+    <string name="jy_saved">計画を保存しました。</string>
+    <string name="jy_io_error">計画を開くか保存できません。ファイルと空き容量を確認してください。</string>
+    <string name="jy_import">徒歩計画を読み込みますか？</string>
+    <string name="jy_review">日付、場所、利用の可否を確認してください。</string>
+    <string name="jy_scope">ファイルには出発地・目的地・経由地の名称と座標、すべての経路、日程、グループの物資の見積もりが含まれます。</string>
+    <string name="jy_file">計画ファイルを共有</string>
+    <string name="jy_export">ファイルに書き出す</string>
+    <string name="jy_private">非公開チャットに経路を送信</string>
+    <string name="jy_mesh_scope">選択した経路のみを最大%1$d地点で送ります。全日程はファイルで共有してください。</string>
+</resources>

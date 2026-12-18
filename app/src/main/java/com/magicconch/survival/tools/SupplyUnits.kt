@@ -57,6 +57,10 @@ object SupplyUnits {
 
     private val SIZE = Regex("(\\d+(?:[.,]\\d+)?)\\s*(ml|cc|l|ℓ|리터|밀리리터|kg|킬로그램|g|그램)(?![\\p{L}])", RegexOption.IGNORE_CASE)
 
+    fun baseName(s: Supply): String? = if (s.pack > 0) {
+        SIZE.replace(s.name, "").trim(' ', '(', ')', '-', '[', ']').takeIf { it.isNotBlank() && it != s.name }
+    } else null
+
     private val THOUSANDS = Regex("^\\d{1,3},\\d{3}$")
 
     /** 이름 속 '500ml', '2L', '1.5 리터', '10kg' 를 읽어 (양, 단위)로. 없으면 null. */

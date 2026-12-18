@@ -17,7 +17,9 @@ import com.magicconch.survival.location.VerticalState
 import com.magicconch.survival.location.VerticalText
 import com.magicconch.survival.tools.Barometer
 import com.magicconch.survival.tools.SupplyLogic
-import com.magicconch.survival.tools.daysLeft
+import com.magicconch.survival.tools.SupplyMath
+import com.magicconch.survival.tools.SupplyUnits
+import java.time.LocalDate
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -79,6 +81,8 @@ object AppSnapshots {
         }
 
         val card = sa.medical.card.value
+        val today = LocalDate.now()
+        val formula = sa.supplies.formula.value
         return AppSnapshot(
             time = SimpleDateFormat("M월 d일 HH:mm", Locale.KOREA).format(Date(now)),
             batteryPercent = battery?.percent,
@@ -95,10 +99,12 @@ object AppSnapshots {
             vertical = sa.tracks.vertical.value?.let(::verticalNote),
             disasterId = if (sa.disasterMode.active.value) sa.disasterState.type.value else null,
             supplies = sa.supplies.items.value.map {
+                val batch = SupplyMath.batch(it, formula, today)
                 SupplyItem(
                     name = it.name, category = it.category, qty = it.qty, unit = it.unit,
-                    days = com.magicconch.survival.tools.SupplyMath.daysOfSupply(it, sa.supplies.formula.value), low = SupplyLogic.isLow(it),
-                    daysToExpiry = daysLeft(it.expiry, now)?.toInt(), location = it.location,
+                    days = batch.days, low = SupplyLogic.isLow(it),
+                    daysToExpiry = batch.daysToExpiry, location = it.location,
+                    packs = SupplyUnits.packs(it), baseName = SupplyUnits.baseName(it), allowWaterDefault = false,
                 )
             },
             expirySoonDays = sa.prefs.supplyExpiryDays,

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_title">רשת מקומית</string>
+    <string name="network_sub">מכשירים קרובים, ממסרים ומסירה</string>
+    <string name="network_me">מכשיר זה</string>
+    <string name="network_unknown">מכשיר לא מאומת</string>
+    <string name="network_seen">קבלה אחרונה לפני %1$d שניות</string>
+    <string name="network_relay">מנות שהועברו לתור הממסר בחיבורים הנוכחיים</string>
+    <string name="network_receipts">שיעור קבלת הודעות אישיות שמורות</string>
+    <string name="network_wait">%1$s · בקשת מצב</string>
+    <string name="network_timeout">%1$s · אין תגובה</string>
+    <string name="network_direct">חיבור ישיר מאומת</string>
+    <string name="network_no_direct">אין חיבור ישיר מאומת</string>
+</resources>

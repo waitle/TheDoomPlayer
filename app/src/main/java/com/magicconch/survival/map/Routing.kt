@@ -1,14 +1,19 @@
 package com.magicconch.survival.map
 
 import btools.router.OsmNodeNamed
+import btools.router.ProfileCache
 import btools.router.RouteHints
 import btools.router.RoutingContext
 import btools.router.RoutingEngine
+import com.magicconch.survival.location.Geo
 import java.io.File
+import java.util.concurrent.CancellationException
 import kotlin.math.floor
 
 /** 길찾기 이동 수단. [profile] 은 assets/brouter 의 BRouter 프로필 이름. */
 enum class TravelMode(val profile: String) { WALK("hiking-mountain"), BIKE("trekking"), CAR("car-vario") }
+
+internal const val ROUTE_AVOID_RADIUS_METERS = 50.0
 
 enum class Turn { STRAIGHT, LEFT, SLIGHT_LEFT, SHARP_LEFT, RIGHT, SLIGHT_RIGHT, SHARP_RIGHT, KEEP_LEFT, KEEP_RIGHT, U_TURN, ROUNDABOUT, EXIT_LEFT, EXIT_RIGHT, ARRIVE }
 
@@ -16,6 +21,31 @@ enum class Turn { STRAIGHT, LEFT, SLIGHT_LEFT, SHARP_LEFT, RIGHT, SLIGHT_RIGHT, 
 data class RouteStep(val index: Int, val turn: Turn, val exit: Int, val meters: Int, val at: LatLong)
 
 data class Route(val mode: TravelMode, val points: List<LatLong>, val meters: Int, val seconds: Int, val ascend: Int, val steps: List<RouteStep>)
+
+internal data class BackupRoute(val route: Route, val overlap: Int)
+
+private data class Edge(val a: LatLong, val b: LatLong)
+
+private fun routeEdges(points: List<LatLong>) = buildSet {
+    for (i in 1 until points.size) {
+        add(Edge(points[i - 1], points[i]))
+        add(Edge(points[i], points[i - 1]))
+    }
+}
+
+/** Fraction of the alternate path using the identical BRouter graph edges, weighted by length. */
+private fun sharedDistancePercent(edges: Set<Edge>, alternate: List<LatLong>): Int {
+    var total = 0.0
+    var same = 0.0
+    for (i in 1 until alternate.size) {
+        val a = alternate[i - 1]
+        val b = alternate[i]
+        val distance = Geo.distance(a.latitude, a.longitude, b.latitude, b.longitude)
+        total += distance
+        if (Edge(a, b) in edges) same += distance
+    }
+    return if (total == 0.0) 100 else kotlin.math.round(same / total * 100).toInt()
+}
 
 sealed interface RouteOutcome {
     data class Found(val route: Route) : RouteOutcome
@@ -59,34 +89,60 @@ object RouteSegments {
  */
 class OfflineRouter(private val segmentDir: File, private val profileDir: File) {
 
+    companion object {
+        init {
+            // BRouter defaults to a single slot, which reparses profiles when switching travel modes.
+            ProfileCache.setSize(TravelMode.entries.size)
+        }
+    }
+
+    @Volatile private var cancelled = false
     @Volatile private var running: RoutingEngine? = null
 
-    fun route(from: LatLong, to: LatLong, mode: TravelMode, timeoutMs: Long = 60_000L): RouteOutcome {
+    fun route(from: LatLong, to: LatLong, mode: TravelMode, timeoutMs: Long = 60_000L, avoid: LatLong? = null, alternative: Int = 0): RouteOutcome {
+        ensureActive()
         // 두 점을 잇는 사각형의 칸이 모두 있어야 한다. 하나라도 없으면 엔진이 다른 길로 돌아가거나 실패하므로 먼저 알린다.
         val need = RouteSegments.tilesFor(minOf(from.latitude, to.latitude), minOf(from.longitude, to.longitude),
             maxOf(from.latitude, to.latitude), maxOf(from.longitude, to.longitude))
         val missing = need.filter { !File(segmentDir, "$it.${RouteSegments.EXT}").isFile }
         if (missing.isNotEmpty()) return RouteOutcome.NoData(missing)
+        if (avoid != null && (Geo.distance(from.latitude, from.longitude, avoid.latitude, avoid.longitude) < ROUTE_AVOID_RADIUS_METERS ||
+                Geo.distance(to.latitude, to.longitude, avoid.latitude, avoid.longitude) < ROUTE_AVOID_RADIUS_METERS)) {
+            return RouteOutcome.NotFound("avoidance")
+        }
 
         val rc = RoutingContext()
+        rc.setAlternativeIdx(alternative)
         rc.localFunction = File(profileDir, "${mode.profile}.brf").path
         // 프로필이 정한 값을 덮어 회전 안내를 켠다(1 = 자동, 앱에서 쓰는 일반 안내).
         rc.keyValues = hashMapOf("turnInstructionMode" to "1")
         rc.turnInstructionMode = 1
+        rc.nogopoints = avoid?.let {
+            listOf(node(it, "nogo50").apply {
+                isNogo = true
+                radius = ROUTE_AVOID_RADIUS_METERS
+                nogoWeight = Double.NaN
+            })
+        }
         val engine = RoutingEngine(null, null, segmentDir, listOf(node(from, "from"), node(to, "to")), rc)
         // 결과를 GPX 로 표준 출력에 쓰지 않게 한다.
         engine.quite = true
         running = engine
         try {
+            // Cancellation may have arrived while the engine was opening its profile.
+            if (cancelled) engine.terminate()
             engine.doRun(timeoutMs)
         } finally {
             running = null
         }
+        ensureActive()
         val track = engine.foundTrack
         if (track == null || track.nodes.size < 2) {
             return RouteOutcome.NotFound(engine.errorMessage ?: "")
         }
         val points = track.nodes.map { LatLong(it.iLat / 1e6 - 90.0, it.iLon / 1e6 - 180.0) }
+        // BRouter can ignore an avoidance region containing a waypoint. Never offer a route still crossing it.
+        if (avoid != null && routeEntersAvoidance(points, avoid)) return RouteOutcome.NotFound("avoidance")
         val steps = RouteHints.of(track).mapNotNull { h ->
             val turn = turnOf(h[1]) ?: return@mapNotNull null
             val i = h[0].coerceIn(0, points.lastIndex)
@@ -95,11 +151,40 @@ class OfflineRouter(private val segmentDir: File, private val profileDir: File) 
             // BRouter 는 도착 안내를 빼고 준다. 마지막 점에 도착을 붙여 안내가 끝나는 곳을 알린다.
             list + RouteStep(points.lastIndex, Turn.ARRIVE, 0, 0, points.last())
         }
-        return RouteOutcome.Found(Route(mode, points, track.distance, track.totalSeconds.toInt(), track.ascend, steps))
+        return RouteOutcome.Found(Route(mode, points, track.distance, track.totalSeconds, track.ascend, steps))
     }
 
-    /** 찾는 중인 길찾기를 멈춘다. */
-    fun cancel() { running?.terminate() }
+    /** BRouter discourages previously used edges on each successive pass. */
+    internal fun backupRoute(
+        original: Route,
+        avoid: LatLong? = null,
+    ): BackupRoute? {
+        val points = original.points
+        if (points.size < 2 || original.meters < 50) return null
+        val edges = routeEdges(points)
+        var best: BackupRoute? = null
+        for (index in 1..2) {
+            val result = route(points.first(), points.last(), original.mode, timeoutMs = 15_000L,
+                avoid = avoid, alternative = index) as? RouteOutcome.Found ?: continue
+            val candidate = result.route
+            if (candidate.meters > 2.0 * original.meters) continue
+            val overlap = sharedDistancePercent(edges, candidate.points)
+            if (overlap >= 95 || overlap >= (best?.overlap ?: 100)) continue
+            best = BackupRoute(candidate, overlap)
+            if (overlap <= 10) break
+        }
+        return best
+    }
+
+    /** Stop the current request, including any remaining alternate-route passes. */
+    fun cancel() {
+        cancelled = true
+        running?.terminate()
+    }
+
+    private fun ensureActive() {
+        if (cancelled) throw CancellationException("Route search cancelled")
+    }
 
     private fun node(p: LatLong, name: String) = OsmNodeNamed().apply {
         this.name = name

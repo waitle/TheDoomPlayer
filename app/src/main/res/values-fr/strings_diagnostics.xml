@@ -1,0 +1,12 @@
+<resources>
+    <string name="diag_title">Diagnostic</string>
+    <string name="diag_sub">GPS, pression, boussole, caméra et Bluetooth</string>
+    <string name="diag_missing">Capteur absent</string>
+    <string name="diag_no_signal">Aucun signal pour le moment</string>
+    <string name="diag_failed">Appareil occupé ou test échoué</string>
+    <string name="diag_received">Signal reçu</string>
+    <string name="diag_camera">Caméra arrière</string>
+    <string name="diag_camera_hint">Une image sera vérifiée sans être enregistrée.</string>
+    <string name="diag_test">Tester</string>
+    <string name="diag_gps">±%1$d m · il y a %2$d s</string>
+</resources>

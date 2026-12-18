@@ -67,8 +67,13 @@ class TrackService : Service() {
             stopSelf()
             return START_NOT_STICKY
         }
-        if (!app.tracks.recording.value) app.tracks.startNew()
-        else if (app.tracks.ground.state == null) {
+        if (!app.tracks.recording.value) {
+            if (!app.tracks.startNew()) {
+                stopForeground(STOP_FOREGROUND_REMOVE)
+                stopSelf()
+                return START_NOT_STICKY
+            }
+        } else if (app.tracks.ground.state == null) {
             // 기록 중에 프로세스가 죽었다 살아났다. 마지막으로 적어 둔 지면 기준 높이에서 잇는다.
             app.tracks.points.value.lastOrNull()?.above?.let { app.tracks.ground.seed(it) }
         }

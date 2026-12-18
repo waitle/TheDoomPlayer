@@ -1,0 +1,10 @@
+Korean and English fast recognition models from Tesseract tessdata_fast 4.1.0.
+https://github.com/tesseract-ocr/tessdata_fast/tree/4.1.0
+The accompanying Apache License 2.0 applies to both model files, Tesseract
+and its Android wrapper. Tesseract4Android 4.9.0 includes Tesseract 5.5.1,
+Leptonica 1.85.0, libjpeg v9f and libpng 1.6.48. Their notices are included here.
+This software is based in part on the work of the Independent JPEG Group.
+https://github.com/adaptech-cz/Tesseract4Android/tree/4.9.0
+
+eng.traineddata SHA-256: 7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2
+kor.traineddata SHA-256: 6b85e11d9bbf07863b97b3523b1b112844c43e713df8b66418a081fd1060b3b2

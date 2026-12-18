@@ -1,0 +1,7 @@
+<resources>
+    <string name="jt_stats">標高 %1$d～%2$d m · 測定区間の最大上り勾配 %3$.1f%%</string>
+    <string name="jt_legend">縦線は日程の区切り%1$dか所、点は地図上の水飲み場%2$dか所です。</string>
+    <string name="jt_incomplete">標高データのない区間は線が途切れます。</string>
+    <string name="jt_flats">平坦地の候補（%1$dか所）</string>
+    <string name="jt_warning">地図と標高による推定です。通行の可否、野営の許可、周囲の危険と地面の状態を現地で確認してください。</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="power_target">هدف دوام باتری</string>
+    <string name="power_target_hint">اگر شارژ کافی نباشد، برنامه به‌روزرسانی GPS و فعالیت بلوتوث را کاهش می‌دهد و پاسخ‌های هوش مصنوعی را کوتاه می‌کند. برای بازگرداندن تنظیمات قبلی، هدف را خاموش کنید.</string>
+    <string name="power_target_budget">تا %1$s · هدف مصرف حداکثر %2$.2f%% در ساعت</string>
+    <string name="power_target_charging">در حال شارژ. پس از جدا کردن شارژر، هدف دوباره اعمال می‌شود.</string>
+    <string name="power_target_learning">هنگام سنجش مصرف، ذخیره باتری روشن است.</string>
+    <string name="power_target_saving">ذخیره باتری روشن است. شاید پیش از زمان هدف به شارژ نیاز داشته باشید.</string>
+    <string name="power_target_on_track">دوام تخمینی باتری برای رسیدن به هدف کافی است.</string>
+</resources>

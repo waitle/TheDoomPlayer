@@ -44,6 +44,12 @@ class DrugPackTest {
     private fun names(q: String, f: DrugFilter = DrugFilter()) = store.search(q, f).map { it.drug.itemSeq }
 
     @Test
+    fun opensTheExactSavedSearchResultByItemSequence() {
+        assertEquals(store.search("MKDC").single().drug, store.byItemSeq("1"))
+        assertNull(store.byItemSeq("99"))
+    }
+
+    @Test
     fun normalizesWhatPeopleType() {
         for (q in listOf("MKDC", "mkdc", "MK DC", "mk-dc")) assertEquals(q, listOf("1"), names(q))
         assertEquals(DrugMatch.IMPRINT_EXACT, store.search("mk dc").first().match)

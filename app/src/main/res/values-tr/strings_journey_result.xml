@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="jr_short">En kısa</string>
+    <string name="jr_supply">İkmal öncelikli</string>
+    <string name="jr_easy">Daha az efor</string>
+    <string name="jr_water_unknown">Su · içilebilirliği belirsiz</string>
+    <string name="jr_transit">Ulaşım</string>
+    <string name="jr_town">Yerleşim</string>
+    <string name="jr_flat">Düz alan · doğrulanmadı</string>
+    <string name="jr_gap">En uzun susuz bölüm %1$s</string>
+    <string name="jr_replan">Yeniden planla</string>
+    <string name="jr_required">İkmal varsa grup için gereken su kapasitesi · %1$s</string>
+    <string name="jr_return">İlk gün için tahmini dönüş noktası · başlangıçtan %1$s</string>
+    <string name="jr_partial">Plan hedefe ulaşmıyor.</string>
+    <string name="jr_dry">Su veya taşıma kapasitesi yetersiz olabilir.</string>
+    <string name="jr_late">Yürüyüş süresi gün ışığıyla sınırlı.</string>
+    <string name="jr_no_camp">Konaklama seçeneği yok</string>
+    <string name="jr_food">Yiyecek varıştan önce bitebilir.</string>
+    <string name="jr_battery">Pil varıştan önce tükenebilir.</string>
+    <string name="jr_verify">Harita eski olabilir. Erişimi, su kalitesini ve geceleme iznini kontrol edin.</string>
+    <string name="jr_water_use">Grubun beklenen su kullanımı · %1$s</string>
+    <string name="jr_night">Konaklama seçeneği</string>
+    <string name="jr_spares">Diğer seçenekler</string>
+    <string name="jr_refill">İkmal seçeneği</string>
+    <string name="jr_exit">Olası çıkış</string>
+    <string name="jr_detour">Gidiş dönüş +%1$s</string>
+    <string name="jr_offset">Kuş uçuşu %1$s · erişim doğrulanmadı</string>
+    <string name="jr_exclude">Çıkar</string>
+    <string name="jr_others">Etaptaki diğer yerler</string>
+    <string name="jr_same">%1$s seçeneğiyle aynı yol</string>
+</resources>

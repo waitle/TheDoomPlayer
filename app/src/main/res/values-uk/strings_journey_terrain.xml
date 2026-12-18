@@ -1,0 +1,7 @@
+<resources>
+    <string name="jt_stats">Висота %1$d–%2$d м · Найбільший виміряний ухил підйому %3$.1f%%</string>
+    <string name="jt_legend">Лінії — межі днів (%1$d), точки — питні фонтанчики на карті (%2$d).</string>
+    <string name="jt_incomplete">Розриви позначають ділянки без даних про висоту.</string>
+    <string name="jt_flats">Можливі рівні ділянки (%1$d)</string>
+    <string name="jt_warning">Оцінка за картою та висотою. На місці перевірте доступ, дозвіл на ночівлю, небезпеки та стан ґрунту.</string>
+</resources>

@@ -7,6 +7,9 @@ data class SituationRecord(
     val lat: Double?, val lon: Double?, val signature: ByteArray,
 ) {
     val expires get() = created + LIFETIME
+    val suggestUntil get() = created + OBSTRUCTION_WINDOW
+    fun activeObstruction(now: Long): Boolean =
+        category == OBSTRUCTION && lat != null && lon != null && now in created until suggestUntil
     val key get() = "$roomId/$author/$id"
     val digest: String by lazy { MeshCrypto.sha256(signature).copyOf(12).hex() }
 
@@ -27,6 +30,7 @@ data class SituationRecord(
         const val OBSTRUCTION = 2
         const val SUPPLY = 3
         const val SHELTER = 4
+        const val OBSTRUCTION_WINDOW = 6 * 60 * 60 * 1000L
         const val LIFETIME = 72 * 60 * 60 * 1000L
         private val DOMAIN = "mc-situation-v1".toByteArray()
         private fun Double.toBitsE6() = kotlin.math.round(this * 1e6).toInt()

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="detour_unavailable">لا يوجد مسار يتجنب المنطقة المحددة</string>
+    <string name="detour_clear">إلغاء تجنب المنطقة</string>
+    <string name="detour_reports">بلاغات عن عوائق على هذا المسار · %1$d</string>
+    <string name="detour_author_time">%1$s · وقت الإبلاغ %2$s</string>
+    <string name="detour_pick_report">بلاغات عن عوائق</string>
+    <string name="detour_preview">مقارنة المسارات</string>
+    <string name="detour_radius">منطقة التجنب · نصف القطر %1$d م</string>
+    <string name="detour_report_changed">عُدّل البلاغ أو انتهت صلاحيته أو سُحب.</string>
+    <string name="detour_result_only">المسار البديل %1$s</string>
+    <string name="detour_compare">المسار الأصلي %1$s · المسار البديل %2$s</string>
+    <string name="detour_caution">يعتمد هذا المسار على الخريطة التي نزّلتها. تحقّق من حالة الطريق أثناء السير.</string>
+    <string name="detour_apply">استخدام المسار البديل</string>
+    <string name="detour_avoid_here">تجنب هذه النقطة</string>
+    <string name="detour_report_here">الإبلاغ عن عائق</string>
+    <string name="detour_readiness_title">اختبار مسار المشي بلا إنترنت</string>
+    <string name="detour_readiness_save_place">احفظ وجهة على الخريطة لاختبار المسار.</string>
+    <string name="detour_readiness_map">فتح الخريطة</string>
+    <string name="detour_origin">الانطلاق · %1$s</string>
+    <string name="detour_my_location">موقعي</string>
+    <string name="detour_goal">الوجهة · %1$s</string>
+    <string name="detour_pick_goal">اختيار وجهة</string>
+    <string name="detour_check_route">حساب المسار بلا إنترنت</string>
+    <string name="detour_readiness_no_fix">حدّث موقعك أو اختر نقطة انطلاق محفوظة.</string>
+    <string name="detour_readiness_no_map">الخرائط التي نزّلتها لا تغطي مسار المشي كاملاً.</string>
+    <string name="detour_readiness_tiles">ملفات المسار الناقصة · %1$s</string>
+    <string name="detour_readiness_ready">حُسب المسار بلا إنترنت · %1$s مشياً</string>
+    <string name="obstruction_window">تُقترح طرق بديلة لمدة %1$d ساعات من أول بلاغ.</string>
+    <string name="obstruction_until">اقتراحات التحويل حتى %1$s</string>
+    <string name="obstruction_archive">مؤرشف · انتهت اقتراحات التحويل</string>
+    <string name="obstruction_recheck">تغيّر البلاغ أو انتهت صلاحيته. راجع المسار البديل.</string>
+</resources>

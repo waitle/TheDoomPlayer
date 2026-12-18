@@ -1,0 +1,16 @@
+<resources>
+    <string name="jp_title">일행과 짐 배분</string>
+    <string name="jp_add">일행 추가</string>
+    <string name="jp_pace">보행 속도(km/h)</string>
+    <string name="jp_base">기본 짐(kg)</string>
+    <string name="jp_limit">한도(kg)</string>
+    <string name="jp_pick">기본 짐에 더할 물품을 고르세요. 가장 느린 속도와 가장 무거운 배낭으로 일정을 계산합니다.</string>
+    <string name="jp_clear">사용할 수 없는 물품 %1$d개 빼기</string>
+    <string name="jp_power">하루 기준 · 대기 %1$s, 이동 %2$s %%/시간 · 충전 효율 70%%</string>
+    <string name="jp_cap">식수 용량 초과 · 한도 %1$s L</string>
+    <string name="jp_check">보행 속도·수량·무게·한도를 확인하세요.</string>
+    <string name="jp_checklist">출발 전 준비</string>
+    <string name="jp_water">식수 · 전체 %1$s L, 보급 후보 사이 최대 %2$s L</string>
+    <string name="jp_extra">%1$s 부족</string>
+    <string name="jp_energy">이동 일정 %1$s시간 · 배터리 %2$s</string>
+</resources>

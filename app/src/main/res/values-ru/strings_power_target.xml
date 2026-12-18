@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="power_target">Целевое время работы</string>
+    <string name="power_target_hint">Если заряда не хватает, приложение реже обновляет GPS, снижает активность Bluetooth и сокращает ответы ИИ. Отключите цель, чтобы вернуть прежние настройки.</string>
+    <string name="power_target_budget">До %1$s · расход не более %2$.2f%% в час</string>
+    <string name="power_target_charging">Идёт зарядка. После отключения питания цель снова вступит в силу.</string>
+    <string name="power_target_learning">Во время измерения расхода включено энергосбережение.</string>
+    <string name="power_target_saving">Включено энергосбережение. Зарядка может понадобиться раньше срока.</string>
+    <string name="power_target_on_track">По текущей оценке заряда хватит до цели.</string>
+</resources>

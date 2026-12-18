@@ -45,8 +45,12 @@ private class Network {
             onPacket = { engine.onPacket(it) },
             onForwarded = { engine.onForwarded(it) },
             linkCarries = { link, type -> type != MeshPacket.TYPE_PHOTO || (name to link) !in slowLinks },
+            onDiscarded = { engine.onDiscarded(it) },
         )
         val engine: MeshEngine = MeshEngine(identity, storage, { nick }, { now }, { router.publish(it) }, this)
+        var boardStorage: ByteArray? = null
+        val board = SituationSync({ boardStorage }, { boardStorage = it }, { engine }, { now })
+        override fun onBoard(room: Room, peer: String, bytes: ByteArray) { board.receive(room, peer, bytes) }
         override fun onIncoming(room: Room, message: ChatMessage) { inbox += message }
         val signals = mutableListOf<ByteArray>()
         override fun onRangingSignal(room: Room, timestamp: Long, body: ByteArray) { signals += body }
@@ -92,6 +96,142 @@ private class Network {
 }
 
 class MeshCoreTest {
+    @Test fun pairedDevicesReportStatusOnlyWhenASignalCanActuallyLeave() {
+        val net = Network()
+        val owner = net.node("note")
+        val helper = net.node("tab")
+        val shared = MeshCrypto.random(32)
+        val room = owner.engine.addContact(PairResult(PairPeer(helper.engine.identity.publicKey, helper.name, true), shared), device = true)
+        val reciprocal = helper.engine.addContact(PairResult(PairPeer(owner.engine.identity.publicKey, owner.name, true), shared), device = true)
+        val ping = com.magicconch.survival.satellite.SatMsg.Command(com.magicconch.survival.satellite.SatCmd.PING)
+        val status = com.magicconch.survival.satellite.SatMsg.Status(
+            88, true, 3663, 3663, 1, 0, 0, null, null, false, 0, 0,
+        )
+        val codec = com.magicconch.survival.satellite.SatelliteProtocol
+        assertFalse(owner.engine.sendSatellite(room.id, codec.encode(ping), ephemeral = true))
+        net.connect("note", "tab")
+        assertTrue(helper.satellite.isEmpty())
+        assertTrue(owner.engine.sendSatellite(room.id, codec.encode(ping), ephemeral = true))
+        net.pump()
+        assertEquals(ping, codec.decode(helper.satellite.single()))
+        assertTrue(helper.engine.sendSatellite(reciprocal.id, codec.encode(status), ephemeral = true))
+        net.pump()
+        assertEquals(status, codec.decode(owner.satellite.single()))
+        assertEquals(0, owner.router.storedCount)
+        assertEquals(0, helper.router.storedCount)
+    }
+
+    @Test fun relayReportCountsOnlyActualForwardingBetweenTwoDifferentLinks() {
+        val forwarded = mutableListOf<Pair<String, String>>()
+        val router = MeshRouter(send = { to, _ -> to != "busy" }, clock = { 0L }, onPacket = {},
+            onRelay = { from, to -> forwarded += from to to })
+        for (link in listOf("sender", "receiver", "busy")) router.linkUp(link)
+        val packet = MeshPacket(3, ByteArray(MeshPacket.ID_SIZE), ByteArray(MeshCrypto.NONCE_SIZE), ByteArray(MeshCrypto.TAG_SIZE))
+        repeat(2) { router.onFrame("sender", LinkFrame.PACKET, ByteReader(packet.encode())) }
+        assertEquals(listOf("sender" to "receiver"), forwarded)
+    }
+
+    @Test fun deliveryRateCountsOnlyOutgoingOrdinaryDirectChats() {
+        val net = Network()
+        val a = net.node("a")
+        val b = net.node("b")
+        val (ab, ba) = net.befriend(a, b)
+        net.connect("a", "b")
+        a.engine.sendText(ab.id, "sent")
+        b.engine.sendText(ba.id, "received")
+        net.pump()
+        net.disconnect("a", "b")
+        a.engine.sendText(ab.id, "queued")
+        val chats = mapOf(ab.id to a.engine.messages(ab.id))
+        assertEquals(ReceiptSummary(1, 2), directReceipts(listOf(ab), chats))
+        assertEquals(ReceiptSummary(0, 0), directReceipts(listOf(ab.copy(device = true)), chats))
+        assertEquals(ReceiptSummary(0, 0), directReceipts(listOf(ab.copy(kind = RoomKind.PUBLIC)), chats))
+    }
+
+    @Test fun familyBundleAndSaveReceiptTravelAsPrivateMessagesAcrossReconnect() {
+        val net = Network()
+        val a = net.node("a")
+        val b = net.node("b")
+        val room = net.befriend(a, b).first
+        val plan = FamilyBundle(
+            FamilyPoint("학교", 37.1, 127.1), FamilyPoint("공원", 37.2, 127.2),
+            "일행", listOf(FamilyAssignment("지수", "길 안내", "손전등")),
+            listOf(37.1 to 127.1, 37.2 to 127.2),
+        )
+        assertNull(a.engine.sendFamilyPlan(RoomIds.DEFAULT_ID, plan))
+        assertNull(FamilyBundle.decode(plan.encode().dropLast(1).toByteArray()))
+        assertNull(FamilyBundle.decode(plan.copy(alternate = plan.near).encode()))
+        val sent = requireNotNull(a.engine.sendFamilyPlan(room.id, plan))
+        assertTrue(b.inbox.isEmpty())
+        net.connect(a.name, b.name)
+        val incoming = b.inbox.single()
+        assertTrue(incoming.trusted)
+        assertEquals(MessageKind.FAMILY_PLAN, incoming.kind)
+        assertEquals(plan, FamilyBundle.decode(requireNotNull(incoming.data)))
+        assertTrue(a.inbox.isEmpty())
+        assertNull(b.engine.confirmFamilySave(room.id, "unknown"))
+        assertNotNull(b.engine.confirmFamilySave(room.id, incoming.id))
+        net.pump()
+        assertEquals(MessageKind.FAMILY_SAVED, a.inbox.single().kind)
+        assertEquals(sent.id, a.inbox.single().data!!.hex())
+    }
+    @Test fun locationRetainsMeasurementTimeAndAccuracyAcrossTheExistingWireFormat() {
+        val net = Network()
+        val a = net.node("a")
+        val b = net.node("b")
+        val (ab, _) = net.befriend(a, b)
+        net.connect(a.name, b.name)
+        val measured = LocationStamp.fromAge(net.now, 12 * 60_000L, 34.6f)
+        a.engine.sendLocation(ab.id, 37.5, 126.9, measured.wireText())
+        net.pump()
+        val received = b.inbox.single()
+        assertEquals(net.now, received.timestamp)
+        assertEquals(37.5, received.lat!!, 0.0)
+        assertEquals(126.9, received.lon!!, 0.0)
+        assertEquals(LocationStamp(net.now - 12 * 60_000L, 35), LocationStamp.read(received.text))
+        assertNull(LocationStamp.read("a location message from an older client"))
+        assertNull(LocationStamp.read("Location · not-a-date · ±20 m"))
+    }
+
+    @Test fun aLocallyExpiredMessageStopsShowingAsWaiting() {
+        val net = Network()
+        val a = net.node("a")
+        val b = net.node("b")
+        val (ab, _) = net.befriend(a, b)
+        val sent = a.engine.sendLocation(ab.id, 37.5, 126.9)!!
+        assertEquals(MsgStatus.WAITING, sent.status)
+        net.now += MeshRouter.Config().retentionMs
+        a.router.tick()
+        assertEquals(MsgStatus.NO_LONGER_QUEUED, a.engine.messages(ab.id).single().status)
+        net.connect(a.name, b.name)
+        assertTrue(b.inbox.isEmpty())
+        val afterRestart = Network().Node("a", storage = a.storage, identity = a.engine.identity)
+        assertEquals(MsgStatus.NO_LONGER_QUEUED, afterRestart.engine.messages(ab.id).single().status)
+    }
+
+    @Test fun situationBoardRepairsAMissedRecordAfterRelayExpiryAndReconnect() {
+        val net = Network()
+        val a = net.node("a")
+        val b = net.node("b")
+        val c = net.node("c")
+        val (ab, _) = net.befriend(a, b)
+        assertTrue(a.board.edit(ab.id, null, SituationRecord.OBSTRUCTION, "Bridge blocked", 37.5, 126.9, "a"))
+        net.now += MeshRouter.Config().retentionMs
+        a.router.tick()
+        assertEquals(0, a.router.storedCount)
+        assertEquals(0L, a.board.announce())
+        net.connect(a.name, c.name)
+        net.connect(a.name, b.name)
+        assertTrue(b.board.records.value.isEmpty())
+        net.now += 5000
+        assertEquals(10_000L, a.board.announce())
+        net.now += 10_000L
+        assertEquals(0L, a.board.announce())
+        net.pump()
+        assertEquals("Bridge blocked", b.board.records.value.single().text)
+        assertTrue(c.board.records.value.isEmpty())
+    }
+
     // ---------- 암호 ----------
 
     @Test fun sealOpenRoundTripAndTamperDetection() {

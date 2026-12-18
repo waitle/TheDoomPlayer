@@ -1,0 +1,11 @@
+<resources>
+    <string name="fs_outage">Відключення світла</string>
+    <string name="fs_water">Відключення води</string>
+    <string name="fs_flood">Повінь</string>
+    <string name="fs_hike">Похід</string>
+    <string name="fs_date_limit">Кількість обмежено терміном придатності для %1$d позицій</string>
+    <string name="fs_other">Інше використання (год на добу)</string>
+    <string name="fs_time_limit">Загальний час не може перевищувати 24 години на добу.</string>
+    <string name="fs_send">Надіслати розрахунок ШІ</string>
+    <string name="fs_prompt">Що закінчиться першим і як це заощадити?</string>
+</resources>

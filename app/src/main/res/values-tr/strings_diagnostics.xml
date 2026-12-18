@@ -1,0 +1,12 @@
+<resources>
+    <string name="diag_title">Cihaz tanılama</string>
+    <string name="diag_sub">GPS, basınç, pusula, kamera ve Bluetooth</string>
+    <string name="diag_missing">Sensör yok</string>
+    <string name="diag_no_signal">Henüz sinyal yok</string>
+    <string name="diag_failed">Cihaz meşgul veya test başarısız</string>
+    <string name="diag_received">Sinyal alındı</string>
+    <string name="diag_camera">Arka kamera</string>
+    <string name="diag_camera_hint">Görüntüyü kaydetmeden tek kareyi kontrol eder.</string>
+    <string name="diag_test">Test et</string>
+    <string name="diag_gps">±%1$d m · %2$d sn önce</string>
+</resources>

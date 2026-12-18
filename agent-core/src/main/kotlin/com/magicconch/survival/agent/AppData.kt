@@ -47,6 +47,10 @@ data class SupplyItem(
     /** 유통기한까지 남은 날. 지났으면 음수, 기한이 없으면 null. */
     val daysToExpiry: Int? = null,
     val location: String = "",
+    val packs: Double? = null,
+    val baseName: String? = null,
+    /** Android supplies the configured usage rate. Standalone examples may use an explicit water default. */
+    val allowWaterDefault: Boolean = true,
 )
 
 data class Medical(

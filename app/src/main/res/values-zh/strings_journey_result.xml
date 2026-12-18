@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="jr_short">距离最短</string>
+    <string name="jr_supply">优先补给</string>
+    <string name="jr_easy">节省体力</string>
+    <string name="jr_water_unknown">水源 · 未确认可饮用</string>
+    <string name="jr_transit">公共交通</string>
+    <string name="jr_town">村镇</string>
+    <string name="jr_flat">平地 · 未核实</string>
+    <string name="jr_gap">最长无饮水点路段 %1$s</string>
+    <string name="jr_replan">重新规划</string>
+    <string name="jr_required">沿途能补水时全队所需容器容量 · %1$s</string>
+    <string name="jr_return">首日预计折返点 · 距起点 %1$s</string>
+    <string name="jr_partial">行程未能抵达目的地。</string>
+    <string name="jr_dry">饮水或储水容量可能不足。</string>
+    <string name="jr_late">日照时间限制了步行时长。</string>
+    <string name="jr_no_camp">未找到住宿地点</string>
+    <string name="jr_food">食物可能在抵达前耗尽。</string>
+    <string name="jr_battery">电量可能在抵达前耗尽。</string>
+    <string name="jr_verify">地图信息可能过时。请核实通行条件、水质及住宿许可。</string>
+    <string name="jr_water_use">全队预计用水量 · %1$s</string>
+    <string name="jr_night">住宿备选点</string>
+    <string name="jr_spares">其他备选点</string>
+    <string name="jr_refill">补给备选点</string>
+    <string name="jr_exit">中途离开路线的地点</string>
+    <string name="jr_detour">往返 +%1$s</string>
+    <string name="jr_offset">直线 %1$s · 通行未核实</string>
+    <string name="jr_exclude">排除</string>
+    <string name="jr_others">本段沿途其他地点</string>
+    <string name="jr_same">与“%1$s”路线相同</string>
+</resources>

@@ -14,7 +14,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <!-- 타이머가 제시간에 울리게 한다. Android 13 이상에서는 사용자가 설정에서 허용해야 하고, 없으면 조금 늦을 수 있는 알람으로 대신한다. -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
-    <!-- 재부팅 뒤에도 생존 물품 유통기한 알림이 이어지게 점검 알람을 다시 건다. -->
+    <!-- JobScheduler 가 물품 점검 작업을 재부팅 뒤 복원하는 데 필요하다. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
@@ -205,18 +205,21 @@
             android:name=".tools.TimerAlarmReceiver"
             android:exported="false" />
 
-        <!-- 생존 물품의 유통기한 임박·부족을 하루 한 번 점검한다. 재부팅과 앱 업데이트는 걸어 둔 알람을 지우고,
-             시간대·시각이 바뀌면 오전 9시가 달라지므로 그때 다시 건다. -->
+        <!-- 생존 물품의 유통기한 임박·부족을 하루 한 번 점검한다. 앱 업데이트나 시각 변경 시 다음 일정을 계산한다. -->
         <receiver
             android:name=".tools.SupplyAlertReceiver"
             android:exported="false">
             <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
                 <action android:name="android.intent.action.TIME_SET" />
             </intent-filter>
         </receiver>
+
+        <service
+            android:name=".tools.SupplyCheckJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <!-- 고도계 모니터링: 사용자가 켜면 화면이 꺼져도 기압 기록을 모은다 -->
         <service

@@ -1,5 +1,5 @@
 [versions]
-agp = "8.13.2"
+agp = "9.4.1"
 kotlin = "2.4.21"
 composeBom = "2025.12.01"
 activityCompose = "1.11.0"
@@ -18,7 +18,7 @@ playServicesNearby = "19.5.1"
 heifwriter = "1.1.0"
 uwb = "1.0.0"
 sqlite = "2.7.1"
-zstd = "1.5.7-12"
+zstd = "1.5.7-13"
 pdfbox = "3.0.8"
 jsoup = "1.24.1"
 
@@ -54,6 +54,5 @@ jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }

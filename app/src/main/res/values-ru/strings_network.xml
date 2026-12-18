@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_title">Ячеистая сеть</string>
+    <string name="network_sub">Устройства рядом, ретрансляция и доставка</string>
+    <string name="network_me">Это устройство</string>
+    <string name="network_unknown">Неизвестное устройство</string>
+    <string name="network_seen">Последний кадр %1$d с назад</string>
+    <string name="network_relay">Пакеты в очереди на пересылку по текущим соединениям</string>
+    <string name="network_receipts">Доставка сохранённых личных сообщений</string>
+    <string name="network_wait">%1$s · Запрос состояния</string>
+    <string name="network_timeout">%1$s · Нет ответа</string>
+    <string name="network_direct">Соединение подтверждено</string>
+    <string name="network_no_direct">Нет подтверждённого прямого соединения</string>
+</resources>

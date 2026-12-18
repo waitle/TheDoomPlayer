@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_title">الشبكة المتداخلة</string>
+    <string name="network_sub">الأجهزة القريبة والترحيل والتسليم</string>
+    <string name="network_me">هذا الجهاز</string>
+    <string name="network_unknown">جهاز غير موثّق</string>
+    <string name="network_seen">آخر استقبال قبل %1$d ث</string>
+    <string name="network_relay">حزم الترحيل المدرجة في الاتصالات الحالية</string>
+    <string name="network_receipts">نسبة استلام الرسائل الخاصة المحفوظة</string>
+    <string name="network_wait">%1$s · جارٍ طلب الحالة</string>
+    <string name="network_timeout">%1$s · لا رد على طلب الحالة</string>
+    <string name="network_direct">اتصال مباشر موثّق</string>
+    <string name="network_no_direct">لا يوجد اتصال مباشر موثّق</string>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <string name="family_assign">Görev ve malzeme ata</string>
+    <string name="family_person">Kişi</string>
+    <string name="family_role">Görev</string>
+    <string name="family_saved">Plan kaydedildi</string>
+    <string name="family_bundle_hint">İki buluşma yerini, görevleri, notları ve kayıtlı yürüyüş rotasını özel sohbete gönderin. Alıcılar da uygulamayı güncellemelidir.</string>
+    <string name="family_replace">Mevcut plan değiştirilsin mi? Kaydettiğinizde bu sohbete onay gönderilir.</string>
+</resources>

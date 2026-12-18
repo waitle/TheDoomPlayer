@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sf_title">תחזית מלאי וסוללה</string>
+    <string name="sf_assumptions">ההערכה מבוססת על המלאי הרשום ועל צריכה יומית. השינויים חלים רק על החישוב הנוכחי.</string>
+    <string name="sf_days">כ־%1$s ימים</string>
+    <string name="sf_hours">כ־%1$s שעות</string>
+    <string name="sf_unknown">לא ידוע</string>
+    <string name="sf_stock_result">%1$s · %2$s</string>
+    <string name="sf_missing_rates">חסר נתון צריכה יומית עבור %1$d פריטים</string>
+    <string name="sf_expired">%1$d פריטים שפג תוקפם או שתאריכם אינו תקין הוצאו מהחישוב</string>
+    <string name="sf_power_result">טלפון %1$d%% · %2$s</string>
+    <string name="sf_battery_unknown">לא ידוע מה מצב הסוללה</string>
+    <string name="sf_bank_result">סוללה ניידת · כ־%1$s טעינות מלאות</string>
+    <string name="sf_people">מספר נפשות (ביחידות מבוגר)</string>
+    <string name="sf_activity">מקדם פעילות</string>
+    <string name="sf_power_inputs">הנחות צריכת חשמל</string>
+    <string name="sf_power_assumptions">התאימו את ערכי הדוגמה לטלפון ולזמן השימוש במפות או בתקשורת.</string>
+    <string name="sf_idle" formatted="false">פריקה בהמתנה (% לשעה)</string>
+    <string name="sf_active" formatted="false">פריקה בשימוש (% לשעה)</string>
+    <string name="sf_active_hours">שימוש פעיל (שעות ביום)</string>
+    <string name="sf_bank_wh">קיבולת סוללה ניידת (ואט־שעה)</string>
+    <string name="sf_phone_wh">קיבולת סוללת הטלפון (ואט־שעה)</string>
+    <string name="sf_efficiency" formatted="false">יעילות טעינה (%)</string>
+    <string name="sc_title">הוספה מתמונה</string>
+    <string name="sc_hint">צלמו בבירור את התווית בקוריאנית או באנגלית. בדקו את השם ואת התאריך על האריזה לפני השמירה.</string>
+    <string name="sc_working">קורא את התווית…</string>
+    <string name="sc_failed">לא ניתן לקרוא את התמונה. נסו תמונה אחרת.</string>
+    <string name="sc_empty">לא נמצאו שם מוצר או תאריך תפוגה.</string>
+    <string name="sc_no_date">לא נמצא תאריך תפוגה מסומן בבירור.</string>
+    <string name="sc_camera">צילום תמונה</string>
+    <string name="sc_gallery">בחירת תמונה</string>
+    <string name="sc_review">בדיקת הפריט</string>
+    <string name="sc_check_before_save">בדקו את השם, הכמות והתאריך לפני השמירה.</string>
+    <string name="sf_measured">החלת קצבי הפריקה שנמדדו</string>
+</resources>

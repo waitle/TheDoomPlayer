@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="power_target">Battery life target</string>
+    <string name="power_target_hint">If time runs short, the app updates GPS less often, reduces Bluetooth activity and shortens AI replies. Turn the target off to return to your previous settings.</string>
+    <string name="power_target_budget">Until %1$s · aim for at most %2$.2f%% per hour</string>
+    <string name="power_target_charging">Charging · the target resumes when unplugged.</string>
+    <string name="power_target_learning">Battery saver is on while the phone measures usage.</string>
+    <string name="power_target_saving">Battery saver is on. You may need to recharge before the target time.</string>
+    <string name="power_target_on_track">Current estimated battery life covers the target.</string>
+</resources>

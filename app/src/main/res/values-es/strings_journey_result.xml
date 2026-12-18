@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="jr_short">Más corta</string>
+    <string name="jr_supply">Suministros</string>
+    <string name="jr_easy">Menor esfuerzo</string>
+    <string name="jr_water_unknown">Agua · potabilidad sin verificar</string>
+    <string name="jr_transit">Transporte</string>
+    <string name="jr_town">Población</string>
+    <string name="jr_flat">Terreno llano · sin verificar</string>
+    <string name="jr_gap">Tramo máximo sin fuente %1$s</string>
+    <string name="jr_replan">Replanificar</string>
+    <string name="jr_required">Capacidad de agua del grupo con recargas · %1$s</string>
+    <string name="jr_return">Punto de retorno estimado del primer día · a %1$s del inicio</string>
+    <string name="jr_partial">El plan termina antes del destino.</string>
+    <string name="jr_dry">Puede faltar agua o capacidad para llevarla.</string>
+    <string name="jr_late">La luz diurna limita la marcha.</string>
+    <string name="jr_no_camp">Sin opción para pernoctar</string>
+    <string name="jr_food">La comida podría agotarse antes de llegar.</string>
+    <string name="jr_battery">La batería podría agotarse antes de llegar.</string>
+    <string name="jr_verify">El mapa puede estar desactualizado. Comprueba el acceso, la calidad del agua y el permiso para pernoctar.</string>
+    <string name="jr_water_use">Consumo previsto del grupo · %1$s de agua</string>
+    <string name="jr_night">Posible alojamiento</string>
+    <string name="jr_spares">Otras opciones</string>
+    <string name="jr_refill">Puntos de suministro</string>
+    <string name="jr_exit">Posible salida</string>
+    <string name="jr_detour">Ida y vuelta +%1$s</string>
+    <string name="jr_offset">En línea recta %1$s · acceso sin verificar</string>
+    <string name="jr_exclude">Excluir</string>
+    <string name="jr_others">Otros lugares del tramo</string>
+    <string name="jr_same">Mismo recorrido que «%1$s»</string>
+</resources>

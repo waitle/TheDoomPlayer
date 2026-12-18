@@ -1,0 +1,8 @@
+<resources>
+    <string name="family_assign">分配任务和物资</string>
+    <string name="family_person">负责人</string>
+    <string name="family_role">任务</string>
+    <string name="family_saved">计划已保存</string>
+    <string name="family_bundle_hint">将两个集合点、分工、备注和已保存的步行路线发到私密聊天。接收者也需要更新应用。</string>
+    <string name="family_replace">要替换现有计划吗？保存后会向此聊天发送确认。</string>
+</resources>

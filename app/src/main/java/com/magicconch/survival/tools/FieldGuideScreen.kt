@@ -137,7 +137,7 @@ private val DANGEROUS = setOf(Danger.DEADLY, Danger.TOXIC, Danger.PSYCHOACTIVE)
 
 /** 도구 › 도감. 팩(설정 › 자료 팩, 또는 이 화면에서 받기)이 있어야 목록이 보인다. */
 @Composable
-fun FieldGuideScreen() {
+fun FieldGuideScreen(initialSpeciesKey: String? = null) {
     val guide = LocalApp.current.fieldGuide
     val info by guide.info.collectAsStateWithLifecycle()
     // 팩이 바뀌면(받기·갱신·지우기) 목록을 다시 읽는다. 845종 정도라 한 번에 읽어 두고 걸러 쓴다.
@@ -147,7 +147,7 @@ fun FieldGuideScreen() {
         value = if (info == null) null else guide.species().map { localizeKnot(ctx.resources, it) }
             .sortedWith(compareBy({ GuideCat.of(it.cat)?.ordinal ?: 99 }))
     }
-    var detail by remember { mutableStateOf<GuideSpecies?>(null) }
+    var detailKey by rememberSaveable(initialSpeciesKey) { mutableStateOf(initialSpeciesKey) }
     val lang = AppLocale.effectiveCode(LocalApp.current.prefs.language)
     val toxins = remember(lang) {
         runCatching { GuideToxins.parse(ctx.assets.open(GuideToxins.ASSET).bufferedReader().use { it.readText() }, lang) }
@@ -194,20 +194,20 @@ fun FieldGuideScreen() {
     }
 
     val species = all
-    val open = detail
+    val open = remember(all, detailKey) { all?.firstOrNull { it.key == detailKey } }
     val query = photoQuery
     when {
         info == null -> NotInstalled()
         species == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         open != null -> {
-            BackHandler { detail = null }
+            BackHandler { detailKey = null }
             SpeciesDetail(guide, open, toxins?.of(open.cat, open.sci, open.danger, open.group))
         }
         query != null -> {
             BackHandler { photoQuery = null }
-            PhotoSearch(query, species, thumbs, guide, onCamera, onGallery) { detail = it }
+            PhotoSearch(query, species, thumbs, guide, onCamera, onGallery) { detailKey = it.key }
         }
-        else -> GuideList(species, list, thumbs, guide, onCamera, onGallery) { detail = it }
+        else -> GuideList(species, list, thumbs, guide, onCamera, onGallery) { detailKey = it.key }
     }
 }
 

@@ -1,0 +1,8 @@
+<resources>
+    <string name="family_assign">Répartir les tâches et le matériel</string>
+    <string name="family_person">Personne</string>
+    <string name="family_role">Rôle</string>
+    <string name="family_saved">Plan enregistré</string>
+    <string name="family_bundle_hint">Envoi des deux lieux, des tâches, des notes et du trajet à pied enregistré dans une discussion privée. Les destinataires doivent aussi mettre à jour leur application.</string>
+    <string name="family_replace">Remplacer le plan actuel ? Une confirmation sera envoyée à cette discussion lors de l’enregistrement.</string>
+</resources>

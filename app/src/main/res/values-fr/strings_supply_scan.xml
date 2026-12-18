@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_batch_hint">Photographiez le nom, la quantité et la date limite de chaque produit. Vérifiez les données peu lisibles avant de les enregistrer.</string>
+    <string name="sc_auto">Enregistrer automatiquement les nouveaux produits bien lisibles sur cette photo</string>
+    <string name="sc_duplicate">Un produit similaire est déjà en stock</string>
+    <string name="sc_saved">Produits ajoutés : %1$d</string>
+</resources>

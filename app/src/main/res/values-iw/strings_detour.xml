@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="detour_unavailable">לא נמצא מסלול שעוקף את האזור שנבחר</string>
+    <string name="detour_clear">ביטול עקיפת האזור</string>
+    <string name="detour_reports">דיווחים על חסימות לאורך המסלול · %1$d</string>
+    <string name="detour_author_time">%1$s · מועד הדיווח %2$s</string>
+    <string name="detour_pick_report">דיווחים על חסימות</string>
+    <string name="detour_preview">השוואת מסלולים</string>
+    <string name="detour_radius">האזור לעקיפה · רדיוס %1$d מ׳</string>
+    <string name="detour_report_changed">הדיווח השתנה, פג תוקפו או הוסר.</string>
+    <string name="detour_result_only">מסלול חלופי %1$s</string>
+    <string name="detour_compare">מסלול מקורי %1$s · מסלול חלופי %2$s</string>
+    <string name="detour_caution">המסלול מבוסס על המפה שהורדתם. בדקו את מצב הדרך במהלך ההליכה.</string>
+    <string name="detour_apply">ניווט במסלול החלופי</string>
+    <string name="detour_avoid_here">לעקוף את הנקודה הזו</string>
+    <string name="detour_report_here">דיווח על חסימה</string>
+    <string name="detour_readiness_title">בדיקת מסלול הליכה ללא חיבור לאינטרנט</string>
+    <string name="detour_readiness_save_place">שמרו יעד במפה כדי לבדוק מסלול.</string>
+    <string name="detour_readiness_map">פתיחת המפה</string>
+    <string name="detour_origin">מוצא · %1$s</string>
+    <string name="detour_my_location">המיקום שלי</string>
+    <string name="detour_goal">יעד · %1$s</string>
+    <string name="detour_pick_goal">בחירת יעד</string>
+    <string name="detour_check_route">חישוב ללא חיבור לאינטרנט</string>
+    <string name="detour_readiness_no_fix">עדכנו את המיקום שלכם או בחרו נקודת מוצא ששמרתם.</string>
+    <string name="detour_readiness_no_map">המפות שהורדתם אינן מכסות את כל מסלול ההליכה.</string>
+    <string name="detour_readiness_tiles">קובצי ניתוב חסרים · %1$s</string>
+    <string name="detour_readiness_ready">המסלול חושב ללא אינטרנט · %1$s ברגל</string>
+    <string name="obstruction_window">יוצעו מעקפים במשך %1$d שעות מהדיווח הראשון.</string>
+    <string name="obstruction_until">הצעות למעקף עד %1$s</string>
+    <string name="obstruction_archive">בארכיון · אין עוד הצעות למעקף</string>
+    <string name="obstruction_recheck">הדיווח השתנה או פג תוקפו. בדקו את המעקף.</string>
+</resources>

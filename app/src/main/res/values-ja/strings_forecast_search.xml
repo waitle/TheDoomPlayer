@@ -1,0 +1,11 @@
+<resources>
+    <string name="fs_outage">停電</string>
+    <string name="fs_water">断水</string>
+    <string name="fs_flood">洪水</string>
+    <string name="fs_hike">登山</string>
+    <string name="fs_date_limit">期限内に使える量のみ計上した品目 %1$d件</string>
+    <string name="fs_other">その他の使用時間（時間／日）</string>
+    <string name="fs_time_limit">合計は1日24時間以内にしてください。</string>
+    <string name="fs_send">計算結果をAIに送る</string>
+    <string name="fs_prompt">最初に尽きるものと節約方法を教えてください。</string>
+</resources>

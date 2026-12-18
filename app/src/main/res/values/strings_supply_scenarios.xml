@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sf_title">Resource forecast</string>
+    <string name="sf_assumptions">Estimates use recorded supplies and daily use. Your changes here are for this estimate only.</string>
+    <string name="sf_days">About %1$s days</string>
+    <string name="sf_hours">About %1$s hr</string>
+    <string name="sf_unknown">Unknown</string>
+    <string name="sf_stock_result">%1$s · %2$s</string>
+    <string name="sf_missing_rates">Daily use missing for %1$d items</string>
+    <string name="sf_expired">%1$d items with expired or invalid dates excluded</string>
+    <string name="sf_power_result">Phone %1$d%% · %2$s</string>
+    <string name="sf_battery_unknown">Phone battery unknown</string>
+    <string name="sf_bank_result">Power bank · about %1$s full charges</string>
+    <string name="sf_people">People (adult equivalent)</string>
+    <string name="sf_activity">Activity multiplier</string>
+    <string name="sf_power_inputs">Power assumptions</string>
+    <string name="sf_power_assumptions">These are example drain rates. Adjust them for your phone and time spent using maps or communications.</string>
+    <string name="sf_idle" formatted="false">Standby drain (% per hour)</string>
+    <string name="sf_active" formatted="false">Active drain (% per hour)</string>
+    <string name="sf_active_hours">Active use (hours per day)</string>
+    <string name="sf_bank_wh">Power bank capacity (Wh)</string>
+    <string name="sf_phone_wh">Phone battery capacity (Wh)</string>
+    <string name="sf_efficiency" formatted="false">Charging efficiency (%)</string>
+    <string name="sc_title">Add from photo</string>
+    <string name="sc_hint">Photograph the Korean or English product label clearly. Check the name and date on the package before saving.</string>
+    <string name="sc_working">Reading label…</string>
+    <string name="sc_failed">Could not read this photo. Try another image.</string>
+    <string name="sc_empty">No product name or expiry date found.</string>
+    <string name="sc_no_date">No clearly marked expiry date found.</string>
+    <string name="sc_camera">Take photo</string>
+    <string name="sc_gallery">Choose photo</string>
+    <string name="sc_review">Review item</string>
+    <string name="sc_check_before_save">Check the name, quantity and date before saving.</string>
+    <string name="sf_measured">Use measured drain rates</string>
+</resources>

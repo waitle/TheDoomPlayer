@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="walk_estimate_steps">Estimación a partir de los pasos y el rumbo</string>
+    <string name="walk_estimate_uwb">Estimación a partir de los pasos, el rumbo y la distancia medida por UWB</string>
+    <string name="walk_estimate_radio">Estimación a partir de los pasos, el rumbo y la distancia medida por Bluetooth</string>
+    <string name="walk_estimate_conflict">Las mediciones de distancia difieren. Se muestra la estimación basada en la marcha.</string>
+    <string name="battery_profile_title">Duración de la batería de este teléfono</string>
+    <string name="battery_profile_screen_on">Pantalla encendida</string>
+    <string name="battery_profile_screen_off">Pantalla apagada</string>
+    <string name="battery_profile_saver">Pantalla encendida con ahorro de batería</string>
+    <string name="battery_profile_learning">%1$s · Recopilando datos de descarga</string>
+    <string name="battery_profile_charging">La medición se reanudará al terminar la carga.</string>
+    <string name="battery_profile_estimate">%1$s · Unas %2$d h %3$d min con la carga actual (%4$d mediciones)</string>
+    <string name="sat_role_plan">Asignación de funciones</string>
+    <string name="sat_role_plan_stale">%1$s · Sin información reciente del estado</string>
+    <string name="sat_role_plan_pending">%1$s · Pendiente de confirmar las funciones</string>
+    <string name="sat_role_plan_paused">%1$s · Algunas funciones están en pausa</string>
+    <string name="sat_role_plan_confirmed">%1$s · Funciones confirmadas</string>
+    <string name="sat_role_plan_suggest">Sugerir funciones</string>
+    <string name="sat_role_plan_empty">Las funciones asignadas y el estado reciente de los dispositivos no indican que hagan falta más funciones.</string>
+    <string name="sat_role_plan_add">%1$s · Añadir %2$s</string>
+    <string name="sat_role_plan_note">Se añaden funciones a los dispositivos emparejados. Para enviar una copia, usa el botón de copia de seguridad.</string>
+    <string name="sat_role_plan_apply">Aplicar asignaciones</string>
+    <string name="device_auto_assign">Relevo automático</string>
+    <string name="device_auto_hint">Distribuye la retransmisión, la vigilancia de balizas y la IA entre dispositivos autorizados. Tras 6 minutos sin noticias, puede tomar el relevo un equipo de reserva.</string>
+    <string name="device_standby">En espera · %1$s</string>
+    <string name="walk_corrected">Posición corregida con %1$d dispositivos</string>
+    <string name="walk_uwb_angle">Ángulo UWB respecto al teléfono · %1$.0f°</string>
+</resources>

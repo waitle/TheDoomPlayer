@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="detour_unavailable">Aucun itinéraire ne contourne la zone sélectionnée</string>
+    <string name="detour_clear">Ne plus éviter la zone</string>
+    <string name="detour_reports">Obstacles signalés sur cet itinéraire · %1$d</string>
+    <string name="detour_author_time">%1$s · Signalé le %2$s</string>
+    <string name="detour_pick_report">Signalements d’obstacles</string>
+    <string name="detour_preview">Comparer les itinéraires</string>
+    <string name="detour_radius">Zone à éviter · Rayon de %1$d m</string>
+    <string name="detour_report_changed">Le signalement a été modifié ou retiré, ou il a expiré.</string>
+    <string name="detour_result_only">Détour de %1$s</string>
+    <string name="detour_compare">Itinéraire initial %1$s · Détour %2$s</string>
+    <string name="detour_caution">Cet itinéraire utilise la carte téléchargée. Vérifiez l’état du chemin en cours de route.</string>
+    <string name="detour_apply">Suivre le détour</string>
+    <string name="detour_avoid_here">Éviter ce point</string>
+    <string name="detour_report_here">Signaler un obstacle</string>
+    <string name="detour_readiness_title">Tester un itinéraire à pied hors connexion</string>
+    <string name="detour_readiness_save_place">Enregistrez une destination sur la carte pour tester un itinéraire.</string>
+    <string name="detour_readiness_map">Ouvrir la carte</string>
+    <string name="detour_origin">Départ · %1$s</string>
+    <string name="detour_my_location">Ma position</string>
+    <string name="detour_goal">Arrivée · %1$s</string>
+    <string name="detour_pick_goal">Choisir une destination</string>
+    <string name="detour_check_route">Calculer hors connexion</string>
+    <string name="detour_readiness_no_fix">Actualisez votre position ou choisissez un point de départ enregistré.</string>
+    <string name="detour_readiness_no_map">Les cartes téléchargées ne couvrent pas tout le trajet à pied.</string>
+    <string name="detour_readiness_tiles">Fichiers de navigation manquants · %1$s</string>
+    <string name="detour_readiness_ready">Itinéraire calculé hors connexion · %1$s à pied</string>
+    <string name="obstruction_window">Détours proposés pendant %1$d h après le premier signalement.</string>
+    <string name="obstruction_until">Détours proposés jusqu’au %1$s</string>
+    <string name="obstruction_archive">Archivé · fin des suggestions</string>
+    <string name="obstruction_recheck">Signalement modifié ou expiré. Vérifiez le détour.</string>
+</resources>

@@ -61,7 +61,7 @@
     <string name="hg_sup_low">不足</string>
     <string name="hg_sup_water">水</string>
     <string name="hg_sup_food">食料</string>
-    <string name="hg_sup_days">%1$d日</string>
+    <string name="hg_sup_days">%1$s日</string>
     <string name="hg_sup_ok">期限間近・不足の品はありません。</string>
     <string name="hg_timer_done">終了</string>
     <string name="hg_timer_label">%1$d分タイマー</string>

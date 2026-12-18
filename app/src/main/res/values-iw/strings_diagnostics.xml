@@ -1,0 +1,12 @@
+<resources>
+    <string name="diag_title">אבחון המכשיר</string>
+    <string name="diag_sub">מיקום, לחץ, מצפן, מצלמה ובלוטות׳</string>
+    <string name="diag_missing">אין חיישן</string>
+    <string name="diag_no_signal">טרם התקבל אות</string>
+    <string name="diag_failed">המכשיר תפוס או שהבדיקה נכשלה</string>
+    <string name="diag_received">התקבל אות</string>
+    <string name="diag_camera">מצלמה אחורית</string>
+    <string name="diag_camera_hint">בדיקת פריים אחד ללא שמירת תמונה.</string>
+    <string name="diag_test">בדיקה</string>
+    <string name="diag_gps">±%1$d מ׳ · לפני %2$d ש׳</string>
+</resources>

@@ -42,6 +42,7 @@ interface LinkListener {
 
     /** 링크의 PHY가 바뀌어 사진 조각을 실을 수 있는지가 달라졌을 수 있다. */
     fun onLinkPhyChanged(linkId: String) {}
+    fun onLinkRssi(linkId: String, dbm: Int) {}
 
     /** 가장자리 방송으로 들은 RLNC 심볼([EdgeWire]). [BleTransport.setEdgeRx]를 켠 동안만 온다. */
     fun onEdgeSymbol(data: ByteArray) {}
@@ -149,12 +150,14 @@ class BleTransport(
         var legacyDevice: BluetoothDevice? = null
         var legacyAt = 0L
         var legacyRssi = 0f
+        var lastRssi: Int? = null
         var legacyFailures = 0
         var codedDevice: BluetoothDevice? = null
         var codedAt = 0L
         var codedFailures = 0
 
         fun heard(device: BluetoothDevice, coded: Boolean, rssi: Int, now: Long, freshMs: Long) {
+            if (rssi in -127..-1) lastRssi = rssi
             if (coded) {
                 codedDevice = device
                 codedAt = now
@@ -873,7 +876,12 @@ class BleTransport(
 
         override fun onReadRemoteRssi(gatt: BluetoothGatt, rssi: Int, status: Int) {
             if (status != BluetoothGatt.GATT_SUCCESS) return
-            handler.post { adjustPhy(link, rssi) }
+            handler.post {
+                if (links[link.id] === link && link.up && rssi in -127..-1) {
+                    listener.onLinkRssi(link.id, rssi)
+                    adjustPhy(link, rssi)
+                }
+            }
         }
 
         override fun onCharacteristicWrite(gatt: BluetoothGatt, characteristic: BluetoothGattCharacteristic, status: Int) {
@@ -1005,6 +1013,9 @@ class BleTransport(
     }
 
     /** 사진 조각을 실을 수 있는 링크: 연결되어 있고 Coded가 아닌(1M 이상) 링크. */
+    fun scanSignal(peer: String?): Int? =
+        seen[peer]?.takeIf { clock() - it.lastSeen in 0..30_000L }?.lastRssi
+
     fun isFastLink(linkId: String): Boolean = links[linkId]?.let { it.up && !it.coded } == true
 
     /**
@@ -1131,7 +1142,7 @@ class BleTransport(
                     link.inFlightSince != 0L && now - link.inFlightSince > WRITE_TIMEOUT_MS -> dropLink(link, close = true)
                     else -> pump(link)
                 }
-                if (link is ClientLink && link.up && links[link.id] === link && now - link.lastRssiPollAt >= com.magicconch.survival.power.PowerPolicy.meshRssiPollMs(power == Power.HIGH) && codedSupported) {
+                if (link is ClientLink && link.up && links[link.id] === link && now - link.lastRssiPollAt >= com.magicconch.survival.power.PowerPolicy.meshRssiPollMs(power == Power.HIGH) && (codedSupported || power == Power.HIGH)) {
                     link.lastRssiPollAt = now
                     runCatching { link.gatt?.readRemoteRssi() }
                 }

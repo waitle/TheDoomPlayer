@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="jr_short">الأقصر</string>
+    <string name="jr_supply">أولوية التزوّد</string>
+    <string name="jr_easy">جهد أقل</string>
+    <string name="jr_water_unknown">ماء · صلاحية الشرب مجهولة</string>
+    <string name="jr_transit">النقل</string>
+    <string name="jr_town">بلدة</string>
+    <string name="jr_flat">أرض مستوية · غير مؤكدة</string>
+    <string name="jr_gap">أطول مسافة بلا ماء %1$s</string>
+    <string name="jr_replan">إعادة التخطيط</string>
+    <string name="jr_required">سعة الماء للمجموعة عند توفر التزود · %1$s</string>
+    <string name="jr_return">نقطة الرجوع المقدرة في اليوم الأول · %1$s من البداية</string>
+    <string name="jr_partial">تنتهي الخطة قبل الوجهة.</string>
+    <string name="jr_dry">قد لا يكفي الماء أو سعة حمله.</string>
+    <string name="jr_late">وقت السير محدود بساعات النهار.</string>
+    <string name="jr_no_camp">لا يوجد موقع مبيت مقترح</string>
+    <string name="jr_food">قد ينفد الطعام قبل الوصول.</string>
+    <string name="jr_battery">قد ينفد الشحن قبل الوصول.</string>
+    <string name="jr_verify">قد تكون الخريطة قديمة. تحقق من إمكانية الوصول وجودة المياه وإذن المبيت.</string>
+    <string name="jr_water_use">استهلاك المجموعة المتوقع للماء · %1$s</string>
+    <string name="jr_night">مبيت محتمل</string>
+    <string name="jr_spares">خيارات أخرى</string>
+    <string name="jr_refill">تزود محتمل</string>
+    <string name="jr_exit">مخرج محتمل</string>
+    <string name="jr_detour">ذهاب وعودة +%1$s</string>
+    <string name="jr_offset">مسافة مباشرة %1$s · الوصول غير مؤكد</string>
+    <string name="jr_exclude">استبعاد</string>
+    <string name="jr_others">أماكن أخرى في هذا المقطع</string>
+    <string name="jr_same">مسار مطابق لخيار %1$s</string>
+</resources>

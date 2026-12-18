@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tf_auto_maps">Automatic map sync</string>
+    <string name="tf_auto_maps_hint">Enable on both devices. When Mesh reconnects, Wi-Fi Direct copies missing catalogue maps and routing files both ways. Transfers may use several GB. Existing files are kept.</string>
+</resources>

@@ -3,6 +3,9 @@ package com.magicconch.survival.power
 import com.magicconch.survival.beacon.BatteryState
 import com.magicconch.survival.data.Prefs
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -225,12 +228,45 @@ class PowerSaver(private val prefs: Prefs, battery: StateFlow<BatteryState>, sco
     /** 완전 검정 화면을 직접 켠 상태. 절전이 적용되는 동안에는 이 값과 상관없이 검정 화면을 쓴다. */
     val blackTheme: StateFlow<Boolean> = _blackTheme
 
-    /** 지금 절전이 적용 중인지. 화면·서비스는 이것만 보면 된다. */
-    val active: StateFlow<Boolean> = combine(_manual, _auto, battery) { m, a, b ->
-        PowerPolicy.isActive(m, a, b.percent, b.charging)
+    private val targetKey = "battery_time_target"
+    private val target = MutableStateFlow(BatteryTarget.decode(prefs.getString(targetKey), System.currentTimeMillis()))
+    private val clock = MutableStateFlow(System.currentTimeMillis())
+    internal val budget = combine(target, battery, clock) { goal, state, time ->
+        goal?.budget(time, state)
+    }.stateIn(scope, SharingStarted.Eagerly, target.value?.budget(clock.value, battery.value))
+
+    init {
+        scope.launch {
+            target.collectLatest { goal ->
+                if (goal == null) return@collectLatest
+                while (true) {
+                    val now = System.currentTimeMillis()
+                    clock.value = now
+                    val left = goal.until - now
+                    if (left !in 1..(goal.hours * BatteryTarget.HOUR_MS)) break
+                    delay(minOf(left, 60_000L))
+                }
+                if (target.compareAndSet(goal, null)) prefs.putString(targetKey, "")
+            }
+        }
+    }
+
+    internal fun setTarget(hours: Int?) {
+        require(hours == null || hours in BatteryTarget.choices)
+        if (target.value?.hours == hours) return
+        val now = System.currentTimeMillis()
+        val next = hours?.let { BatteryTarget(it, now + it * BatteryTarget.HOUR_MS) }
+        prefs.putString(targetKey, next?.encode().orEmpty())
+        clock.value = now
+        target.value = next
+    }
+
+    /** Manual, low-battery and time-target requests are independent. */
+    val active: StateFlow<Boolean> = combine(_manual, _auto, battery, budget) { m, a, b, goal ->
+        PowerPolicy.isActive(m, a, b.percent, b.charging) || goal?.save == true
     }.stateIn(
         scope, SharingStarted.Eagerly,
-        PowerPolicy.isActive(_manual.value, _auto.value, battery.value.percent, battery.value.charging),
+        PowerPolicy.isActive(_manual.value, _auto.value, battery.value.percent, battery.value.charging) || budget.value?.save == true,
     )
 
     val isActive: Boolean get() = active.value

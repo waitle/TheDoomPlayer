@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="team_title">Огляд групи</string>
+    <string name="team_sub">Карта, спільні запаси та історія</string>
+    <string name="team_map">Карта групи</string>
+    <string name="team_summary">Поділилися %1$d · Розрахунок на %2$d осіб</string>
+    <string name="team_publish">Поділитися запасами</string>
+    <string name="team_cleared">Спільні запаси вилучено з розрахунку</string>
+    <string name="team_timeline">Останні 72 години</string>
+    <string name="team_consent">У цей чат надійдуть назви, кількість, терміни придатності й добові витрати. Враховується лише останній список. Історія зберігається 72 години.</string>
+    <string name="team_rate">На людину за добу · %1$s</string>
+    <string name="team_pin">Додати збережене місце (необов’язково)</string>
+    <string name="team_limit">Виберіть менше товарів.</string>
+    <string name="team_clear">Вилучити з розрахунку</string>
+</resources>

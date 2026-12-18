@@ -43,4 +43,15 @@
     <string name="rt_arrived">Has llegado</string>
     <string name="rt_then">Luego</string>
     <string name="rt_follow">Seguir</string>
+    <string name="rt_from">Origen</string>
+    <string name="rt_to">Destino</string>
+    <string name="rt_choose_destination">Elige un destino</string>
+    <string name="rt_swap">Intercambiar origen y destino</string>
+    <string name="rt_search_place">Buscar lugares</string>
+    <string name="rt_pick_on_map">Elegir en el mapa</string>
+    <string name="rt_use_map_point">Usar este punto</string>
+    <string name="rt_start_guidance">Iniciar navegación</string>
+    <string name="rt_details">Pasos de la ruta</string>
+    <string name="rt_hide_steps">Ocultar pasos</string>
+    <string name="rt_search_again">Buscar de nuevo</string>
 </resources>

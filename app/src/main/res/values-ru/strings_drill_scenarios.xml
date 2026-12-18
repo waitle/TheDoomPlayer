@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drill_outage">Отключение света</string>
+    <string name="drill_quake_scene">Подземные толчки продолжаются. Из-за шума трудно говорить. Группе нужно снова собраться.</string>
+    <string name="drill_flood_scene" formatted="false">Вода перекрыла вход. Заряд телефона ниже 5 %.</string>
+    <string name="drill_lost_scene">Вы сбились с тропы после заката. Под ногами скользко, зарядить телефон негде.</string>
+    <string name="drill_need_food">Добавьте питьевую воду или еду с положительным остатком и действующим сроком годности.</string>
+    <string name="drill_local_waiting">Учебное сообщение · Ожидание связи · %1$s</string>
+    <string name="drill_which_coord">Какие координаты у первого места встречи?</string>
+    <string name="drill_which_qty">Сколько осталось этого запаса?</string>
+    <string name="drill_which_power">Какой инструмент, по расчёту приложения, расходует больше энергии?</string>
+</resources>

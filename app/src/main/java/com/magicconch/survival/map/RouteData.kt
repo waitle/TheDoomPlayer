@@ -5,15 +5,26 @@ import com.magicconch.survival.R
 import com.magicconch.survival.data.Downloads
 import com.magicconch.survival.data.Prefs
 import com.magicconch.survival.i18n.AppLocale
+import com.magicconch.survival.transfer.RoutingSegment
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.util.concurrent.atomic.AtomicReference
 
 /** 지도 형식. [BASIC] 은 보기·검색만, [ROUTABLE] 은 받은 지도마다 길찾기 데이터를 더 받는다. */
 enum class MapFormat { BASIC, ROUTABLE }
@@ -38,9 +49,12 @@ class RouteData(private val ctx: Context, private val prefs: Prefs, private val 
         /** assets/brouter 의 프로필을 바꾸면 올린다. 기기의 복사본을 새로 쓴다. */
         private const val PROFILE_VERSION = 1
         private val PROFILE_FILES = listOf("lookups.dat") + TravelMode.entries.map { it.profile + ".brf" }
+        private const val CACHED_ROUTES = 6
+        private const val MAX_CACHED_POINTS = 10_000
     }
 
     val segmentDir: File get() = File(ctx.getExternalFilesDir(null) ?: ctx.filesDir, "routing/segments4").also { it.mkdirs() }
+    internal val transferDir: File get() = File(segmentDir.parentFile, "transfer").also { it.mkdirs() }
     private val profileDir: File get() = File(ctx.filesDir, "brouter/profiles2")
 
     private val _format = MutableStateFlow(readFormat())
@@ -74,6 +88,36 @@ class RouteData(private val ctx: Context, private val prefs: Prefs, private val 
         return RouteSegments.tilesFor(h.minLat, h.minLon, h.maxLat, h.maxLon)
     }
 
+    internal fun segmentsForTransfer(map: File): List<File> = tilesOf(map).map(::file).filter(File::isFile)
+
+    internal fun hasSegment(name: String): Boolean = RoutingSegment.validName(name) && File(segmentDir, name).isFile
+
+    internal suspend fun receiveSegment(mapName: String, name: String, staged: File): Boolean {
+        val request = currentCoroutineContext()
+        if (!RoutingSegment.validName(name)) return false
+        val tile = name.substringBeforeLast('.')
+        val lookupVersion = ctx.assets.open("brouter/lookups.dat").bufferedReader().useLines { lines ->
+            lines.firstOrNull { it.startsWith("---lookupversion:") }?.substringAfter(':')?.trim()?.toIntOrNull()
+        } ?: return false
+        if (!RoutingSegment.validFile(staged, lookupVersion)) { staged.delete(); return false }
+        return synchronized(this) {
+            request.ensureActive()
+            val map = maps.installed.value.firstOrNull { it.name == mapName }
+            if (map == null || tile !in tilesOf(map)) return@synchronized false
+            val destination = file(tile)
+            if (destination.isFile) { staged.delete(); return@synchronized true }
+            if (!runCatching { java.nio.file.Files.move(staged.toPath(), destination.toPath()) }.isSuccess) return@synchronized false
+            val download = prefs.getLong(key(tile))
+            if (download >= 0) Downloads.cancel(ctx, download)
+            prefs.putLong(key(tile), -1L)
+            part(tile).delete()
+            failed.remove(tile)
+            _version.update { it + 1 }
+            refresh()
+            true
+        }
+    }
+
     /**
      * 형식을 바꾼다. 길찾기 지도로 바꾸면 받은 지도의 칸을 받기 시작하고,
      * 기본 지도로 바꾸면 받은 칸을 모두 지운다(지도 파일은 그대로).
@@ -95,7 +139,7 @@ class RouteData(private val ctx: Context, private val prefs: Prefs, private val 
                 prefs.putLong(key(tile), -1L)
                 f.delete()
             }
-            _version.value++
+            _version.update { it + 1 }
             refresh()
         }
     }
@@ -133,7 +177,7 @@ class RouteData(private val ctx: Context, private val prefs: Prefs, private val 
                 Downloads.query(ctx, prefs.getLong(key(tile)))?.let { running[tile] = it }
             }
         }
-        if (changed) _version.value++
+        if (changed) _version.update { it + 1 }
         _coverage.value = byMap.mapValues { (_, tiles) ->
             val busy = tiles.mapNotNull { running[it] }
             RouteCoverage(
@@ -195,26 +239,94 @@ class RouteData(private val ctx: Context, private val prefs: Prefs, private val 
     }
 
     /** 앱에 든 프로필을 길찾기 엔진이 읽을 수 있는 파일로 꺼내 둔다. */
-    private fun profiles(): File {
+    private val profiles by lazy {
         val dir = profileDir
         if (prefs.getLong(PROFILE_VERSION_KEY) != PROFILE_VERSION.toLong() || PROFILE_FILES.any { !File(dir, it).isFile }) {
             dir.mkdirs()
             for (name in PROFILE_FILES) ctx.assets.open("brouter/$name").use { i -> File(dir, name).outputStream().use { o -> i.copyTo(o) } }
             prefs.putLong(PROFILE_VERSION_KEY, PROFILE_VERSION.toLong())
         }
-        return dir
+        dir
     }
 
-    private val router by lazy { OfflineRouter(segmentDir, profiles()) }
-    private val routeLock = Any()
+    private data class RouteQuery(
+        val from: LatLong,
+        val to: LatLong,
+        val mode: TravelMode,
+        val avoid: LatLong?,
+        val alternative: Int,
+        val version: Int,
+    )
+
+    private val routeLock = Mutex()
+    private val activeRoute = AtomicReference<Job?>()
+    private val routeCache = object : LinkedHashMap<RouteQuery, RouteOutcome.Found>(CACHED_ROUTES, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<RouteQuery, RouteOutcome.Found>?) = size > CACHED_ROUTES
+    }
 
     /** [from] 에서 [to] 까지 길을 찾는다. 앞서 찾던 것은 멈춘다. */
-    suspend fun route(from: LatLong, to: LatLong, mode: TravelMode): RouteOutcome = withContext(Dispatchers.IO) {
-        router.cancel()
-        synchronized(routeLock) {
-            runCatching { router.route(from, to, mode) }.getOrElse { RouteOutcome.NotFound(it.message.orEmpty()) }
+    suspend fun route(from: LatLong, to: LatLong, mode: TravelMode, avoid: LatLong? = null): RouteOutcome = coroutineScope {
+        ensureActive()
+        val request = coroutineContext.job
+        activeRoute.getAndSet(request)?.cancel()
+        try {
+            routeLock.withLock { findRoute(from, to, mode, avoid, timeoutMs = 60_000L) }
+        } finally {
+            activeRoute.compareAndSet(request, null)
         }
     }
 
-    fun cancelRoute() = router.cancel()
+    /** A readiness test does not interrupt guidance, including when both panes are visible. */
+    internal suspend fun checkWalkingRoute(from: LatLong, to: LatLong): RouteOutcome = previewRoute(from, to, TravelMode.WALK)
+
+    internal suspend fun previewRoute(from: LatLong, to: LatLong, mode: TravelMode, avoid: LatLong? = null): RouteOutcome =
+        findRoute(from, to, mode, avoid, timeoutMs = 20_000L)
+
+    internal suspend fun backupRoute(route: Route, avoid: LatLong? = null): BackupRoute? = try {
+        runRouter { backupRoute(route, avoid) }
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (_: Exception) {
+        null
+    }
+
+    /** Journey searches have independent cancellation so ongoing navigation remains active. */
+    internal suspend fun journeyRoute(
+        start: LatLong, end: LatLong, alternative: Int, avoid: LatLong?,
+    ): RouteOutcome = findRoute(start, end, TravelMode.WALK, avoid,
+        timeoutMs = if (alternative == 0) 90_000L else 35_000L, alternative = alternative)
+
+    private suspend fun findRoute(
+        from: LatLong,
+        to: LatLong,
+        mode: TravelMode,
+        avoid: LatLong?,
+        timeoutMs: Long,
+        alternative: Int = 0,
+    ): RouteOutcome {
+        currentCoroutineContext().ensureActive()
+        val query = RouteQuery(from, to, mode, avoid, alternative, _version.value)
+        synchronized(routeCache) { routeCache[query] }?.let { return it }
+        val outcome = try {
+            runRouter { route(from, to, mode, timeoutMs, avoid, alternative) }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (failure: Exception) {
+            RouteOutcome.NotFound(failure.message.orEmpty())
+        }
+        if (outcome is RouteOutcome.Found && outcome.route.points.size <= MAX_CACHED_POINTS && query.version == _version.value) {
+            synchronized(routeCache) { routeCache[query] = outcome }
+        }
+        return outcome
+    }
+
+    private suspend fun <T> runRouter(search: OfflineRouter.() -> T): T = withContext(Dispatchers.IO) {
+        val worker = OfflineRouter(segmentDir, profiles)
+        suspendCancellableCoroutine { continuation ->
+            continuation.invokeOnCancellation { worker.cancel() }
+            if (continuation.isActive) continuation.resumeWith(runCatching { worker.search() })
+        }
+    }
+
+    fun cancelRoute() { activeRoute.getAndSet(null)?.cancel() }
 }

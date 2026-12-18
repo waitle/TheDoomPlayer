@@ -1,0 +1,12 @@
+<resources>
+    <string name="diag_title">تشخيص الجهاز</string>
+    <string name="diag_sub">الموقع والضغط والبوصلة والكاميرا والبلوتوث</string>
+    <string name="diag_missing">لا يوجد مستشعر</string>
+    <string name="diag_no_signal">لا توجد إشارة بعد</string>
+    <string name="diag_failed">الجهاز مشغول أو فشل الفحص</string>
+    <string name="diag_received">تم استقبال إشارة</string>
+    <string name="diag_camera">الكاميرا الخلفية</string>
+    <string name="diag_camera_hint">فحص إطار واحد دون حفظ الصورة.</string>
+    <string name="diag_test">فحص</string>
+    <string name="diag_gps">±%1$d م · قبل %2$d ث</string>
+</resources>

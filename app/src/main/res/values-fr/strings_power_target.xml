@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="power_target">Objectif d’autonomie</string>
+    <string name="power_target_hint">Si l’autonomie est insuffisante, les mises à jour GPS, l’activité Bluetooth et la longueur des réponses de l’IA sont réduites. Désactivez l’objectif pour rétablir les réglages précédents.</string>
+    <string name="power_target_budget">Jusqu’au %1$s · consommation cible de %2$.2f%% par heure au maximum</string>
+    <string name="power_target_charging">Charge en cours. L’objectif reprendra après débranchement.</string>
+    <string name="power_target_learning">Économie de batterie active pendant la mesure de la consommation.</string>
+    <string name="power_target_saving">Économie de batterie active. Une recharge peut être nécessaire avant la fin prévue.</string>
+    <string name="power_target_on_track">L’autonomie estimée couvre l’objectif.</string>
+</resources>

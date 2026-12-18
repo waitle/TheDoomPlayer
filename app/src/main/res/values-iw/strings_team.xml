@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="team_title">סקירת הקבוצה</string>
+    <string name="team_sub">מפה, מלאי משותף והיסטוריה</string>
+    <string name="team_map">מפת הקבוצה</string>
+    <string name="team_summary">%1$d שיתפו · חישוב עבור %2$d אנשים</string>
+    <string name="team_publish">שיתוף מלאי</string>
+    <string name="team_cleared">המלאי המשותף הוסר</string>
+    <string name="team_timeline">72 השעות האחרונות</string>
+    <string name="team_consent">שמות הפריטים שנבחרו, הכמויות, התוקף והצריכה היומית ישותפו בחדר זה. רק הרשימה האחרונה נספרת. ההיסטוריה נשמרת ל־72 שעות.</string>
+    <string name="team_rate">לאדם ביום · %1$s</string>
+    <string name="team_pin">צירוף מקום שמור (אופציונלי)</string>
+    <string name="team_limit">יש לבחור פחות פריטים.</string>
+    <string name="team_clear">הסרה מהסכום</string>
+</resources>

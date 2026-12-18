@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="detour_unavailable">找不到避开所选区域的路线</string>
+    <string name="detour_clear">取消避让</string>
+    <string name="detour_reports">沿途路障报告 · %1$d 条</string>
+    <string name="detour_author_time">%1$s · 报告时间 %2$s</string>
+    <string name="detour_pick_report">路障报告</string>
+    <string name="detour_preview">比较路线</string>
+    <string name="detour_radius">避让区域 · 半径 %1$d 米</string>
+    <string name="detour_report_changed">该报告已更新、过期或撤回。</string>
+    <string name="detour_result_only">绕行路线 %1$s</string>
+    <string name="detour_compare">原路线 %1$s · 绕行路线 %2$s</string>
+    <string name="detour_caution">此路线根据已下载的地图计算。请留意沿途的实际通行情况。</string>
+    <string name="detour_apply">采用绕行路线</string>
+    <string name="detour_avoid_here">避开此处</string>
+    <string name="detour_report_here">报告路障</string>
+    <string name="detour_readiness_title">测试离线步行路线</string>
+    <string name="detour_readiness_save_place">在地图上保存目的地后即可测试路线。</string>
+    <string name="detour_readiness_map">打开地图</string>
+    <string name="detour_origin">起点 · %1$s</string>
+    <string name="detour_my_location">我的位置</string>
+    <string name="detour_goal">终点 · %1$s</string>
+    <string name="detour_pick_goal">选择目的地</string>
+    <string name="detour_check_route">离线计算</string>
+    <string name="detour_readiness_no_fix">更新当前位置，或选择已保存的起点。</string>
+    <string name="detour_readiness_no_map">已下载的地图未覆盖整段步行路线。</string>
+    <string name="detour_readiness_tiles">缺少路径规划数据 · %1$s</string>
+    <string name="detour_readiness_ready">离线路线已算出 · 步行 %1$s</string>
+    <string name="obstruction_window">首次报告后 %1$d 小时内提供绕行建议。</string>
+    <string name="obstruction_until">绕行建议截至 %1$s</string>
+    <string name="obstruction_archive">已归档 · 停止建议绕行</string>
+    <string name="obstruction_recheck">报告已更改或过期，请检查绕行路线。</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_title">شبکه مش</string>
+    <string name="network_sub">دستگاه‌های نزدیک، رله و تحویل</string>
+    <string name="network_me">این دستگاه</string>
+    <string name="network_unknown">دستگاه تأییدنشده</string>
+    <string name="network_seen">آخرین دریافت %1$d ثانیه پیش</string>
+    <string name="network_relay">بسته‌های صف رله در پیوندهای فعلی</string>
+    <string name="network_receipts">نرخ دریافت پیام‌های خصوصی ذخیره‌شده</string>
+    <string name="network_wait">%1$s · در حال درخواست وضعیت</string>
+    <string name="network_timeout">%1$s · بدون پاسخ</string>
+    <string name="network_direct">پیوند مستقیم تأیید شد</string>
+    <string name="network_no_direct">پیوند مستقیم تأیید نشده است</string>
+</resources>

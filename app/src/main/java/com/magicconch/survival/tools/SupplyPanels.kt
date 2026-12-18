@@ -187,7 +187,7 @@ internal fun GroupCard(g: SupplyGroup, f: SupplyFormula, soon: Long, expanded: B
     // 묶음 전체로 본다: 한 묶음이 바닥나도 다른 묶음이 남아 있으면 부족이 아니다.
     val anyLow = g.total <= g.items.maxOf { it.minQty }
     val expired = firstDays != null && firstDays < 0
-    val days = g.items.mapNotNull { SupplyMath.daysOfSupply(it, f) }.takeIf { it.isNotEmpty() }?.sum()
+    val days = SupplyMath.categoryDays(g.items, f).firstOrNull()?.second
     val shape = RoundedCornerShape(16.dp)
     Card(Modifier.fillMaxWidth().clip(shape).combinedClickable(onClick = onClick, onLongClick = onLongClick), shape = shape,
         colors = CardDefaults.cardColors(containerColor = when {

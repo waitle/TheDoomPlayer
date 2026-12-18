@@ -1,0 +1,6 @@
+<resources>
+    <string name="route_alternate">Запасной путь</string>
+    <string name="route_alternate_result">Запасной путь · %1$s · совпадает на %2$d%%</string>
+    <string name="route_no_alternate">Не удалось найти достаточно отличающийся путь.</string>
+    <string name="route_move_retry">Вы переместились. Снова откройте запасной путь.</string>
+</resources>

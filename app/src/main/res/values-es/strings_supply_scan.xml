@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_batch_hint">Fotografía el nombre, la cantidad y la caducidad de cada producto. Revisa los datos dudosos antes de guardar.</string>
+    <string name="sc_auto">Guardar automáticamente los productos nuevos y legibles de esta foto</string>
+    <string name="sc_duplicate">Ya hay un producto similar</string>
+    <string name="sc_saved">Productos añadidos: %1$d</string>
+</resources>

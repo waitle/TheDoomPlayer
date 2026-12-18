@@ -1,0 +1,12 @@
+<resources>
+    <string name="diag_title">Diagnóstico</string>
+    <string name="diag_sub">GPS, presión, brújula, cámara y Bluetooth</string>
+    <string name="diag_missing">Sin sensor</string>
+    <string name="diag_no_signal">Aún sin señal</string>
+    <string name="diag_failed">Dispositivo ocupado o prueba fallida</string>
+    <string name="diag_received">Señal recibida</string>
+    <string name="diag_camera">Cámara trasera</string>
+    <string name="diag_camera_hint">Se comprueba un fotograma sin guardarlo.</string>
+    <string name="diag_test">Probar</string>
+    <string name="diag_gps">±%1$d m · hace %2$d s</string>
+</resources>

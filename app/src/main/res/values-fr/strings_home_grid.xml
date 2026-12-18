@@ -61,7 +61,7 @@
     <string name="hg_sup_low">Manquants</string>
     <string name="hg_sup_water">Eau</string>
     <string name="hg_sup_food">Nourriture</string>
-    <string name="hg_sup_days">%1$d j</string>
+    <string name="hg_sup_days">%1$s j</string>
     <string name="hg_sup_ok">Rien de périmé ni de manquant.</string>
     <string name="hg_timer_done">Terminé</string>
     <string name="hg_timer_label">Minuteur %1$d min</string>

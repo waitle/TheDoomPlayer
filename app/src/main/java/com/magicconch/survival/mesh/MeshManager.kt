@@ -17,6 +17,8 @@ import com.magicconch.survival.R
 import com.magicconch.survival.SurvivalApp
 import com.magicconch.survival.i18n.localized
 import com.magicconch.survival.power.PowerPolicy
+import com.magicconch.survival.transfer.MapSync
+import com.magicconch.survival.transfer.MapNegotiation
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.drop
@@ -116,11 +118,34 @@ class MeshManager(private val app: SurvivalApp) : LinkListener, MeshEngineListen
         var peerChallenge: ByteArray? = null
         var proofRead = false
         var provenRoomId: String? = null
+        var maps = MapNegotiation()
+        var signal: Int? = null
+        var signalAt = 0L
+        val relayedTo = mutableMapOf<String, Long>()
         var helloSent = false
         var lastHeard = 0L
     }
 
-    private val links = HashMap<String, LinkInfo>()
+    private val links = LinkedHashMap<String, LinkInfo>()
+    private val _network = MutableStateFlow(NetworkSnapshot())
+    internal val network: StateFlow<NetworkSnapshot> = _network
+
+    override fun onLinkRssi(linkId: String, dbm: Int) {
+        val info = links[linkId] ?: return
+        info.signal = dbm
+        info.signalAt = clock()
+        publishNetwork()
+    }
+
+    private fun publishNetwork() {
+        val now = clock()
+        val direct = links.filterValues { it.greeted }
+        _network.value = NetworkSnapshot(direct.map { (id, link) ->
+            val room = link.provenRoomId?.let(engine::room)
+            val dbm = link.signal?.takeIf { now - link.signalAt in 0..30_000L } ?: transport.scanSignal(link.ephemeral)
+            NetworkPeer(room?.id, room?.displayName, dbm, transport.isFastLink(id), link.lastHeard)
+        }, direct.map { (_, link) -> direct.keys.map { link.relayedTo[it] ?: 0L } })
+    }
 
     private lateinit var edge: EdgeHub
     private var edgeRx = false
@@ -187,6 +212,8 @@ class MeshManager(private val app: SurvivalApp) : LinkListener, MeshEngineListen
     fun stopRadio() = post {
         if (!radioOn) return@post
         radioOn = false
+        app.transfer.stopAutomatic()
+        handler.removeCallbacks(boardSync)
         transport.stop()
         links.clear()
         saveRelayNow()
@@ -196,7 +223,10 @@ class MeshManager(private val app: SurvivalApp) : LinkListener, MeshEngineListen
     fun setUiActive(active: Boolean) = post {
         // 화면 전환 때 새 화면이 먼저 시작되고 옛 화면이 나중에 끝나므로 수를 센다.
         uiUsers = (uiUsers + if (active) 1 else -1).coerceAtLeast(0)
-        if (radioOn) transport.setPower(powerMode())
+        if (radioOn) {
+            transport.setPower(powerMode())
+            if (active) publishNetwork()
+        }
     }
 
     fun setActiveRoom(roomId: String?) = post {
@@ -219,6 +249,11 @@ class MeshManager(private val app: SurvivalApp) : LinkListener, MeshEngineListen
 
     fun sendText(roomId: String, text: String) = post { engine.sendText(roomId, text) }
 
+    internal fun sendFamilyPlan(roomId: String, plan: FamilyBundle, result: (Boolean) -> Unit) =
+        queueAttachment(result) { engine.sendFamilyPlan(roomId, plan) }
+
+    internal fun confirmFamilySave(roomId: String, planId: String) = post { engine.confirmFamilySave(roomId, planId) }
+
     /** Keep acoustic link access on the same thread as BLE and the relay store. */
     suspend fun acousticPacket(messageId: String): ByteArray? = kotlinx.coroutines.suspendCancellableCoroutine { reply ->
         handler.post {
@@ -237,11 +272,18 @@ class MeshManager(private val app: SurvivalApp) : LinkListener, MeshEngineListen
             })
         }
     }
-    fun sendLocation(roomId: String, lat: Double, lon: Double) = post { engine.sendLocation(roomId, lat, lon) }
-    fun sendPlace(roomId: String, name: String, type: String, lat: Double, lon: Double) =
-        post { engine.sendPlace(roomId, name, type, lat, lon) }
-    fun sendRoute(roomId: String, name: String, points: List<Pair<Double, Double>>) =
-        post { engine.sendRoute(roomId, name, points) }
+    internal fun sendLocation(roomId: String, lat: Double, lon: Double, stamp: LocationStamp? = null) =
+        post { engine.sendLocation(roomId, lat, lon, stamp?.wireText().orEmpty()) }
+    fun sendPlace(roomId: String, name: String, type: String, lat: Double, lon: Double, onQueued: ((Boolean) -> Unit)? = null) =
+        queueAttachment(onQueued) { engine.sendPlace(roomId, name, type, lat, lon) }
+
+    fun sendRoute(roomId: String, name: String, points: List<Pair<Double, Double>>, onQueued: ((Boolean) -> Unit)? = null) =
+        queueAttachment(onQueued) { engine.sendRoute(roomId, name, points) }
+
+    private fun queueAttachment(onQueued: ((Boolean) -> Unit)?, send: () -> ChatMessage?) = post {
+        val queued = if (onQueued == null) send() != null else runCatching { send() != null }.getOrDefault(false)
+        if (onQueued != null) mainHandler.post { onQueued(queued) }
+    }
     /**
      * 사진을 조각으로 보낸다. 지금 1M PHY(Coded가 아닌) 링크가 하나도 없으면 보내지 않는다.
      * 결과는 메인 스레드에서 [onResult]로 알린다.
@@ -285,7 +327,10 @@ class MeshManager(private val app: SurvivalApp) : LinkListener, MeshEngineListen
 
     /** 위성 제어·보고를 1:1 방으로 보낸다. */
     fun sendSatellite(roomId: String, body: ByteArray, ttl: Int = MeshEngine.SATELLITE_TTL, ephemeral: Boolean = false) = post {
-        if (::engine.isInitialized) engine.sendSatellite(roomId, body, ttl, ephemeral)
+        if (::engine.isInitialized) {
+            val sent = engine.sendSatellite(roomId, body, ttl, ephemeral)
+            if (!sent) android.util.Log.d("ConchLink", "satellite packet not queued")
+        }
     }
 
     /**
@@ -360,6 +405,7 @@ class MeshManager(private val app: SurvivalApp) : LinkListener, MeshEngineListen
     /** 이 기기에서만 메시지 하나를 지운다. 상대에게는 아무것도 보내지 않는다. */
     fun deleteMessage(roomId: String, messageId: String) = post { engine.deleteMessage(roomId, messageId) }
     fun deleteRoom(roomId: String) = post {
+        engine.room(roomId)?.let { app.transfer.approveMaps(it, false) }
         engine.deleteRoom(roomId)
         unread.remove(roomId)
         publishAllMessages()
@@ -624,6 +670,7 @@ class MeshManager(private val app: SurvivalApp) : LinkListener, MeshEngineListen
 
     override fun onLinkDown(linkId: String) {
         links.remove(linkId)
+        links.values.forEach { it.relayedTo.remove(linkId) }
         router.linkDown(linkId)
         triedLinks.remove(linkId)
         if (linkId == hostLink) {
@@ -649,7 +696,19 @@ class MeshManager(private val app: SurvivalApp) : LinkListener, MeshEngineListen
             val reader = ByteReader(frame)
             when (val type = reader.u8()) {
                 LinkFrame.HELLO -> onHello(linkId, reader)
-                LinkFrame.AUTH -> onLinkProof(sender, reader)
+                LinkFrame.AUTH -> onLinkProof(linkId, sender, reader)
+                LinkFrame.MAP_SYNC -> {
+                    val room = sender.provenRoomId?.let(engine::room) ?: return@post
+                    val challenge = sender.peerChallenge ?: return@post
+                    val round = when (reader.remaining) {
+                        32 -> 0
+                        36 -> reader.u32()
+                        else -> return@post
+                    }
+                    if (!MapSync.verified(room, sender.challenge, challenge, reader.rest(), round)) return@post
+                    sender.maps.accept(round)
+                    negotiateMaps(linkId, sender, room)
+                }
                 LinkFrame.PAIR -> onPairFrame(linkId, reader.rest())
                 LinkFrame.PACKET, LinkFrame.INV, LinkFrame.WANT -> router.onFrame(linkId, type, reader)
                 LinkFrame.EDGE -> if (edgeRx && sender.greeted && edgeToken(linkId)) {
@@ -718,7 +777,7 @@ class MeshManager(private val app: SurvivalApp) : LinkListener, MeshEngineListen
         if (!info.greeted) {
             info.greeted = true
             router.linkUp(linkId)
-            if (boardReady) board.announce()
+            scheduleBoardSync()
         }
         if (guestSecret != null) tryNextHost()
     }
@@ -730,7 +789,7 @@ class MeshManager(private val app: SurvivalApp) : LinkListener, MeshEngineListen
         MeshCrypto.hkdf(room.key, "mc-link-proof-key-v1".toByteArray()), transcript,
     ).copyOf(16)
 
-    private fun onLinkProof(info: LinkInfo, reader: ByteReader) {
+    private fun onLinkProof(linkId: String, info: LinkInfo, reader: ByteReader) {
         val peer = info.peerChallenge ?: return
         if (info.proofRead || reader.remaining < 1 || peer.contentEquals(info.challenge)) return
         info.proofRead = true
@@ -743,12 +802,71 @@ class MeshManager(private val app: SurvivalApp) : LinkListener, MeshEngineListen
             tags.any { java.security.MessageDigest.isEqual(expected, it) }
         }
         info.provenRoomId = match?.id
+        android.util.Log.i("ConchLink", "peer proof matched=${match != null}")
+        publishNetwork()
+        if (match != null && (match.id == app.prefs.getString("sat_owner") || match.id in app.prefs.getSet("sat_owned"))) {
+            mainHandler.post { app.satellite.peerConnected(match.id, match.peerPub) }
+        }
+        if (match != null) negotiateMaps(linkId, info, match)
+    }
+
+    fun offerMaps(roomId: String) = post {
+        if (!radioOn) return@post
+        val room = engine.room(roomId) ?: return@post
+        links.filterValues { it.provenRoomId == roomId }.forEach { (id, info) ->
+            info.maps = info.maps.rearm()
+            negotiateMaps(id, info, room)
+        }
+    }
+
+    internal fun pauseMaps(roomId: String) = post {
+        links.values.filter { it.provenRoomId == roomId }.forEach { it.maps.stop() }
+    }
+
+    private fun negotiateMaps(linkId: String, info: LinkInfo, room: Room) {
+        val peer = info.peerChallenge ?: return
+        val maps = info.maps
+        if (!radioOn || !maps.waiting || !app.transfer.canSync(room)) return
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (maps.shouldOffer(now)) {
+            val tag = MapSync.proof(room, info.challenge, peer, maps.round)
+            val offer = ByteWriter().u8(LinkFrame.MAP_SYNC)
+            if (maps.round > 0) offer.u32(maps.round)
+            if (transport.send(linkId, offer.bytes(tag).toByteArray())) maps.offered(now)
+        }
+        if (maps.ready) {
+            val host = engine.identity.publicHex < (room.peerPub ?: return)
+            val code = MapSync.code(room, info.challenge, peer, host, maps.round)
+            val started = app.transfer.syncMaps(room, code, host) { retryable, success ->
+                post {
+                    if (links[linkId] !== info || info.maps !== maps) return@post
+                    maps.finish(retryable, success)
+                    if (maps.waiting) {
+                        app.transfer.awaitMapReconnect(room.id)
+                        android.util.Log.i("MapSync", "Retry pending, attempt ${maps.round}")
+                        handler.postDelayed({
+                            if (links[linkId] === info) engine.room(room.id)?.let { negotiateMaps(linkId, info, it) }
+                        }, 4_000L)
+                    }
+                }
+            }
+            if (started) maps.started()
+        }
     }
 
     // ---------- 엔진 이벤트 ----------
 
     override fun onBoard(room: Room, peer: String, bytes: ByteArray) {
         if (boardReady) board.receive(room, peer, bytes)
+    }
+
+    private val boardSync = Runnable { post { scheduleBoardSync() } }
+
+    private fun scheduleBoardSync() {
+        if (!boardReady || !radioOn || links.values.none { it.greeted }) return
+        handler.removeCallbacks(boardSync)
+        val wait = board.announce()
+        if (wait > 0) handler.postDelayed(boardSync, wait)
     }
 
     override fun onRoomsChanged() {
@@ -798,6 +916,8 @@ class MeshManager(private val app: SurvivalApp) : LinkListener, MeshEngineListen
 
     private fun publishStatus(ready: Boolean = _status.value.ready) {
         val identity = if (::engine.isInitialized) engine.identity else null
+        if (identity != null && (_network.subscriptionCount.value > 0 || links.isEmpty() ||
+                _network.value.peers.size != links.size)) publishNetwork()
         _status.value = _status.value.copy(
             enabled = radioOn,
             links = links.values.count { it.greeted },
@@ -846,7 +966,10 @@ class MeshManager(private val app: SurvivalApp) : LinkListener, MeshEngineListen
                             now - info.lastHeard > PowerPolicy.meshLinkSilenceMs(saver) -> {
                                 transport.disconnect(id)
                             }
-                            info.greeted -> sendHello(id)
+                            info.greeted -> {
+                                sendHello(id)
+                                info.provenRoomId?.let(engine::room)?.let { negotiateMaps(id, info, it) }
+                            }
                         }
                     }
                     publishStatus()
@@ -862,7 +985,7 @@ class MeshManager(private val app: SurvivalApp) : LinkListener, MeshEngineListen
                 router.tick()
                 if (boardReady) {
                     board.prune()
-                    if (radioOn && links.isNotEmpty()) board.announce()
+                    scheduleBoardSync()
                 }
                 if (radioOn) {
                     val now = clock()
@@ -917,6 +1040,8 @@ class MeshManager(private val app: SurvivalApp) : LinkListener, MeshEngineListen
             if (sos) ctx.getString(R.string.ms_notify_sos_title, message.senderNick)
             else ctx.getString(R.string.ms_notify_title, room.displayName, message.senderNick)
         val body = when {
+            message.kind == MessageKind.FAMILY_PLAN -> ctx.getString(R.string.tool_family)
+            message.kind == MessageKind.FAMILY_SAVED -> ctx.getString(R.string.family_saved)
             message.kind == MessageKind.IMAGE && message.text.isBlank() -> ctx.getString(R.string.ms_notify_photo)
             message.kind == MessageKind.VOICE -> ctx.getString(R.string.vm_notify, message.text)
             message.lat != null && message.text.isBlank() -> ctx.getString(R.string.ms_notify_location)
@@ -956,6 +1081,10 @@ class MeshManager(private val app: SurvivalApp) : LinkListener, MeshEngineListen
                 linkCarries = { id, type -> type != MeshPacket.TYPE_PHOTO || transport.isFastLink(id) },
                 onSeen = { edge.markKnown(it) },
                 verifiedLink = { id -> links[id]?.provenRoomId?.let(engine::room) != null },
+                onDiscarded = { engine.onDiscarded(it) },
+                onRelay = { from, to ->
+                    links[from]?.relayedTo?.let { counters -> counters[to] = (counters[to] ?: 0L) + 1 }
+                },
             )
             transport.setEdgeRx(edgeRx)
             try {
@@ -968,6 +1097,8 @@ class MeshManager(private val app: SurvivalApp) : LinkListener, MeshEngineListen
                 android.util.Log.e(TAG, "Cannot load situation board", it)
             }.isSuccess
             storage.loadRelay()?.let(router::restore)
+            val queued = router.storedMessageIds()
+            engine.reconcilePending { it in queued }
             publishAllMessages()
             publishRooms()
             publishStatus(ready = true)

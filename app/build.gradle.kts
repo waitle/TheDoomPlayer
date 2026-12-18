@@ -2,22 +2,29 @@ import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
 }
 
+val releaseVersion = Properties().apply {
+    load(providers.fileContents(rootProject.layout.projectDirectory.file("scripts/release-version.properties")).asText.get().reader())
+}
+val androidNdkVersion = "29.0.14206865"
+
 android {
     namespace = "com.magicconch.survival"
-    compileSdk = 36
+    compileSdk = 37
+    // Snapdragon 가속 백엔드와 같은 NDK로 빌드한다. r29는 16KB 페이지 정렬을 기본으로 사용한다.
+    ndkVersion = androidNdkVersion
 
     defaultConfig {
         // Play 에 올라가는 패키지 이름. 코드 패키지(namespace)와 따로 간다. 바꾸면 res/xml/shortcuts.xml 의 targetPackage 도 같이 바꾼다.
         applicationId = "cc.notepads.magicconch"
         minSdk = 29
         targetSdk = 36
-        versionCode = 1
-        // 릴리스는 scripts/release.sh 가 앞 두 자리에 versionCode 를 붙여 "0.2.<versionCode>" 로 바꾼다.
-        versionName = "0.2.0"
+        versionCode = providers.gradleProperty("magicConchVersionCode").orNull?.toInt()
+            ?: releaseVersion.getProperty("versionCode").toInt()
+        versionName = providers.gradleProperty("magicConchVersionName").orNull
+            ?: releaseVersion.getProperty("versionName")
         // 온디바이스 LLM(LiteRT-LM)·지도(MapLibre) 는 arm64 기기가 대상. 에뮬레이터용 x86_64 도 유지.
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
         // llama.cpp(GGUF) 백엔드. 소스는 llama-jni/ 에 있고 llama.cpp 는 고정한 태그를 받아 온다.
@@ -25,7 +32,7 @@ android {
             cmake {
                 // 라이브러리 여러 개가 예외와 STL 객체를 주고받으므로 C++ 런타임을 하나로 나눠 쓴다.
                 // targets 로 거르지 않는다. CPU 변형(libggml-cpu-*.so)은 링크가 아니라 실행 중에 올리는 것이라, 거르면 APK 에서 빠진다.
-                arguments += listOf("-DANDROID_STL=c++_shared", "-DCMAKE_BUILD_TYPE=Release", "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON")
+                arguments += listOf("-DANDROID_STL=c++_shared", "-DCMAKE_BUILD_TYPE=Release")
             }
         }
     }
@@ -66,7 +73,7 @@ android {
     buildFeatures { compose = true }
 
     // AI 판단 규칙의 세부 동작을 확인하는 테스트는 비공개 소스와 함께 src/privateTest 에 둔다.
-    if (rootProject.extra["aiVariant"] == "private") sourceSets.getByName("test").java.srcDir("src/privateTest/java")
+    if (rootProject.extra["aiVariant"] == "private") sourceSets.getByName("test").kotlin.directories.add("src/privateTest/java")
 
     packaging {
         jniLibs {
@@ -77,10 +84,6 @@ android {
         resources.excludes += listOf("/META-INF/{AL2.0,LGPL2.1}", "META-INF/DEPENDENCIES")
     }
     androidResources { noCompress += listOf("md", "gzip", "pbf") } // gzip: 이미 압축된 약 팩. 다시 압축하지 않고 길이를 바로 읽는다
-}
-
-kotlin {
-    compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) }
 }
 
 dependencies {
@@ -111,6 +114,7 @@ dependencies {
     implementation(libs.play.services.nearby)
     implementation(libs.bouncycastle.bcprov)
     implementation(libs.zxing.core)
+    implementation("cz.adaptech.tesseract4android:tesseract4android:4.9.0")
     implementation(libs.androidx.core.uwb)
 
     testImplementation(libs.junit)
@@ -122,6 +126,7 @@ dependencies {
 // 필요한 것: rustup 과 `rustup target add aarch64-linux-android x86_64-linux-android`.
 val gameEngineDir = rootProject.file("game-engine")
 val gameEngineLibs = layout.buildDirectory.dir("gameEngineLibs")
+val gameEngineAndroidTarget = gameEngineDir.resolve("target/android-$androidNdkVersion")
 val gameEngineAbis = mapOf("arm64-v8a" to "aarch64-linux-android", "x86_64" to "x86_64-linux-android")
 val hostOs = System.getProperty("os.name").lowercase()
 val ndkHostTag = if ("windows" in hostOs) "windows-x86_64" else if ("mac" in hostOs) "darwin-x86_64" else "linux-x86_64"
@@ -135,8 +140,8 @@ fun Exec.gameEngineSources() {
 val cargoGameEngine = gameEngineAbis.map { (abi, triple) ->
     tasks.register<Exec>("cargoGameEngine_$abi") {
         gameEngineSources()
-        outputs.file(gameEngineDir.resolve("target/$triple/release/libconchgame.so"))
-        commandLine("cargo", "build", "--release", "--target", triple)
+        outputs.file(gameEngineAndroidTarget.resolve("$triple/release/libconchgame.so"))
+        commandLine("cargo", "build", "--release", "--target", triple, "--target-dir", gameEngineAndroidTarget.absolutePath)
         val ndk = androidComponents.sdkComponents.ndkDirectory
         doFirst {
             val clang = ndk.get().asFile.resolve("toolchains/llvm/prebuilt/$ndkHostTag/bin/clang" + if ("windows" in hostOs) ".exe" else "")
@@ -148,13 +153,15 @@ val cargoGameEngine = gameEngineAbis.map { (abi, triple) ->
 val syncGameEngineLibs = tasks.register<Sync>("syncGameEngineLibs") {
     dependsOn(cargoGameEngine)
     gameEngineAbis.forEach { (abi, triple) ->
-        from(gameEngineDir.resolve("target/$triple/release/libconchgame.so")) { into(abi) }
+        from(gameEngineAndroidTarget.resolve("$triple/release/libconchgame.so")) { into(abi) }
     }
     into(gameEngineLibs)
 }
 
-android.sourceSets.getByName("main").jniLibs.srcDir(gameEngineLibs)
-tasks.matching { it.name.startsWith("merge") && it.name.endsWith("JniLibFolders") }.configureEach { dependsOn(syncGameEngineLibs) }
+android.sourceSets.getByName("main").jniLibs.directories.add(gameEngineLibs.get().asFile.absolutePath)
+tasks.matching { it.name.startsWith("merge") && it.name.endsWith("JniLibFolders") }.configureEach {
+    dependsOn(syncGameEngineLibs)
+}
 
 // llama.cpp 의 가속 백엔드(Hexagon NPU, Adreno GPU)는 Gradle 이 만들지 않는다. `bash llama-jni/build-accel.sh`(Docker)가 만들어 jniLibs 에 넣는다.
 // 빠진 채로 빌드해도 앱은 돌지만 조용히 CPU 로만 돈다. 디버그 빌드는 알리기만 하고, 릴리스 빌드는 -PcpuOnly 를 주지 않으면 멈춘다.

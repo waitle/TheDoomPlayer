@@ -1,0 +1,11 @@
+<resources>
+    <string name="fs_outage">הפסקת חשמל</string>
+    <string name="fs_water">הפסקת מים</string>
+    <string name="fs_flood">שיטפון</string>
+    <string name="fs_hike">טיול רגלי</string>
+    <string name="fs_date_limit">כמות מוגבלת לפי תאריך התפוגה עבור %1$d פריטים</string>
+    <string name="fs_other">שימושים יומיים אחרים (שעות)</string>
+    <string name="fs_time_limit">זמן השימוש הכולל לא יכול לעלות על 24 שעות ביממה.</string>
+    <string name="fs_send">שליחת החישוב לבינה מלאכותית</string>
+    <string name="fs_prompt">מה ייגמר קודם ואיך אפשר לחסוך בו?</string>
+</resources>

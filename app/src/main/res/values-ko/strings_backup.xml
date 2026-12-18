@@ -9,5 +9,7 @@
     <string name="bk_restore_go">복원</string>
     <string name="bk_cancel">취소</string>
     <string name="bk_restore_failed">이 앱의 백업 파일이 아니거나 손상됐습니다. 아무것도 바꾸지 않았습니다.</string>
+    <string name="bk_recovery_pending">복원에 실패했습니다. 기존 기록을 되돌리기 위해 앱을 다시 시작합니다.</string>
     <string name="bk_busy_checkin">귀환 확인이 진행 중입니다. 복원하면 앱이 다시 시작되므로 먼저 끝내 주세요.</string>
+    <string name="bk_busy_track">경로를 기록하거나 복원하는 중입니다. 끝난 뒤 다시 시도하세요.</string>
 </resources>

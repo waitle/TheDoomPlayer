@@ -1,0 +1,16 @@
+<resources>
+    <string name="jp_title">Grupo y carga</string>
+    <string name="jp_add">Añadir persona</string>
+    <string name="jp_pace">Ritmo (km/h)</string>
+    <string name="jp_base">Base (kg)</string>
+    <string name="jp_limit">Límite (kg)</string>
+    <string name="jp_pick">Elige los artículos que se suman a la carga base. Se usa el ritmo más lento y la mochila más pesada.</string>
+    <string name="jp_clear">Quitar %1$d artículos no disponibles</string>
+    <string name="jp_power">Por día · en espera %1$s, en marcha %2$s %%/h · eficiencia 70%%</string>
+    <string name="jp_cap">Agua por encima del límite de %1$s L</string>
+    <string name="jp_check">Comprueba el ritmo, las cantidades, el peso y los límites.</string>
+    <string name="jp_checklist">Antes de salir</string>
+    <string name="jp_water">Agua · %1$s L en total, hasta %2$s L entre posibles recargas</string>
+    <string name="jp_extra">Faltan %1$s</string>
+    <string name="jp_energy">Viaje %1$s h · batería %2$s</string>
+</resources>

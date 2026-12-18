@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drill_outage">停电</string>
+    <string name="drill_quake_scene">余震不断，噪音让交谈变得困难。你需要和同伴重新会合。</string>
+    <string name="drill_flood_scene">积水堵住了出入口。手机电量不足5％。</string>
+    <string name="drill_lost_scene">天黑后你在山里迷路了。地面湿滑，手机无法充电。</string>
+    <string name="drill_need_food">请登记仍有库存且未过期的饮用水或食物。</string>
+    <string name="drill_local_waiting">练习消息 · 等待连接 · %1$s</string>
+    <string name="drill_which_coord">哪个是第一集合点的坐标？</string>
+    <string name="drill_which_qty">这件物品还剩多少？</string>
+    <string name="drill_which_power">应用估算哪个工具更耗电？</string>
+</resources>

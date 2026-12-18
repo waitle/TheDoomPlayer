@@ -44,19 +44,25 @@ import com.magicconch.survival.ui.ToolTitle
 private const val QUIZ_LEN = 10
 private fun bestKey(module: String) = "training_best_$module"
 
-/** 상황 퀴즈. 문제는 assets/training/<언어>.json 에 있고, 틀리면 해설과 근거 가이드를 보여 준다. */
 @Composable
-fun TrainingScreen(onOpenArticle: (String) -> Unit) {
+internal fun rememberTrainingModules(): List<TrainingModule> {
     val ctx = LocalContext.current
     val app = LocalApp.current
     val lang = AppLocale.effectiveCode(app.prefs.language)
-    val modules = remember(lang) {
+    return remember(lang) {
         val assets = ctx.assets
         val text = runCatching { assets.open(TrainingBank.assetPath(lang)).bufferedReader().use { it.readText() } }
             .recoverCatching { assets.open(TrainingBank.assetPath("en")).bufferedReader().use { it.readText() } }
             .getOrNull()
         text?.let { runCatching { TrainingBank.parse(it) }.getOrNull() }.orEmpty()
     }
+}
+
+/** 상황 퀴즈. 문제는 assets/training/<언어>.json 에 있고, 틀리면 해설과 근거 가이드를 보여 준다. */
+@Composable
+fun TrainingScreen(onOpenArticle: (String) -> Unit, onOpenDrill: (() -> Unit)? = null) {
+    val app = LocalApp.current
+    val modules = rememberTrainingModules()
     var session by remember { mutableStateOf<TrainingSession?>(null) }
     var moduleId by remember { mutableStateOf(TrainingBank.ALL) }
     // 세션 안 상태는 일반 객체라 화면이 다시 그려지도록 고를 때마다 숫자를 올린다.
@@ -74,6 +80,11 @@ fun TrainingScreen(onOpenArticle: (String) -> Unit) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         ToolTitle(stringResource(R.string.tool_training))
         val s = session
+        if (s == null && onOpenDrill != null) {
+            OutlinedButton(onClick = onOpenDrill, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.tool_drill))
+            }
+        }
         key(tick) {
             when {
                 modules.isEmpty() -> Text(stringResource(R.string.train_missing))

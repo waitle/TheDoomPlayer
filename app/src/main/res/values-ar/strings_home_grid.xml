@@ -61,7 +61,7 @@
     <string name="hg_sup_low">ناقص</string>
     <string name="hg_sup_water">الماء</string>
     <string name="hg_sup_food">الطعام</string>
-    <string name="hg_sup_days">%1$d ي</string>
+    <string name="hg_sup_days">%1$s ي</string>
     <string name="hg_sup_ok">لا شيء ينتهي قريبًا أو ينقص.</string>
     <string name="hg_timer_done">انتهى</string>
     <string name="hg_timer_label">مؤقت %1$d د</string>

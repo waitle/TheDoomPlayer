@@ -150,6 +150,8 @@ object MessageKind {
     /** 주인과 위성 기기 사이의 제어·상태·이벤트. 1:1 방에서만 쓰고 대화 기록에 남지 않는다. 옛 버전은 모르는 종류라 무시한다. */
     const val SATELLITE = 16
     const val BOARD = 17
+    const val FAMILY_PLAN = 18
+    const val FAMILY_SAVED = 19
 }
 
 /** 암호문 안쪽 내용. 서명은 [signedBytes] 전체를 덮으므로 다른 방으로 옮겨 재전송할 수 없다. */
@@ -216,6 +218,7 @@ object LinkFrame {
 
     /** 방송으로 들은 RLNC 심볼([EdgeWire]). 받은 기기만 쓰고 더 넘기지 않는다. */
     const val AUTH = 8
+    const val MAP_SYNC = 9
     const val EDGE = 6
     const val MAX_SIZE = 8192
     const val EPHEMERAL_SIZE = 8

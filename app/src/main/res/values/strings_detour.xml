@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="detour_unavailable">No route avoids the selected area</string>
+    <string name="detour_clear">Remove avoidance</string>
+    <string name="detour_reports">Obstruction reports on this route · %1$d</string>
+    <string name="detour_author_time">%1$s · Reported %2$s</string>
+    <string name="detour_pick_report">Obstruction reports</string>
+    <string name="detour_preview">Compare routes</string>
+    <string name="detour_radius">Area to avoid · %1$d m radius</string>
+    <string name="detour_report_changed">The report changed, expired or was withdrawn.</string>
+    <string name="detour_result_only">Detour %1$s</string>
+    <string name="detour_compare">Original %1$s · Detour %2$s</string>
+    <string name="detour_caution">This route uses the downloaded map. Check conditions along the way.</string>
+    <string name="detour_apply">Use detour</string>
+    <string name="detour_avoid_here">Avoid this point</string>
+    <string name="detour_report_here">Report obstruction</string>
+    <string name="detour_readiness_title">Test offline walking directions</string>
+    <string name="detour_readiness_save_place">Save a destination on the map to test a route.</string>
+    <string name="detour_readiness_map">Open map</string>
+    <string name="detour_origin">From · %1$s</string>
+    <string name="detour_my_location">My location</string>
+    <string name="detour_goal">To · %1$s</string>
+    <string name="detour_pick_goal">Choose a destination</string>
+    <string name="detour_check_route">Calculate offline</string>
+    <string name="detour_readiness_no_fix">Get a recent location or choose a saved starting point.</string>
+    <string name="detour_readiness_no_map">Downloaded maps do not cover the full walk.</string>
+    <string name="detour_readiness_tiles">Missing routing files · %1$s</string>
+    <string name="detour_readiness_ready">Offline route calculated · %1$s on foot</string>
+    <string name="obstruction_window">Suggest detours for %1$d hours after the first report.</string>
+    <string name="obstruction_until">Detour suggestions until %1$s</string>
+    <string name="obstruction_archive">Archived · no longer used for detours</string>
+    <string name="obstruction_recheck">Report changed or expired. Review your detour.</string>
+</resources>

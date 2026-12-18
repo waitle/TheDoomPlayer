@@ -442,16 +442,20 @@ class Prefs(context: Context) {
     fun all(): Map<String, *> = sp.all
 
     /** 백업에서 읽은 값을 되돌린다. 넘겨받은 키만 바꾼다. */
-    fun restore(values: Map<String, Any>) = sp.edit(commit = true) {
-        values.forEach { (k, v) ->
-            when (v) {
-                is String -> putString(k, v)
-                is Boolean -> putBoolean(k, v)
-                is Int -> putInt(k, v)
-                is Long -> putLong(k, v)
-                is Float -> putFloat(k, v)
-                is Set<*> -> putStringSet(k, v.filterIsInstance<String>().toSet())
+    fun restore(values: Map<String, Any>, clear: List<String> = emptyList()) {
+        val editor = sp.edit().apply {
+            clear.forEach { remove(it) }
+            values.forEach { (k, v) ->
+                when (v) {
+                    is String -> putString(k, v)
+                    is Boolean -> putBoolean(k, v)
+                    is Int -> putInt(k, v)
+                    is Long -> putLong(k, v)
+                    is Float -> putFloat(k, v)
+                    is Set<*> -> putStringSet(k, v.filterIsInstance<String>().toSet())
+                }
             }
         }
+        check(editor.commit()) { "Cannot save restored settings" }
     }
 }

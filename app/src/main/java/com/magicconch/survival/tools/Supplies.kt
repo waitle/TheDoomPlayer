@@ -210,7 +210,8 @@ class SupplyStore(ctx: Context, initialPeople: () -> Int = { 1 }) {
      */
     fun addAll(list: List<Supply>, kind: SupplyEventKind = SupplyEventKind.IMPORT): List<Supply> {
         if (list.isEmpty()) return emptyList()
-        val added = list.map { it.copy(id = UUID.randomUUID().toString(), addedAt = 0L) }
+        val timestamp = if (kind == SupplyEventKind.ADD) System.currentTimeMillis() else 0L
+        val added = list.map { it.copy(id = UUID.randomUUID().toString(), addedAt = timestamp) }
         _items.value = _items.value + added
         save()
         logAll(added.mapNotNull { event(it, kind, it.qty, it.qty) })
@@ -299,11 +300,8 @@ internal fun editQty(d: Double): String = if (d == Math.floor(d) && d < 1e9) d.t
 /** 유통기한까지 남은 일수. 날짜가 없거나 잘못되면 null. */
 internal fun daysLeft(expiry: String, now: Long = System.currentTimeMillis()): Long? {
     if (expiry.isBlank()) return null
-    return runCatching {
-        val fmt = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { isLenient = false }
-        val t = fmt.parse(expiry.trim())!!.time
-        Math.floorDiv(t - now, 86_400_000L) + 1
-    }.getOrNull()
+    val today = java.time.Instant.ofEpochMilli(now).atZone(java.time.ZoneId.systemDefault()).toLocalDate()
+    return runCatching { java.time.temporal.ChronoUnit.DAYS.between(today, java.time.LocalDate.parse(expiry.trim())) }.getOrNull()
 }
 
 enum class SupplySort { ADDED, EXPIRY, NAME, LOW_FIRST }

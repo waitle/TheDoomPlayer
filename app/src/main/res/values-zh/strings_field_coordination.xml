@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="walk_estimate_steps">根据步数和行进方向估算</string>
+    <string name="walk_estimate_uwb">根据步数、行进方向和 UWB 测距估算</string>
+    <string name="walk_estimate_radio">根据步数、行进方向和蓝牙测距估算</string>
+    <string name="walk_estimate_conflict">距离测量结果不一致，当前显示步行估算值。</string>
+    <string name="battery_profile_title">本机电池续航</string>
+    <string name="battery_profile_screen_on">屏幕开启</string>
+    <string name="battery_profile_screen_off">屏幕关闭</string>
+    <string name="battery_profile_saver">屏幕开启，省电模式已启用</string>
+    <string name="battery_profile_learning">%1$s · 正在收集耗电数据</string>
+    <string name="battery_profile_charging">充电结束后将继续测量。</string>
+    <string name="battery_profile_estimate">%1$s · 当前电量约可使用 %2$d 小时 %3$d 分钟（已测量 %4$d 次）</string>
+    <string name="sat_role_plan">分配角色</string>
+    <string name="sat_role_plan_stale">%1$s · 暂无近期状态</string>
+    <string name="sat_role_plan_pending">%1$s · 等待设备确认角色</string>
+    <string name="sat_role_plan_paused">%1$s · 部分角色已暂停</string>
+    <string name="sat_role_plan_confirmed">%1$s · 角色已确认</string>
+    <string name="sat_role_plan_suggest">推荐角色</string>
+    <string name="sat_role_plan_empty">根据当前分配和设备的近期状态，无需添加角色。</string>
+    <string name="sat_role_plan_add">%1$s · 添加%2$s</string>
+    <string name="sat_role_plan_note">为已配对的设备添加角色。如需发送备份，请使用备份按钮。</string>
+    <string name="sat_role_plan_apply">应用角色分配</string>
+    <string name="device_auto_assign">自动切换任务</string>
+    <string name="device_auto_hint">在已获授权的设备之间分配中继、信标监测和 AI。超过 6 分钟未收到状态更新时，由备用设备接替。</string>
+    <string name="device_standby">待命 · %1$s</string>
+    <string name="walk_corrected">已根据 %1$d 台设备的测距修正位置</string>
+    <string name="walk_uwb_angle">相对手机的 UWB 角度 · %1$.0f°</string>
+</resources>

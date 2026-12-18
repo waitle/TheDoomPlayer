@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_batch_hint">יש לצלם שם, כמות ותאריך תפוגה לכל פריט ולבדוק פרטים לא ברורים לפני השמירה.</string>
+    <string name="sc_auto">שמירה אוטומטית של פריטים חדשים וברורים בסריקה זו</string>
+    <string name="sc_duplicate">פריט דומה כבר קיים במלאי</string>
+    <string name="sc_saved">נוספו %1$d פריטים</string>
+</resources>

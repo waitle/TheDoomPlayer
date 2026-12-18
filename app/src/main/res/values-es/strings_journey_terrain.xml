@@ -1,0 +1,7 @@
+<resources>
+    <string name="jt_stats">Altitud %1$d–%2$d m · Pendiente máxima de subida estimada %3$.1f%%</string>
+    <string name="jt_legend">Líneas: %1$d fines de etapa · Puntos: %2$d fuentes en el mapa</string>
+    <string name="jt_incomplete">Los huecos indican que faltan datos de altitud.</string>
+    <string name="jt_flats">Ver posibles zonas llanas (%1$d)</string>
+    <string name="jt_warning">Estimaciones basadas en el mapa y la altitud. Comprueba el acceso, los permisos de acampada, los riesgos y el terreno en el lugar.</string>
+</resources>

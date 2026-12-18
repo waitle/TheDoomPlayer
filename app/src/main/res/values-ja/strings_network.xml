@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_title">メッシュ接続</string>
+    <string name="network_sub">周辺機器・中継経路・到達率</string>
+    <string name="network_me">この端末</string>
+    <string name="network_unknown">未確認の端末</string>
+    <string name="network_seen">最終受信 %1$d 秒前</string>
+    <string name="network_relay">現在の接続で中継を要求したパケット数</string>
+    <string name="network_receipts">保存済みの個別メッセージの端末受信率</string>
+    <string name="network_wait">%1$s · 状態を要求中</string>
+    <string name="network_timeout">%1$s · 状態の応答なし</string>
+    <string name="network_direct">直接接続を確認済み</string>
+    <string name="network_no_direct">直接接続を未確認</string>
+</resources>

@@ -123,6 +123,9 @@ class MapController(private val ctx: Context, powerSaver: Boolean = false) {
     private var fix: Fix? = null
     private var waypoints: List<Waypoint> = emptyList()
     private var situationPins = emptyList<com.magicconch.survival.mesh.SituationRecord>()
+    internal data class TeamPin(val at: LatLong, val icon: String, val label: String)
+    private var teamPins = emptyList<TeamPin>()
+    private var meetingRoute = emptyList<LatLong>()
     private var beacons: List<BeaconPin> = emptyList()
     private var hits: List<PoiHit> = emptyList()
     private var hitSelected: Int? = null
@@ -135,6 +138,7 @@ class MapController(private val ctx: Context, powerSaver: Boolean = false) {
     private var pending: Pair<LatLong, String>? = null
     private var route: List<LatLong> = emptyList()
     private var routeTurns: List<LatLong> = emptyList()
+    private var routeStart: LatLong? = null
     private var routeEnd: LatLong? = null
     // 그리기 펜. 색이 null 이면 펜이 꺼져 있고 손가락은 지도를 움직인다.
     private var penColor: Int? = null
@@ -568,10 +572,10 @@ class MapController(private val ctx: Context, powerSaver: Boolean = false) {
         pushRoute()
     }
 
-    /** 길찾기 경로 위의 표시: 앞으로 돌 자리([turns])와 도착점([end]). */
-    fun updateRouteMarks(turns: List<LatLong>, end: LatLong?) {
-        if (turns == routeTurns && end == routeEnd) return
-        routeTurns = turns; routeEnd = end
+    /** Display the selected endpoints and upcoming turns. */
+    fun updateRouteMarks(turns: List<LatLong>, end: LatLong?, start: LatLong? = null) {
+        if (turns == routeTurns && end == routeEnd && start == routeStart) return
+        routeTurns = turns; routeEnd = end; routeStart = start
         pushRouteMarks()
     }
 
@@ -610,6 +614,10 @@ class MapController(private val ctx: Context, powerSaver: Boolean = false) {
             ),
         )
         // 길찾기 경로: 흰 테두리 위에 굵은 파란 선. 지도 길 위에서도 잘 보이게 한다.
+        s.addLayer(LineLayer(S_MEETING, S_MEETING).withProperties(
+            PropertyFactory.lineColor(Color.rgb(20, 143, 113)), PropertyFactory.lineWidth(4f),
+            PropertyFactory.lineDasharray(arrayOf(2.5f, 1.5f)),
+        ))
         s.addLayer(
             LineLayer(L_ROUTE_CASING, S_ROUTE).withProperties(
                 PropertyFactory.lineColor(Color.WHITE), PropertyFactory.lineWidth(11f * px),
@@ -622,14 +630,16 @@ class MapController(private val ctx: Context, powerSaver: Boolean = false) {
                 PropertyFactory.lineCap(Property.LINE_CAP_ROUND), PropertyFactory.lineJoin(Property.LINE_JOIN_ROUND),
             ),
         )
-        // 돌 자리는 흰 점, 도착점은 붉은 큰 점.
-        val isEnd = Expression.toBool(Expression.get(P_END))
+        val kind = Expression.get(P_KIND)
+        val isEnd = Expression.eq(kind, Expression.literal("destination"))
+        val isStart = Expression.eq(kind, Expression.literal("origin"))
+        val isEndpoint = Expression.any(isEnd, isStart)
         s.addLayer(
             CircleLayer(S_ROUTE_MARKS, S_ROUTE_MARKS).withProperties(
-                PropertyFactory.circleColor(Expression.switchCase(isEnd, Expression.color(Color.rgb(229, 57, 53)), Expression.color(Color.WHITE))),
-                PropertyFactory.circleRadius(Expression.switchCase(isEnd, Expression.literal(8f), Expression.literal(4.5f))),
-                PropertyFactory.circleStrokeColor(Expression.switchCase(isEnd, Expression.color(Color.WHITE), Expression.color(Color.rgb(13, 71, 161)))),
-                PropertyFactory.circleStrokeWidth(Expression.switchCase(isEnd, Expression.literal(3f), Expression.literal(2.5f))),
+                PropertyFactory.circleColor(Expression.switchCase(isEnd, Expression.color(Color.rgb(229, 57, 53)), isStart, Expression.color(Color.rgb(25, 118, 210)), Expression.color(Color.WHITE))),
+                PropertyFactory.circleRadius(Expression.switchCase(isEndpoint, Expression.literal(8f), Expression.literal(4.5f))),
+                PropertyFactory.circleStrokeColor(Expression.switchCase(isEndpoint, Expression.color(Color.WHITE), Expression.color(Color.rgb(13, 71, 161)))),
+                PropertyFactory.circleStrokeWidth(Expression.switchCase(isEndpoint, Expression.literal(3f), Expression.literal(2.5f))),
             ),
         )
         s.addLayer(
@@ -750,15 +760,30 @@ class MapController(private val ctx: Context, powerSaver: Boolean = false) {
         pushSituation()
     }
 
+    internal fun updateTeam(pins: List<TeamPin>, route: List<LatLong>) {
+        if (pins == teamPins && meetingRoute == route) return
+        teamPins = pins
+        meetingRoute = route
+        pushSituation()
+    }
+
     private fun pushSituation() {
         val s = style ?: return
+        set(S_MEETING, if (meetingRoute.size >= 2) listOf(line(meetingRoute.map { pt(it.latitude, it.longitude) })) else emptyList())
         set(S_BOARD, situationPins.mapNotNull { row ->
             val lat = row.lat ?: return@mapNotNull null
             val lon = row.lon ?: return@mapNotNull null
             val icon = when (row.category) { 2 -> "⚠"; 3 -> "📦"; 4 -> "🏠"; else -> "👤" }
             marker(lat, lon, "situation", row.key).apply {
                 addStringProperty(P_ICON, emojiIcon(s, icon))
-                addStringProperty(P_LABEL, row.text.take(LABEL_MAX))
+                val inventory = com.magicconch.survival.tools.TeamStock.decode(row)
+                addStringProperty(P_LABEL, (inventory?.joinToString { it.name } ?: row.text).take(LABEL_MAX))
+                addNumberProperty(P_ORDER, 0)
+            }
+        } + teamPins.mapIndexed { index, pin ->
+            marker(pin.at.latitude, pin.at.longitude, "situation", "team-$index").apply {
+                addStringProperty(P_ICON, emojiIcon(s, pin.icon))
+                addStringProperty(P_LABEL, pin.label.take(80))
                 addNumberProperty(P_ORDER, 0)
             }
         })
@@ -825,8 +850,10 @@ class MapController(private val ctx: Context, powerSaver: Boolean = false) {
     }
 
     private fun pushRouteMarks() {
-        fun dot(p: LatLong, end: Boolean) = Feature.fromGeometry(pt(p.latitude, p.longitude)).apply { addBooleanProperty(P_END, end) }
-        set(S_ROUTE_MARKS, routeTurns.map { dot(it, false) } + listOfNotNull(routeEnd?.let { dot(it, true) }))
+        fun dot(p: LatLong, kind: String) = Feature.fromGeometry(pt(p.latitude, p.longitude)).apply { addStringProperty(P_KIND, kind) }
+        set(S_ROUTE_MARKS, routeTurns.map { dot(it, "turn") } + listOfNotNull(
+            routeStart?.let { dot(it, "origin") }, routeEnd?.let { dot(it, "destination") },
+        ))
     }
 
     private fun pushTarget() {
@@ -889,7 +916,6 @@ class MapController(private val ctx: Context, powerSaver: Boolean = false) {
         const val S_TARGET = "ov-target"
         const val S_ROUTE = "ov-route"
         const val S_ROUTE_MARKS = "ov-route-marks"
-        const val P_END = "end"
         const val L_ROUTE_CASING = "ov-route-casing"
         const val S_DRAFT = "ov-draft"
         const val S_DRAFT_DOTS = "ov-draft-dots"
@@ -897,13 +923,14 @@ class MapController(private val ctx: Context, powerSaver: Boolean = false) {
         const val S_SEARCH = "ov-search"
         const val S_SAFETY = "ov-safety"
         const val S_BOARD = "ov-situation"
+        const val S_MEETING = "ov-meeting"
         const val L_BOARD = "ov-situation-pins"
         const val S_BEACON = "ov-beacon"
         const val S_WAYPOINT = "ov-waypoint"
         const val S_ME = "ov-me"
         const val S_DRAW_LIVE = "ov-draw-live"
         const val S_PENDING = "ov-pending"
-        val SOURCES = listOf(S_DRAWINGS, S_DRAW_LIVE, S_ROUTE, S_ROUTE_MARKS, S_TRACK, S_TARGET, S_DRAFT, S_DRAFT_DOTS, S_ACCURACY, S_SAFETY, S_SEARCH, S_BOARD, S_BEACON, S_WAYPOINT, S_PENDING, S_ME)
+        val SOURCES = listOf(S_DRAWINGS, S_DRAW_LIVE, S_ROUTE, S_ROUTE_MARKS, S_TRACK, S_TARGET, S_DRAFT, S_DRAFT_DOTS, S_ACCURACY, S_SAFETY, S_SEARCH, S_BOARD, S_MEETING, S_BEACON, S_WAYPOINT, S_PENDING, S_ME)
         const val L_DRAW_LIVE = "ov-draw-live-line"
         /** 이 각도보다 기울이면 입체 건물을 세운다. */
         private const val TILT_SHOW_3D = 5.0

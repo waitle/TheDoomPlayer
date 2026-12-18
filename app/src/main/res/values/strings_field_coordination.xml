@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="walk_estimate_steps">Estimated from steps and heading</string>
+    <string name="walk_estimate_uwb">Estimated from steps, heading and UWB range</string>
+    <string name="walk_estimate_radio">Estimated from steps, heading and Bluetooth range</string>
+    <string name="walk_estimate_conflict">Distance readings disagree. Showing the walking estimate.</string>
+    <string name="battery_profile_title">Battery life based on this phone</string>
+    <string name="battery_profile_screen_on">Screen on</string>
+    <string name="battery_profile_screen_off">Screen off</string>
+    <string name="battery_profile_saver">Screen on with battery saver</string>
+    <string name="battery_profile_learning">%1$s · Collecting discharge readings</string>
+    <string name="battery_profile_charging">Measuring resumes after charging.</string>
+    <string name="battery_profile_estimate">%1$s · About %2$d h %3$d min at this charge (%4$d readings)</string>
+    <string name="sat_role_plan">Role assignments</string>
+    <string name="sat_role_plan_stale">%1$s · No recent status</string>
+    <string name="sat_role_plan_pending">%1$s · Waiting for role confirmation</string>
+    <string name="sat_role_plan_paused">%1$s · Some assigned roles paused</string>
+    <string name="sat_role_plan_confirmed">%1$s · Roles confirmed</string>
+    <string name="sat_role_plan_suggest">Suggest roles</string>
+    <string name="sat_role_plan_empty">Current assignments and recent device status suggest no additions.</string>
+    <string name="sat_role_plan_add">%1$s · Add %2$s</string>
+    <string name="sat_role_plan_note">This adds roles to paired devices. Use the backup button to send a backup.</string>
+    <string name="sat_role_plan_apply">Apply assignments</string>
+    <string name="device_auto_assign">Automatic failover</string>
+    <string name="device_auto_hint">Share relay, beacon monitoring and AI among eligible devices with those roles enabled. After six minutes without updates, a standby can take over.</string>
+    <string name="device_standby">Standby · %1$s</string>
+    <string name="walk_corrected">Position corrected using %1$d peers</string>
+    <string name="walk_uwb_angle">UWB angle relative to phone · %1$.0f°</string>
+</resources>

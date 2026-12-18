@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="detour_unavailable">선택한 구역을 피하는 경로를 찾지 못했어요</string>
+    <string name="detour_clear">회피 구역 해제</string>
+    <string name="detour_reports">경로의 통행 제한 제보 · %1$d건</string>
+    <string name="detour_author_time">%1$s · 제보 %2$s</string>
+    <string name="detour_pick_report">통행 제한 제보</string>
+    <string name="detour_preview">우회 경로 비교</string>
+    <string name="detour_radius">회피 구역 · 반경 %1$dm</string>
+    <string name="detour_report_changed">바뀌었거나 만료·철회된 제보입니다.</string>
+    <string name="detour_result_only">우회 경로 %1$s</string>
+    <string name="detour_compare">기존 경로 %1$s · 우회 경로 %2$s</string>
+    <string name="detour_caution">받아 둔 지도로 계산한 경로입니다. 현장 통행 상황을 확인하세요.</string>
+    <string name="detour_apply">우회 경로 사용</string>
+    <string name="detour_avoid_here">이 지점 피해 보기</string>
+    <string name="detour_report_here">통행 제한 제보</string>
+    <string name="detour_readiness_title">오프라인 도보 길찾기 점검</string>
+    <string name="detour_readiness_save_place">지도에서 목적지를 저장하면 길찾기를 시험할 수 있어요.</string>
+    <string name="detour_readiness_map">지도 열기</string>
+    <string name="detour_origin">출발 · %1$s</string>
+    <string name="detour_my_location">내 위치</string>
+    <string name="detour_goal">도착 · %1$s</string>
+    <string name="detour_pick_goal">목적지 선택</string>
+    <string name="detour_check_route">오프라인으로 계산</string>
+    <string name="detour_readiness_no_fix">최근 위치를 받거나 저장한 출발지를 고르세요.</string>
+    <string name="detour_readiness_no_map">받아 둔 지도가 이 도보 경로를 모두 덮지 않아요.</string>
+    <string name="detour_readiness_tiles">빠진 길찾기 데이터 · %1$s</string>
+    <string name="detour_readiness_ready">오프라인 경로 계산 완료 · 도보 %1$s</string>
+    <string name="obstruction_window">최초 제보 후 %1$d시간 동안 우회 경로를 제안합니다.</string>
+    <string name="obstruction_until">우회 제안 기한 · %1$s</string>
+    <string name="obstruction_archive">보관 중 · 우회 제안 종료</string>
+    <string name="obstruction_recheck">제보가 바뀌었거나 만료됐습니다. 우회 경로를 확인하세요.</string>
+</resources>

@@ -1,0 +1,16 @@
+<resources>
+    <string name="jp_title">گروه و تقسیم بار</string>
+    <string name="jp_add">افزودن نفر</string>
+    <string name="jp_pace">سرعت (km/h)</string>
+    <string name="jp_base">بار پایه (کیلو)</string>
+    <string name="jp_limit">حد (کیلو)</string>
+    <string name="jp_pick">اقلام اضافه بر بار پایه را انتخاب کنید. برنامه بر پایهٔ کندترین نفر و سنگین‌ترین کوله است.</string>
+    <string name="jp_clear">حذف %1$d قلم ناموجود</string>
+    <string name="jp_power">روزانه · آماده‌به‌کار %1$s، پیاده‌روی %2$s %% در ساعت · بازده 70%%</string>
+    <string name="jp_cap">بیش از ظرفیت آب · %1$s لیتر</string>
+    <string name="jp_check">سرعت، تعداد، وزن و محدودیت‌ها را بررسی کنید.</string>
+    <string name="jp_checklist">پیش از حرکت</string>
+    <string name="jp_water">آب · جمع %1$s لیتر، حداکثر %2$s لیتر بین نقاط احتمالی تأمین</string>
+    <string name="jp_extra">کمبود %1$s</string>
+    <string name="jp_energy">مسیر %1$s ساعت · باتری %2$s</string>
+</resources>

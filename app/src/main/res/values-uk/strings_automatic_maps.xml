@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tf_auto_maps">Автосинхронізація карт</string>
+    <string name="tf_auto_maps_hint">Увімкніть на обох пристроях. Після відновлення зв’язку Mesh Wi-Fi Direct копіює відсутні карти каталогу й файли маршрутів в обох напрямках. Може знадобитися кілька ГБ. Наявні файли зберігаються.</string>
+</resources>

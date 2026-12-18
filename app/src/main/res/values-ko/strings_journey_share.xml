@@ -1,0 +1,13 @@
+<resources>
+    <string name="jy_library">저장한 계획</string>
+    <string name="jy_empty">계획을 저장하면 오프라인에서 다시 열 수 있습니다.</string>
+    <string name="jy_saved">계획을 저장했습니다.</string>
+    <string name="jy_io_error">계획을 열거나 저장하지 못했습니다. 파일과 저장 공간을 확인하세요.</string>
+    <string name="jy_import">도보 계획을 가져올까요?</string>
+    <string name="jy_review">날짜와 장소, 이용 가능 여부를 확인하세요.</string>
+    <string name="jy_scope">출발지·목적지·경유지의 이름과 좌표, 모든 경로, 일정과 일행의 예상 물자량을 파일로 공유합니다.</string>
+    <string name="jy_file">계획 파일 공유</string>
+    <string name="jy_export">파일로 내보내기</string>
+    <string name="jy_private">비공개 대화에 동선 보내기</string>
+    <string name="jy_mesh_scope">선택한 동선만 최대 %1$d개 점으로 줄여 보냅니다. 전체 일정은 파일로 공유하세요.</string>
+</resources>

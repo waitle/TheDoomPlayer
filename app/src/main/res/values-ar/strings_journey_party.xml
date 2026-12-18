@@ -1,0 +1,16 @@
+<resources>
+    <string name="jp_title">المجموعة وتوزيع الحمل</string>
+    <string name="jp_add">إضافة شخص</string>
+    <string name="jp_pace">السرعة (كم/س)</string>
+    <string name="jp_base">الحمل الأساسي (كغ)</string>
+    <string name="jp_limit">الحد (كغ)</string>
+    <string name="jp_pick">اختر ما يضاف للحمل الأساسي. يُحتسب أبطأ شخص وأثقل حقيبة.</string>
+    <string name="jp_clear">إزالة العناصر غير المتاحة (%1$d)</string>
+    <string name="jp_power">يوميًا · انتظار %1$s، مشي %2$s %%/س · كفاءة الشحن 70%%</string>
+    <string name="jp_cap">تجاوزت سعة الماء %1$s لتر</string>
+    <string name="jp_check">تحقق من السرعة والكميات والأوزان والحدود.</string>
+    <string name="jp_checklist">قبل الانطلاق</string>
+    <string name="jp_water">الماء · إجمالي %1$s لتر، حتى %2$s لتر بين نقاط التعبئة المحتملة</string>
+    <string name="jp_extra">النقص %1$s</string>
+    <string name="jp_energy">الرحلة %1$s ساعة · البطارية %2$s</string>
+</resources>

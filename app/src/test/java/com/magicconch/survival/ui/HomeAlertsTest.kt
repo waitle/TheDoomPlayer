@@ -124,6 +124,7 @@ class HomeAlertsTest {
     fun missingModelAndMapShareOneAlert() {
         val alerts = homeAlerts(HomeSnapshot(modelMissing = true, mapMissing = true), limit = 10)
         assertEquals(listOf(R.string.hm_alert_missing_both), alerts.map { it.titleRes })
+        assertEquals("tool/readiness", alerts.single().route)
     }
 
     @Test

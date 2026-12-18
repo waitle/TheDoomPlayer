@@ -1,0 +1,12 @@
+<resources>
+    <string name="diag_title">Диагностика</string>
+    <string name="diag_sub">GPS, давление, компас, камера и Bluetooth</string>
+    <string name="diag_missing">Нет датчика</string>
+    <string name="diag_no_signal">Сигнал пока не получен</string>
+    <string name="diag_failed">Устройство занято или проверка не удалась</string>
+    <string name="diag_received">Сигнал получен</string>
+    <string name="diag_camera">Задняя камера</string>
+    <string name="diag_camera_hint">Проверяется один кадр без сохранения.</string>
+    <string name="diag_test">Проверить</string>
+    <string name="diag_gps">±%1$d м · %2$d с назад</string>
+</resources>

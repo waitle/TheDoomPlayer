@@ -43,4 +43,15 @@
     <string name="rt_arrived">Вы прибыли</string>
     <string name="rt_then">Затем</string>
     <string name="rt_follow">Следовать</string>
+    <string name="rt_from">Откуда</string>
+    <string name="rt_to">Куда</string>
+    <string name="rt_choose_destination">Выберите пункт назначения</string>
+    <string name="rt_swap">Поменять начало и конец маршрута</string>
+    <string name="rt_search_place">Поиск мест</string>
+    <string name="rt_pick_on_map">Выбрать на карте</string>
+    <string name="rt_use_map_point">Выбрать это место</string>
+    <string name="rt_start_guidance">Начать навигацию</string>
+    <string name="rt_details">Шаги маршрута</string>
+    <string name="rt_hide_steps">Скрыть шаги</string>
+    <string name="rt_search_again">Искать снова</string>
 </resources>

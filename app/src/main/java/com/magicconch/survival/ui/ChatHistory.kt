@@ -56,6 +56,7 @@ data class SavedMsg(
     val alert: Triage.Alert? = null,
     val diaryRefs: Int = 0,
     val hadImage: Boolean = false,
+    val fromInventory: Boolean = false,
 )
 
 /** 기록에 남긴 대화 하나. [id] 는 처음 저장한 시각이다. */
@@ -80,6 +81,7 @@ object ChatHistoryJson {
                             m.alert?.let { put("alertId", it.articleId); put("alertHeadline", it.headline) }
                             if (m.diaryRefs > 0) put("diaryRefs", m.diaryRefs)
                             if (m.hadImage) put("image", true)
+                            if (m.fromInventory) put("inventory", true)
                         })
                     }
                 })
@@ -109,6 +111,7 @@ object ChatHistoryJson {
                         alert = if (m.has("alertId")) Triage.Alert(m.getString("alertId"), m.optString("alertHeadline")) else null,
                         diaryRefs = m.optInt("diaryRefs"),
                         hadImage = m.optBoolean("image"),
+                        fromInventory = m.optBoolean("inventory"),
                     )
                 },
             )

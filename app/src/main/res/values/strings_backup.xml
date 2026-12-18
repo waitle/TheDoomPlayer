@@ -9,5 +9,7 @@
     <string name="bk_restore_go">Restore</string>
     <string name="bk_cancel">Cancel</string>
     <string name="bk_restore_failed">That file is not a backup from this app, or it is damaged. Nothing was changed.</string>
+    <string name="bk_recovery_pending">Restore failed. Restarting to recover your previous records.</string>
     <string name="bk_busy_checkin">A return check is running. Finish it before restoring, because the app restarts.</string>
+    <string name="bk_busy_track">A track is being recorded or restored. Try again when it finishes.</string>
 </resources>

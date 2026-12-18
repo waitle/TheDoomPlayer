@@ -10,4 +10,6 @@
     <string name="bk_cancel">Cancelar</string>
     <string name="bk_restore_failed">Ese archivo no es una copia de seguridad de esta app o está dañado. No se cambió nada.</string>
     <string name="bk_busy_checkin">Hay un aviso de regreso en curso. Termínalo antes de restaurar, porque la app se reinicia.</string>
+    <string name="bk_recovery_pending">No se pudo restaurar. La aplicación se reiniciará para recuperar tus registros anteriores.</string>
+    <string name="bk_busy_track">Hay una ruta en proceso de grabación o restauración. Vuelve a intentarlo cuando termine.</string>
 </resources>

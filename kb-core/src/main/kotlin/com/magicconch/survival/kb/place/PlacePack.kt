@@ -275,11 +275,14 @@ class PlaceStore(private val conn: SQLiteConnection) : AutoCloseable {
     }
 
     /** [nearest] 와 같되 같은 자리의 곳들을 하나로 묶어, 자리 기준으로 가까운 [limit] 곳을 돌려준다. */
-    fun nearestSpots(lat: Double, lon: Double, kind: String? = null, limit: Int = 30, maxKm: Double = 300.0): List<PlaceSpot> = synchronized(lock) {
+    fun nearestSpots(
+        lat: Double, lon: Double, kind: String? = null, limit: Int = 30, maxKm: Double = 300.0,
+        include: (Place) -> Boolean = { true },
+    ): List<PlaceSpot> = synchronized(lock) {
         if (!PlaceFormat.validCoord(lat, lon)) return emptyList()
         var spots: List<PlaceSpot> = emptyList()
         for (km in RINGS_KM.filter { it < maxKm } + maxKm) {
-            spots = box(lat, lon, kind, km).filter { it.meters <= km * 1000.0 }
+            spots = box(lat, lon, kind, km).filter { it.meters <= km * 1000.0 && include(it.place) }
                 .groupBy { Triple(it.place.kind, Math.round(it.place.lat * 1e5), Math.round(it.place.lon * 1e5)) }
                 .values.map { g -> PlaceSpot(g.map { it.place }.sortedBy { it.id }, g.minOf { it.meters }) }
             if (spots.size >= limit) break

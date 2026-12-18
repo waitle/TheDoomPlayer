@@ -1,0 +1,13 @@
+<resources>
+    <string name="jy_library">Saved plans</string>
+    <string name="jy_empty">Save a plan to open it offline.</string>
+    <string name="jy_saved">Plan saved</string>
+    <string name="jy_io_error">Could not open or save the plan. Check the file and available space.</string>
+    <string name="jy_import">Import walking plan?</string>
+    <string name="jy_review">Check dates, places and availability before using a shared plan.</string>
+    <string name="jy_scope">The file contains names and coordinates of departure, destination and stops, all routes, the schedule and group resource estimates.</string>
+    <string name="jy_file">Share plan file</string>
+    <string name="jy_export">Export to file</string>
+    <string name="jy_private">Send route to private chat</string>
+    <string name="jy_mesh_scope">Sends the selected line only, simplified to at most %1$d points. Share the file for the full itinerary.</string>
+</resources>

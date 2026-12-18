@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="team_title">نظرة عامة على المجموعة</string>
+    <string name="team_sub">الخريطة والمخزون المشترك والسجل</string>
+    <string name="team_map">خريطة المجموعة</string>
+    <string name="team_summary">شارك %1$d · الحساب لعدد %2$d من الأشخاص</string>
+    <string name="team_publish">مشاركة المخزون</string>
+    <string name="team_cleared">تم حذف المخزون المشترك من الحساب</string>
+    <string name="team_timeline">آخر 72 ساعة</string>
+    <string name="team_consent">ستتم مشاركة الأسماء والكميات وتواريخ الصلاحية والاستهلاك اليومي للأصناف المحددة مع هذه الغرفة. تُحتسب أحدث قائمة فقط ويُحفظ السجل لمدة 72 ساعة.</string>
+    <string name="team_rate">للفرد يوميًا · %1$s</string>
+    <string name="team_pin">إرفاق مكان محفوظ (اختياري)</string>
+    <string name="team_limit">اختر أصنافًا أقل.</string>
+    <string name="team_clear">إزالة من المجموع</string>
+</resources>

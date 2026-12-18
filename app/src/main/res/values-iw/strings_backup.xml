@@ -10,4 +10,6 @@
     <string name="bk_cancel">ביטול</string>
     <string name="bk_restore_failed">הקובץ אינו גיבוי של האפליקציה הזו, או שהוא פגום. דבר לא שונה.</string>
     <string name="bk_busy_checkin">בדיקת חזרה פועלת. סיימו אותה לפני השחזור, כי האפליקציה תופעל מחדש.</string>
+    <string name="bk_recovery_pending">השחזור נכשל. האפליקציה תופעל מחדש כדי לשחזר את הרשומות הקודמות שלך.</string>
+    <string name="bk_busy_track">מתבצעת הקלטה או שחזור של מסלול. יש לנסות שוב בסיום.</string>
 </resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drill_outage">انقطاع الكهرباء</string>
+    <string name="drill_quake_scene">تستمر الهزات الارتدادية. يصعب الحديث بسبب الضجيج وعليكم التجمع مجددًا.</string>
+    <string name="drill_flood_scene">غمرت المياه المدخل. بقي أقل من ٥٪ من شحن الهاتف.</string>
+    <string name="drill_lost_scene">ضللت الطريق في الجبل بعد الغروب. الأرض زلقة ولا يمكنك شحن الهاتف.</string>
+    <string name="drill_need_food">سجّل كمية متاحة من مياه الشرب أو الطعام غير منتهي الصلاحية.</string>
+    <string name="drill_local_waiting">رسالة تدريبية · في انتظار الاتصال · %1$s</string>
+    <string name="drill_which_coord">ما إحداثيات نقطة التجمع الأولى؟</string>
+    <string name="drill_which_qty">كم تبقى من هذا الصنف؟</string>
+    <string name="drill_which_power">أي أداة تستهلك طاقة أكبر حسب تقدير التطبيق؟</string>
+</resources>

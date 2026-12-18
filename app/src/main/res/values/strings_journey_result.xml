@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="jr_short">Shortest</string>
+    <string name="jr_supply">Resupply</string>
+    <string name="jr_easy">Least effort</string>
+    <string name="jr_water_unknown">Water · potability unknown</string>
+    <string name="jr_transit">Transport</string>
+    <string name="jr_town">Town</string>
+    <string name="jr_flat">Level ground · unverified</string>
+    <string name="jr_gap">Longest water gap %1$s</string>
+    <string name="jr_replan">Replan</string>
+    <string name="jr_required">Group capacity needed if refills work · %1$s</string>
+    <string name="jr_return">Estimated turnaround on day one · %1$s from start</string>
+    <string name="jr_partial">Plan ends before the destination.</string>
+    <string name="jr_dry">Water or carrying capacity may run short.</string>
+    <string name="jr_late">Limited by daylight</string>
+    <string name="jr_no_camp">No overnight stop found</string>
+    <string name="jr_food">Food may run out before arrival.</string>
+    <string name="jr_battery">Battery may run out before arrival.</string>
+    <string name="jr_verify">Check access, water quality and overnight permission. Map entries may be out of date.</string>
+    <string name="jr_water_use">Estimated group water use · %1$s</string>
+    <string name="jr_night">Overnight option</string>
+    <string name="jr_spares">Other options</string>
+    <string name="jr_refill">Possible resupply</string>
+    <string name="jr_exit">Possible exit</string>
+    <string name="jr_detour">Return walk +%1$s</string>
+    <string name="jr_offset">%1$s away in a straight line · access unknown</string>
+    <string name="jr_exclude">Exclude</string>
+    <string name="jr_others">Other places along this stage</string>
+    <string name="jr_same">Same path as %1$s</string>
+</resources>

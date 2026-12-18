@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="walk_estimate_steps">Оцінка за кількістю кроків і напрямком руху</string>
+    <string name="walk_estimate_uwb">Оцінка за кроками, напрямком і відстанню, виміряною через UWB</string>
+    <string name="walk_estimate_radio">Оцінка за кроками, напрямком і відстанню, виміряною через Bluetooth</string>
+    <string name="walk_estimate_conflict">Виміри відстані розходяться. Показано оцінку за кроками й напрямком руху.</string>
+    <string name="battery_profile_title">Час роботи від батареї цього телефона</string>
+    <string name="battery_profile_screen_on">Екран увімкнено</string>
+    <string name="battery_profile_screen_off">Екран вимкнено</string>
+    <string name="battery_profile_saver">Екран увімкнено в режимі енергозбереження</string>
+    <string name="battery_profile_learning">%1$s · Триває збір даних про розряджання</string>
+    <string name="battery_profile_charging">Вимірювання відновляться після заряджання.</string>
+    <string name="battery_profile_estimate">%1$s · Близько %2$d год %3$d хв на поточному заряді (вимірів: %4$d)</string>
+    <string name="sat_role_plan">Призначення ролей</string>
+    <string name="sat_role_plan_stale">%1$s · Немає свіжих даних про стан</string>
+    <string name="sat_role_plan_pending">%1$s · Очікується підтвердження ролей</string>
+    <string name="sat_role_plan_paused">%1$s · Деякі ролі призупинено</string>
+    <string name="sat_role_plan_confirmed">%1$s · Ролі підтверджено</string>
+    <string name="sat_role_plan_suggest">Запропонувати ролі</string>
+    <string name="sat_role_plan_empty">З огляду на поточні призначення та останній стан пристроїв додаткові ролі не потрібні.</string>
+    <string name="sat_role_plan_add">%1$s · Додати %2$s</string>
+    <string name="sat_role_plan_note">Ролі додаються сполученим пристроям. Щоб надіслати резервну копію, натисніть кнопку резервного копіювання.</string>
+    <string name="sat_role_plan_apply">Застосувати призначення</string>
+    <string name="device_auto_assign">Автоматична передача ролей</string>
+    <string name="device_auto_hint">Ретрансляцію, нагляд за маяками й ШІ розподілено між дозволеними пристроями. Після 6 хв без оновлень роль може перебрати резервний пристрій.</string>
+    <string name="device_standby">У резерві · %1$s</string>
+    <string name="walk_corrected">Положення уточнено за даними %1$d пристроїв</string>
+    <string name="walk_uwb_angle">Кут UWB відносно телефона · %1$.0f°</string>
+</resources>

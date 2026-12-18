@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tf_auto_maps">Sincronización automática de mapas</string>
+    <string name="tf_auto_maps_hint">Actívala en ambos dispositivos. Al reconectarse la red de malla, Wi-Fi Direct copia en ambos sentidos los mapas y rutas que falten del catálogo. Puede ocupar varios GB. Se conservan los archivos existentes.</string>
+</resources>

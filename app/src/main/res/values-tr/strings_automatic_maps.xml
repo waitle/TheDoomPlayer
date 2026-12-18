@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tf_auto_maps">Otomatik harita eşitleme</string>
+    <string name="tf_auto_maps_hint">İki cihazda da açın. Mesh yeniden bağlandığında Wi-Fi Direct eksik katalog haritalarını ve rota dosyalarını iki yönde kopyalar. Birkaç GB gerekebilir. Mevcut dosyalar korunur.</string>
+</resources>

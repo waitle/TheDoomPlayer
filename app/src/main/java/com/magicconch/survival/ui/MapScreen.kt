@@ -1,6 +1,7 @@
 package com.magicconch.survival.ui
 
 import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material.icons.filled.Add
 
 import androidx.compose.foundation.layout.imePadding
 
@@ -103,6 +104,7 @@ import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.snapshots.SnapshotStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -156,6 +158,9 @@ import com.magicconch.survival.map.MapController
 import com.magicconch.survival.map.MapDisplay
 import com.magicconch.survival.map.MapLayerKey
 import com.magicconch.survival.map.PinThin
+import com.magicconch.survival.map.routeEntersAvoidance
+import com.magicconch.survival.mesh.SituationRecord
+import com.magicconch.survival.mesh.boardMember
 import com.magicconch.survival.map.PlaceLegend
 import com.magicconch.survival.map.ShelterType
 import com.magicconch.survival.map.PoiHit
@@ -170,6 +175,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
@@ -273,6 +279,8 @@ fun MapScreen(
     terrainTarget: LatLong? = null,
     terrainThreshold: Double = 30.0,
     onTerrainSeedConsumed: () -> Unit = {},
+    teamRoomId: String? = null,
+    journeyBack: (() -> Unit)? = null,
 ) {
     val app = LocalApp.current
     val ctx = LocalContext.current
@@ -283,12 +291,19 @@ fun MapScreen(
     val granted by gate.granted
     TrackLocation("map", 2_000L, enabled = granted)
 
-    val fix by app.location.fix.collectAsStateWithLifecycle()
-    val directions = rememberDirections(fix)
+    val lastFix by app.location.fix.collectAsStateWithLifecycle()
     // 앱에서 GPS 를 껐거나 기기 위치 설정이 꺼져 있으면 위치가 오지 않는다. 그때 "찾는 중"이라고 하지 않는다.
     val gpsWanted by app.location.enabled.collectAsStateWithLifecycle()
     val providerOn = rememberGpsProviderOn()
     val gpsOff = granted && (!gpsWanted || !providerOn)
+    val clock = rememberNow(5_000L)
+    val fix = remember(clock, lastFix, granted, gpsOff) {
+        lastFix?.takeIf { com.magicconch.survival.map.canNavigate(granted, !gpsOff, it.ageMs()) }
+    }
+    val directions = rememberDirections(fix)
+    var routeSearch by remember { mutableStateOf<RouteEndpoint?>(null) }
+    var routeMapPick by remember { mutableStateOf<RouteEndpoint?>(null) }
+    fun canOpenMapCard() = !directions.active || directions.navigating
     val installed by app.maps.installed.collectAsStateWithLifecycle()
     val waypoints by app.waypoints.items.collectAsStateWithLifecycle()
     val track by app.tracks.points.collectAsStateWithLifecycle()
@@ -346,7 +361,7 @@ fun MapScreen(
     var showLayers by remember { mutableStateOf(false) }
     var beaconSel by remember { mutableStateOf<Int?>(null) }
     val beacons by app.beacon.sightings.collectAsStateWithLifecycle()
-    val clock = rememberNow(30_000L)
+
     // 범례·장소 검색: 지도 중심 근처의 범례(주유소·약국 …)나 이름을 설치된 지도에서 찾는다.
     var searchOpen by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
@@ -356,6 +371,7 @@ fun MapScreen(
     var searchHead by remember { mutableStateOf<String?>(null) }
     var searchItem by remember { mutableStateOf<LegendItem?>(null) }
     var searchName by remember { mutableStateOf<String?>(null) }
+    var searchShelter by remember { mutableStateOf<ShelterType?>(null) }
     // 마지막으로 찾은 자리. 지도를 옮기거나 확대·축소해서 이 자리를 벗어나면 같은 범례를 다시 찾는다.
     var searchedCenter by remember { mutableStateOf<LatLong?>(null) }
     var searchedZoom by remember { mutableStateOf(0) }
@@ -403,14 +419,14 @@ fun MapScreen(
         MapController(ctx, app.power.isActive).also { c ->
             c.setLook(AppLook.black, mapMono())
             // 동선을 그리는 동안 길게 누르면 지점이 저장되고 목표까지 바뀌므로 무시한다.
-            c.onLongPress = { ll -> if (!terrain.active && !routeMode && !drawMode) pickAt(ll) }
+            c.onLongPress = { ll -> if (!terrain.active && !routeMode && !drawMode && canOpenMapCard()) pickAt(ll) }
             // 동선·그리기 중에는 정보 카드를 열지 않는다(아래 패널이 차지하고 있다).
-            c.onTapWaypoint = { id -> if (!routeMode && !drawMode) target = Target.Wp(id) }
+            c.onTapWaypoint = { id -> if (!routeMode && !drawMode && canOpenMapCard()) target = Target.Wp(id) }
             c.onTapDrawing = { id ->
-                if (!routeMode && !drawMode) { target = Target.None; beaconSel = null; pending = null; trackSel = false; selDrawing = id; follow = false }
+                if (!routeMode && !drawMode && canOpenMapCard()) { target = Target.None; beaconSel = null; pending = null; trackSel = false; selDrawing = id; follow = false }
             }
             c.onTapTrack = {
-                if (!routeMode && !drawMode) { target = Target.None; beaconSel = null; pending = null; selDrawing = null; trackSel = true; follow = false }
+                if (!routeMode && !drawMode && canOpenMapCard()) { target = Target.None; beaconSel = null; pending = null; selDrawing = null; trackSel = true; follow = false }
             }
             // 그리기 펜으로 한 획을 마치면 그때의 색·굵기로 저장한다.
             c.onStrokeDone = { pts -> app.drawings.add(drawColor.toArgb(), drawWidth, pts.map { GeoPt(it.latitude, it.longitude) }) }
@@ -479,8 +495,9 @@ fun MapScreen(
     var searchJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     // [item] 범례나 [nameQuery] 이름이 든 곳을 지도 중심에서 가까운 순으로 찾아 지도에 올린다.
     // [auto] 는 지도를 옮겨서 다시 찾는 경우다. 보이던 결과를 지우지 않고, 화면도 옮기지 않고, 빈 결과를 토스트로 알리지 않는다.
-    fun runSearch(item: LegendItem?, nameQuery: String?, auto: Boolean = false) {
+    fun runSearch(item: LegendItem?, nameQuery: String?, auto: Boolean = false, shelter: ShelterType? = null) {
         searchJob?.cancel()
+        searchBusy = false
         focus.clearFocus()
         // 검색 화면이 닫혀 있으면(지도 위 칩) 결과를 알릴 곳이 없으니 토스트로 알린다.
         fun report(msg: String) { searchMsg = msg; if (!searchOpen && !auto) ctx.toast(msg) }
@@ -490,16 +507,21 @@ fun MapScreen(
         if (PlaceLegend.packOnly(item) && app.places.info.value == null) { report(res.getString(R.string.ux3_not_installed) + " · " + res.getString(R.string.pl_data_title)); return }
         val c = controller.currentCenter()
         val lang = res.configuration.locales[0].language
-        searchBusy = true; searchMsg = null; searchItem = item; searchName = nameQuery
+        searchBusy = true; searchMsg = null; searchItem = item; searchName = nameQuery; searchShelter = shelter
         if (!auto) { hits = emptyList(); if (target is Target.Poi) target = Target.None }
         searchedCenter = c; searchedZoom = controller.currentZoom()
-        searchHead = item?.let { "${it.emoji} ${legendLabels.getValue(it)}" } ?: nameQuery
+        searchHead = shelter?.let { "${it.emoji} ${res.getString(it.labelRes)}" }
+            ?: item?.let { "${it.emoji} ${legendLabels.getValue(it)}" } ?: nameQuery
         searchJob = scope.launch {
             // 위치 팩(대피소·AED·급수·병원)은 색인된 공공 데이터라 빠르니 먼저 찾아 바로 보여 준다.
-            val pack = if (packKind == null) emptyList() else withContext(Dispatchers.IO) {
-                runCatching { app.places.nearestSpots(c.latitude, c.longitude, packKind, SEARCH_LIMIT, PACK_SEARCH_KM) }.getOrNull().orEmpty()
-                    .map { PlaceLegend.hitOf(item, it) }
+            val packResult = if (packKind == null) null else withContext(Dispatchers.IO) {
+                runCatching {
+                    app.places.nearestSpots(c.latitude, c.longitude, packKind, SEARCH_LIMIT, PACK_SEARCH_KM) {
+                        shelter == null || ShelterType.of(it.note) == shelter
+                    }.map { PlaceLegend.hitOf(item, it) }
+                }
             }
+            val pack = packResult?.getOrNull().orEmpty()
             if (pack.isNotEmpty()) hits = pack
             // 지도 파일은 설치된 전체에서 지도 중심에서 가까운 순으로 찾는다. 팩에서 찾았으면 그보다 먼 곳은 읽지 않는다.
             // AED·급수처럼 지도 파일에 드문 기호는 이 경계가 없으면 지도 전체를 읽느라 한참 걸린다.
@@ -508,19 +530,27 @@ fun MapScreen(
                 pack.size >= SEARCH_LIMIT -> pack.last().meters
                 else -> maxOf(pack.last().meters, PACK_SEARCH_KM * 1000.0)
             }
-            val osm = if (installed.isEmpty() || PlaceLegend.packOnly(item)) null else withContext(Dispatchers.IO) {
-                val job = kotlinx.coroutines.currentCoroutineContext()[kotlinx.coroutines.Job]
-                runCatching { PoiSearch.wholeMap(installed, c, lang, item, nameQuery, { legendLabels.getValue(it) }, alive = { job?.isActive != false }, maxMeters = bound) }.getOrNull()
+            var osm: PoiSearch.Result? = null
+            var osmFailed = false
+            if (installed.isNotEmpty() && !PlaceLegend.packOnly(item)) {
+                PoiSearch.updates(installed, c, lang, item, nameQuery, { legendLabels.getValue(it) }, maxMeters = bound)
+                    .catch { osmFailed = true }
+                    .collect { result ->
+                        osm = result
+                        val found = PlaceLegend.merge(result.hits, pack)
+                        if (found.isNotEmpty()) hits = found
+                    }
             }
             searchBusy = false
             val merged = PlaceLegend.merge(osm?.hits.orEmpty(), pack)
             hits = merged
             when {
-                installed.isNotEmpty() && osm == null && pack.isEmpty() -> report(res.getString(R.string.lg_failed))
+                merged.isEmpty() && (packResult?.isFailure == true || osmFailed) ->
+                    report(res.getString(R.string.lg_failed))
                 installed.isNotEmpty() && osm?.covered == false && pack.isEmpty() -> report(res.getString(R.string.lg_not_covered))
                 merged.isEmpty() -> report(res.getString(R.string.lg_none_all))
             }
-            if (!auto && merged.isNotEmpty()) {
+            if (!auto && merged.isNotEmpty() && target !is Target.Poi && !directions.active) {
                 // 가까운 5곳이 화면에 들어올 만큼만 확대한다.
                 val d = merged[minOf(4, merged.lastIndex)].meters
                 val z = when { d < 500 -> 16; d < 1200 -> 15; d < 2500 -> 14; d < 5000 -> 13; else -> 12 }
@@ -531,12 +561,17 @@ fun MapScreen(
         }
     }
     fun submitSearch() {
+        val shelter = ShelterType.matching(query) { res.getString(it.labelRes) }
+        if (shelter != null) {
+            runSearch(LegendItem.EVAC, null, shelter = shelter)
+            return
+        }
         val m = matchLegend(query) { legendLabels.getValue(it) }
         if (m.isNotEmpty()) runSearch(m.first(), null) else if (query.isNotBlank()) runSearch(null, query.trim())
     }
     fun clearSearch() {
         searchJob?.cancel(); searchBusy = false
-        hits = emptyList(); query = ""; searchMsg = null; searchHead = null; searchItem = null; searchName = null; searchedCenter = null
+        hits = emptyList(); query = ""; searchMsg = null; searchHead = null; searchItem = null; searchName = null; searchShelter = null; searchedCenter = null
         if (target is Target.Poi) target = Target.None
     }
     DisposableEffect(controller) {
@@ -544,7 +579,9 @@ fun MapScreen(
         onDispose { controller.setOnCameraChanged(null) }
     }
     // 범례를 고른 채 지도를 옮기거나 확대·축소하면 새로 보이는 곳 기준으로 자동으로 다시 찾는다.
-    val researchNow by rememberUpdatedState<(LegendItem?, String?) -> Unit> { item, name -> runSearch(item, name, auto = true) }
+    val researchNow by rememberUpdatedState<(LegendItem?, String?, ShelterType?) -> Unit> { item, name, shelter ->
+        runSearch(item, name, auto = true, shelter = shelter)
+    }
     LaunchedEffect(Unit) {
         cameraMoves.collectLatest {
             if ((searchItem == null && searchName == null) || searchedCenter == null) return@collectLatest
@@ -558,7 +595,7 @@ fun MapScreen(
             // 화면 폭의 1/4 정도 옮겼거나 배율이 바뀌었을 때만 다시 찾는다.
             val metersPerPx = 156_543.0 * Math.cos(Math.toRadians(c.latitude)) / (1 shl z)
             val moved = Geo.distance(last.latitude, last.longitude, c.latitude, c.longitude) > 100 * metersPerPx
-            if (moved || z != searchedZoom) researchNow(item, name)
+            if (moved || z != searchedZoom) researchNow(item, name, searchShelter)
         }
     }
     // 탭 레이어가 맨 위에 있으므로, 동선을 그릴 때만 탭을 받아야 지점 마커 탭이 막히지 않는다.
@@ -604,7 +641,7 @@ fun MapScreen(
     LaunchedEffect(installed) {
         controller.setMaps(installed)
         if (!centered) {
-            val f = app.location.fix.value
+            val f = fix
             val lastRoutePt = routePts.lastOrNull()
             val seen = LastMapView.center
             when {
@@ -636,21 +673,80 @@ fun MapScreen(
         if (follow && f != null) controller.moveTo(LatLong(f.lat, f.lon))
     }
     val boardRows by app.mesh.boardRecords.collectAsStateWithLifecycle()
-    val boardRoom = remember { app.prefs.getString("situation_map_room") }
-    LaunchedEffect(boardRows, boardRoom, hidden, centered) {
-        val pins = boardRows.filter { it.roomId == boardRoom && it.lat != null && it.expires > System.currentTimeMillis() }
-        controller.updateSituation(if (MapLayerKey.WAYPOINT in hidden) emptyList() else pins)
-        if (centered) pins.find { it.key == app.prefs.getString("situation_map_focus") }?.let {
-            controller.moveTo(LatLong(it.lat!!, it.lon!!), 16)
-            app.prefs.putString("situation_map_focus", "")
+    var boardRoom by remember(teamRoomId) { mutableStateOf(teamRoomId ?: app.prefs.getString("situation_map_room")) }
+    val rooms by app.mesh.rooms.collectAsStateWithLifecycle()
+    val meshStatus by app.mesh.status.collectAsStateWithLifecycle()
+    val currentRooms = remember(rooms) { rooms.associate { it.room.id to it.room } }
+    val liveReports = remember(currentRooms, boardRows, meshStatus.userPub, clock) {
+        boardRows.mapNotNull { row ->
+            val lat = row.lat
+            val lon = row.lon
+            if (row.activeObstruction(clock) && lat != null && lon != null &&
+                currentRooms[row.roomId]?.boardMember(row.author, meshStatus.userPub) == true) {
+                DetourPoint(LatLong(lat, lon), row, currentRooms.getValue(row.roomId).displayName)
+            } else null
         }
     }
-    LaunchedEffect(waypoints, hidden) { controller.updateWaypoints(if (MapLayerKey.WAYPOINT in hidden) emptyList() else waypoints) }
+    if (journeyBack != null) {
+        com.magicconch.survival.journey.JourneyLayer(controller, centered,
+            onCenter = { follow = false },
+            onPin = { point -> pending = point; follow = false })
+    }
+    val focusRequest by MapFocus.pending.collectAsStateWithLifecycle()
+    LaunchedEffect(centered, focusRequest, terrain.active) {
+        val request = focusRequest ?: return@LaunchedEffect
+        if (!centered || terrain.active) return@LaunchedEffect
+        when (request) {
+            is MapFocus.Place -> waypoints.firstOrNull { it.id == request.id }?.let { place ->
+                pending = null; selDrawing = null; trackSel = false; beaconSel = null
+                target = Target.Wp(place.id)
+                controller.moveTo(LatLong(place.lat, place.lon), 16)
+                follow = false
+            }
+            is MapFocus.Track -> if (recording) {
+                ctx.toast(res.getString(R.string.ui_busy_recording))
+            } else {
+                val points = withContext(Dispatchers.IO) {
+                    app.tracks.saved().firstOrNull { it.name == request.fileName }?.let { app.tracks.readFileCached(it) }.orEmpty()
+                }
+                if (points.isNotEmpty()) {
+                    pending = null; selDrawing = null; beaconSel = null; target = Target.None
+                    app.tracks.setView(points)
+                    trackSel = true
+                    controller.fit(points.map { LatLong(it.lat, it.lon) })
+                    follow = false
+                }
+            }
+            is MapFocus.Report -> boardRows.firstOrNull { it.roomId == request.roomId && it.key == request.key }?.let { row ->
+                val lat = row.lat
+                val lon = row.lon
+                if (lat != null && lon != null && row.expires > System.currentTimeMillis()) {
+                    boardRoom = row.roomId
+                    app.prefs.putString("situation_map_room", row.roomId)
+                    pending = null; selDrawing = null; trackSel = false; beaconSel = null; target = Target.None
+                    controller.moveTo(LatLong(lat, lon), 16)
+                    follow = false
+                }
+            }
+        }
+        MapFocus.pending.compareAndSet(request, null)
+    }
+    if (teamRoomId != null) {
+        TeamLayers(controller, currentRooms[teamRoomId], boardRows, waypoints, clock, centered, hidden) { follow = false }
+    } else LaunchedEffect(boardRows, boardRoom, hidden, clock, currentRooms, meshStatus.userPub) {
+        val pins = boardRows.filter { it.roomId == boardRoom && it.lat != null && it.expires > clock &&
+            (it.category != SituationRecord.OBSTRUCTION || it.activeObstruction(clock)) &&
+            currentRooms[it.roomId]?.boardMember(it.author, meshStatus.userPub) == true }
+        controller.updateSituation(if (MapLayerKey.WAYPOINT in hidden) emptyList() else pins)
+    }
+    if (teamRoomId == null) LaunchedEffect(waypoints, hidden) {
+        controller.updateWaypoints(if (MapLayerKey.WAYPOINT in hidden) emptyList() else waypoints)
+    }
     LaunchedEffect(hidden) { controller.setHiddenPoi(hiddenLegend(hidden)) }
     LaunchedEffect(beacons, hidden, clock) {
         controller.updateBeacons(if (MapLayerKey.BEACON in hidden) emptyList() else beacons, clock)
     }
-    LaunchedEffect(Unit) { controller.onTapBeacon = { id -> if (!routeMode && !drawMode) beaconSel = id } }
+    LaunchedEffect(Unit) { controller.onTapBeacon = { id -> if (!routeMode && !drawMode && canOpenMapCard()) beaconSel = id } }
     // 위치 팩을 받았으면 찾지 않아도 화면 근처의 대피소와 AED 를 올린다(지도 파일에는 AED 가 없다). 직접 검색한 결과가 있으면 그쪽이 우선이다.
     // 평소에는 배율에 따라 대피소부터 차례로 보이고, 범례에서 끈 종류는 올리지 않는다. 재난 모드에서는 배율과 상관없이 더 촘촘히 보인다.
     val disasterOn by app.disasterMode.active.collectAsStateWithLifecycle()
@@ -685,13 +781,17 @@ fun MapScreen(
     val tgtPoi = (target as? Target.Poi)?.hit
     // 검색 결과가 없는데 고른 곳이 있으면 늘 올려 둔 핀을 누른 것이다. 고른 표시(▶)가 붙게 그 한 곳을 검색 결과 자리에 올린다.
     val shownHits = hits.ifEmpty { listOfNotNull(tgtPoi) }
-    LaunchedEffect(shownHits) { controller.onTapPoi = { i -> shownHits.getOrNull(i)?.let { target = Target.Poi(it); follow = false } } }
+    LaunchedEffect(shownHits) {
+        controller.onTapPoi = { i -> if (canOpenMapCard()) shownHits.getOrNull(i)?.let { target = Target.Poi(it); follow = false } }
+    }
     LaunchedEffect(Unit) {
         controller.onTapSafety = { hit ->
             // 핀에 든 거리는 읽을 때의 지도 중심에서 잰 값이라, 누른 때의 중심에서 다시 잰다.
-            val c = controller.currentCenter()
-            target = Target.Poi(hit.copy(meters = Geo.distance(c.latitude, c.longitude, hit.lat, hit.lon)))
-            follow = false
+            if (canOpenMapCard()) {
+                val c = controller.currentCenter()
+                target = Target.Poi(hit.copy(meters = Geo.distance(c.latitude, c.longitude, hit.lat, hit.lon)))
+                follow = false
+            }
         }
     }
     LaunchedEffect(shownHits, tgtPoi) { controller.updateSearch(shownHits, tgtPoi?.let { t -> shownHits.indexOfFirst { it === t }.takeIf { it >= 0 } }) }
@@ -724,11 +824,14 @@ fun MapScreen(
         controller.updateTargetLine(fix, to)
     }
     val dirRoute = directions.route
+    val planning = directions.active && !directions.navigating
     val density = androidx.compose.ui.platform.LocalDensity.current
     val layoutDirection = androidx.compose.ui.platform.LocalLayoutDirection.current
     // 아래 상태 알약(좌표 등)의 높이와, 위 검색줄·칩이 끝나는 곳과 아래 겹침 영역이 끝나는 곳(화면 기준 px).
     var bottomPillPx by remember { mutableIntStateOf(0) }
     var topChromeEnd by remember { mutableIntStateOf(0) }
+    var plannerHeaderPx by remember { mutableIntStateOf(0) }
+    var plannerWidthPx by remember { mutableIntStateOf(0) }
     var bottomAreaEnd by remember { mutableIntStateOf(0) }
     // 오른쪽 위 레이어 버튼이 끝나는 곳, 아래 상태 줄이 끝나는 곳(화면 기준 px)과 확대·내 위치 버튼 묶음의 높이.
     var layerEnd by remember { mutableIntStateOf(0) }
@@ -738,35 +841,78 @@ fun MapScreen(
     fun fitRoute(points: List<LatLong>) {
         // 카드가 한쪽에만 있으면(넓은 화면) 카드 위가 아니라 옆으로 비켜 맞추는 편이 지도를 더 넓게 쓴다.
         val w = controller.mapView.width; val h = controller.mapView.height
-        val pw = directions.panelWidthPx; val ph = directions.panelPx
-        val beside = w > 0 && h > 0 && pw.toFloat() / w < ph.toFloat() / h
+        val pw = if (planning) maxOf(directions.panelWidthPx, plannerWidthPx) else directions.panelWidthPx
+        val ph = directions.panelPx
+        val sideBySide = planning && w > h && pw < w * 0.6f
+        val beside = sideBySide || w > 0 && h > 0 && pw.toFloat() / w < ph.toFloat() / h
         val rtl = layoutDirection == LayoutDirection.Rtl
         // 카드가 아래를 다 덮으면 그 위의 좌표 알약도 지도를 가린다. 낮은 화면에서는 알약 줄이 숨는다.
         val pills = if (compactHeight) 0 else bottomPillPx + with(density) { 8.dp.roundToPx() }
-        controller.fit(points, topPx = with(density) { ROUTE_FIT_TOP.roundToPx() }, bottomPx = if (beside) 0 else ph + pills,
+        val top = if (planning && !beside) plannerHeaderPx else 0
+        controller.fit(points, topPx = top, bottomPx = if (beside) 0 else ph + pills,
             leftPx = if (beside && !rtl) pw else 0, rightPx = if (beside && rtl) pw else 0)
         follow = false
     }
-    LaunchedEffect(dirRoute) {
+    val landscape = LocalConfiguration.current.screenWidthDp > LocalConfiguration.current.screenHeightDp
+    LaunchedEffect(dirRoute, planning, landscape) {
         // 새로 찾은 경로는 한눈에 보이게 맞춘다. 벗어나 다시 찾은 경로는 보던 화면을 그대로 둔다.
-        if (dirRoute != null && directions.fitNext) {
-            directions.fitNext = false
+        if (dirRoute != null && (planning || directions.fitNext)) {
             // 길을 빨리 찾으면 카드가 아직 자리를 잡기 전이다. 카드 크기를 알고 나서 맞춰야 카드 밑으로 들어가지 않는다.
+            withFrameNanos { }
             withTimeoutOrNull(500) { snapshotFlow { directions.panelPx }.first { it > 0 } }
+            directions.fitNext = false
             fitRoute(dirRoute.points)
         }
     }
     // 지나온 길은 지우고 남은 길만 그린다.
     val passed = directions.progress?.index ?: 0
-    LaunchedEffect(dirRoute, passed) {
+    val reportsAlongRoute by produceState(emptyList<DetourPoint>(), dirRoute, liveReports, passed) {
+        val path = dirRoute?.points
+        value = if (path == null || liveReports.isEmpty()) emptyList() else withContext(Dispatchers.Default) {
+            liveReports.filter { routeEntersAvoidance(path, it.at, passed) }
+        }
+    }
+    var showDetourReports by remember { mutableStateOf(false) }
+    var checkDetour by remember { mutableStateOf<Pair<DetourPoint, com.magicconch.survival.location.Fix>?>(null) }
+    fun openDetour(point: DetourPoint) {
+        val here = fix ?: return
+        if (!directions.navigating || directions.route == null || directions.rerouting || directions.arrived) return
+        directions.comparingDetour = true
+        checkDetour = point to here
+    }
+    if (showDetourReports && directions.navigating) {
+        DetourReportsDialog(reportsAlongRoute, onSelect = {
+            showDetourReports = false
+            openDetour(it)
+        }, onDismiss = { showDetourReports = false })
+    }
+    checkDetour?.takeIf { directions.navigating }?.let { (point, start) ->
+        val report = point.report
+        DetourPreviewDialog(
+            directions, point, start, fix,
+            reportStillAvailable = report == null || liveReports.any { it.report?.digest == report.digest },
+            onDismiss = { checkDetour = null; directions.comparingDetour = false },
+        )
+    }
+    val routeEnd = directions.goal?.first
+    val routeStart = if (planning) directions.origin?.first ?: dirRoute?.points?.firstOrNull() else null
+    LaunchedEffect(dirRoute, passed, directions.navigating, routeStart, routeEnd) {
         val pts = dirRoute?.points ?: emptyList()
         controller.updateRoute(if (passed in 1 until pts.lastIndex) pts.subList(passed, pts.size) else pts)
         // 앞으로 돌 자리와 도착점을 경로 위에 찍는다.
-        controller.updateRouteMarks(dirRoute?.steps.orEmpty().filter { it.index > passed && it.turn != Turn.STRAIGHT && it.turn != Turn.ARRIVE }.map { it.at }, pts.lastOrNull())
+        val turns = if (directions.navigating) dirRoute?.steps.orEmpty().filter { it.index > passed && it.turn != Turn.STRAIGHT && it.turn != Turn.ARRIVE }.map { it.at } else emptyList()
+        controller.updateRouteMarks(turns, routeEnd, routeStart)
     }
-    fun startDirections(to: LatLong, label: String) {
-        pending = null; target = Target.None; selDrawing = null; trackSel = false
-        directions.start(to, label)
+    fun openDirections(to: LatLong? = null, label: String = "") {
+        pending = null; target = Target.None; selDrawing = null; trackSel = false; beaconSel = null
+        drawPick = false; follow = false
+        directions.open(to?.let { it to label.ifBlank { res.getString(R.string.mp_pending_title) } })
+        if (to == null) routeSearch = RouteEndpoint.TO
+    }
+    fun endGuidance() {
+        showDetourReports = false; checkDetour = null
+        directions.endGuidance()
+        follow = false
     }
 
     fun toggleRecord() {
@@ -822,11 +968,13 @@ fun MapScreen(
             drawPick -> drawPick = false
             drawMode -> drawMode = false
             routeMode -> leaveRouteMode()
+            routeMapPick != null -> routeMapPick = null
             pending != null -> pending = null
             selStroke != null -> selDrawing = null
             selTrack -> trackSel = false
             selBeacon != null -> beaconSel = null
             target != Target.None -> target = Target.None
+            directions.navigating -> endGuidance()
             directions.active -> directions.stop()
             else -> clearSearch()
         }
@@ -834,9 +982,24 @@ fun MapScreen(
 
     Box(Modifier.fillMaxSize()) {
         AndroidView(factory = { controller.mapView }, modifier = Modifier.fillMaxSize())
+        routeMapPick?.let { endpoint ->
+            Box(Modifier.align(Alignment.TopCenter).padding(10.dp)) {
+                MapStatusPill { Text(stringResource(endpoint.labelRes), fontWeight = FontWeight.SemiBold) }
+            }
+            Icon(Icons.Default.Add, null, Modifier.align(Alignment.Center).size(32.dp), tint = MaterialTheme.colorScheme.primary)
+        }
 
         // 위: 찾기 · 빠른 찾기 · 레이어 · 나침반. 그리기 중에는 지도에 집중하도록 숨긴다.
-        if (!terrain.active && !drawMode && !routeMode) Column(Modifier.align(Alignment.TopStart).fillMaxWidth().padding(top = 10.dp)
+        if (planning && routeMapPick == null) DirectionsPlannerBar(
+            directions,
+            canSwap = directions.origin != null || fix != null,
+            onEdit = { routeSearch = it },
+            onSwap = { directions.swapEndpoints(fix?.let { LatLong(it.lat, it.lon) to res.getString(R.string.mp_my_location) }) },
+            onClose = { directions.stop() },
+            modifier = Modifier.align(Alignment.TopStart).onSizeChanged { plannerHeaderPx = it.height; plannerWidthPx = it.width }.padding(10.dp)
+                .onGloballyPositioned { topChromeEnd = it.boundsInRoot().bottom.toInt() },
+        )
+        if (!directions.active && !terrain.active && !drawMode && !routeMode) Column(Modifier.align(Alignment.TopStart).fillMaxWidth().padding(top = 10.dp)
             .onGloballyPositioned { topChromeEnd = it.boundsInRoot().bottom.toInt() }, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             val pillText = when {
                 searchBusy -> searchHead
@@ -867,13 +1030,10 @@ fun MapScreen(
                     rotation = { mapRotation.value },
                 )
             }
-            if (compactHeight) {
-                Row(Modifier.padding(horizontal = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    MapSearchPill(pillText, onOpen = { searchOpen = true }, onClear = { clearSearch() }, modifier = Modifier.weight(1f))
-                    layerButtons()
-                }
-            } else {
-                MapSearchPill(pillText, onOpen = { searchOpen = true }, onClear = { clearSearch() }, modifier = Modifier.padding(horizontal = 10.dp))
+            Row(Modifier.padding(horizontal = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                MapSearchPill(pillText, onOpen = { searchOpen = true }, onClear = { clearSearch() }, modifier = Modifier.weight(1f))
+                MapRoundButton(Icons.Default.Directions, stringResource(R.string.rt_directions), onClick = { openDirections() }, size = 48.dp)
+                if (compactHeight) layerButtons()
             }
             if (installed.isEmpty()) {
                 // 지도가 없어도 장소 저장·기록은 되므로 가리지 않고 넛지로만 알린다.
@@ -934,7 +1094,7 @@ fun MapScreen(
                     }
                 }
             }
-            if (!terrain.active) Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            if (!terrain.active && !directions.active) Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 when {
                     drawMode -> OnceNudge("map_draw2", stringResource(R.string.ui_hint_draw))
                     routeMode -> OnceNudge("map_route", stringResource(R.string.ui_hint_route))
@@ -945,7 +1105,7 @@ fun MapScreen(
             val cardOpen = !routeMode && !drawMode && (selBeacon != null || target != Target.None || pending != null || selStroke != null || selTrack || directions.active)
             // 길찾기 카드(펼친 안내 목록 포함)가 위의 검색줄·칩까지 올라가 겹치지 않게 높이를 묶는다.
             val dirMaxHeight = if (topChromeEnd > 0 && bottomAreaEnd > topChromeEnd)
-                with(density) { (bottomAreaEnd - topChromeEnd).toDp() } - 18.dp else androidx.compose.ui.unit.Dp.Unspecified
+                (with(density) { (bottomAreaEnd - topChromeEnd).toDp() } - 18.dp).coerceAtLeast(96.dp) else androidx.compose.ui.unit.Dp.Unspecified
             val dirPanel: @Composable () -> Unit = {
                 DirectionsPanel(
                     directions, fix,
@@ -959,10 +1119,14 @@ fun MapScreen(
                     onFit = { directions.route?.let { fitRoute(it.points) } },
                     onShowStep = { at -> controller.moveTo(at, ROUTE_FOLLOW_ZOOM); follow = false },
                     onGetData = onOpenSettings,
+                    onEnd = ::endGuidance,
+                    detourCount = reportsAlongRoute.size,
+                    reportExpired = directions.reportDigest?.let { digest -> liveReports.none { it.report?.digest == digest } } == true,
+                    onReports = { showDetourReports = true },
                 )
             }
             // 넓은 화면에서는 길찾기 카드를 좌표 알약 아래, 확대 버튼 옆에 둔다. 다른 카드가 열리면 그 카드가 먼저다.
-            val dirBeside = !compactHeight && LocalConfiguration.current.screenWidthDp >= 700 && directions.active && !terrain.active && !drawMode && !routeMode &&
+            val dirBeside = !compactHeight && LocalConfiguration.current.screenWidthDp >= 700 && directions.navigating && !terrain.active && !drawMode && !routeMode &&
                 pending == null && selStroke == null && !selTrack && selBeacon == null && target == Target.None
             if (!(compactHeight && (cardOpen || terrain.active))) Row(Modifier.fillMaxWidth().onGloballyPositioned { pillRowBottom = it.boundsInRoot().bottom.toInt() },
                 verticalAlignment = Alignment.Bottom) {
@@ -996,7 +1160,7 @@ fun MapScreen(
                 }
                 // 아래 카드(펼친 안내 목록 등)가 높아 오른쪽 위 레이어 버튼까지 닿으면 겹치지 않게 확대 버튼부터 뺀다.
                 // 확대·축소는 두 손가락으로도 된다. 남은 높이는 이 줄의 아래 끝으로 재므로 버튼을 빼도 바뀌지 않아 깜빡이지 않는다.
-                val topShown = !terrain.active && !drawMode && !routeMode
+                val topShown = !directions.active && !terrain.active && !drawMode && !routeMode
                 val gap = with(density) { 8.dp.roundToPx() }
                 val room = if (!compactHeight && topShown && layerEnd > 0 && pillRowBottom > 0) pillRowBottom - layerEnd - gap else Int.MAX_VALUE
                 val showZoom = zoomColPx == 0 || room >= zoomColPx
@@ -1027,6 +1191,21 @@ fun MapScreen(
 
             val f = fix
             when {
+                routeMapPick != null -> {
+                    val endpoint = checkNotNull(routeMapPick)
+                    Surface(shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp), shadowElevation = 4.dp) {
+                        Row(Modifier.padding(horizontal = 12.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            TextButton(onClick = { routeMapPick = null }) { Text(stringResource(R.string.common_cancel)) }
+                            Button(onClick = {
+                                val at = controller.fromPixel(controller.mapView.width / 2f, controller.mapView.height / 2f)
+                                directions.setEndpoint(endpoint, at to Geo.formatCoord(at.latitude, at.longitude, app.prefs.coordDms))
+                                routeMapPick = null
+                                if (directions.goal == null) routeSearch = RouteEndpoint.TO
+                            }) { Text(stringResource(R.string.rt_use_map_point)) }
+                        }
+                    }
+                }
                 terrain.active -> TerrainMapPanel(terrain, terrainResult, terrainFailed, onChange = { terrain = it },
                     onClose = ::closeTerrain, onCoordinates = {
                         val a = terrain.origin
@@ -1086,8 +1265,21 @@ fun MapScreen(
                             MapAction(Icons.Default.Map, stringResource(R.string.mp_view_on_map), { controller.moveTo(pp); follow = false })
                             // 장소 카드의 삭제 자리에 저장을 둔다. 이 버튼을 눌러야만 장소가 생긴다.
                             MapAction(Icons.Default.BookmarkAdd, stringResource(R.string.mp_save), { namingPending = pp })
-                            MapAction(Icons.Default.Directions, stringResource(R.string.rt_directions), { startDirections(pp, "") })
+                            MapAction(Icons.Default.Directions, stringResource(R.string.rt_directions), { openDirections(pp) })
                             MapAction(Icons.Default.Explore, stringResource(R.string.cmp_aim_here), { pending = null; aimCompass(pp.latitude, pp.longitude, "") })
+                        }
+                        com.magicconch.survival.journey.JourneyAction(pp, coord, journeyBack)
+                        Row {
+                            if (directions.navigating && directions.route != null && !directions.arrived && !directions.rerouting && fix != null) {
+                                TextButton(onClick = {
+                                    pending = null
+                                    openDetour(DetourPoint(pp))
+                                }) { Text(stringResource(R.string.detour_avoid_here)) }
+                            }
+                            TextButton(onClick = {
+                                com.magicconch.survival.tools.SituationBoardPin.pending.value = pp
+                                nav("tool/board")
+                            }) { Text(stringResource(R.string.detour_report_here)) }
                         }
                     }
                 }
@@ -1159,9 +1351,10 @@ fun MapScreen(
                         Text(stringResource(R.string.mp_dist_dir_deg, Geo.formatDistance(d), Geo.cardinal(b), b.toInt()), fontSize = 15.sp, color = Amber)
                     }
                     Text(Geo.formatCoord(tgtWp.lat, tgtWp.lon, app.prefs.coordDms), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, style = coordTextStyle())
+                    com.magicconch.survival.journey.JourneyAction(LatLong(tgtWp.lat, tgtWp.lon), tgtWp.name, journeyBack)
                     MapActionRow {
                         MapAction(Icons.Default.Map, stringResource(R.string.mp_view_on_map), { controller.moveTo(LatLong(tgtWp.lat, tgtWp.lon)); follow = false })
-                        MapAction(Icons.Default.Directions, stringResource(R.string.rt_directions), { startDirections(LatLong(tgtWp.lat, tgtWp.lon), tgtWp.name) })
+                        MapAction(Icons.Default.Directions, stringResource(R.string.rt_directions), { openDirections(LatLong(tgtWp.lat, tgtWp.lon), tgtWp.name) })
                         MapAction(Icons.Default.Explore, stringResource(R.string.cmp_aim_here), { aimCompass(tgtWp.lat, tgtWp.lon, tgtWp.name) })
                         MapAction(Icons.Default.Edit, stringResource(R.string.mp_rename_type), { renaming = tgtWp.id })
                         MapAction(Icons.Default.Share, stringResource(R.string.mp_share), {
@@ -1179,9 +1372,10 @@ fun MapScreen(
                     } else Text(stringResource(R.string.lg_from_center, Geo.formatDistance(tgtPoi.meters)), fontSize = 15.sp, color = Amber)
                     Text(Geo.formatCoord(tgtPoi.lat, tgtPoi.lon, app.prefs.coordDms), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, style = coordTextStyle())
                     PoiDetails(tgtPoi)
+                    com.magicconch.survival.journey.JourneyAction(LatLong(tgtPoi.lat, tgtPoi.lon), tgtPoi.name, journeyBack)
                     MapActionRow {
                         MapAction(Icons.Default.Map, stringResource(R.string.mp_view_on_map), { controller.moveTo(LatLong(tgtPoi.lat, tgtPoi.lon)); follow = false })
-                        MapAction(Icons.Default.Directions, stringResource(R.string.rt_directions), { startDirections(LatLong(tgtPoi.lat, tgtPoi.lon), tgtPoi.name) })
+                        MapAction(Icons.Default.Directions, stringResource(R.string.rt_directions), { openDirections(LatLong(tgtPoi.lat, tgtPoi.lon), tgtPoi.name) })
                         MapAction(Icons.Default.Explore, stringResource(R.string.cmp_aim_here), { aimCompass(tgtPoi.lat, tgtPoi.lon, tgtPoi.name) })
                         MapAction(Icons.Default.BookmarkAdd, stringResource(R.string.mp_save), {
                             val w = app.waypoints.add(tgtPoi.name, tgtPoi.lat, tgtPoi.lon, 0.0, tgtPoi.item.waypointType())
@@ -1191,7 +1385,21 @@ fun MapScreen(
                         })
                     }
                 }
-                directions.active -> if (!dirBeside) dirPanel()
+                directions.navigating -> if (!dirBeside) dirPanel()
+                planning -> DirectionsPreview(
+                    directions, fix,
+                    onBegin = {
+                        fix?.let { here ->
+                            directions.begin(here)
+                            controller.moveTo(LatLong(here.lat, here.lon), ROUTE_FOLLOW_ZOOM)
+                            follow = true
+                        }
+                    },
+                    onFit = { directions.route?.let { fitRoute(it.points) } },
+                    onShowStep = { at -> controller.moveTo(at, ROUTE_FOLLOW_ZOOM); follow = false },
+                    onGetData = onOpenSettings,
+                    maxHeight = dirMaxHeight,
+                )
                 else -> Box {
                     MapDock(listOf(
                         MapDockItem(Icons.Default.Bookmarks, stringResource(R.string.ux3_my_places), onClick = { openList(0) }),
@@ -1285,8 +1493,36 @@ fun MapScreen(
         }
     }
 
+    routeSearch?.let { endpoint ->
+        val current = fix?.let { LatLong(it.lat, it.lon) }
+        fun setPlace(place: Pair<LatLong, String>?) {
+            directions.setEndpoint(endpoint, place)
+            routeSearch = if (endpoint == RouteEndpoint.FROM && directions.goal == null) RouteEndpoint.TO else null
+        }
+        RoutePlacePicker(
+            endpoint, installed, waypoints,
+            center = remember(endpoint) { directions.origin?.first ?: current ?: controller.currentCenter() },
+            labelOf = { legendLabels.getValue(it) },
+            myLocationAvailable = endpoint == RouteEndpoint.FROM || current != null,
+            onMyLocation = {
+                if (endpoint == RouteEndpoint.FROM) setPlace(null)
+                else current?.let { setPlace(it to res.getString(R.string.mp_my_location)) }
+            },
+            onPickOnMap = {
+                val point = if (endpoint == RouteEndpoint.FROM) directions.origin?.first else directions.goal?.first
+                point?.let { controller.moveTo(it) }
+                follow = false
+                routeMapPick = endpoint
+                routeSearch = null
+            },
+            onPick = { at, label -> setPlace(at to label) },
+            onDismiss = { routeSearch = null },
+        )
+    }
+
     if (searchOpen) {
         val sugg = remember(query) { matchLegend(query) { legendLabels.getValue(it) } }
+        val shelterSuggestion = remember(query, res) { ShelterType.matching(query) { res.getString(it.labelRes) } }
         val quick = remember { QUICK_SEARCH + LegendItem.entries.filter { it.searchable && it !in QUICK_SEARCH } }
         Dialog(onDismissRequest = { searchOpen = false }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
             Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
@@ -1306,12 +1542,19 @@ fun MapScreen(
                         )
                     }
                     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        shelterSuggestion?.let { shelter ->
+                            FilterChip(
+                                selected = searchShelter == shelter,
+                                onClick = { runSearch(LegendItem.EVAC, null, shelter = shelter) },
+                                label = { Text("${shelter.emoji} ${stringResource(shelter.labelRes)}", fontSize = 12.sp) },
+                            )
+                        }
                         (if (query.isBlank()) quick else sugg).forEach { g ->
                             FilterChip(selected = searchItem == g, onClick = { query = legendLabels.getValue(g); runSearch(g, null) },
                                 label = { Text("${g.emoji} ${legendLabels.getValue(g)}", fontSize = 12.sp) })
                         }
                     }
-                    if (query.isNotBlank() && sugg.isEmpty() && !searchBusy && hits.isEmpty()) {
+                    if (query.isNotBlank() && sugg.isEmpty() && shelterSuggestion == null && !searchBusy && hits.isEmpty()) {
                         Row(Modifier.fillMaxWidth().clickable { submitSearch() }.padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Default.Search, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                             Text(stringResource(R.string.ui_search_name, query.trim()), Modifier.padding(start = 14.dp), fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -1340,6 +1583,10 @@ fun MapScreen(
                                     val d = if (f != null) Geo.distance(f.lat, f.lon, h.lat, h.lon) else h.meters
                                     val dir = if (f != null) " · " + Geo.cardinal(Geo.bearing(f.lat, f.lon, h.lat, h.lon)) else ""
                                     Text(Geo.formatDistance(d) + dir, fontSize = 12.sp, color = Amber)
+                                    IconButton(onClick = {
+                                        searchOpen = false
+                                        openDirections(LatLong(h.lat, h.lon), h.name)
+                                    }) { Icon(Icons.Default.Directions, stringResource(R.string.rt_directions)) }
                                 }
                             }
                         }
@@ -1781,7 +2028,7 @@ private fun PoiDetails(hit: PoiHit) {
 
 /** 기기 위치(GPS) 설정이 켜져 있는지. 빠른 설정에서 켜고 끄는 것도 바로 따라간다. */
 @Composable
-private fun rememberGpsProviderOn(): Boolean {
+internal fun rememberGpsProviderOn(): Boolean {
     val app = LocalApp.current
     val ctx = LocalContext.current
     var on by remember { mutableStateOf(app.location.gpsEnabled()) }
@@ -1806,5 +2053,4 @@ private fun openLocationSettings(ctx: android.content.Context) {
 }
 
 /** 경로를 맞출 때 위에서 비워 둘 높이(검색줄과 분류 칩). */
-private val ROUTE_FIT_TOP = 130.dp
 private const val ROUTE_FOLLOW_ZOOM = 18

@@ -1,0 +1,6 @@
+<resources>
+    <string name="route_alternate">예비 경로</string>
+    <string name="route_alternate_result">예비 경로 %1$s · 같은 구간 %2$d%%</string>
+    <string name="route_no_alternate">기존 길과 충분히 다른 예비 경로를 찾지 못했어요.</string>
+    <string name="route_move_retry">위치가 바뀌었습니다. 예비 경로를 다시 열어 계산하세요.</string>
+</resources>

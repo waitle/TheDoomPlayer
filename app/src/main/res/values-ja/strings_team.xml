@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="team_title">グループの状況</string>
+    <string name="team_sub">地図・共同備蓄・履歴</string>
+    <string name="team_map">グループ地図</string>
+    <string name="team_summary">共有 %1$d人 · %2$d人分で計算</string>
+    <string name="team_publish">備蓄を共有</string>
+    <string name="team_cleared">共有備蓄を解除</string>
+    <string name="team_timeline">過去72時間</string>
+    <string name="team_consent">選択した品名・数量・期限・1日の消費量をこの部屋に共有します。最新の一覧のみを合算し、履歴は72時間残ります。</string>
+    <string name="team_rate">1人1日あたり · %1$s</string>
+    <string name="team_pin">保存した場所を添付（任意）</string>
+    <string name="team_limit">一度に送る品目を減らしてください。</string>
+    <string name="team_clear">合計から除く</string>
+</resources>

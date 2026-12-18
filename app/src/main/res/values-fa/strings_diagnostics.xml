@@ -1,0 +1,12 @@
+<resources>
+    <string name="diag_title">آزمایش دستگاه</string>
+    <string name="diag_sub">مکان، فشار، قطب‌نما، دوربین و بلوتوث</string>
+    <string name="diag_missing">بدون حسگر</string>
+    <string name="diag_no_signal">هنوز سیگنالی نیست</string>
+    <string name="diag_failed">دستگاه مشغول است یا آزمایش ناموفق بود</string>
+    <string name="diag_received">سیگنال دریافت شد</string>
+    <string name="diag_camera">دوربین پشت</string>
+    <string name="diag_camera_hint">بررسی یک قاب بدون ذخیره عکس.</string>
+    <string name="diag_test">آزمایش</string>
+    <string name="diag_gps">±%1$d متر · %2$d ثانیه پیش</string>
+</resources>

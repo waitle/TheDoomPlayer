@@ -10,4 +10,6 @@
     <string name="bk_cancel">İptal</string>
     <string name="bk_restore_failed">Bu dosya bu uygulamanın bir yedeği değil veya bozuk. Hiçbir şey değiştirilmedi.</string>
     <string name="bk_busy_checkin">Bir dönüş kontrolü çalışıyor. Uygulama yeniden başlayacağı için geri yüklemeden önce bunu bitirin.</string>
+    <string name="bk_recovery_pending">Geri yükleme başarısız oldu. Önceki kayıtlarınızı kurtarmak için uygulama yeniden başlatılıyor.</string>
+    <string name="bk_busy_track">Bir rota kaydediliyor veya geri yükleniyor. İşlem bitince yeniden deneyin.</string>
 </resources>

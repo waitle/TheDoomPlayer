@@ -11,6 +11,17 @@
     <string name="rt_data_failed">Directions data failed</string>
     <string name="rt_retry">Retry</string>
     <string name="rt_directions">Directions</string>
+    <string name="rt_from">Starting point</string>
+    <string name="rt_to">Destination</string>
+    <string name="rt_choose_destination">Choose a destination</string>
+    <string name="rt_swap">Swap start and destination</string>
+    <string name="rt_search_place">Search places</string>
+    <string name="rt_pick_on_map">Choose on map</string>
+    <string name="rt_use_map_point">Use this location</string>
+    <string name="rt_start_guidance">Start</string>
+    <string name="rt_details">Route steps</string>
+    <string name="rt_hide_steps">Hide steps</string>
+    <string name="rt_search_again">Try again</string>
     <string name="rt_walk">Walk</string>
     <string name="rt_bike">Bike</string>
     <string name="rt_car">Car</string>

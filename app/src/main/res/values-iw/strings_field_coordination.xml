@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="walk_estimate_steps">הערכה לפי מספר הצעדים וכיוון ההליכה</string>
+    <string name="walk_estimate_uwb">הערכה לפי צעדים, כיוון הליכה ומרחק שנמדד באמצעות UWB</string>
+    <string name="walk_estimate_radio">הערכה לפי צעדים, כיוון הליכה ומרחק שנמדד באמצעות Bluetooth</string>
+    <string name="walk_estimate_conflict">מדידות המרחק אינן תואמות. מוצגת ההערכה המבוססת על ההליכה.</string>
+    <string name="battery_profile_title">זמן הסוללה של הטלפון הזה</string>
+    <string name="battery_profile_screen_on">המסך דולק</string>
+    <string name="battery_profile_screen_off">המסך כבוי</string>
+    <string name="battery_profile_saver">המסך דולק במצב חיסכון בסוללה</string>
+    <string name="battery_profile_learning">%1$s · נאספות מדידות של צריכת הסוללה</string>
+    <string name="battery_profile_charging">המדידה תתחדש בסיום הטעינה.</string>
+    <string name="battery_profile_estimate">%1$s · כ־%2$d שעות ו־%3$d דקות בטעינה הנוכחית (%4$d מדידות)</string>
+    <string name="sat_role_plan">הקצאת תפקידים</string>
+    <string name="sat_role_plan_stale">%1$s · אין עדכון מצב לאחרונה</string>
+    <string name="sat_role_plan_pending">%1$s · ממתינים לאישור התפקידים</string>
+    <string name="sat_role_plan_paused">%1$s · חלק מהתפקידים מושהים</string>
+    <string name="sat_role_plan_confirmed">%1$s · התפקידים אושרו</string>
+    <string name="sat_role_plan_suggest">הצעת תפקידים</string>
+    <string name="sat_role_plan_empty">לפי התפקידים שכבר הוקצו והמצב האחרון של המכשירים, אין צורך להוסיף תפקידים.</string>
+    <string name="sat_role_plan_add">%1$s · הוספת %2$s</string>
+    <string name="sat_role_plan_note">פעולה זו מוסיפה תפקידים למכשירים המקושרים. כדי לשלוח גיבוי, יש להשתמש בלחצן הגיבוי.</string>
+    <string name="sat_role_plan_apply">אישור ההקצאה</string>
+    <string name="device_auto_assign">העברת תפקידים אוטומטית</string>
+    <string name="device_auto_hint">תפקידי הממסר, ניטור המשואות והבינה המלאכותית מתחלקים בין מכשירים מורשים. אחרי 6 דקות ללא עדכון מכשיר גיבוי יכול לקבל את התפקיד.</string>
+    <string name="device_standby">בהמתנה · %1$s</string>
+    <string name="walk_corrected">המיקום תוקן לפי %1$d מכשירים</string>
+    <string name="walk_uwb_angle">זווית UWB ביחס לטלפון · %1$.0f°</string>
+</resources>

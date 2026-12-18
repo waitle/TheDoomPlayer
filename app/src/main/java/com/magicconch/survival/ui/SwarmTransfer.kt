@@ -136,7 +136,9 @@ fun SwarmTransferScreen() {
                 Box {
                     OutlinedButton(onClick = { showFiles = true }) { Text(stringResource(R.string.swarm_share)) }
                     DropdownMenu(expanded = showFiles, onDismissRequest = { showFiles = false }) {
-                        val files = remember(showFiles) { app.transfer.shareable().filter { it.item.kind != TransferItem.Kind.DEM } }
+                        val files = remember(showFiles) {
+                            app.transfer.shareable().filter { it.item.kind == TransferItem.Kind.MAP || it.item.kind == TransferItem.Kind.MODEL }
+                        }
                         if (files.isEmpty()) Text(stringResource(R.string.tf_nothing), Modifier.padding(12.dp))
                         files.forEach { f -> DropdownMenuItem(text = { Text(f.file.name) }, onClick = {
                             showFiles = false

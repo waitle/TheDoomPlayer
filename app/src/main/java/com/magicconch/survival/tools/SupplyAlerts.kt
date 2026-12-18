@@ -4,9 +4,15 @@ import android.app.AlarmManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
+import android.app.job.JobInfo
+import android.app.job.JobParameters
+import android.app.job.JobScheduler
+import android.app.job.JobService
 import android.content.BroadcastReceiver
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.magicconch.survival.OpenRoute
@@ -51,8 +57,7 @@ object SupplyAlertLogic {
     }
 
     /**
-     * 알람을 걸 시각. 보통은 [nextCheckAt] 이지만, 가장 최근 점검 시각을 놓쳤으면 곧바로 한 번 돈다.
-     * 알람은 재부팅·강제 종료로 지워지고, 절전으로 밀린 사이에 앱이 다시 뜨면 내일 것으로 덮어써지기 때문이다.
+     * 점검을 예약할 시각. 보통은 [nextCheckAt] 이지만, 가장 최근 점검 시각을 놓쳤으면 곧바로 한 번 돈다.
      * [lastCheck] 가 0 이면 아직 점검한 적이 없는 것이라 다음 점검 시각을 기다린다.
      */
     fun alarmAt(now: Long, lastCheck: Long, zone: TimeZone = TimeZone.getDefault()): Long {
@@ -100,33 +105,47 @@ object SupplyAlertLogic {
  */
 object SupplyAlerts {
     const val ROUTE = "tool/supplies"
-    const val ACTION_CHECK = "com.magicconch.survival.SUPPLY_CHECK"
     private const val CHANNEL = "supplies"
     private const val NOTIF_DIGEST = 31
     private const val NOTIF_REVIEW = 32
-    private const val REQ_ALARM = 33
+    private const val JOB_CHECK = 33
+    private const val CHECK_WINDOW_MS = 60 * 60 * 1_000L
     private const val MAX_LINES = 6
 
-    private fun alarmIntent(ctx: Context) = PendingIntent.getBroadcast(
-        ctx, REQ_ALARM, Intent(ctx, SupplyAlertReceiver::class.java).setAction(ACTION_CHECK),
-        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
-    )
-
-    /** 설정이 켜져 있으면 다음 점검 알람을 걸고, 꺼져 있으면 지운다. 여러 번 불러도 알람은 하나다. */
-    fun schedule(ctx: Context) {
-        val app = ctx.applicationContext as? SurvivalApp ?: return
-        val am = app.getSystemService(AlarmManager::class.java) ?: return
-        runCatching {
-            if (app.prefs.supplyAlerts) {
-                // 급한 알림이 아니라서 정확한 알람을 쓰지 않는다. 절전 중에는 시스템이 다음 정비 시간까지 미룬다.
-                val now = System.currentTimeMillis()
-                am.set(AlarmManager.RTC_WAKEUP, SupplyAlertLogic.alarmAt(now, app.prefs.supplyCheckedAt), alarmIntent(app))
-            } else {
-                am.cancel(alarmIntent(app))
+    /** 설정이 켜져 있으면 다음 점검을 예약하고, 꺼져 있으면 지운다. */
+    fun schedule(ctx: Context, keepExisting: Boolean = false): Boolean {
+        val app = ctx.applicationContext as? SurvivalApp ?: return false
+        val scheduler = app.getSystemService(JobScheduler::class.java) ?: return false
+        return runCatching {
+            if (!app.prefs.supplyAlerts) {
+                scheduler.cancel(JOB_CHECK)
                 // 끈 뒤에도 예전 알림이 남아 있으면 아직 켜져 있는 것처럼 보인다.
                 app.getSystemService(NotificationManager::class.java)?.let { it.cancel(NOTIF_DIGEST); it.cancel(NOTIF_REVIEW) }
+                return@runCatching true
             }
-        }
+            // JobService 가 프로세스를 깨웠다면 실행할 작업을 Application.onCreate 에서 덮어쓰지 않는다.
+            if (keepExisting && scheduler.getPendingJob(JOB_CHECK) != null) return@runCatching true
+            val now = System.currentTimeMillis()
+            val delay = SupplyAlertLogic.alarmAt(now, app.prefs.supplyCheckedAt) - now
+            val job = JobInfo.Builder(JOB_CHECK, ComponentName(app, SupplyCheckJob::class.java))
+                .setMinimumLatency(delay)
+                .setOverrideDeadline(delay + CHECK_WINDOW_MS)
+                .setPersisted(true)
+                .build()
+            val scheduled = scheduler.schedule(job) == JobScheduler.RESULT_SUCCESS
+            if (!scheduled) Log.w("SupplyAlerts", "Could not schedule supply check")
+            scheduled
+        }.onFailure { Log.w("SupplyAlerts", "Could not schedule supply check", it) }.getOrDefault(false)
+    }
+
+    /** AlarmManager 를 사용하던 버전에서 업데이트 직후 남아 있는 알람을 해제한다. */
+    internal fun cancelLegacyAlarm(ctx: Context) {
+        val alarm = PendingIntent.getBroadcast(
+            ctx, 33, Intent(ctx, SupplyAlertReceiver::class.java).setAction("com.magicconch.survival.SUPPLY_CHECK"),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_NO_CREATE,
+        ) ?: return
+        ctx.getSystemService(AlarmManager::class.java)?.cancel(alarm)
+        alarm.cancel()
     }
 
     /** 알림이 실제로 화면에 나올 수 있는지. 앱 전체뿐 아니라 이 알림 종류만 꺼 둔 경우도 본다. */
@@ -181,17 +200,31 @@ object SupplyAlerts {
     }
 }
 
-/** 하루 한 번의 점검 알람과, 걸어 둔 알람이 지워지는 재부팅·앱 업데이트, 점검 시각이 달라지는 시간대·시각 변경을 받는다. */
+/** 앱이 업데이트되거나 기기 시각이 바뀌었을 때 다음 오전 9시를 다시 계산한다. */
 class SupplyAlertReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
-        val app = ctx.applicationContext as? SurvivalApp ?: return
         when (intent.action) {
-            SupplyAlerts.ACTION_CHECK -> {
-                runCatching { SupplyAlerts.check(app) }.onFailure { android.util.Log.w("SupplyAlerts", "check failed", it) }
-                SupplyAlerts.schedule(app)
+            Intent.ACTION_MY_PACKAGE_REPLACED -> {
+                runCatching { SupplyAlerts.cancelLegacyAlarm(ctx) }
+                    .onFailure { Log.w("SupplyAlerts", "Could not cancel previous alarm", it) }
+                SupplyAlerts.schedule(ctx)
             }
-            Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED,
-            Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_TIME_CHANGED -> SupplyAlerts.schedule(app)
+            Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_TIME_CHANGED -> SupplyAlerts.schedule(ctx)
         }
     }
+}
+
+/** 시스템 예약 작업은 재부팅 뒤에도 유지된다. */
+class SupplyCheckJob : JobService() {
+    override fun onStartJob(params: JobParameters): Boolean {
+        val app = application as SurvivalApp
+        if (!app.prefs.supplyAlerts) return false
+        runCatching { SupplyAlerts.check(app) }.onFailure { Log.w("SupplyAlerts", "check failed", it) }
+        // 점검을 끝낸 뒤 같은 ID로 교체한다. 예약 실패 시 시스템이 현재 작업을 다시 시도한다.
+        if (SupplyAlerts.schedule(app)) return false
+        jobFinished(params, true)
+        return true
+    }
+
+    override fun onStopJob(params: JobParameters) = false
 }

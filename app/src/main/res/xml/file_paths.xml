@@ -4,6 +4,8 @@
     <cache-path name="chat" path="chat/" />
     <!-- 도감 사진 검색 -->
     <cache-path name="guide" path="guide/" />
+    <cache-path name="supply_photo" path="supply-photo/" />
+    <cache-path name="journey" path="journey-share/" />
     <!-- 앱 설치 파일 나눠 주기 -->
     <cache-path name="apk" path="apk/" />
 </paths>

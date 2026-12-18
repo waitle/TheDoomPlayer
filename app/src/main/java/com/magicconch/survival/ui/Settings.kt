@@ -1188,8 +1188,10 @@ private fun PowerPage(onBack: () -> Unit) {
     val auto by app.power.auto.collectAsStateWithLifecycle()
     val blackTheme by app.power.blackTheme.collectAsStateWithLifecycle()
     val active by app.power.active.collectAsStateWithLifecycle()
+    val battery by app.battery.state.collectAsStateWithLifecycle()
 
     ScrollPage(stringResource(R.string.set_sec_saver), onBack) {
+        com.magicconch.survival.tools.BatteryTargetCard()
         SettingGroup {
             SettingSwitchRow(
                 stringResource(R.string.set_saver), manual,
@@ -1197,7 +1199,9 @@ private fun PowerPage(onBack: () -> Unit) {
             ) { app.power.setManual(it) }
             SettingSwitchRow(
                 stringResource(R.string.ui_saver_auto, PowerPolicy.AUTO_THRESHOLD_PERCENT), auto,
-                value = if (active && !manual) stringResource(R.string.set_saver_auto_now) else null,
+                value = if (!manual && PowerPolicy.isActive(false, auto, battery.percent, battery.charging)) {
+                    stringResource(R.string.set_saver_auto_now)
+                } else null,
             ) { app.power.setAuto(it) }
             SettingSwitchRow(
                 stringResource(R.string.set_black_theme), blackTheme || active,

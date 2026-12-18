@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="walk_estimate_steps">歩数と進行方向から推定</string>
+    <string name="walk_estimate_uwb">歩数と進行方向、UWBで測った距離から推定</string>
+    <string name="walk_estimate_radio">歩数と進行方向、Bluetoothで測った距離から推定</string>
+    <string name="walk_estimate_conflict">距離の測定値が一致しないため、歩数と進行方向からの推定値を表示しています。</string>
+    <string name="battery_profile_title">この端末のバッテリー駆動時間</string>
+    <string name="battery_profile_screen_on">画面オン</string>
+    <string name="battery_profile_screen_off">画面オフ</string>
+    <string name="battery_profile_saver">画面オン・省電力モード</string>
+    <string name="battery_profile_learning">%1$s · バッテリーの消費データを収集中</string>
+    <string name="battery_profile_charging">充電が終わると測定を再開します。</string>
+    <string name="battery_profile_estimate">%1$s · 現在の残量で約%2$d時間%3$d分（測定%4$d回）</string>
+    <string name="sat_role_plan">役割の割り当て</string>
+    <string name="sat_role_plan_stale">%1$s · 最近の状態を確認できません</string>
+    <string name="sat_role_plan_pending">%1$s · 端末による役割の確認待ち</string>
+    <string name="sat_role_plan_paused">%1$s · 一部の役割を一時停止中</string>
+    <string name="sat_role_plan_confirmed">%1$s · 役割を確認済み</string>
+    <string name="sat_role_plan_suggest">役割を提案</string>
+    <string name="sat_role_plan_empty">現在の割り当てと端末の最新の状態を確認しました。追加の役割はありません。</string>
+    <string name="sat_role_plan_add">%1$s · %2$sを追加</string>
+    <string name="sat_role_plan_note">ペア設定済みの端末に役割を追加します。バックアップを送るには、バックアップボタンを押してください。</string>
+    <string name="sat_role_plan_apply">割り当てを適用</string>
+    <string name="device_auto_assign">役割の自動切替</string>
+    <string name="device_auto_hint">端末ごとに許可した中継・ビーコン監視・AIを分担します。状態の更新が6分以上途絶えると待機端末が引き継ぎます。</string>
+    <string name="device_standby">待機中 · %1$s</string>
+    <string name="walk_corrected">%1$d 台の測距で位置を補正</string>
+    <string name="walk_uwb_angle">端末に対するUWBの角度 · %1$.0f°</string>
+</resources>

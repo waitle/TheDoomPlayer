@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_batch_hint">각 품목의 제품명·수량·소비기한이 보이게 촬영하세요. 불분명한 항목은 저장 전에 확인하세요.</string>
+    <string name="sc_auto">이번 촬영에서 명확한 새 품목 자동 저장</string>
+    <string name="sc_duplicate">비슷한 물품이 이미 있습니다</string>
+    <string name="sc_saved">물품 %1$d개를 추가했습니다</string>
+</resources>

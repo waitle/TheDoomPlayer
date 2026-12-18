@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sf_title">تقدير مدة الموارد</string>
+    <string name="sf_assumptions">يعتمد التقدير على المخزون المسجل والاستهلاك اليومي. تسري التغييرات على هذا الحساب فقط.</string>
+    <string name="sf_days">حوالي %1$s يوم</string>
+    <string name="sf_hours">حوالي %1$s ساعة</string>
+    <string name="sf_unknown">غير معروف</string>
+    <string name="sf_stock_result">%1$s · %2$s</string>
+    <string name="sf_missing_rates">الاستهلاك اليومي غير محدد لعدد %1$d من المواد</string>
+    <string name="sf_expired">استُبعد %1$d من المواد منتهية الصلاحية أو ذات التاريخ غير الصالح</string>
+    <string name="sf_power_result">الهاتف %1$d%% · %2$s</string>
+    <string name="sf_battery_unknown">شحن بطارية الهاتف غير معروف</string>
+    <string name="sf_bank_result">البطارية المحمولة · حوالي %1$s شحنة كاملة</string>
+    <string name="sf_people">الأشخاص (بما يعادل عدد البالغين)</string>
+    <string name="sf_activity">معامل النشاط</string>
+    <string name="sf_power_inputs">افتراضات استهلاك الطاقة</string>
+    <string name="sf_power_assumptions">عدّل معدلات الاستهلاك هذه بحسب هاتفك ومدة استخدام الخرائط أو الاتصالات.</string>
+    <string name="sf_idle" formatted="false">استهلاك الانتظار (% في الساعة)</string>
+    <string name="sf_active" formatted="false">الاستهلاك أثناء الاستخدام (% في الساعة)</string>
+    <string name="sf_active_hours">الاستخدام النشط (ساعات في اليوم)</string>
+    <string name="sf_bank_wh">سعة البطارية المحمولة (واط ساعة)</string>
+    <string name="sf_phone_wh">سعة بطارية الهاتف (واط ساعة)</string>
+    <string name="sf_efficiency" formatted="false">كفاءة الشحن (%)</string>
+    <string name="sc_title">إضافة من صورة</string>
+    <string name="sc_hint">صوّر ملصق المنتج بالكورية أو الإنجليزية بوضوح. تحقق من الاسم والتاريخ على العبوة قبل الحفظ.</string>
+    <string name="sc_working">جارٍ قراءة الملصق…</string>
+    <string name="sc_failed">تعذرت قراءة الصورة. جرّب صورة أخرى.</string>
+    <string name="sc_empty">لم يُعثر على اسم المنتج أو تاريخ انتهاء الصلاحية.</string>
+    <string name="sc_no_date">لم يُعثر على تاريخ انتهاء صلاحية محدد بوضوح.</string>
+    <string name="sc_camera">التقاط صورة</string>
+    <string name="sc_gallery">اختيار صورة</string>
+    <string name="sc_review">مراجعة المادة</string>
+    <string name="sc_check_before_save">تحقق من الاسم والكمية والتاريخ قبل الحفظ.</string>
+    <string name="sf_measured">استخدام معدلات الاستهلاك المقاسة</string>
+</resources>

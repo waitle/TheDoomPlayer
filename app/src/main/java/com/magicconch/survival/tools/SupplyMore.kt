@@ -1,5 +1,8 @@
 package com.magicconch.survival.tools
 
+import com.magicconch.survival.agent.SupplyBatch
+import java.time.LocalDate
+import java.time.temporal.ChronoUnit
 import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -139,17 +142,24 @@ object SupplyView {
 object SupplyMath {
     private const val DAY = 86_400_000L
 
-    fun daysOfSupply(s: Supply, f: SupplyFormula): Double? =
-        if (s.perDay > 0) s.qty * f.usableShare() / (s.perDay * f.dailyMultiplier(s.category)) else null
+    fun batch(s: Supply, f: SupplyFormula, today: LocalDate, people: Double = f.effectivePeople,
+              activity: Double = f.factor): SupplyBatch {
+        val expiry = if (s.expiry.isBlank()) null else runCatching {
+            ChronoUnit.DAYS.between(today, LocalDate.parse(s.expiry.trim())).coerceIn(Int.MIN_VALUE.toLong(), Int.MAX_VALUE.toLong()).toInt()
+        }.getOrDefault(-1)
+        val days = if (s.perDay > 0 && people > 0 && activity > 0)
+            s.qty * f.usableShare() / (s.perDay * people * activity * f.catFactorOf(s.category))
+        else null
+        return SupplyBatch(days, expiry)
+    }
 
-    /**
-     * 분류별로 며칠 버티는지. 같은 분류 물품은 서로 대신 쓸 수 있다고 보고 더한다.
-     * 하루 소모량을 적은 물품이 하나도 없는 분류는 빠진다. 적게 버티는 분류부터.
-     */
-    fun categoryDays(list: List<Supply>, f: SupplyFormula): List<Pair<String, Double>> =
-        list.filter { it.perDay > 0 }.groupBy { it.category }
-            .map { (c, v) -> c to v.sumOf { daysOfSupply(it, f) ?: 0.0 } }
-            .sortedBy { it.second }
+    fun daysOfSupply(s: Supply, f: SupplyFormula): Double? =
+        SupplyBatch.total(listOf(batch(s, f, LocalDate.now()))).days
+
+    fun categoryDays(list: List<Supply>, f: SupplyFormula, today: LocalDate = LocalDate.now()): List<Pair<String, Double>> =
+        list.groupBy { it.category }.mapNotNull { (category, items) ->
+            SupplyBatch.total(items.map { batch(it, f, today) }).days?.let { category to it }
+        }.sortedBy { it.second }
 
     /** 추천 물품 하나의 권장량을 지금 계산 기준에 맞춰. 0 이면 권장량 없음. */
     internal fun kitTarget(p: SupplyPreset, f: SupplyFormula): Double {

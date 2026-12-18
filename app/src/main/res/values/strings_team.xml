@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="team_title">Team overview</string>
+    <string name="team_sub">Map, shared stock and timeline</string>
+    <string name="team_map">Team map</string>
+    <string name="team_summary">%1$d reporting · %2$d people</string>
+    <string name="team_publish">Share stock</string>
+    <string name="team_cleared">Shared stock cleared</string>
+    <string name="team_timeline">Last 72 hours</string>
+    <string name="team_consent">Shares selected names, quantities, expiry dates and daily usage with this room. Each update replaces your previous totals. Past reports remain for 72 hours.</string>
+    <string name="team_rate">Per person per day · %1$s</string>
+    <string name="team_pin">Share a saved location (optional)</string>
+    <string name="team_limit">Select fewer items to fit one report.</string>
+    <string name="team_clear">Clear shared total</string>
+</resources>

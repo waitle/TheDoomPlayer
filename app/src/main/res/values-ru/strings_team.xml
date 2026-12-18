@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="team_title">Сводка группы</string>
+    <string name="team_sub">Карта, общие запасы и история</string>
+    <string name="team_map">Карта группы</string>
+    <string name="team_summary">Поделились %1$d · Расчёт на %2$d чел.</string>
+    <string name="team_publish">Поделиться запасами</string>
+    <string name="team_cleared">Общие запасы сняты с учёта</string>
+    <string name="team_timeline">Последние 72 часа</string>
+    <string name="team_consent">В этот чат отправятся названия, количество, сроки годности и расход за день. Учитывается только последний список. История хранится 72 часа.</string>
+    <string name="team_rate">На человека в день · %1$s</string>
+    <string name="team_pin">Прикрепить сохранённое место (необязательно)</string>
+    <string name="team_limit">Выберите меньше позиций.</string>
+    <string name="team_clear">Убрать из расчёта</string>
+</resources>

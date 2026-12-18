@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_batch_hint">拍清每件物品的品名、数量和保质期。保存前请确认识别不清的内容。</string>
+    <string name="sc_auto">本次自动保存识别清晰的新物品</string>
+    <string name="sc_duplicate">已有相似物品</string>
+    <string name="sc_saved">已添加 %1$d 件物品</string>
+</resources>

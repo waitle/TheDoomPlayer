@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="walk_estimate_steps">برآورد بر پایهٔ تعداد قدم‌ها و جهت حرکت</string>
+    <string name="walk_estimate_uwb">برآورد بر پایهٔ قدم‌ها، جهت حرکت و فاصلهٔ اندازه‌گیری‌شده با UWB</string>
+    <string name="walk_estimate_radio">برآورد بر پایهٔ قدم‌ها، جهت حرکت و فاصلهٔ اندازه‌گیری‌شده با بلوتوث</string>
+    <string name="walk_estimate_conflict">اندازه‌گیری‌های فاصله با هم سازگار نیستند. برآورد بر پایهٔ پیاده‌روی نمایش داده می‌شود.</string>
+    <string name="battery_profile_title">مدت کارکرد باتری این گوشی</string>
+    <string name="battery_profile_screen_on">صفحه روشن</string>
+    <string name="battery_profile_screen_off">صفحه خاموش</string>
+    <string name="battery_profile_saver">صفحه روشن با حالت صرفه‌جویی در باتری</string>
+    <string name="battery_profile_learning">%1$s · در حال جمع‌آوری داده‌های مصرف باتری</string>
+    <string name="battery_profile_charging">اندازه‌گیری پس از پایان شارژ از سر گرفته می‌شود.</string>
+    <string name="battery_profile_estimate">%1$s · حدود %2$d ساعت و %3$d دقیقه با شارژ فعلی (%4$d اندازه‌گیری)</string>
+    <string name="sat_role_plan">تخصیص نقش‌ها</string>
+    <string name="sat_role_plan_stale">%1$s · وضعیت اخیر در دسترس نیست</string>
+    <string name="sat_role_plan_pending">%1$s · در انتظار تأیید نقش‌ها</string>
+    <string name="sat_role_plan_paused">%1$s · برخی نقش‌ها موقتاً متوقف‌اند</string>
+    <string name="sat_role_plan_confirmed">%1$s · نقش‌ها تأیید شدند</string>
+    <string name="sat_role_plan_suggest">پیشنهاد نقش</string>
+    <string name="sat_role_plan_empty">با توجه به نقش‌های فعلی و آخرین وضعیت دستگاه‌ها، نقش دیگری پیشنهاد نمی‌شود.</string>
+    <string name="sat_role_plan_add">%1$s · افزودن %2$s</string>
+    <string name="sat_role_plan_note">این کار به دستگاه‌های جفت‌شده نقش اضافه می‌کند. برای فرستادن نسخهٔ پشتیبان، از دکمهٔ پشتیبان‌گیری استفاده کنید.</string>
+    <string name="sat_role_plan_apply">اعمال نقش‌ها</string>
+    <string name="device_auto_assign">جابه‌جایی خودکار نقش‌ها</string>
+    <string name="device_auto_hint">رله، پایش فرستنده و هوش مصنوعی بین دستگاه‌های مجاز تقسیم می‌شود. پس از ۶ دقیقه بدون به‌روزرسانی، دستگاه آماده می‌تواند جایگزین شود.</string>
+    <string name="device_standby">آماده · %1$s</string>
+    <string name="walk_corrected">موقعیت با کمک %1$d دستگاه اصلاح شد</string>
+    <string name="walk_uwb_angle">زاویهٔ UWB نسبت به تلفن · %1$.0f°</string>
+</resources>

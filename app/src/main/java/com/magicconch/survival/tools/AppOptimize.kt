@@ -17,9 +17,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -29,12 +31,18 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.magicconch.survival.R
+import com.magicconch.survival.beacon.BatteryUse
+import com.magicconch.survival.power.BatteryTarget
 import com.magicconch.survival.power.PowerCost
 import com.magicconch.survival.ui.Amber
 import com.magicconch.survival.ui.InfoCard
+import com.magicconch.survival.ui.LocalApp
 import com.magicconch.survival.ui.Moss
 import com.magicconch.survival.ui.Sos
+import java.text.DateFormat
+import java.util.Date
 
 /**
  * 기능이 켜져 있는 동안 더 드는 전력(화면 자체는 빼고)의 대략적인 단계.
@@ -97,6 +105,8 @@ fun AppOptimizeScreen() {
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         com.magicconch.survival.ui.ToolTitle(stringResource(R.string.tool_optimize))
+        BatteryTargetCard()
+        BatteryUsageCard()
         FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Level.entries.forEach { l ->
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -133,6 +143,69 @@ fun AppOptimizeScreen() {
                     }
                 }
             }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun BatteryTargetCard() {
+    val app = LocalApp.current
+    val power = app.power
+    val budget by power.budget.collectAsStateWithLifecycle()
+    val state by app.battery.state.collectAsStateWithLifecycle()
+    val current = budget
+    InfoCard {
+        Text(stringResource(R.string.power_target), fontWeight = FontWeight.SemiBold)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            for (hours in listOf(null) + BatteryTarget.choices) {
+                FilterChip(
+                    selected = current?.target?.hours == hours,
+                    onClick = { power.setTarget(hours) },
+                    label = { Text(if (hours == null) stringResource(R.string.ui_off) else stringResource(R.string.ci_hours, hours)) },
+                )
+            }
+        }
+        Text(stringResource(R.string.power_target_hint), style = MaterialTheme.typography.bodySmall)
+        if (current != null) {
+            val until = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(current.target.until))
+            val allowance = current.percentPerHour
+            if (allowance != null) {
+                Text(stringResource(R.string.power_target_budget, until, minOf(100.0, allowance)))
+            }
+            val status = when {
+                state.charging -> R.string.power_target_charging
+                state.normalMinutes == null -> R.string.power_target_learning
+                current.save -> R.string.power_target_saving
+                else -> R.string.power_target_on_track
+            }
+            Text(stringResource(status), style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+
+@Composable
+private fun BatteryUsageCard() {
+    val battery = LocalApp.current.battery
+    val state by battery.state.collectAsStateWithLifecycle()
+    val estimates by battery.usage.collectAsStateWithLifecycle()
+    InfoCard {
+        Text(stringResource(R.string.battery_profile_title), fontWeight = FontWeight.SemiBold)
+        if (state.charging) Text(stringResource(R.string.battery_profile_charging), style = MaterialTheme.typography.bodySmall)
+        BatteryUse.entries.forEach { mode ->
+            val label = stringResource(when (mode) {
+                BatteryUse.SCREEN_ON -> R.string.battery_profile_screen_on
+                BatteryUse.SCREEN_OFF -> R.string.battery_profile_screen_off
+                BatteryUse.SAVER -> R.string.battery_profile_saver
+            })
+            val estimate = estimates[mode]
+            Text(
+                when {
+                    estimate == null -> stringResource(R.string.battery_profile_learning, label)
+                    else -> stringResource(R.string.battery_profile_estimate, label, estimate.minutes / 60, estimate.minutes % 60, estimate.samples)
+                },
+                style = MaterialTheme.typography.bodySmall,
+            )
         }
     }
 }

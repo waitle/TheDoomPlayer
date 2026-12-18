@@ -6,6 +6,7 @@ import android.app.Application
 import android.app.ApplicationExitInfo
 import android.content.ComponentCallbacks2
 import android.os.Build
+import com.magicconch.survival.data.BackupLogic
 import com.magicconch.survival.data.Prefs
 import com.magicconch.survival.kb.KnowledgeBase
 import com.magicconch.survival.kb.PackManager
@@ -82,12 +83,14 @@ class SurvivalApp : Application() {
     /** 채팅의 대전 초대. 게임 화면이 열리면 꺼내서 대기실에 바로 들어간다. */
     val pendingInvite = kotlinx.coroutines.flow.MutableStateFlow<com.magicconch.survival.game.nest.Invite?>(null)
     /** 홈에서 적은 질문. AI 탭이 열리면 꺼내서 보낸다. */
+    val pendingForecast = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
     val pendingChatQuestion = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
 
     override fun onCreate() {
         super.onCreate()
         com.magicconch.survival.ranging.RadarManager.clearStaleNotification(this)
         prefs = Prefs(this)
+        BackupLogic.recover(filesDir, prefs)
         com.magicconch.survival.data.Downloads.anyNetwork = { !prefs.wifiOnly }
         disasterMode = com.magicconch.survival.appearance.DisasterMode(this, prefs)
         if (!disasterMode.restoreIcon()) android.util.Log.w("DisasterMode", "Could not restore launcher icon")
@@ -101,13 +104,13 @@ class SurvivalApp : Application() {
         tracks = TrackStore(this)
         drawings = DrawingStore(this)
         supplies = com.magicconch.survival.tools.SupplyStore(this) { prefs.supplyPeople }
-        com.magicconch.survival.tools.SupplyAlerts.schedule(this)
+        com.magicconch.survival.tools.SupplyAlerts.schedule(this, keepExisting = true)
         diary = com.magicconch.survival.diary.DiaryStore(this)
         maps = MapManager(this, prefs, appScope)
         routes = com.magicconch.survival.map.RouteData(this, prefs, appScope, maps)
         packs = PackManager(this, prefs, appScope)
         userDocs = com.magicconch.survival.kb.UserDocsPack(this, prefs, appScope, packs)
-        battery.start()
+        battery.start(appScope, power.active)
         // 위성으로 쓰는 기기(또는 위성을 둔 주인)는 앱이 다시 떠도 바로 역할을 이어 간다.
         if (!prefs.getString("sat_owner").isNullOrEmpty() || prefs.getSet("sat_owned").isNotEmpty()) appScope.launch { satellite }
     }

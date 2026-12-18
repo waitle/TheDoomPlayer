@@ -3,6 +3,8 @@ package com.magicconch.survival.ui
 import android.os.VibrationEffect
 import android.os.Vibrator
 import androidx.compose.foundation.background
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -18,6 +20,15 @@ import androidx.compose.ui.unit.coerceIn
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Adjust
+import androidx.compose.material.icons.automirrored.filled.AltRoute
+import androidx.compose.material.icons.filled.Place
+import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material.icons.filled.Navigation
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.ui.graphics.Color
@@ -51,7 +62,7 @@ import androidx.compose.material.icons.filled.Straight
 import androidx.compose.material.icons.filled.UTurnLeft
 import androidx.compose.material.icons.filled.ZoomOutMap
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -59,7 +70,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
@@ -76,6 +86,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -85,16 +96,20 @@ import com.magicconch.survival.R
 import com.magicconch.survival.location.Fix
 import com.magicconch.survival.location.Geo
 import com.magicconch.survival.map.LatLong
+import com.magicconch.survival.map.Route
 import com.magicconch.survival.map.RouteOutcome
 import com.magicconch.survival.map.RouteProgress
 import com.magicconch.survival.map.RouteStep
 import com.magicconch.survival.map.RouteTracker
 import com.magicconch.survival.map.TravelMode
 import com.magicconch.survival.map.Turn
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.text.DateFormat
 import java.util.Date
 
 internal sealed interface DirStatus {
+    data object ChooseDestination : DirStatus
     data object Finding : DirStatus
     data object NoFix : DirStatus
     data object NoData : DirStatus
@@ -102,14 +117,31 @@ internal sealed interface DirStatus {
     class Ready(val tracker: RouteTracker) : DirStatus
 }
 
+internal enum class RouteEndpoint(val labelRes: Int) {
+    FROM(R.string.rt_from), TO(R.string.rt_to),
+}
+
 /** 지도 화면의 길찾기 상태: 목적지, 이동 수단, 찾은 경로와 지금의 진행. */
 @Stable
 internal class Directions {
+    var active by mutableStateOf(false)
+        private set
+    var navigating by mutableStateOf(false)
+        private set
+    var origin by mutableStateOf<Pair<LatLong, String>?>(null)
+        private set
     var goal by mutableStateOf<Pair<LatLong, String>?>(null)
         private set
     var mode by mutableStateOf(TravelMode.WALK)
-    var status by mutableStateOf<DirStatus>(DirStatus.Finding)
+        private set
+    var status by mutableStateOf<DirStatus>(DirStatus.ChooseDestination)
     var progress by mutableStateOf<RouteProgress?>(null)
+    /** Only a detour explicitly accepted for this destination affects navigation. */
+    var avoidance by mutableStateOf<LatLong?>(null)
+        private set
+    var reportDigest by mutableStateOf<String?>(null)
+        private set
+    var comparingDetour by mutableStateOf(false)
     /** 경로를 벗어나 다시 찾는 중. 다시 찾는 동안에도 앞 경로를 그대로 보인다. */
     var rerouting by mutableStateOf(false)
     internal var reroute by mutableIntStateOf(0)
@@ -124,25 +156,106 @@ internal class Directions {
     internal var alerted = -1
 
     /** 목적지에 다 왔는지. */
-    val arrived get() = (progress?.remaining ?: Double.MAX_VALUE) < ARRIVE_M
+    val arrived get() = progress?.arrived == true
 
-    val active get() = goal != null
-    /** 안내 중인 경로. 길찾기를 끝내면 지도에서도 지워지도록 없다고 답한다. */
-    val route get() = if (goal == null) null else (status as? DirStatus.Ready)?.tracker?.route
+    val route get() = if (!active) null else (status as? DirStatus.Ready)?.tracker?.route
 
-    fun start(to: LatLong, label: String) {
-        goal = to to label
-        fitNext = true
+    fun open(to: Pair<LatLong, String>? = null) {
+        active = true
+        origin = null
+        goal = to
+        resetPreview()
+    }
+
+    fun setEndpoint(endpoint: RouteEndpoint, place: Pair<LatLong, String>?) {
+        when (endpoint) {
+            RouteEndpoint.FROM -> origin = place
+            RouteEndpoint.TO -> goal = place
+        }
+        resetPreview()
+    }
+
+    fun swapEndpoints(currentLocation: Pair<LatLong, String>?) {
+        val from = origin ?: currentLocation ?: return
+        origin = goal ?: return
+        goal = from
+        resetPreview()
+    }
+
+    fun selectMode(next: TravelMode) {
+        if (mode == next) return
+        mode = next
+        resetPreview()
+    }
+
+    fun begin(fix: Fix) {
+        val ready = status as? DirStatus.Ready ?: return
+        val to = goal?.first ?: return
+        if (origin != null) return
+        lastReroute = 0L
         alerted = -1
-        status = DirStatus.Finding
+        progress = ready.tracker.progress(fix.lat, fix.lon, to)
+        navigating = true
+    }
+
+    fun endGuidance() {
+        navigating = false
+        progress = null
+        comparingDetour = false
+        if (rerouting) {
+            rerouting = false
+            retry()
+        } else {
+            fitNext = true
+        }
+    }
+
+    fun retry() {
+        fitNext = true
+        status = if (goal == null) DirStatus.ChooseDestination else DirStatus.Finding
+        reroute++
+    }
+
+    fun choosePreview(route: Route) {
+        fitNext = true
+        status = DirStatus.Ready(RouteTracker(route))
+    }
+
+    private fun resetPreview() {
+        navigating = false
         progress = null
         rerouting = false
+        avoidance = null
+        reportDigest = null
+        comparingDetour = false
+        retry()
     }
 
     fun stop() {
+        active = false
+        origin = null
         goal = null
-        progress = null
+        panelPx = 0
+        panelWidthPx = 0
+        resetPreview()
+    }
+
+    fun acceptDetour(point: DetourPoint, route: Route, fix: Fix) {
+        avoidance = point.at
+        reportDigest = point.report?.digest
+        fitNext = true
         rerouting = false
+        status = DirStatus.Ready(RouteTracker(route)).also { progress = it.tracker.progress(fix.lat, fix.lon, requireNotNull(goal).first) }
+        alerted = -1
+    }
+
+    fun clearDetour() {
+        avoidance = null
+        reportDigest = null
+        comparingDetour = false
+        fitNext = true
+        status = DirStatus.Finding
+        reroute++
     }
 }
 
@@ -155,24 +268,28 @@ internal fun rememberDirections(fix: Fix?): Directions {
     val d = remember { Directions() }
     val version by app.routes.version.collectAsStateWithLifecycle()
     val latest by rememberUpdatedState(fix)
-    val hasFix = fix != null
-    LaunchedEffect(d.goal, d.mode, version, d.reroute, hasFix) {
+    val sourceAvailable = d.origin != null || fix != null
+    LaunchedEffect(d.goal, d.origin, d.mode, version, d.reroute, sourceAvailable) {
         val (to, _) = d.goal ?: return@LaunchedEffect
-        val f = latest
-        if (f == null) { d.status = DirStatus.NoFix; return@LaunchedEffect }
+        val from = d.origin?.first ?: latest?.let { LatLong(it.lat, it.lon) }
+        if (from == null) { d.status = DirStatus.NoFix; d.progress = null; d.rerouting = false; return@LaunchedEffect }
         if (d.status !is DirStatus.Ready || !d.rerouting) d.status = DirStatus.Finding
-        val out = app.routes.route(LatLong(f.lat, f.lon), to, d.mode)
-        d.rerouting = false
-        d.status = when (out) {
-            is RouteOutcome.Found -> DirStatus.Ready(RouteTracker(out.route)).also { d.progress = it.tracker.progress(f.lat, f.lon); d.alerted = -1 }
+        val out = app.routes.route(from, to, d.mode, avoid = d.avoidance)
+        val next = when (out) {
+            is RouteOutcome.Found -> DirStatus.Ready(withContext(Dispatchers.Default) { RouteTracker(out.route) })
             is RouteOutcome.NoData -> DirStatus.NoData
             is RouteOutcome.NotFound -> DirStatus.NotFound
         }
+        d.rerouting = false
+        d.alerted = -1
+        d.progress = null
+        d.status = next
     }
-    LaunchedEffect(fix, d.status) {
+    LaunchedEffect(fix, d.status, d.comparingDetour, d.navigating) {
+        if (!d.navigating) return@LaunchedEffect
         val s = d.status as? DirStatus.Ready ?: return@LaunchedEffect
         val f = fix ?: return@LaunchedEffect
-        val p = s.tracker.progress(f.lat, f.lon)
+        val p = s.tracker.progress(f.lat, f.lon, d.goal?.first ?: return@LaunchedEffect)
         d.progress = p
         // 회전이 가까워지거나 도착하면 한 번 진동한다. 화면을 보지 않고 걸어도 알 수 있게.
         val cue = when {
@@ -187,21 +304,18 @@ internal fun rememberDirections(fix: Fix?): Directions {
         if (d.arrived) return@LaunchedEffect
         val now = System.currentTimeMillis()
         // 경로를 벗어났으면 지금 자리에서 다시 찾는다. 위치가 튀어 잇달아 다시 찾지 않게 간격을 둔다.
-        if (!d.rerouting && p.offRoute > RouteTracker.offRouteLimit(d.mode, f.accuracy.toDouble()) && now - d.lastReroute > REROUTE_GAP_MS) {
+        if (!d.comparingDetour && !d.rerouting && p.offRoute > RouteTracker.offRouteLimit(d.mode, f.accuracy.toDouble()) && now - d.lastReroute > REROUTE_GAP_MS) {
             d.lastReroute = now
             d.rerouting = true
             d.reroute++
         }
     }
-    DisposableEffect(Unit) { onDispose { app.routes.cancelRoute() } }
     return d
 }
 
 /** 남는 높이가 모자랄 때도 안내 목록이 차지하는 최소 높이(두어 줄). */
 private val STEP_LIST_MIN = 96.dp
 private const val REROUTE_GAP_MS = 15_000L
-/** 남은 길이 이보다 짧으면 도착으로 본다(m). */
-private const val ARRIVE_M = 25.0
 private const val ARRIVE_CUE = -2
 private val TURN_BUZZ = longArrayOf(0, 120, 120, 120)
 private val ARRIVE_BUZZ = longArrayOf(0, 400)
@@ -213,14 +327,238 @@ private fun alertDistance(m: TravelMode) = when (m) {
     TravelMode.CAR -> 150.0
 }
 
+@Composable
+internal fun DirectionsPlannerBar(
+    d: Directions,
+    canSwap: Boolean,
+    onEdit: (RouteEndpoint) -> Unit,
+    onSwap: () -> Unit,
+    onClose: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = MaterialTheme.colorScheme
+    Surface(
+        modifier.widthIn(max = PANEL_MAX_WIDTH).fillMaxWidth(),
+        shape = RoundedCornerShape(20.dp), color = colors.surface, shadowElevation = 4.dp,
+    ) {
+        Column(Modifier.padding(horizontal = 8.dp, vertical = 6.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = onClose) {
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.common_back))
+                }
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    DirectionEndpointField(
+                        RouteEndpoint.FROM, d.origin?.second ?: stringResource(R.string.mp_my_location),
+                        Icons.Default.Adjust, colors.primary, onEdit,
+                    )
+                    DirectionEndpointField(
+                        RouteEndpoint.TO, d.goal?.second, Icons.Default.Place, colors.error, onEdit,
+                    )
+                }
+                IconButton(onClick = onSwap, enabled = canSwap && d.goal != null) {
+                    Icon(Icons.Default.SwapVert, stringResource(R.string.rt_swap))
+                }
+            }
+            Row(Modifier.fillMaxWidth().padding(top = 6.dp).selectableGroup(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                for (mode in listOf(TravelMode.CAR, TravelMode.WALK, TravelMode.BIKE)) {
+                    val selected = d.mode == mode
+                    val shape = RoundedCornerShape(12.dp)
+                    Row(
+                        Modifier.weight(1f).defaultMinSize(minHeight = 48.dp)
+                            .background(if (selected) colors.primaryContainer else colors.surface, shape)
+                            .selectable(selected, role = Role.Tab, onClick = { d.selectMode(mode) })
+                            .padding(horizontal = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center,
+                    ) {
+                        val tint = if (selected) colors.onPrimaryContainer else colors.onSurfaceVariant
+                        Icon(modeIcon(mode), null, Modifier.size(18.dp), tint = tint)
+                        Spacer(Modifier.width(5.dp))
+                        Text(stringResource(modeLabel(mode)), color = tint, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            style = MaterialTheme.typography.labelMedium, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DirectionEndpointField(
+    endpoint: RouteEndpoint,
+    place: String?,
+    icon: ImageVector,
+    tint: Color,
+    onEdit: (RouteEndpoint) -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Surface(onClick = { onEdit(endpoint) }, shape = RoundedCornerShape(12.dp), color = colors.surfaceContainerLow) {
+        Row(Modifier.fillMaxWidth().defaultMinSize(minHeight = 48.dp).padding(horizontal = 10.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Icon(icon, null, Modifier.size(19.dp), tint = tint)
+            Column(Modifier.padding(vertical = 4.dp)) {
+                Text(stringResource(endpoint.labelRes), style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
+                Text(place ?: stringResource(R.string.rt_choose_destination),
+                    style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        }
+    }
+}
+
+@Composable
+internal fun DirectionsPreview(
+    d: Directions,
+    fix: Fix?,
+    onBegin: () -> Unit,
+    onFit: () -> Unit,
+    onShowStep: (LatLong) -> Unit,
+    onGetData: () -> Unit,
+    maxHeight: Dp,
+) {
+    if (d.status == DirStatus.ChooseDestination) return
+    val ready = d.status as? DirStatus.Ready
+    var showSteps by remember(ready) { mutableStateOf(false) }
+    var showAlternate by remember(ready) { mutableStateOf(false) }
+    val configuration = LocalConfiguration.current
+    val stepsInDialog = configuration.screenHeightDp < 540 && configuration.screenWidthDp > configuration.screenHeightDp
+    if (showSteps && stepsInDialog && ready != null) {
+        AlertDialog(
+            onDismissRequest = { showSteps = false },
+            title = { Text(stringResource(R.string.rt_details)) },
+            text = { StepList(d, ready.tracker, onShowStep = { at -> showSteps = false; onShowStep(at) }) },
+            confirmButton = { TextButton(onClick = { showSteps = false }) { Text(stringResource(R.string.rt_hide_steps)) } },
+        )
+    }
+    if (showAlternate && ready != null) {
+        AlertDialog(
+            onDismissRequest = { showAlternate = false },
+            title = { Text(stringResource(R.string.route_alternate)) },
+            text = {
+                AlternateRoute(ready.tracker.route, d.goal?.second.orEmpty(), onApply = { route ->
+                    showAlternate = false
+                    d.choosePreview(route)
+                })
+            },
+            confirmButton = { TextButton(onClick = { showAlternate = false }) { Text(stringResource(R.string.common_cancel)) } },
+        )
+    }
+    val colors = MaterialTheme.colorScheme
+    val inlineSteps = showSteps && !stepsInDialog
+    Surface(
+        Modifier.widthIn(max = PANEL_MAX_WIDTH).fillMaxWidth().heightIn(max = if (inlineSteps) maxHeight else Dp.Unspecified)
+            .onSizeChanged { d.panelPx = it.height; d.panelWidthPx = it.width },
+        shape = RoundedCornerShape(20.dp), color = colors.surface, shadowElevation = 4.dp,
+    ) {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            if (inlineSteps && ready != null) {
+                StepList(d, ready.tracker, onShowStep, Modifier.weight(1f, fill = false))
+                HorizontalDivider()
+            }
+            when (val status = d.status) {
+                DirStatus.ChooseDestination -> Unit
+                DirStatus.Finding -> {
+                    Text(stringResource(R.string.rt_finding), style = MaterialTheme.typography.titleSmall)
+                    LinearProgressIndicator(Modifier.fillMaxWidth().padding(vertical = 5.dp))
+                }
+                DirStatus.NoFix -> Text(stringResource(R.string.rt_no_fix), Modifier.padding(vertical = 8.dp), style = MaterialTheme.typography.bodyMedium)
+                DirStatus.NoData -> Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.rt_no_data), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                    TextButton(onClick = onGetData) { Text(stringResource(R.string.rt_get_data)) }
+                }
+                DirStatus.NotFound -> Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.rt_not_found), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                    TextButton(onClick = d::retry) { Text(stringResource(R.string.rt_search_again)) }
+                }
+                is DirStatus.Ready -> {
+                    val route = status.tracker.route
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(durationText(route.seconds), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, color = colors.primary)
+                            val ascent = if (route.mode != TravelMode.CAR && route.ascend > 0) " · ↗${route.ascend} m" else ""
+                            Text(Geo.formatDistance(route.meters.toDouble()) + ascent, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+                        }
+                        IconButton(onClick = { showAlternate = true }) { Icon(Icons.AutoMirrored.Filled.AltRoute, stringResource(R.string.route_alternate)) }
+                        IconButton(onClick = onFit) { Icon(Icons.Default.ZoomOutMap, stringResource(R.string.mp_fit)) }
+                    }
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        val canNavigateFromHere = d.origin == null
+                        OutlinedButton(onClick = { showSteps = !showSteps }, modifier = Modifier.weight(1f)) {
+                            Text(stringResource(if (inlineSteps) R.string.rt_hide_steps else R.string.rt_details))
+                        }
+                        if (canNavigateFromHere) Button(onClick = onBegin, enabled = fix != null, modifier = Modifier.weight(1f)) {
+                            Icon(Icons.Default.Navigation, null, Modifier.size(17.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text(stringResource(R.string.rt_start_guidance))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 /** 지도 아래에 뜨는 길찾기 카드. 넓은 화면에서는 한쪽에 붙어 지도를 덜 가린다. */
 @Composable
-internal fun DirectionsPanel(d: Directions, fix: Fix?, maxHeight: Dp = Dp.Unspecified, following: Boolean, onFollow: () -> Unit, onFit: () -> Unit, onShowStep: (LatLong) -> Unit, onGetData: () -> Unit) {
+internal fun DirectionsPanel(
+    d: Directions,
+    fix: Fix?,
+    maxHeight: Dp = Dp.Unspecified,
+    following: Boolean,
+    onFollow: () -> Unit,
+    onFit: () -> Unit,
+    onShowStep: (LatLong) -> Unit,
+    onGetData: () -> Unit,
+    onEnd: () -> Unit,
+    detourCount: Int,
+    reportExpired: Boolean,
+    onReports: () -> Unit,
+) {
     var showSteps by rememberSaveable { mutableStateOf(false) }
     val (to, label) = d.goal ?: return
     val dim = MaterialTheme.colorScheme.onSurfaceVariant
     val ready = d.status as? DirStatus.Ready
     val guiding = ready != null && !d.arrived
+    var alternateStart by remember(ready) { mutableStateOf<LatLong?>(null) }
+    val start = alternateStart
+    if (start != null && guiding && ready != null && fix != null) {
+        val app = LocalApp.current
+        var finding by remember(start) { mutableStateOf(true) }
+        var original by remember(start) { mutableStateOf<Route?>(null) }
+        LaunchedEffect(start) {
+            val found = app.routes.previewRoute(start, to, d.mode, d.avoidance)
+            original = (found as? RouteOutcome.Found)?.route
+            finding = false
+        }
+        val current = original
+        val moved = Geo.distance(start.latitude, start.longitude, fix.lat, fix.lon) > 40.0
+        AlertDialog(
+            title = { Text(stringResource(R.string.route_alternate)) },
+            onDismissRequest = { alternateStart = null },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    when {
+                        moved -> Text(stringResource(R.string.route_move_retry))
+                        finding -> LinearProgressIndicator()
+                        current == null -> Text(stringResource(R.string.rt_not_found))
+                        else -> {
+                            Text(stringResource(R.string.rt_directions) + " · " + Geo.formatDistance(current.meters.toDouble()))
+                            AlternateRoute(current, label, d.avoidance, onApply = { route ->
+                                alternateStart = null
+                                if (fix.ageMs() <= 60_000 && !d.rerouting && d.status === ready) {
+                                    d.fitNext = true
+                                    d.alerted = -1
+                                    d.status = DirStatus.Ready(RouteTracker(route)).also {
+                                        d.progress = it.tracker.progress(fix.lat, fix.lon, to)
+                                    }
+                                }
+                            })
+                        }
+                    }
+                }
+            },
+            confirmButton = { TextButton(onClick = { alternateStart = null }) { Text(stringResource(R.string.common_cancel)) } },
+        )
+    }
     // 높이를 묶는 것은 안내 목록을 펼쳤을 때뿐이다. 목록이 없을 때 묶으면 아래 버튼 줄이 잘린다.
     // 남는 높이가 모자라도 목록은 두어 줄은 보이게 접힌 카드 높이에 그만큼을 더한다.
     var collapsedPx by remember { mutableIntStateOf(0) }
@@ -248,20 +586,23 @@ internal fun DirectionsPanel(d: Directions, fix: Fix?, maxHeight: Dp = Dp.Unspec
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 when (d.status) {
+                    DirStatus.ChooseDestination -> Unit
                     DirStatus.Finding -> {
                         CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
                         Text(stringResource(R.string.rt_finding), Modifier.weight(1f), fontSize = 16.sp)
                     }
-                    DirStatus.NoFix -> Text(stringResource(R.string.rt_no_fix), Modifier.weight(1f), fontSize = 16.sp, color = Amber)
+                    DirStatus.NoFix -> Text(stringResource(R.string.detour_readiness_no_fix), Modifier.weight(1f), fontSize = 16.sp, color = Amber)
                     DirStatus.NoData -> {
                         Text(stringResource(R.string.rt_no_data), Modifier.weight(1f), fontSize = 16.sp, color = Amber)
                         TextButton(onClick = onGetData) { Text(stringResource(R.string.rt_get_data)) }
                     }
-                    DirStatus.NotFound -> Text(stringResource(R.string.rt_not_found), Modifier.weight(1f), fontSize = 16.sp, color = Amber)
+                    DirStatus.NotFound -> Text(
+                        stringResource(if (d.avoidance == null) R.string.rt_not_found else R.string.detour_unavailable),
+                        Modifier.weight(1f), fontSize = 16.sp, color = Amber,
+                    )
                     is DirStatus.Ready -> if (d.arrived) {
                         Icon(Icons.Default.Flag, null, Modifier.size(36.dp), tint = Amber)
                         Text(stringResource(R.string.rt_arrived), Modifier.weight(1f), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Amber)
-                        TextButton(onClick = { d.stop() }) { Text(stringResource(R.string.rt_end)) }
                     } else {
                         val tracker = ready!!.tracker
                         val p = d.progress
@@ -287,7 +628,7 @@ internal fun DirectionsPanel(d: Directions, fix: Fix?, maxHeight: Dp = Dp.Unspec
                         } else Spacer(Modifier.weight(1f))
                     }
                 }
-                IconButton(onClick = { d.stop() }) { Icon(Icons.Default.Close, stringResource(R.string.rt_end)) }
+                IconButton(onClick = onEnd) { Icon(Icons.Default.Close, stringResource(R.string.rt_end)) }
             }
             if (ready != null) {
                 val route = ready.tracker.route
@@ -314,7 +655,11 @@ internal fun DirectionsPanel(d: Directions, fix: Fix?, maxHeight: Dp = Dp.Unspec
             Row(Modifier.padding(end = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 if (d.rerouting) Text(stringResource(R.string.rt_off_route), fontSize = 13.sp, color = Sos, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 else {
-                    Icon(Icons.Default.Flag, null, Modifier.size(15.dp), tint = dim)
+                    if (guiding) {
+                        TextButton(enabled = !d.rerouting && fix != null, onClick = { alternateStart = fix?.let { LatLong(it.lat, it.lon) } }) {
+                            Text(stringResource(R.string.route_alternate), maxLines = 1)
+                        }
+                    } else Icon(Icons.Default.Flag, null, Modifier.size(15.dp), tint = dim)
                     Text(label.ifBlank { stringResource(R.string.mp_pending_title) }, Modifier.weight(1f, fill = false), fontSize = 13.sp, color = dim, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     if (fix != null && !d.arrived) {
                         val b = Geo.bearing(fix.lat, fix.lon, to.latitude, to.longitude)
@@ -323,21 +668,19 @@ internal fun DirectionsPanel(d: Directions, fix: Fix?, maxHeight: Dp = Dp.Unspec
                     }
                 }
             }
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                // 고른 수단만 이름을 보여 자리를 아낀다.
-                for (m in TravelMode.entries) {
-                    val on = d.mode == m
-                    FilterChip(
-                        selected = on, onClick = { if (!on) { d.mode = m; d.fitNext = true; d.status = DirStatus.Finding } },
-                        label = {
-                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                Icon(modeIcon(m), if (on) null else stringResource(modeLabel(m)), Modifier.size(18.dp))
-                                if (on) Text(stringResource(modeLabel(m)), maxLines = 1)
-                            }
-                        },
-                    )
+            if (d.avoidance != null) {
+                if (reportExpired) Text(stringResource(R.string.obstruction_recheck), color = Amber, fontSize = 13.sp)
+                TextButton(onClick = { d.clearDetour() }) { Text(stringResource(R.string.detour_clear)) }
+            } else if (detourCount > 0 && guiding) {
+                TextButton(onClick = onReports, enabled = !d.rerouting && fix != null) {
+                    Text(stringResource(R.string.detour_reports, detourCount))
                 }
-                Spacer(Modifier.weight(1f))
+            }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Icon(modeIcon(d.mode), null, Modifier.size(18.dp), tint = dim)
+                    Text(stringResource(modeLabel(d.mode)), color = dim, fontSize = 13.sp)
+                }
                 if (guiding) {
                     val primary = MaterialTheme.colorScheme.primary
                     IconButton(onClick = onFollow) { Icon(Icons.Default.Navigation, stringResource(R.string.rt_follow), tint = if (following) primary else LocalContentColor.current) }
@@ -370,7 +713,7 @@ private fun StepList(d: Directions, tracker: RouteTracker, onShowStep: (LatLong)
     LazyColumn(modifier.fillMaxWidth().heightIn(max = maxHeight).padding(end = 8.dp), state = state) {
         items(steps, key = { it.index }) { step ->
             val current = step.index == nextIndex
-            val done = step.index <= here
+            val done = d.navigating && step.index <= here
             val tint = when {
                 current -> Amber
                 done -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f)
@@ -386,7 +729,7 @@ private fun StepList(d: Directions, tracker: RouteTracker, onShowStep: (LatLong)
                 Text(stepText(step), Modifier.weight(1f), fontSize = 15.sp, color = tint, fontWeight = if (current) FontWeight.Bold else null, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 // 지금 자리에서 그 안내까지의 길과 걸리는 시간.
                 if (!done) {
-                    val ahead = (tracker.along(step.index) - tracker.along(here)).coerceAtLeast(0.0)
+                    val ahead = (tracker.along(step.index) - total + (d.progress?.remaining ?: total)).coerceAtLeast(0.0)
                     Text(Geo.formatDistance(ahead), fontSize = 14.sp, fontWeight = FontWeight.Medium, color = tint, maxLines = 1)
                     if (total > 0) Text(durationText((tracker.route.seconds * ahead / total).toInt()), Modifier.widthIn(min = 44.dp), fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, textAlign = TextAlign.End)

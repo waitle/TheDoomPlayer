@@ -105,11 +105,14 @@ private val SHAPES = listOf("원형", "타원형", "장방형", "삼각형", "�
 private val COLORS = listOf("하양", "노랑", "주황", "분홍", "빨강", "갈색", "연두", "초록", "청록", "파랑", "남색", "자주", "보라", "회색", "검정", "투명")
 
 @Composable
-fun DrugSearchScreen() {
+fun DrugSearchScreen(initialDrugId: String? = null) {
     val app = LocalApp.current
     val info by app.drugs.info.collectAsStateWithLifecycle()
     val task by app.drugs.task.collectAsStateWithLifecycle()
-    var detail by remember { mutableStateOf<Drug?>(null) }
+    var detailId by rememberSaveable(initialDrugId) { mutableStateOf(initialDrugId) }
+    val detail by androidx.compose.runtime.produceState<Drug?>(null, detailId, info) {
+        value = detailId?.let { id -> info?.let { app.drugs.byItemSeq(id) } }
+    }
     // 상세를 열면 목록이 화면에서 빠지므로, 돌아왔을 때 검색어와 스크롤이 남도록 상태를 여기에 둔다.
     val list = rememberDrugListState()
 
@@ -134,10 +137,10 @@ fun DrugSearchScreen() {
     when {
         pack == null -> PackPending(task)
         open != null -> {
-            BackHandler { detail = null }
-            DrugDetail(open, onOpen = { detail = it }, onClose = { detail = null })
+            BackHandler { detailId = null }
+            DrugDetail(open, onOpen = { detailId = it.itemSeq }, onClose = { detailId = null })
         }
-        else -> DrugList(pack, list, onOpen = { detail = it })
+        else -> DrugList(pack, list, onOpen = { detailId = it.itemSeq })
     }
 }
 

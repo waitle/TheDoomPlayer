@@ -1,0 +1,7 @@
+<resources>
+    <string name="jt_stats">Elevation %1$d–%2$d m · Steepest sampled climb %3$.1f%%</string>
+    <string name="jt_legend">Lines: %1$d day breaks · Dots: %2$d mapped drinking fountains</string>
+    <string name="jt_incomplete">Gaps indicate missing elevation data.</string>
+    <string name="jt_flats">Inspect flat areas (%1$d)</string>
+    <string name="jt_warning">These estimates use map and elevation data. Check access, camping rules, hazards and ground conditions on site.</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="drill_outage">停電</string>
+    <string name="drill_quake_scene">余震が続き、騒音で会話が困難です。仲間と再び集まる準備をします。</string>
+    <string name="drill_flood_scene">浸水で出入口が塞がれました。スマートフォンの電池残量は5％未満です。</string>
+    <string name="drill_lost_scene">日没後に山で道に迷いました。足元は滑りやすく、充電できません。</string>
+    <string name="drill_need_food">残量があり、期限の切れていない飲料水か食料を登録してください。</string>
+    <string name="drill_local_waiting">練習メッセージ · 接続待ち · %1$s</string>
+    <string name="drill_which_coord">最初の集合場所の座標はどれですか？</string>
+    <string name="drill_which_qty">この品物の残量は？</string>
+    <string name="drill_which_power">アプリの推定で消費電力の大きいツールは？</string>
+</resources>

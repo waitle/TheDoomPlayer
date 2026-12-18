@@ -3,10 +3,15 @@ package com.magicconch.survival.map
 import com.magicconch.survival.location.Geo
 
 /**
- * 경로 위 어디쯤인지. [index] 는 가장 가까운 경로 점, [offRoute] 는 경로에서 떨어진 거리(m),
+ * 경로 위 어디쯤인지. [index] 는 마지막으로 지난 경로 점, [offRoute] 는 경로에서 떨어진 거리(m),
  * [remaining] 은 도착까지 남은 길(m), [next] 는 다음 회전 안내(직진은 건너뛴다), [toNext] 는 그 안내까지 남은 길(m).
  */
-data class RouteProgress(val index: Int, val offRoute: Double, val remaining: Double, val next: RouteStep?, val toNext: Double)
+data class RouteProgress(val index: Int, val offRoute: Double, val remaining: Double, val next: RouteStep?, val toNext: Double, val distanceToGoal: Double) {
+    val arrived: Boolean get() = remaining < 25.0 && distanceToGoal < 25.0 && offRoute < 25.0
+}
+
+internal fun canNavigate(granted: Boolean, enabled: Boolean, ageMs: Long?): Boolean =
+    granted && enabled && ageMs != null && ageMs in 0L..60_000L
 
 /** 경로 점마다 출발점부터의 누적 거리. 진행을 셀 때마다 다시 더하지 않도록 한 번 만든다. */
 class RouteTracker(val route: Route) {
@@ -25,36 +30,31 @@ class RouteTracker(val route: Route) {
      * [lat],[lon] 의 진행. 지난번 자리 근처부터 찾아, 길이 겹치는 곳(되돌아오는 길)에서 앞뒤로 튀지 않게 한다.
      * 지난번 근처에서 [NEAR] 보다 멀면 전체에서 다시 찾는다.
      */
-    fun progress(lat: Double, lon: Double): RouteProgress {
+    fun progress(lat: Double, lon: Double, goal: LatLong = route.points.last()): RouteProgress {
         val pts = route.points
-        fun d(i: Int) = Geo.distance(lat, lon, pts[i].latitude, pts[i].longitude)
-        var best = -1; var bestD = Double.MAX_VALUE
+        val fix = LatLong(lat, lon)
+        var best = 0
+        var distance = Double.POSITIVE_INFINITY
+        var along = 0.0
+        fun consider(index: Int) {
+            val projected = project(fix, pts[index], pts[index + 1])
+            if (projected.distance >= distance) return
+            distance = projected.distance
+            val span = cum[index + 1] - cum[index]
+            along = cum[index] + projected.fraction * span
+            best = if (cum[index + 1] - along < 0.01) index + 1 else index
+        }
         val from = (last - BACK).coerceAtLeast(0)
         val to = (last + AHEAD).coerceAtMost(pts.lastIndex)
-        for (i in from..to) { val x = d(i); if (x < bestD) { bestD = x; best = i } }
-        if (bestD > NEAR) for (i in pts.indices) { val x = d(i); if (x < bestD) { bestD = x; best = i } }
+        for (i in from until to) consider(i)
+        if (distance > NEAR) for (i in 0 until pts.lastIndex) consider(i)
         last = best
-        // 점과 점 사이(긴 직선 구간)에 있으면 가까운 점보다 선분까지 거리가 더 정확하다.
-        val off = minOf(bestD, segmentDistance(lat, lon, best - 1, best), segmentDistance(lat, lon, best, best + 1))
         val next = route.steps.firstOrNull { it.index > best && it.turn != Turn.STRAIGHT }
-        val remaining = (length - cum[best]).coerceAtLeast(0.0)
-        val toNext = if (next == null) remaining else (cum[next.index] - cum[best]).coerceAtLeast(0.0)
-        return RouteProgress(best, off, remaining, next, toNext)
-    }
-
-    private fun segmentDistance(lat: Double, lon: Double, i: Int, j: Int): Double {
-        val pts = route.points
-        if (i < 0 || j > pts.lastIndex) return Double.MAX_VALUE
-        // 짧은 구간이라 평면으로 보고 선분 위 가장 가까운 점까지 잰다.
-        val a = pts[i]; val b = pts[j]
-        val k = Math.cos(Math.toRadians(lat))
-        val ax = (a.longitude - lon) * k; val ay = a.latitude - lat
-        val bx = (b.longitude - lon) * k; val by = b.latitude - lat
-        val dx = bx - ax; val dy = by - ay
-        val len = dx * dx + dy * dy
-        val t = if (len == 0.0) 0.0 else (-(ax * dx + ay * dy) / len).coerceIn(0.0, 1.0)
-        val px = ax + t * dx; val py = ay + t * dy
-        return Math.sqrt(px * px + py * py) * 111_320.0
+        val direct = Geo.distance(lat, lon, goal.latitude, goal.longitude)
+        // A snapped endpoint can lie short of the chosen pin. Retain the final straight-line gap.
+        val remaining = maxOf(length - along, direct)
+        val toNext = if (next == null || next.turn == Turn.ARRIVE) remaining else (cum[next.index] - along).coerceAtLeast(0.0)
+        return RouteProgress(best, distance, remaining, next, toNext, direct)
     }
 
     companion object {
@@ -66,4 +66,26 @@ class RouteTracker(val route: Route) {
         fun offRouteLimit(mode: TravelMode, accuracy: Double): Double =
             maxOf(if (mode == TravelMode.CAR) 60.0 else 40.0, accuracy * 1.5)
     }
+}
+
+/** Short road segments use a local plane; normalize longitude around the point at the date line. */
+internal data class Projection(val distance: Double, val fraction: Double)
+
+internal fun project(point: LatLong, a: LatLong, b: LatLong): Projection {
+    fun around(delta: Double) = (delta + 540.0) % 360.0 - 180.0
+    val scale = kotlin.math.cos(Math.toRadians(point.latitude))
+    val ax = around(a.longitude - point.longitude) * scale
+    val ay = a.latitude - point.latitude
+    val dx = around(b.longitude - a.longitude) * scale
+    val dy = b.latitude - a.latitude
+    val lengthSquared = dx * dx + dy * dy
+    val t = if (lengthSquared == 0.0) 0.0 else (-(ax * dx + ay * dy) / lengthSquared).coerceIn(0.0, 1.0)
+    return Projection(kotlin.math.hypot(ax + t * dx, ay + t * dy) * 111_320.0, t)
+}
+
+internal fun routeEntersAvoidance(points: List<LatLong>, center: LatLong, startIndex: Int = 0): Boolean {
+    for (i in (startIndex.coerceAtLeast(0) + 1)..points.lastIndex) {
+        if (project(center, points[i - 1], points[i]).distance < ROUTE_AVOID_RADIUS_METERS) return true
+    }
+    return false
 }

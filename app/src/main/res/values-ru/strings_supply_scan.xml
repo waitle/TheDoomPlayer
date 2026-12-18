@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_batch_hint">Сфотографируйте название, количество и срок годности каждого товара. Проверьте неясные данные перед сохранением.</string>
+    <string name="sc_auto">Автоматически сохранить новые товары с чёткими этикетками на этом фото</string>
+    <string name="sc_duplicate">В запасах уже есть похожий товар</string>
+    <string name="sc_saved">Добавлено позиций: %1$d</string>
+</resources>

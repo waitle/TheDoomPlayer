@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sf_title">Kaynakların kalan süresi</string>
+    <string name="sf_assumptions">Tahmin kayıtlı stok ve günlük kullanıma dayanır. Buradaki değişiklikler yalnızca bu hesabı etkiler.</string>
+    <string name="sf_days">Yaklaşık %1$s gün</string>
+    <string name="sf_hours">Yaklaşık %1$s sa.</string>
+    <string name="sf_unknown">Bilinmiyor</string>
+    <string name="sf_stock_result">%1$s · %2$s</string>
+    <string name="sf_missing_rates">%1$d ürünün günlük kullanımı girilmemiş</string>
+    <string name="sf_expired">Son kullanma tarihi geçmiş veya geçersiz %1$d ürün hariç tutuldu</string>
+    <string name="sf_power_result">Telefon %1$d%% · %2$s</string>
+    <string name="sf_battery_unknown">Telefonun pil durumu bilinmiyor</string>
+    <string name="sf_bank_result">Güç bankası · yaklaşık %1$s tam şarj</string>
+    <string name="sf_people">Kişi sayısı (yetişkin eşdeğeri)</string>
+    <string name="sf_activity">Aktivite çarpanı</string>
+    <string name="sf_power_inputs">Güç tüketimi varsayımları</string>
+    <string name="sf_power_assumptions">Örnek tüketim değerlerini telefonunuza ve harita veya iletişim kullanımına göre ayarlayın.</string>
+    <string name="sf_idle" formatted="false">Bekleme tüketimi (%/saat)</string>
+    <string name="sf_active" formatted="false">Etkin kullanım tüketimi (%/saat)</string>
+    <string name="sf_active_hours">Etkin kullanım (saat/gün)</string>
+    <string name="sf_bank_wh">Güç bankası kapasitesi (Wh)</string>
+    <string name="sf_phone_wh">Telefon pil kapasitesi (Wh)</string>
+    <string name="sf_efficiency" formatted="false">Şarj verimliliği (%)</string>
+    <string name="sc_title">Fotoğraftan ekle</string>
+    <string name="sc_hint">Korece veya İngilizce etiketi okunur şekilde çekin. Kaydetmeden önce adı ve tarihi ambalajla karşılaştırın.</string>
+    <string name="sc_working">Etiket okunuyor…</string>
+    <string name="sc_failed">Fotoğraf okunamadı. Başka bir görüntü deneyin.</string>
+    <string name="sc_empty">Ürün adı veya son kullanma tarihi bulunamadı.</string>
+    <string name="sc_no_date">Son kullanma tarihi açıkça belirtilmemiş.</string>
+    <string name="sc_camera">Fotoğraf çek</string>
+    <string name="sc_gallery">Fotoğraf seç</string>
+    <string name="sc_review">Ürünü kontrol et</string>
+    <string name="sc_check_before_save">Kaydetmeden önce adı, miktarı ve tarihi kontrol edin.</string>
+    <string name="sf_measured">Ölçülen tüketim hızlarını kullan</string>
+</resources>

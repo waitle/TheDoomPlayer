@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="detour_unavailable">مسیری که از ناحیهٔ انتخاب‌شده عبور نکند پیدا نشد</string>
+    <string name="detour_clear">لغو پرهیز از این ناحیه</string>
+    <string name="detour_reports">گزارش موانع در این مسیر · %1$d</string>
+    <string name="detour_author_time">%1$s · زمان گزارش %2$s</string>
+    <string name="detour_pick_report">گزارش موانع</string>
+    <string name="detour_preview">مقایسهٔ مسیرها</string>
+    <string name="detour_radius">ناحیه‌ای که باید دور زده شود · شعاع %1$d متر</string>
+    <string name="detour_report_changed">گزارش تغییر کرده، منقضی شده یا پس گرفته شده است.</string>
+    <string name="detour_result_only">مسیر جایگزین %1$s</string>
+    <string name="detour_compare">مسیر اصلی %1$s · مسیر جایگزین %2$s</string>
+    <string name="detour_caution">این مسیر بر پایهٔ نقشهٔ دانلودشده است. وضعیت راه را در طول مسیر بررسی کنید.</string>
+    <string name="detour_apply">استفاده از مسیر جایگزین</string>
+    <string name="detour_avoid_here">دور زدن این نقطه</string>
+    <string name="detour_report_here">گزارش مانع</string>
+    <string name="detour_readiness_title">آزمایش مسیریابی پیاده در حالت آفلاین</string>
+    <string name="detour_readiness_save_place">برای آزمایش مسیر، مقصدی روی نقشه ذخیره کنید.</string>
+    <string name="detour_readiness_map">باز کردن نقشه</string>
+    <string name="detour_origin">مبدأ · %1$s</string>
+    <string name="detour_my_location">موقعیت من</string>
+    <string name="detour_goal">مقصد · %1$s</string>
+    <string name="detour_pick_goal">انتخاب مقصد</string>
+    <string name="detour_check_route">محاسبهٔ آفلاین</string>
+    <string name="detour_readiness_no_fix">موقعیت فعلی خود را به‌روز کنید یا مبدأ ذخیره‌شده‌ای را انتخاب کنید.</string>
+    <string name="detour_readiness_no_map">نقشه‌های دانلودشده تمام مسیر پیاده را پوشش نمی‌دهند.</string>
+    <string name="detour_readiness_tiles">فایل‌های مسیریابی موجود نیستند · %1$s</string>
+    <string name="detour_readiness_ready">مسیر آفلاین محاسبه شد · %1$s پیاده</string>
+    <string name="obstruction_window">تا %1$d ساعت پس از اولین گزارش مسیر جایگزین پیشنهاد می‌شود.</string>
+    <string name="obstruction_until">پیشنهاد مسیر تا %1$s</string>
+    <string name="obstruction_archive">بایگانی شد · پایان پیشنهاد مسیر</string>
+    <string name="obstruction_recheck">گزارش تغییر کرده یا منقضی شده است. مسیر را بررسی کنید.</string>
+</resources>

@@ -61,7 +61,7 @@
     <string name="hg_sup_low">کم</string>
     <string name="hg_sup_water">آب</string>
     <string name="hg_sup_food">غذا</string>
-    <string name="hg_sup_days">%1$d روز</string>
+    <string name="hg_sup_days">%1$s روز</string>
     <string name="hg_sup_ok">چیزی رو به انقضا یا کم نیست.</string>
     <string name="hg_timer_done">تمام</string>
     <string name="hg_timer_label">تایمر %1$d دقیقه</string>

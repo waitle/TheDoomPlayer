@@ -30,6 +30,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.Cottage
 import androidx.compose.material.icons.filled.EditNote
+import androidx.compose.material.icons.filled.FactCheck
 import androidx.compose.material.icons.filled.MedicalServices
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Sos
@@ -182,6 +183,9 @@ fun HomeScreen(onNav: (String) -> Unit, onAsk: (String) -> Unit) {
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.app_name), fontSize = 18.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.weight(1f))
+                IconButton(onClick = { onNav("tool/readiness") }) {
+                    Icon(Icons.Default.FactCheck, stringResource(R.string.tool_readiness))
+                }
                 IconButton(onClick = { HomeEdit.editing = !editing }) {
                     Icon(Icons.Default.Dashboard, stringResource(R.string.hg_edit_cd), tint = if (editing) MaterialTheme.colorScheme.primary else LocalContentColor.current)
                 }
@@ -197,6 +201,8 @@ fun HomeScreen(onNav: (String) -> Unit, onAsk: (String) -> Unit) {
                 else AlertCard(a) { onNav(a.route) }
             }
             BeaconSosAlert(beacons, now, f, onNav)
+            val setupNotice = notices.firstOrNull { it.route == "tool/readiness" }
+            setupNotice?.let { a -> AlertCard(a) { onNav(a.route) } }
 
             if (slots.isEmpty() && !editing) {
                 OutlinedButton(onClick = { HomeEdit.editing = true; adding = true }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.hg_empty)) }
@@ -205,7 +211,7 @@ fun HomeScreen(onNav: (String) -> Unit, onAsk: (String) -> Unit) {
                 HomeWidgetContent(slot, w, h, onNav, onAsk)
             }
 
-            notices.forEach { a -> AlertCard(a) { onNav(a.route) } }
+            notices.filterNot { it == setupNotice }.forEach { a -> AlertCard(a) { onNav(a.route) } }
             Spacer(Modifier.height(4.dp))
         }
     }
@@ -490,18 +496,28 @@ private fun SituationTile(label: String, icon: ImageVector, modifier: Modifier, 
 @Composable
 internal fun QuickToolRow(widthDp: Int, rows: Int, onNav: (String) -> Unit, modifier: Modifier = Modifier) {
     val ctx = LocalContext.current
-    val prefs = LocalApp.current.prefs
-    val all = remember { toolTiles(ctx).associateBy { it.route } }
+    val app = LocalApp.current
+    val prefs = app.prefs
+    val all = remember(ctx) { toolTiles(ctx).associateBy { it.route } }
+    val disaster by app.disasterMode.active.collectAsStateWithLifecycle()
     var custom by remember { mutableStateOf(prefs.homeSlots) }
     var pickFor by remember { mutableStateOf<Int?>(null) }
     val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
     // 한 칸짜리 좁은 위젯에서도 도구 하나는 들어가게 한다. 칸 하나는 최소 100dp, 넓으면 한 줄에 최대 8칸.
     val perRow = ((widthDp / fontScale.coerceAtLeast(1f)) / 100f).toInt().coerceIn(1, 8)
-    val routes = remember(custom, perRow, rows) {
-        val ordered = com.magicconch.survival.tools.ToolGroup.arrange(
-            ToolMenu.ordered(prefs.toolOrder, all.keys.toList()), com.magicconch.survival.tools.ToolGroup.ordered(prefs.toolGroupOrder),
-        )
-        ToolMenu.homeSlots(ordered, prefs.toolHidden, custom, all.keys, perRow * rows)
+    val configuredOrder = prefs.toolOrder
+    val configuredGroups = prefs.toolGroupOrder
+    val hidden = prefs.toolHidden
+    val routes = remember(all, custom, disaster, perRow, rows, configuredOrder, configuredGroups, hidden) {
+        val ordered = if (configuredOrder.isEmpty() && configuredGroups.isEmpty()) {
+            val default = if (disaster) EMERGENCY_QUICK_TOOLS else EVERYDAY_QUICK_TOOLS
+            ToolMenu.ordered(default, all.keys.toList())
+        } else {
+            com.magicconch.survival.tools.ToolGroup.arrange(
+                ToolMenu.ordered(configuredOrder, all.keys.toList()), com.magicconch.survival.tools.ToolGroup.ordered(configuredGroups),
+            )
+        }
+        ToolMenu.homeSlots(ordered, hidden, custom, all.keys, perRow * rows)
     }
     if (routes.isEmpty()) return
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -572,6 +588,14 @@ internal fun QuickToolRow(widthDp: Int, rows: Int, onNav: (String) -> Unit, modi
         )
     }
 }
+
+private val EVERYDAY_QUICK_TOOLS = listOf(
+    "tool/supplies", "tool/family", "tool/compass", "tool/checkin", "tool/drill", "tool/checklist",
+)
+
+private val EMERGENCY_QUICK_TOOLS = listOf(
+    "tool/family", "tool/team", "tool/compass", "tool/medical", "tool/walkie", "tool/radar",
+)
 
 /** 일지 작성 버튼과 달력 보기 버튼. 오늘 쓴 일지가 있으면 개수를, 없으면 아직 안 썼다고 알려 준다. */
 @Composable

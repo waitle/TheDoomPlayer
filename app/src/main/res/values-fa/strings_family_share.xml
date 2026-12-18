@@ -1,0 +1,8 @@
+<resources>
+    <string name="family_assign">تعیین وظایف و وسایل</string>
+    <string name="family_person">مسئول</string>
+    <string name="family_role">وظیفه</string>
+    <string name="family_saved">برنامه ذخیره شد</string>
+    <string name="family_bundle_hint">دو محل ملاقات، وظایف، یادداشت‌ها و مسیر پیاده‌روی ذخیره‌شده را به گفتگوی خصوصی بفرستید. گیرندگان هم باید برنامه را به‌روز کنند.</string>
+    <string name="family_replace">برنامهٔ فعلی جایگزین شود؟ با ذخیره، تأییدیه به این گفتگو فرستاده می‌شود.</string>
+</resources>

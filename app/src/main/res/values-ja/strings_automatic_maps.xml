@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tf_auto_maps">地図の自動同期</string>
+    <string name="tf_auto_maps_hint">両方の端末で相手を選択してください。メッシュの再接続時に Wi-Fi Direct でカタログの地図と経路データの不足分を相互にコピーします。数 GB 必要な場合があります。既存のファイルは保持されます。</string>
+</resources>

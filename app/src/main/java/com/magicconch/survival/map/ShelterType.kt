@@ -17,6 +17,19 @@ enum class ShelterType(val emoji: String, @StringRes val labelRes: Int) {
     OTHER("🛡️", R.string.lg_evac);
 
     companion object {
+        fun matching(query: String, label: (ShelterType) -> String): ShelterType? {
+            fun key(text: String) = text.lowercase().filter { it.isLetterOrDigit() }
+            val q = key(query)
+            if (q.isEmpty()) return null
+            return entries.firstOrNull { it != OTHER && key(label(it)) == q } ?: when (q) {
+                "민방위", "민방위대피소" -> CIVIL_DEFENSE
+                "지진옥외대피소", "옥외대피소" -> QUAKE
+                "지진해일긴급대피장소", "쓰나미대피소", "지진해일대피소" -> TSUNAMI
+                "임시주거시설", "이재민임시주거시설" -> DISPLACED
+                else -> null
+            }
+        }
+
         fun of(note: String): ShelterType = when {
             note.startsWith(PlaceFormat.CIVIL_DEFENSE_SHELTER_NOTE) -> CIVIL_DEFENSE
             "해일" in note -> TSUNAMI

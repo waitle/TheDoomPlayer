@@ -68,8 +68,8 @@ internal object Mvt {
     }
 
     /** 레이어별 점 목록. 선과 면은 첫 점을 사용한다. */
-    fun points(tile: ByteArray, layers: Set<String>): Map<String, List<MvtPoint>> =
-        read(tile, layers) { _, geometry, extent, tags ->
+    fun points(tile: ByteArray, layers: Set<String>, nameQuery: String? = null): Map<String, List<MvtPoint>> =
+        read(tile, layers, nameQuery) { _, geometry, extent, tags ->
             if (!geometry.more() || (geometry.varint().toInt() and 7) != MOVE_TO) null
             else MvtPoint(tags, zigzag(geometry.varint()).toDouble() / extent,
                 zigzag(geometry.varint()).toDouble() / extent)
@@ -83,7 +83,8 @@ internal object Mvt {
 
     /** 타일이 깨졌으면 읽은 데까지만 돌려준다. */
     private fun <T> read(
-        tile: ByteArray, layers: Set<String>, decode: (Int, Reader, Int, Map<String, String>) -> T?,
+        tile: ByteArray, layers: Set<String>, nameQuery: String? = null,
+        decode: (Int, Reader, Int, Map<String, String>) -> T?,
     ): Map<String, List<T>> {
         val out = HashMap<String, List<T>>()
         runCatching {
@@ -91,7 +92,7 @@ internal object Mvt {
             while (r.more()) {
                 val key = r.varint().toInt()
                 if (key ushr 3 == 3 && key and 7 == 2) {
-                    layer(r.sub(), layers, decode)?.let { (name, features) -> out[name] = features }
+                    layer(r.sub(), layers, nameQuery, decode)?.let { (name, features) -> out[name] = features }
                 } else {
                     r.skip(key and 7)
                 }
@@ -101,7 +102,7 @@ internal object Mvt {
     }
 
     private fun <T> layer(
-        r: Reader, wanted: Set<String>, decode: (Int, Reader, Int, Map<String, String>) -> T?,
+        r: Reader, wanted: Set<String>, nameQuery: String?, decode: (Int, Reader, Int, Map<String, String>) -> T?,
     ): Pair<String, List<T>>? {
         var name = ""
         var extent = 4096
@@ -120,6 +121,8 @@ internal object Mvt {
             }
         }
         if (name !in wanted || extent <= 0) return null
+        // Features refer to the shared value table. A name absent from that table cannot match any point.
+        if (nameQuery != null && values.none { it.lowercase().contains(nameQuery) }) return null
         val decoded = ArrayList<T>(features.size)
         for (f in features) {
             var tags: Reader? = null

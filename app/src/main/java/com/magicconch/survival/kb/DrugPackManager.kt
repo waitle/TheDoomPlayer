@@ -89,8 +89,12 @@ class DrugPackManager(private val ctx: Context, private val scope: CoroutineScop
         null
     }
 
-    suspend fun search(query: String, filter: DrugFilter): List<DrugHit> = withContext(Dispatchers.IO) {
-        mutex.withLock { store?.search(query, filter).orEmpty() }
+    suspend fun search(query: String, filter: DrugFilter, limit: Int = 100): List<DrugHit> = withContext(Dispatchers.IO) {
+        mutex.withLock { store?.search(query, filter, limit.coerceIn(1, 100)).orEmpty() }
+    }
+
+    suspend fun byItemSeq(itemSeq: String): Drug? = withContext(Dispatchers.IO) {
+        mutex.withLock { store?.byItemSeq(itemSeq) }
     }
 
     suspend fun sameIngredient(drug: Drug): List<Drug> = withContext(Dispatchers.IO) {

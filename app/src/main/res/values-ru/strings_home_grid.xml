@@ -61,7 +61,7 @@
     <string name="hg_sup_low">Мало</string>
     <string name="hg_sup_water">Вода</string>
     <string name="hg_sup_food">Еда</string>
-    <string name="hg_sup_days">%1$d дн</string>
+    <string name="hg_sup_days">%1$s дн</string>
     <string name="hg_sup_ok">Ничего не истекает и не заканчивается.</string>
     <string name="hg_timer_done">Готово</string>
     <string name="hg_timer_label">Таймер на %1$d мин</string>

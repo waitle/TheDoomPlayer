@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_title">Комірчаста мережа</string>
+    <string name="network_sub">Пристрої поруч, ретрансляція й доставка</string>
+    <string name="network_me">Цей пристрій</string>
+    <string name="network_unknown">Непідтверджений пристрій</string>
+    <string name="network_seen">Останній кадр %1$d с тому</string>
+    <string name="network_relay">Пакети в черзі для пересилання через поточні з’єднання</string>
+    <string name="network_receipts">Доставка збережених особистих повідомлень</string>
+    <string name="network_wait">%1$s · Запит стану</string>
+    <string name="network_timeout">%1$s · Немає відповіді</string>
+    <string name="network_direct">З’єднання підтверджено</string>
+    <string name="network_no_direct">Пряме з’єднання не підтверджено</string>
+</resources>
